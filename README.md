@@ -45,7 +45,7 @@ Les services tiers sont indépendants du projet et peuvent évoluer. Les prévis
 
 ## Installer la dernière version APK (android)
 
-[Télécharger](https://github.com/sbsmpc/Meteo-Charly/releases/latest/download/Meteo-Charly-1.5.apk(
+[Télécharger](https://github.com/sbsmpc/Meteo-Charly/releases/latest/download/Meteo-Charly-1.5.apk)
 
 ## Compiler depuis les sources
 
