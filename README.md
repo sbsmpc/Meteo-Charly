@@ -43,6 +43,10 @@ Voir [Confidentialité](PRIVACY.md).
 
 Les services tiers sont indépendants du projet et peuvent évoluer. Les prévisions ne remplacent pas les alertes officielles ni le jugement du conducteur.
 
+## Installer la dernière version APK (android)
+
+[Télécharger](https://github.com/sbsmpc/Meteo-Charly/releases/latest/download/Meteo-Charly-1.5.apk(
+
 ## Compiler depuis les sources
 
 Pré-requis : JDK 17, Android SDK (plateforme 35 et build-tools 35.0.0), Bash et zip. WebView Android récente recommandée.
