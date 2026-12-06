@@ -1,0 +1,26 @@
+name: Android build check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install SDK components
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Verify public build policy
+        run: |
+          test ! -f app/src/main/assets/destinations.js
+          grep -F 'SpotData.load([])' app/src/main/assets/app.js
+          node --check app/src/main/assets/app.js
+          node --check app/src/main/assets/spot-data.js
+          node --check app/src/main/assets/spots.js
+      - name: Build with ephemeral development key
+        run: bash build.sh

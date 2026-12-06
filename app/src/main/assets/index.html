@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; script-src 'self' blob:;">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f4c4f">
+<meta name="description" content="La météo de la route, où que tu sois">
+<title>Météo Charly</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./vendor/maplibre-gl.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="map" aria-label="Carte météo interactive"></main>
+
+<header class="top">
+  <form id="search" class="searchbar" role="search" autocomplete="off">
+    <span class="logo" aria-hidden="true">☀</span>
+    <input id="query" type="search" placeholder="Où va Charly ?" aria-label="Rechercher une ville ou un spot" enterkeyhint="search">
+    <button id="info" type="button" class="icon-btn" aria-label="À propos">ⓘ</button>
+  </form>
+  <div id="results" class="results" hidden></div>
+</header>
+
+<div class="tools">
+  <button id="locate" type="button" aria-label="Ma position" title="Ma position"><span>◎</span></button>
+  <button id="toggleSheet" type="button" aria-label="Masquer les prévisions" title="Masquer les prévisions" aria-expanded="true" aria-controls="sheet"><span aria-hidden="true">▾</span></button>
+  <button id="manageSpots" type="button" aria-label="Gérer mes spots" title="Gérer mes spots">☷</button>
+  <button id="favorites" type="button" aria-label="Afficher ou masquer mes spots" title="Mes spots" aria-pressed="true"><span>◆</span></button>
+</div>
+
+<div id="status" role="status" aria-live="polite">Chargement de la carte…</div>
+
+<section id="sheet" class="sheet" aria-label="Prévisions">
+  <button id="handle" class="handle" type="button" aria-label="Réduire ou agrandir le panneau"></button>
+  <div id="explore" class="explore">
+    <div class="topline">
+      <div><small class="kicker">PRÉVISIONS · HEURE LOCALE</small><h2 id="dateLabel">Aujourd’hui</h2></div>
+      <button id="now" type="button" class="chip">Maintenant</button>
+    </div>
+    <div class="collapsible">
+      <div id="days" class="days"></div>
+      <div class="hour">
+        <label for="hour">Heure <strong id="hourLabel">12:00</strong></label>
+        <input id="hour" type="range" min="0" max="23" value="12">
+        <div class="ticks"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div>
+      </div>
+      <p class="hint">Touche une ville ou un ◆ pour sa fiche détaillée.</p>
+    </div>
+  </div>
+  <div id="place" class="place" hidden></div>
+  <div class="foot"><span id="count">Déplace la carte pour explorer</span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
+</section>
+
+<dialog id="spotManager" class="spot-dialog">
+  <div class="spot-head"><div><h2>Mes spots</h2><small id="spotCount"></small></div><button id="spotClose" type="button" aria-label="Fermer">✕</button></div>
+  <div class="spot-filters"><input id="spotSearch" type="search" placeholder="Rechercher un spot…" aria-label="Rechercher un spot"><select id="spotCountryFilter" aria-label="Filtrer par pays"><option value="">Tous les pays</option></select></div>
+  <div class="spot-actions"><button id="spotAdd" type="button" class="primary">＋ Ajouter</button><button id="spotImport" type="button">Importer GPX</button><button id="spotExport" type="button">Exporter GPX</button></div>
+  <div id="spotNotice" role="status" aria-live="polite"></div>
+  <div id="spotList" class="spot-list"></div>
+</dialog>
+<dialog id="spotEditor" class="spot-dialog">
+  <div class="spot-head"><h2 id="spotEditorTitle">Ajouter un spot</h2><button id="spotCancel" type="button" aria-label="Fermer">✕</button></div>
+  <form id="spotForm">
+    <div class="spot-actions"><button type="button" id="spotGPS">🚐 Ma position</button><button type="button" id="spotMap">⌖ Sur la carte</button></div>
+    <label>Nom<input id="spotName" required maxlength="160"></label>
+    <label>Pays<input id="spotCountry" maxlength="80" placeholder="France, Espagne…"></label>
+    <div class="spot-coords"><label>Latitude<input id="spotLat" required inputmode="decimal" placeholder="42.123456"></label><label>Longitude<input id="spotLon" required inputmode="decimal" placeholder="2.123456"></label></div>
+    <label>Description<textarea id="spotDescription" rows="3" maxlength="4000"></textarea></label>
+    <p id="spotError" role="alert"></p><button class="primary" type="submit">Enregistrer</button>
+  </form>
+</dialog>
+<dialog id="about">
+  <h2>☀ Météo Charly</h2>
+  <p>La météo de la route, sans pub, sans compte, sans blabla. Les villes apparaissent selon le zoom ; tes spots sont les points ◆.</p>
+  <p>Prévisions horaires sur 7 jours, à l’heure locale de chaque lieu. La météo reste une prévision : le ciel n’a signé aucun contrat.</p>
+  <p>Cartographie : <a href="https://openfreemap.org/">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>. Météo : <a href="https://open-meteo.com/">Open-Meteo</a> (usage non commercial). Moteur : <a href="https://maplibre.org/">MapLibre</a>.</p>
+  <p class="muted">Logiciel libre · licence MIT · version 1.5</p>
+  <button id="close" type="button" class="primary">Fermer</button>
+</dialog>
+
+<script src="./vendor/maplibre-gl.js"></script>
+<script src="./spot-data.js"></script>
+<script src="./app.js"></script>
+<script src="./spots.js"></script>
+</body>
+</html>

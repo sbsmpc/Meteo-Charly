@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+: "${SDK:?Définir ANDROID_HOME vers le SDK Android (plateforme 35 et build-tools 35.0.0)}"
+TOOLS="$SDK/build-tools/35.0.0"
+JAR="$SDK/platforms/android-35/android.jar"
+# Clean only generated files; never remove the signing key.
+rm -rf build/classes build/dex
+mkdir -p build/classes build/dex
+"$TOOLS/aapt2" compile --dir app/src/main/res -o build/res.zip
+"$TOOLS/aapt2" link -I "$JAR" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets -o build/unsigned.apk build/res.zip
+javac -source 8 -target 8 -classpath "$JAR" -d build/classes $(find app/src/main/java -name '*.java')
+"$TOOLS/d8" --lib "$JAR" --min-api 26 --output build/dex $(find build/classes -name '*.class')
+(cd build/dex && zip -q ../unsigned.apk classes.dex)
+"$TOOLS/zipalign" -f 4 build/unsigned.apk build/aligned.apk
+if [[ -n "${METEO_KEYSTORE:-}" ]]; then
+  KEY="$METEO_KEYSTORE"
+  [[ -f "$KEY" ]] || { echo "Clé de signature introuvable." >&2; exit 1; }
+  : "${METEO_KEYSTORE_PASSWORD:?Définir le mot de passe de la clé privée}"
+  export METEO_KEYSTORE_PASSWORD
+  export METEO_KEY_PASSWORD="${METEO_KEY_PASSWORD:-$METEO_KEYSTORE_PASSWORD}"
+  ALIAS="${METEO_KEY_ALIAS:-meteo}"
+else
+  KEY="$HOME/.android/meteo-charly-debug.jks"
+  mkdir -p "$(dirname "$KEY")"
+  if [[ ! -f "$KEY" ]]; then
+    keytool -genkeypair -keystore "$KEY" -storepass android -keypass android -alias meteo -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Meteo Charly Debug"
+  fi
+  export METEO_KEYSTORE_PASSWORD=android METEO_KEY_PASSWORD=android
+  ALIAS=meteo
+  echo "Compilation de test : signature locale de développement."
+fi
+"$TOOLS/apksigner" sign --ks "$KEY" --ks-key-alias "$ALIAS" --ks-pass env:METEO_KEYSTORE_PASSWORD --key-pass env:METEO_KEY_PASSWORD --out build/meteo-charly.apk build/aligned.apk
+"$TOOLS/apksigner" verify --verbose build/meteo-charly.apk
