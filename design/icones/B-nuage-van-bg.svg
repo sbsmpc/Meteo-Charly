@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="skyB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E6FD9"/><stop offset=".6" stop-color="#2FA3D6"/><stop offset="1" stop-color="#6FE0CF"/></linearGradient>
+<radialGradient id="sunB" cx=".42" cy=".38" r=".6"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".55" stop-color="#FFC93E"/><stop offset="1" stop-color="#FF9F2E"/></radialGradient>
+<radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE27A" stop-opacity=".75"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#skyB)"/>
+<circle cx="650" cy="385" r="210" fill="url(#glowB)"/>
+<circle cx="650" cy="385" r="118" fill="url(#sunB)"/></svg>

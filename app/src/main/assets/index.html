@@ -1,88 +1,568 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; script-src 'self' blob:;">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f4c4f">
-<meta name="description" content="La météo de la route, où que tu sois">
-<title>Météo Charly</title>
-<link rel="icon" href="./icon.svg">
-<link rel="stylesheet" href="./vendor/maplibre-gl.css">
-<link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<main id="map" aria-label="Carte météo interactive"></main>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="frame-src 'none'; object-src 'none'; script-src 'self' blob:;"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#1678BB" />
+    <meta name="description" content="La météo de la route, où que tu sois" />
+    <title>Météo Charly</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="map" aria-label="Carte météo interactive"></main>
 
-<header class="top">
-  <form id="search" class="searchbar" role="search" autocomplete="off">
-    <span class="logo" aria-hidden="true">☀</span>
-    <input id="query" type="search" placeholder="Où va Charly ?" aria-label="Rechercher une ville ou un spot" enterkeyhint="search">
-    <button id="info" type="button" class="icon-btn" aria-label="À propos">ⓘ</button>
-  </form>
-  <div id="results" class="results" hidden></div>
-</header>
+    <header class="top">
+      <form id="search" class="searchbar" role="search" autocomplete="off">
+        <span class="logo" aria-hidden="true"><img src="./icon.svg" alt="" width="37" height="37" /></span>
+        <input
+          id="query"
+          type="search"
+          placeholder="Ville, spot ou GPS…"
+          aria-label="Rechercher une ville, un spot ou des coordonnées GPS"
+          enterkeyhint="search"
+        />
+        <button id="info" type="button" class="icon-btn" aria-label="À propos">ⓘ</button>
+      </form>
+      <div id="results" class="results" hidden></div>
+    </header>
 
-<div class="tools">
-  <button id="locate" type="button" aria-label="Ma position" title="Ma position"><span>◎</span></button>
-  <button id="toggleSheet" type="button" aria-label="Masquer les prévisions" title="Masquer les prévisions" aria-expanded="true" aria-controls="sheet"><span aria-hidden="true">▾</span></button>
-  <button id="manageSpots" type="button" aria-label="Gérer mes spots" title="Gérer mes spots">☷</button>
-  <button id="favorites" type="button" aria-label="Afficher ou masquer mes spots" title="Mes spots" aria-pressed="true"><span>◆</span></button>
-</div>
-
-<div id="status" role="status" aria-live="polite">Chargement de la carte…</div>
-
-<section id="sheet" class="sheet" aria-label="Prévisions">
-  <button id="handle" class="handle" type="button" aria-label="Réduire ou agrandir le panneau"></button>
-  <div id="explore" class="explore">
-    <div class="topline">
-      <div><small class="kicker">PRÉVISIONS · HEURE LOCALE</small><h2 id="dateLabel">Aujourd’hui</h2></div>
-      <button id="now" type="button" class="chip">Maintenant</button>
+    <div class="tools">
+      <button id="locate" type="button" aria-label="Ma position" title="Ma position">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="7" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+        </svg>
+      </button>
     </div>
-    <div class="collapsible">
-      <div id="days" class="days"></div>
-      <div class="hour">
-        <label for="hour">Heure <strong id="hourLabel">12:00</strong></label>
-        <input id="hour" type="range" min="0" max="23" value="12">
-        <div class="ticks"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div>
+    <button id="nightOpen" type="button" class="night-open">
+      <span aria-hidden="true">🌙</span>Où dort-on ce soir ?
+    </button>
+    <section id="nightPanel" class="night-panel" aria-label="Où dort-on ce soir ?" hidden>
+      <div class="night-head">
+        <div>
+          <small class="kicker">CHARLY CHERCHE POUR TOI</small>
+          <h2 id="nightTitle">Où dort-on ce soir ?</h2>
+        </div>
+        <button id="nightClose" type="button" aria-label="Fermer">✕</button>
       </div>
-      <p class="hint">Touche une ville ou un ◆ pour sa fiche détaillée.</p>
+      <div class="night-options">
+        <div id="nightWhen" class="night-chips" role="group" aria-label="Quelle nuit ?">
+          <button type="button" data-when="0">Ce soir</button><button type="button" data-when="1">Demain soir</button>
+        </div>
+        <div id="nightRadius" class="night-chips" role="group" aria-label="Rayon de recherche">
+          <button type="button" data-radius="30">30 km</button><button type="button" data-radius="60">60 km</button
+          ><button type="button" data-radius="120">120 km</button>
+        </div>
+      </div>
+      <p id="nightStatus" class="night-status" role="status"></p>
+      <div id="nightCards" class="night-cards"></div>
+      <small class="night-credit"
+        >Lieux © OpenStreetMap · météo Open-Meteo · vérifie la réglementation sur place.</small
+      >
+    </section>
+    <div class="map-modes" role="group" aria-label="Univers de voyage">
+      <button id="weatherMode" type="button" data-universe="weather">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" /></svg
+        ><span>Météo</span></button
+      ><button id="activityMode" type="button" data-universe="discover">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m16 8-3 5-5 3 3-5z" /></svg
+        ><span>Découvrir</span></button
+      ><button id="waterMode" type="button" data-universe="water">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12zM9 16c0 2 1 3 3 3" /></svg
+        ><span>Services</span></button
+      ><button id="energyMode" type="button" data-universe="energy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z" /></svg
+        ><span>Énergie</span></button
+      ><button id="modesFold" type="button" class="modes-fold" aria-label="Replier les univers">
+        <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg
+        ><svg class="fold-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3H7l3-3zM12 12v9" /></svg>
+      </button>
     </div>
-  </div>
-  <div id="place" class="place" hidden></div>
-  <div class="foot"><span id="count">Déplace la carte pour explorer</span><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
-</section>
+    <div id="activityToolbar" hidden>
+      <div id="discoveryCategories" class="discovery-categories" aria-label="Types d’activités"></div>
+      <div class="activity-toolbar-info">
+        <span id="discoverySummary" role="status"></span
+        ><button id="discoveryZoom" type="button" hidden>Zoomer ici ＋</button
+        ><button id="discoveryRetry" type="button" aria-label="Relancer la recherche" hidden>↻</button>
+      </div>
+    </div>
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button id="exploreNav" type="button" aria-current="page">
+        <svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16" /></svg
+        ><span>Explorer</span>
+      </button>
+      <button id="manageSpots" type="button">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z" />
+          <circle cx="12" cy="10" r="2.5" /></svg
+        ><span>Mes spots</span>
+      </button>
+      <button id="compareOpen" type="button">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m16 8-3 5-5 3 3-5z" /></svg
+        ><span>Bouger ?</span>
+      </button>
+      <button id="menuOpen" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span>Plus</span>
+      </button>
+    </nav>
+    <div id="status" role="status" aria-live="polite">Chargement de la carte…</div>
 
-<dialog id="spotManager" class="spot-dialog">
-  <div class="spot-head"><div><h2>Mes spots</h2><small id="spotCount"></small></div><button id="spotClose" type="button" aria-label="Fermer">✕</button></div>
-  <div class="spot-filters"><input id="spotSearch" type="search" placeholder="Rechercher un spot…" aria-label="Rechercher un spot"><select id="spotCountryFilter" aria-label="Filtrer par pays"><option value="">Tous les pays</option></select></div>
-  <div class="spot-actions"><button id="spotAdd" type="button" class="primary">＋ Ajouter</button><button id="spotImport" type="button">Importer GPX</button><button id="spotExport" type="button">Exporter GPX</button></div>
-  <div id="spotNotice" role="status" aria-live="polite"></div>
-  <div id="spotList" class="spot-list"></div>
-</dialog>
-<dialog id="spotEditor" class="spot-dialog">
-  <div class="spot-head"><h2 id="spotEditorTitle">Ajouter un spot</h2><button id="spotCancel" type="button" aria-label="Fermer">✕</button></div>
-  <form id="spotForm">
-    <div class="spot-actions"><button type="button" id="spotGPS">🚐 Ma position</button><button type="button" id="spotMap">⌖ Sur la carte</button></div>
-    <label>Nom<input id="spotName" required maxlength="160"></label>
-    <label>Pays<input id="spotCountry" maxlength="80" placeholder="France, Espagne…"></label>
-    <div class="spot-coords"><label>Latitude<input id="spotLat" required inputmode="decimal" placeholder="42.123456"></label><label>Longitude<input id="spotLon" required inputmode="decimal" placeholder="2.123456"></label></div>
-    <label>Description<textarea id="spotDescription" rows="3" maxlength="4000"></textarea></label>
-    <p id="spotError" role="alert"></p><button class="primary" type="submit">Enregistrer</button>
-  </form>
-</dialog>
-<dialog id="about">
-  <h2>☀ Météo Charly</h2>
-  <p>La météo de la route, sans pub, sans compte, sans blabla. Les villes apparaissent selon le zoom ; tes spots sont les points ◆.</p>
-  <p>Prévisions horaires sur 7 jours, à l’heure locale de chaque lieu. La météo reste une prévision : le ciel n’a signé aucun contrat.</p>
-  <p>Cartographie : <a href="https://openfreemap.org/">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>. Météo : <a href="https://open-meteo.com/">Open-Meteo</a> (usage non commercial). Moteur : <a href="https://maplibre.org/">MapLibre</a>.</p>
-  <p class="muted">Logiciel libre · licence MIT · version 1.5</p>
-  <button id="close" type="button" class="primary">Fermer</button>
-</dialog>
+    <section id="sheet" class="sheet" aria-label="Prévisions">
+      <div class="sheet-grip">
+        <button
+          id="handle"
+          class="handle"
+          type="button"
+          aria-label="Glisser ou toucher pour changer la taille du panneau"
+        ></button>
+        <div class="sheet-levels" role="group" aria-label="Taille du panneau">
+          <button id="sheetImmersive" type="button" aria-label="Carte immersive" title="Carte immersive">▁</button
+          ><button id="sheetCompact" type="button" aria-label="Prévisions compactes" title="Prévisions compactes">
+            ▅</button
+          ><button id="sheetDetail" type="button" aria-label="Prévisions détaillées" title="Prévisions détaillées">
+            ▉
+          </button>
+        </div>
+      </div>
+      <button id="toggleSheet" type="button" class="immersive-label" aria-label="Afficher les prévisions">
+        <span>▴</span> <span id="miniDate">Aujourd’hui</span>
+      </button>
+      <div class="context-bar">
+        <div id="contextHeading">
+          <small id="universeKicker">EXPLORER · MÉTÉO</small><strong id="universeTitle">Prévisions sur la carte</strong>
+        </div>
+        <button id="layerLegend" type="button" aria-label="Changer de calque">Calques ⌄</button>
+      </div>
+      <div id="contextFilters" class="context-filters" role="group" aria-label="Filtres du contexte"></div>
+      <div id="explore" class="explore">
+        <section id="discoveryPanel" hidden>
+          <div class="discovery-head">
+            <h2>À découvrir ici</h2>
+            <button id="discoveryListOpen" type="button">Liste complète ›</button>
+          </div>
+          <div id="discoveryPreview"></div>
+          <button id="discoveryTime" type="button" aria-expanded="false">🕒 Aujourd’hui · 12:00 ⌄</button>
+        </section>
+        <section id="waterPanel" hidden>
+          <div class="discovery-head">
+            <h2>🚰 Points d’eau</h2>
+            <button id="waterListOpen" type="button">Liste ›</button>
+          </div>
+          <div class="water-filters" id="waterFilters"></div>
+          <p id="waterSummary" role="status"></p>
+          <button id="waterSearch" type="button" class="primary">Rechercher dans cette zone</button>
+          <div id="waterPreview"></div>
+          <small class="muted">Données OSM · Vérifie la signalisation sur place.</small>
+        </section>
+        <div id="localOverview" class="local-overview" hidden></div>
+        <div class="topline">
+          <div>
+            <small class="kicker">PRÉVISIONS · HEURE LOCALE</small>
+            <h2 id="dateLabel">Aujourd’hui</h2>
+          </div>
+          <button id="now" type="button" class="chip">Maintenant</button>
+        </div>
+        <div class="collapsible">
+          <div id="days" class="days"></div>
+          <div class="hour">
+            <label for="hour">Heure <strong id="hourLabel">12:00</strong></label>
+            <input id="hour" type="range" min="0" max="23" value="12" />
+            <div class="ticks"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div>
+          </div>
+          <p class="hint">Touche une ville ou un ◆ pour sa fiche détaillée.</p>
+        </div>
+      </div>
+      <div id="place" class="place" hidden></div>
+      <div class="foot">
+        <span id="count">Déplace la carte pour explorer</span
+        ><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+      </div>
+    </section>
 
-<script src="./vendor/maplibre-gl.js"></script>
-<script src="./spot-data.js"></script>
-<script src="./app.js"></script>
-<script src="./spots.js"></script>
-</body>
+    <dialog id="menuDialog" class="spot-dialog menu-dialog">
+      <div class="spot-head">
+        <div>
+          <small>CHARLY EXPLORER</small>
+          <h2>Plus</h2>
+        </div>
+        <button id="menuClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div class="menu-grid">
+        <button id="travelOpen" type="button">
+          <span>🔔</span><strong>Alertes & hors connexion</strong
+          ><small>Notifications et prévisions enregistrées</small>
+        </button>
+        <button id="solarOpen" type="button">
+          <span>☀️</span><strong>Mon solaire</strong><small>Configurer mes panneaux</small>
+        </button>
+        <button id="layerOpen" type="button">
+          <span>▱</span><strong>Calques de la carte</strong><small>Choisir les données de la carte</small>
+        </button>
+        <button id="favorites" type="button" aria-pressed="true">
+          <span>◆</span><strong>Afficher les spots</strong><small id="spotsVisibility">Repères visibles</small>
+        </button>
+      </div>
+      <h3>Apparence</h3>
+      <div class="theme-options" role="group" aria-label="Thème">
+        <button data-theme-choice="light" type="button">☀ Jour</button
+        ><button data-theme-choice="dark" type="button">☾ Nuit</button
+        ><button data-theme-choice="auto" type="button">◐ Auto</button>
+      </div>
+      <label class="compare-check"
+        ><input id="skySetting" type="checkbox" checked /> Ciel vivant · soleil, vent et pluie animés</label
+      >
+      <label class="compare-check"><input id="reduceMotion" type="checkbox" /> Réduire les animations</label>
+      <div id="textSizeSetting" class="text-size-setting" hidden>
+        <h3>Taille du texte</h3>
+        <div class="theme-options" role="group" aria-label="Taille du texte">
+          <button data-text-zoom="100" type="button">A Normal</button
+          ><button data-text-zoom="115" type="button">A Grand</button
+          ><button data-text-zoom="130" type="button">A Très grand</button>
+        </div>
+      </div>
+      <div class="shortcut-settings">
+        <h3>Mes raccourcis</h3>
+        <p class="muted">Choisis le calque ouvert par défaut dans chaque univers.</p>
+        <label
+          >Météo
+          <select id="weatherDefault"></select></label
+        ><label
+          >Énergie
+          <select id="energyDefault"></select
+        ></label>
+      </div>
+      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 3.8.2</button>
+    </dialog>
+    <dialog id="contextDialog" class="spot-dialog context-dialog">
+      <div class="spot-head">
+        <div>
+          <small>MON SPOT</small>
+          <h2 id="contextName"></h2>
+        </div>
+        <button id="contextClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="contextActions" class="context-actions"></div>
+    </dialog>
+    <dialog id="discoveryDialog" class="spot-dialog">
+      <div class="spot-head">
+        <div>
+          <small>OPENSTREETMAP</small>
+          <h2>Activités & découvertes</h2>
+        </div>
+        <button id="discoveryClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p class="compare-intro">
+        Lieux et itinéraires cartographiés, pas un agenda. Les horaires, prix et accès ne sont pas garantis.
+      </p>
+      <label class="compare-check"
+        ><input id="discoveryWeatherFirst" type="checkbox" /> Prioriser selon la météo de la zone</label
+      >
+      <p id="discoveryListStatus" role="status"></p>
+      <div id="discoveryList"></div>
+      <p class="muted">
+        Données © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a> (ODbL), via
+        OpenFreeMap, et lieux géolocalisés de Wikipédia. Distance à vol d’oiseau depuis le centre de la carte.
+      </p>
+    </dialog>
+    <dialog id="activityDialog" class="spot-dialog">
+      <div class="spot-head">
+        <div>
+          <small id="activityType"></small>
+          <h2 id="activityName"></h2>
+        </div>
+        <button id="activityClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="activityDetails"></div>
+      <div id="activityActions" class="spot-actions"></div>
+    </dialog>
+    <dialog id="layerDialog" class="spot-dialog layer-dialog">
+      <div class="spot-head">
+        <div>
+          <small>EXPLORER LA CARTE</small>
+          <h2>Calques de la carte</h2>
+        </div>
+        <button id="layerClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p class="compare-intro">
+        Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure
+        de la carte.
+      </p>
+      <div id="layerChoices" class="layer-choices"></div>
+      <details class="compare-prefs" id="solarSettings">
+        <summary>☀️ Mon installation solaire</summary>
+        <p class="compare-intro">
+          Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre.
+        </p>
+        <label
+          >Puissance des panneaux (Wc)<input
+            id="solarWp"
+            type="number"
+            min="10"
+            max="10000"
+            step="10"
+            inputmode="numeric"
+        /></label>
+        <label
+          >Rendement global estimé (%)<input
+            id="solarEfficiency"
+            type="number"
+            min="10"
+            max="100"
+            step="1"
+            inputmode="numeric"
+        /></label>
+        <p id="solarSettingsNote" class="compare-intro"></p>
+        <button id="solarSave" class="primary" type="button">Enregistrer</button>
+        <p class="compare-intro">
+          Estimation = énergie solaire horizontale × puissance nominale × rendement global. Ombrage, inclinaison,
+          température, batterie pleine et matériel peuvent réduire la production réelle.
+        </p>
+      </details>
+    </dialog>
+    <dialog id="compareDialog" class="spot-dialog move-dialog">
+      <div class="spot-head">
+        <div>
+          <h2>Je bouge ou je reste ?</h2>
+          <small id="moveFrom">Depuis ta position</small>
+        </div>
+        <button id="compareClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="moveWant" class="compare-goals move-want" role="group" aria-label="Mon envie">
+        <button type="button" data-want="sun" aria-pressed="true"><span>☀️</span>Soleil</button>
+        <button type="button" data-want="dry" aria-pressed="false"><span>🌂</span>Au sec</button>
+        <button type="button" data-want="calm" aria-pressed="false"><span>🍃</span>Calme</button>
+        <button type="button" data-want="mild" aria-pressed="false"><span>🌡️</span>Douceur</button>
+      </div>
+      <div class="move-options">
+        <div id="moveWhen" class="night-chips" role="group" aria-label="Quand ?">
+          <button type="button" data-when="0" aria-pressed="true">Aujourd’hui</button>
+          <button type="button" data-when="1" aria-pressed="false">Demain</button>
+        </div>
+        <button id="moveGps" type="button" class="move-gps" hidden>📍 Depuis ma position</button>
+      </div>
+      <p id="moveStatus" class="move-status" role="status" aria-live="polite"></p>
+      <progress id="moveProgress" max="1" value="0" hidden></progress>
+      <section id="moveVerdict" class="move-verdict" hidden></section>
+      <div id="moveCards" class="move-cards"></div>
+      <details class="compare-method">
+        <summary>Comment Charly décide ?</summary>
+        <p>
+          Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon ton envie (soleil, pluie, rafales,
+          température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps
+          de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne
+          te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3
+          h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont
+          exclus. Consulte les alertes officielles avant de prendre la route.
+        </p>
+      </details>
+    </dialog>
+    <dialog id="welcome" class="spot-dialog welcome-dialog" aria-labelledby="welcomeTitle">
+      <img src="./icon.svg" alt="" class="welcome-icon" width="72" height="72" />
+      <h2 id="welcomeTitle">Bienvenue à bord !</h2>
+      <p>
+        Météo Charly garde tes spots (aires, criques, parkings, maisons d’amis) et te dit où le ciel sera le plus
+        clément. Ta liste démarre vide et reste sur ton téléphone : elle n’est ni envoyée ni partagée.
+      </p>
+      <div class="welcome-actions">
+        <button id="welcomeAdd" type="button" class="primary">📍 Ajouter mon premier spot</button
+        ><button id="welcomeImport" type="button">📂 Importer un fichier GPX</button
+        ><button id="welcomeExplore" type="button" class="welcome-later">Explorer d’abord</button>
+      </div>
+      <small class="welcome-tip">Astuce : un appui long sur la carte pose un spot à cet endroit.</small>
+    </dialog>
+    <dialog id="spotManager" class="spot-dialog">
+      <div class="spot-head">
+        <div>
+          <h2>Mes spots</h2>
+          <small id="spotCount"></small>
+        </div>
+        <button id="spotClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div class="spot-filters">
+        <input id="spotSearch" type="search" placeholder="Rechercher un spot…" aria-label="Rechercher un spot" /><select
+          id="spotCountryFilter"
+          aria-label="Filtrer par pays"
+        >
+          <option value="">Tous les pays</option>
+        </select>
+      </div>
+      <div class="spot-filters">
+        <select id="spotCategoryFilter" aria-label="Catégorie"></select
+        ><select id="spotListFilter" aria-label="Liste"></select>
+      </div>
+      <div class="spot-kind-tabs" role="group" aria-label="Type de lieu">
+        <button id="spotKindAll" type="button" aria-pressed="true">Tous</button
+        ><button id="spotKindGood" type="button" aria-pressed="false">Mes spots</button
+        ><button id="spotKindAvoid" type="button" aria-pressed="false">⛔ À éviter</button>
+      </div>
+      <label class="compare-check"><input type="checkbox" id="spotFavoriteFilter" /> Favoris seulement</label>
+      <label class="compare-check"><input type="checkbox" id="spotMapFilter" /> Appliquer ces filtres à la carte</label>
+      <div class="spot-actions">
+        <button id="spotAdd" type="button" class="primary">＋ Spot</button
+        ><button id="spotAddAvoid" class="avoid-button" type="button">＋ À éviter</button
+        ><button id="spotImport" type="button">Importer GPX</button
+        ><button id="spotExport" type="button">Exporter GPX</button
+        ><button id="spotTravel" type="button">🔔 Alertes · hors ligne</button>
+      </div>
+      <div id="backupReminder" class="backup-reminder" role="status" hidden>
+        <span id="backupReminderText"></span>
+        <button id="backupNow" type="button" class="primary">💾 Exporter maintenant</button>
+      </div>
+      <div id="spotNotice" role="status" aria-live="polite"></div>
+      <div id="spotList" class="spot-list"></div>
+    </dialog>
+    <dialog id="spotEditor" class="spot-dialog">
+      <div class="spot-head">
+        <h2 id="spotEditorTitle">Ajouter un spot</h2>
+        <button id="spotCancel" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <form id="spotForm">
+        <div class="spot-actions">
+          <button type="button" id="spotGPS">🚐 Ma position</button
+          ><button type="button" id="spotMap">⌖ Sur la carte</button>
+        </div>
+        <label>Nom<input id="spotName" required maxlength="160" /></label>
+        <label>Pays<input id="spotCountry" maxlength="80" placeholder="France, Espagne…" /></label>
+        <div class="spot-coords">
+          <label>Latitude<input id="spotLat" required inputmode="decimal" placeholder="42.123456" /></label
+          ><label>Longitude<input id="spotLon" required inputmode="decimal" placeholder="2.123456" /></label>
+        </div>
+        <label
+          >Catégorie<input
+            id="spotCategory"
+            maxlength="80"
+            list="categorySuggestions"
+            placeholder="Nature, aire, camping…" /><datalist id="categorySuggestions"></datalist
+        ></label>
+        <label
+          >Listes personnalisées (séparées par des virgules)<input
+            id="spotLists"
+            maxlength="1000"
+            placeholder="Hiver, Bretagne, à découvrir…"
+        /></label>
+        <label class="avoid-toggle"><input id="spotAvoid" type="checkbox" /> ⛔ Lieu à éviter</label
+        ><label class="compare-check"><input id="spotFavorite" type="checkbox" /> Favori ★</label>
+        <label id="spotDescriptionLabel"
+          >Description / raison à éviter<textarea id="spotDescription" rows="3" maxlength="4000"></textarea>
+        </label>
+        <p id="spotError" role="alert"></p>
+        <button class="primary" type="submit">Enregistrer</button>
+      </form>
+    </dialog>
+    <dialog id="travelDialog" class="spot-dialog">
+      <div class="spot-head">
+        <div>
+          <small>PRÉPARER LA ROUTE</small>
+          <h2>🔔 Alertes et hors connexion</h2>
+        </div>
+        <button id="travelClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p class="compare-intro">
+        Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots
+        surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de
+        notification.
+      </p>
+      <label class="compare-check"><input id="alertEnabled" type="checkbox" /> Activer les alertes météo</label>
+      <div class="compare-grid">
+        <label>Rafales (km/h)<input id="alertWind" type="number" min="20" max="150" /></label
+        ><label>Pluie (%)<input id="alertRain" type="number" min="10" max="100" /></label
+        ><label>Gel (°C)<input id="alertCold" type="number" min="-20" max="10" /></label
+        ><label>Chaleur (°C)<input id="alertHeat" type="number" min="20" max="50" /></label>
+      </div>
+      <button class="primary" id="alertSave" type="button">Enregistrer les seuils</button>
+      <button id="alertCheck" type="button">Vérifier les prochaines 24 h</button>
+      <p id="travelStatus" role="status"></p>
+      <div id="alertResults"></div>
+      <hr />
+      <h3>Prévisions hors connexion</h3>
+      <p class="compare-intro">
+        Télécharge les prévisions de tes spots avant de partir. Les données sont datées et restent consultables sans
+        Internet ; le fond cartographique n’est pas garanti hors ligne (carte simplifiée si indisponible ; relance
+        l’application après reconnexion).
+      </p>
+      <label
+        >Spots à télécharger<select id="offlineScope">
+          <option value="favorite">Favoris</option>
+          <option value="all">Tous mes spots</option>
+        </select></label
+      >
+      <div class="spot-actions">
+        <button id="offlineGet" type="button" class="primary">Télécharger</button
+        ><button id="offlineStop" type="button" hidden>Arrêter</button>
+      </div>
+      <p id="offlineStatus" role="status"></p>
+      <div id="offlineList" class="spot-list"></div>
+    </dialog>
+    <dialog id="askDialog" class="spot-dialog ask-dialog">
+      <p id="askText"></p>
+      <div class="spot-actions">
+        <button id="askNo" type="button">Annuler</button><button id="askYes" type="button" class="primary">Oui</button>
+      </div>
+    </dialog>
+    <dialog id="about">
+      <h2>☀ Météo Charly</h2>
+      <p>
+        La météo de la route, sans pub, sans compte, sans blabla. Les villes apparaissent selon le zoom ; tes spots sont
+        les points ◆.
+      </p>
+      <p>
+        Prévisions horaires sur 7 jours, à l’heure locale de chaque lieu. La météo reste une prévision : le ciel n’a
+        signé aucun contrat.
+      </p>
+      <p>
+        Cartographie : <a href="https://openfreemap.org/">OpenFreeMap</a>, ©
+        <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>. Météo :
+        <a href="https://open-meteo.com/">Open-Meteo</a> (usage non commercial). Moteur :
+        <a href="https://maplibre.org/">MapLibre</a>.
+      </p>
+      <p class="muted">Logiciel libre · licence MIT · version 3.8.2</p>
+      <button id="close" type="button" class="primary">Fermer</button>
+    </dialog>
+
+    <dialog id="waterDialog" class="spot-dialog">
+      <div class="spot-head">
+        <div>
+          <small>POINTS D’EAU</small>
+          <h2 id="waterTitle">À proximité</h2>
+        </div>
+        <button id="waterClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="waterContent"></div>
+    </dialog>
+    <script src="./vendor/maplibre-gl.js"></script>
+    <script src="./destinations.js"></script>
+    <script src="./spot-data.js"></script>
+    <script src="./weather-layers.js"></script>
+    <script src="./forecast-time.js"></script>
+    <script src="./app.js"></script>
+    <script src="./layers-ui.js"></script>
+    <script src="./spots.js"></script>
+    <script src="./travel.js"></script>
+    <script src="./move-score.js"></script>
+    <script src="./move.js"></script>
+    <script src="./explorer.js"></script>
+    <script src="./discovery-data.js"></script>
+    <script src="./discovery.js"></script>
+    <script src="./water-data.js"></script>
+    <script src="./water.js"></script>
+    <script src="./ux.js"></script>
+    <script src="./welcome.js"></script>
+    <script src="./sky.js"></script>
+    <script src="./night-score.js"></script>
+    <script src="./night.js"></script>
+  </body>
 </html>

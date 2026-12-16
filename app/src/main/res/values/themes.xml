@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- 3.5 : thème d'appli nommé, pour pouvoir régler l'écran de démarrage (values-v31). -->
+  <style name="Theme.Charly" parent="@android:style/Theme.Material.Light.NoActionBar"/>
+</resources>

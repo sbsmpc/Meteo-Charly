@@ -1,11 +1,45 @@
-name: Android build check
+name: Vérification et compilation
 on:
   push:
   pull_request:
 permissions:
   contents: read
 jobs:
+  garde-fou:
+    name: Garde-fou spots personnels
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Échoue si destinations.js n'est pas la liste vide, si un spot personnel apparaît dans un fichier,
+      # ou si le secret CHARLY_PRIVATE_KEY manque (voir docs/PUBLICATION.md).
+      - name: Aucun spot personnel
+        env:
+          CHARLY_PRIVATE_KEY: ${{ secrets.CHARLY_PRIVATE_KEY }}
+        run: node tools/check-private.js --public
+
+  tests:
+    name: Tests
+    needs: garde-fou
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Chromium pour les tests d'interface
+        run: |
+          npx playwright install --with-deps chromium
+          echo "CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - run: npm test
+
   build:
+    name: Compilation Android
+    needs: garde-fou
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,14 +47,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Install SDK components
+      - name: Composants du SDK Android
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Verify public build policy
-        run: |
-          test ! -f app/src/main/assets/destinations.js
-          grep -F 'SpotData.load([])' app/src/main/assets/app.js
-          node --check app/src/main/assets/app.js
-          node --check app/src/main/assets/spot-data.js
-          node --check app/src/main/assets/spots.js
-      - name: Build with ephemeral development key
+      - name: Syntaxe JavaScript
+        run: for f in app/src/main/assets/*.js; do node --check "$f"; done
+      - name: Compilation avec une clé de développement éphémère
         run: bash build.sh

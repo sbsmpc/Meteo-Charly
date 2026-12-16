@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
   private static final String HOST = "meteo-charly.local";
   private static final String ORIGIN = "https://" + HOST;
   private static final int REQ_LOCATION = 15;
-  private static final int BAR_COLOR = 0xff0f4c4f;
+  private static final int BAR_COLOR = 0xff1678bb;
 
   private static final int REQ_IMPORT = 16, REQ_EXPORT = 17;
   private static final int MAX_GPX = 10 * 1024 * 1024;
@@ -39,9 +39,34 @@ public class MainActivity extends Activity {
   private WebView web;
   private GeolocationPermissions.Callback pending;
   private String pendingOrigin;
+  private boolean paused;
 
   /** Pont JavaScript minimal : copier des coordonnées, ouvrir l'app de navigation. */
   public final class Bridge {
+    @JavascriptInterface public void appearance(boolean dark) {
+      runOnUiThread(() -> {
+        getWindow().setStatusBarColor(dark?0xff102239:0xff1678bb);
+        getWindow().setNavigationBarColor(dark?0xff142b46:0xffffffff);
+        getWindow().getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+      });
+    }
+    /** 3.5 : taille du texte choisie dans le menu (100, 115 ou 130 %). */
+    @JavascriptInterface public void textZoom(int percent) {
+      final int p = Math.max(100, Math.min(130, percent));
+      runOnUiThread(() -> { if (web != null) web.getSettings().setTextZoom(p); });
+    }
+    // 3.6 : petit « tic » à chaque heure franchie sur le curseur horaire (réglage système des vibrations respecté).
+    @JavascriptInterface public void haptic() {
+      runOnUiThread(() -> { if (web != null) web.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK); });
+    }
+    @JavascriptInterface public void configureAlerts(String config, boolean request) {
+      if (config == null || config.length() > 2000000) return;
+      runOnUiThread(() -> {
+        WeatherAlertJob.configure(MainActivity.this, config);
+        if(request && android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
+          requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 18);
+      });
+    }
     @JavascriptInterface public void importGPX() {
       runOnUiThread(() -> {
         try {
@@ -93,20 +118,22 @@ public class MainActivity extends Activity {
     getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
 
     web = new WebView(this);
-    web.setBackgroundColor(0xffdfeae8);
+    web.setBackgroundColor(0xffe2edf5);
     FrameLayout root = new FrameLayout(this);
     root.setFitsSystemWindows(true);
     root.addView(web, new FrameLayout.LayoutParams(-1, -1));
     setContentView(root);
 
     WebSettings s = web.getSettings();
+    s.setUserAgentString(s.getUserAgentString() + " MeteoCharly/3.8.2");
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
+    s.setCacheMode(WebSettings.LOAD_DEFAULT);
     s.setGeolocationEnabled(true);
     s.setAllowFileAccess(false);
     s.setAllowContentAccess(false);
     s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-    s.setTextZoom(100); // la taille de police système ne doit pas casser la mise en page
+    s.setTextZoom(100); // la taille de police système ne doit pas casser la mise en page ; réglable dans le menu (3.5)
     web.addJavascriptInterface(new Bridge(), "CharlyBridge");
 
     web.setWebViewClient(new WebViewClient() {
@@ -177,6 +204,7 @@ public class MainActivity extends Activity {
             if (out == null) throw new java.io.IOException();
             out.write(xml.getBytes(StandardCharsets.UTF_8));
           }
+          callback("charlyGPXExported", "");   // 3.5 : remet à zéro le rappel de sauvegarde
           notice("Export GPX terminé.");
         }
       } catch (Exception e) { notice("Erreur de lecture ou d’écriture du fichier GPX."); }
@@ -210,14 +238,22 @@ public class MainActivity extends Activity {
     });
   }
 
+  /** 3.5 : onPause() seul ne suspend pas les minuteurs JavaScript (setInterval de 60 s, relance de la carte…) :
+   *  pauseTimers() les arrête vraiment en arrière-plan, après l'écriture du cache par charlyPause. */
   @Override protected void onPause() {
-    if (web != null) web.onPause();
+    paused = true;
+    if (web != null) {
+      web.evaluateJavascript("window.charlyPause&&window.charlyPause()", v -> { if (paused && web != null) web.pauseTimers(); });
+      web.onPause();
+    }
     super.onPause();
   }
 
   @Override protected void onResume() {
     super.onResume();
+    paused = false;
     if (web != null) {
+      web.resumeTimers();
       web.onResume();
       web.evaluateJavascript("window.charlyResume&&window.charlyResume()", null);
     }

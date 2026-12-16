@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Android 12+ : l'écran de démarrage affiche l'icône adaptative (girouette) sur le bleu nuit du ciel. -->
+  <style name="Theme.Charly" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowSplashScreenBackground">#26286B</item>
+  </style>
+</resources>

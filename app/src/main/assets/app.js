@@ -1,48 +1,231 @@
 'use strict';
-/* Météo Charly 1.5 — carte météo pour la vie nomade. */
+/* Météo Charly 3.8 — carte météo pour la vie nomade. */
 
 const $ = id => document.getElementById(id);
 const API = 'https://api.open-meteo.com/v1/forecast';
 const GEO = 'https://geocoding-api.open-meteo.com/v1/search';
-const HOURLY = 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,precipitation_probability,precipitation,is_day';
-const DAILY = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,sunrise,sunset';
-const FRESH = 15 * 60e3;          // une prévision a plus de 15 min : on la rafraîchit
-const KEEP = 7 * 864e5;           // au-delà de 7 jours, elle ne sert plus à rien
+// 13 variables au lieu de 20 : Open-Meteo décompte 1 appel par lieu et par tranche de 10 variables.
+// Les maxima/minima/cumuls quotidiens et le jour/nuit sont recalculés localement (completeForecast).
+const HOURLY =
+  'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,precipitation_probability,precipitation,wind_direction_10m,cloud_cover';
+const DAILY = 'sunrise,sunset,sunshine_duration,shortwave_radiation_sum';
+const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+const FRESH = 30 * 60e3; // les modèles sont recalculés au mieux toutes les heures : 30 min suffisent
+const KEEP = 7 * 864e5; // au-delà de 7 jours, elle ne sert plus à rien
 const STORE = 'charly-weather-v2';
-const SPOTS = SpotData.load([]);
+const SPOTS = SpotData.load(typeof destinations !== 'undefined' ? destinations : []);
 
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage plein : tant pis */ } }
+  get(k, d) {
+    try {
+      const v = localStorage.getItem(k);
+      return v == null ? d : JSON.parse(v);
+    } catch (e) {
+      return d;
+    }
+  },
+  set(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {
+      /* stockage plein : tant pis */
+    }
+  }
 };
-try { localStorage.removeItem('weather-cache'); } catch (e) { /* ancien format 1.1 */ }
+try {
+  localStorage.removeItem('weather-cache');
+} catch (e) {
+  /* ancien format 1.1 */
+}
 
-let day = 0, hour = new Date().getHours(), followNow = true;
-let map = null, markers = [], visible = [], generation = 0, delay = null, statusTimer = null;
-let selected = null, userMarker = null;
-let sheetHidden = store.get('charly-sheet-hidden', false) === true;
+let day = 0,
+  hour = new Date().getHours(),
+  followNow = true;
+let map = null,
+  visible = [],
+  generation = 0,
+  delay = null,
+  statusTimer = null;
+let selected = null,
+  userMarker = null,
+  offlineMap = false,
+  restoreMap = () => {};
+let sheetHidden = false;
 let showSpots = store.get('charly-show-spots', true);
 const cached = new Map();
-for (const [k, v] of store.get(STORE, [])) if (v && v.data && v.data.hourly && Date.now() - v.at < KEEP) cached.set(k, v);
+for (const [k, v] of store.get(STORE, []))
+  if (v && v.data && v.data.hourly && Date.now() - v.at < KEEP) cached.set(k, v);
+
+/* ---------- Charly : point d'enregistrement commun des modules ---------- */
+// 3.5 : les modules (calques, spots, alertes, comparateur, Découvrir, Services…) se branchent ici, au lieu
+// d'accrocher une quarantaine de fonctions à window. Chaque entrée null est fournie par le module indiqué.
+// Restent sur window uniquement les points d'entrée appelés par l'activité Android (charlyBack, charlyPause…).
+const Charly = {
+  layerMode: 'weather', // calque affiché (layers-ui.js), recopié dans window.charlyLayerMode
+  universes: new Map(), // univers à repères propres : id du calque → { refresh, draw, focus, setMode, search }
+  backHandlers: [], // retour Android : { priority, close } ; close() renvoie true si elle a fermé quelque chose
+  // layers-ui.js
+  chooseLayer: null,
+  layerMarker: null,
+  solarCard: null,
+  solarVersion: 0,
+  // spots.js
+  addSpotAt: null,
+  editSpot: null,
+  toggleFavorite: null,
+  spotMapMatch: null,
+  installSpotMapActions: null,
+  spotMapClickBlocked: null,
+  // explorer.js
+  spotContext: null,
+  // sky.js (3.6) : lumière du soleil, vent et pluie animés
+  sky: null,
+  // travel.js
+  syncAlerts: null,
+  watchSpot: null,
+  cacheSaved: null,
+  // ux.js
+  updateOverview: null,
+  searchNearby: null,
+  parseCoordinates: null
+};
+function registerUniverse(id, api) {
+  Charly.universes.set(id, api);
+}
+// Univers actif s'il a ses propres repères (Découvrir, Services), sinon undefined (calques météo et énergie).
+const activeUniverse = () => Charly.universes.get(Charly.layerMode);
+// Priorités : 10–70 fenêtres des modules, 100 état de la carte (app.js).
+function onBack(priority, close) {
+  Charly.backHandlers.push({ priority, close });
+  Charly.backHandlers.sort((a, b) => a.priority - b.priority);
+}
 
 /* ---------- Petits outils ---------- */
 const pad = n => String(n).padStart(2, '0');
-const dateFor = d => { const x = new Date(); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + d); return x; };
-const isoDay = d => { const x = dateFor(d); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
+const dateFor = d => {
+  const x = new Date();
+  x.setHours(12, 0, 0, 0);
+  x.setDate(x.getDate() + d);
+  return x;
+};
+const isoDay = d => {
+  const x = dateFor(d);
+  return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
+};
 const fmt = (o, d) => new Intl.DateTimeFormat('fr-FR', o).format(d);
 const key = c => c.lat.toFixed(3) + ',' + c.lon.toFixed(3);
-const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const norm = s =>
+  String(s)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const mm = v => (Math.round(v * 10) / 10).toLocaleString('fr-FR') + ' mm';
-function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function btn(cls, text, onclick, label) { const b = h('button', cls, text); b.type = 'button'; if (onclick) b.onclick = onclick; if (label) b.setAttribute('aria-label', label); return b; }
-const dayShort = d => d === 0 ? 'Auj.' : d === 1 ? 'Dem.' : cap(fmt({ weekday: 'short' }, dateFor(d)).replace('.', ''));
-const dayLong = d => d === 0 ? 'Aujourd’hui' : d === 1 ? 'Demain' : cap(fmt({ weekday: 'long', day: 'numeric', month: 'long' }, dateFor(d)));
+// 3.3 : une requête réseau ne reste plus suspendue indéfiniment (réseau de camping, 4G faible…).
+function withTimeout(signal, ms) {
+  const t = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : null;
+  if (!t) return signal;
+  if (!signal) return t;
+  return typeof AbortSignal.any === 'function' ? AbortSignal.any([signal, t]) : signal;
+}
+function ago(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'à l’instant';
+  if (m < 60) return 'il y a ' + m + ' min';
+  if (m < 24 * 60) return 'il y a ' + Math.round(m / 60) + ' h';
+  return (
+    'le ' + new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+  );
+}
+// Copie « lat, lon » (6 décimales) : pont Android, sinon presse-papiers du navigateur. Renvoie true si réussi.
+async function copyCoords(lat, lon) {
+  const v = lat.toFixed(6) + ', ' + lon.toFixed(6);
+  try {
+    if (window.CharlyBridge?.copy) return !!window.CharlyBridge.copy(v);
+    await navigator.clipboard.writeText(v);
+    return true;
+  } catch {
+    return false;
+  }
+}
+// Copie avec message dans la barre d'état (fiches Découvrir, Services, menu d'un spot).
+async function copyCoordsWithStatus(lat, lon) {
+  status((await copyCoords(lat, lon)) ? 'Coordonnées copiées' : 'Copie impossible', 2500);
+}
+// Lieu affichable (fiche météo) d'un spot, à partir de son indice dans SPOTS.
+const spotSub = d => (d.avoid ? '⛔ À éviter · ' : '◆ ') + d.country;
+function spotPlace(i) {
+  const d = SPOTS[i];
+  return {
+    name: d.name,
+    sub: spotSub(d),
+    avoid: d.avoid,
+    lat: d.lat,
+    lon: d.lon,
+    kind: 'spot',
+    index: i,
+    spotId: d.id,
+    description: d.description || ''
+  };
+}
+// 3.5 : question dans l'application (remplace confirm(), dont la boîte système détonnait). Promesse de booléen.
+let askResolve = null;
+function ask(text, yes = 'Oui', no = 'Annuler') {
+  const dlg = $('askDialog');
+  askResolve?.(false);
+  $('askText').textContent = text;
+  $('askYes').textContent = yes;
+  $('askNo').textContent = no;
+  dlg.showModal();
+  $('askYes').focus();
+  return new Promise(resolve => {
+    askResolve = answer => {
+      askResolve = null;
+      if (dlg.open) dlg.close();
+      resolve(answer);
+    };
+  });
+}
+$('askYes').onclick = () => askResolve?.(true);
+$('askNo').onclick = () => askResolve?.(false);
+$('askDialog').addEventListener('cancel', e => {
+  e.preventDefault();
+  askResolve?.(false);
+});
+onBack(5, () => {
+  if (!askResolve) return false;
+  askResolve(false);
+  return true;
+});
+function h(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function btn(cls, text, onclick, label) {
+  const b = h('button', cls, text);
+  b.type = 'button';
+  if (onclick) b.onclick = onclick;
+  if (label) b.setAttribute('aria-label', label);
+  return b;
+}
+const dayShort = d =>
+  d === 0 ? 'Auj.' : d === 1 ? 'Dem.' : cap(fmt({ weekday: 'short' }, dateFor(d)).replace('.', ''));
+const dayLong = d =>
+  d === 0
+    ? 'Aujourd’hui'
+    : d === 1
+      ? 'Demain'
+      : cap(fmt({ weekday: 'long', day: 'numeric', month: 'long' }, dateFor(d)));
 
 function status(text, ms) {
   clearTimeout(statusTimer);
   $('status').textContent = text || '';
-  if (text && ms) statusTimer = setTimeout(() => { $('status').textContent = ''; }, ms);
+  if (text && ms)
+    statusTimer = setTimeout(() => {
+      $('status').textContent = '';
+    }, ms);
 }
 
 /* ---------- Météo : codes WMO, couleurs, verdict ---------- */
@@ -61,24 +244,42 @@ function sky(c, night) {
   return ['⛅', 'Variable'];
 }
 
-const STOPS = [[-10, [110, 126, 214]], [0, [110, 172, 230]], [8, [104, 200, 188]], [15, [160, 214, 112]], [22, [250, 208, 82]], [28, [247, 156, 66]], [35, [229, 88, 70]]];
+const STOPS = [
+  [-10, [110, 126, 214]],
+  [0, [110, 172, 230]],
+  [8, [104, 200, 188]],
+  [15, [160, 214, 112]],
+  [22, [250, 208, 82]],
+  [28, [247, 156, 66]],
+  [35, [229, 88, 70]]
+];
 function tempColor(t) {
   if (t <= STOPS[0][0]) return 'rgb(' + STOPS[0][1] + ')';
   for (let i = 1; i < STOPS.length; i++) {
-    const [t1, c1] = STOPS[i], [t0, c0] = STOPS[i - 1];
-    if (t <= t1) { const f = (t - t0) / (t1 - t0); return 'rgb(' + c0.map((v, j) => Math.round(v + (c1[j] - v) * f)).join(',') + ')'; }
+    const [t1, c1] = STOPS[i],
+      [t0, c0] = STOPS[i - 1];
+    if (t <= t1) {
+      const f = (t - t0) / (t1 - t0);
+      return 'rgb(' + c0.map((v, j) => Math.round(v + (c1[j] - v) * f)).join(',') + ')';
+    }
   }
   return 'rgb(' + STOPS[STOPS.length - 1][1] + ')';
 }
 
 function verdict(w) {
-  const g = w.gust || 0, t = w.t, c = w.code;
+  const g = w.gust || 0,
+    t = w.t,
+    c = w.code;
   if (c >= 95) return '⚡ Orages annoncés : on évite les pins, les crêtes et le bivouac sous les arbres.';
   if (g >= 75) return '🌬️ Rafales musclées : auvent rangé, toit baissé, nez du van face au vent.';
-  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return '❄️ Neige : chaînes, antigel, et la couette double épaisseur.';
-  if (c === 56 || c === 57 || c === 66 || c === 67) return '🧊 Verglas possible : la route attendra bien un café de plus.';
-  if ((w.rain || 0) >= 2 || c === 65 || c === 82) return '☔ Grosse pluie : journée bouquins, thé et câlins dans le van.';
-  if (t >= 33) return '🥵 Cagnard : cap sur l’ombre, la mer ou l’altitude. T-shirt facultatif, crème solaire obligatoire.';
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86)
+    return '❄️ Neige : chaînes, antigel, et la couette double épaisseur.';
+  if (c === 56 || c === 57 || c === 66 || c === 67)
+    return '🧊 Verglas possible : la route attendra bien un café de plus.';
+  if ((w.rain || 0) >= 2 || c === 65 || c === 82)
+    return '☔ Grosse pluie : journée bouquins, thé et câlins dans le van.';
+  if (t >= 33)
+    return '🥵 Cagnard : cap sur l’ombre, la mer ou l’altitude. T-shirt facultatif, crème solaire obligatoire.';
   if (t <= 2) return '🥶 Ça pique : chauffage, bouillotte et pantoufles en laine.';
   if (g >= 50) return '💨 Ça souffle : attention aux portes et au linge qui sèche dehors.';
   if ((w.rainP || 0) >= 60) return '🌂 Averses probables : parapluie à portée de main.';
@@ -90,158 +291,558 @@ function verdict(w) {
 
 /* ---------- Données ---------- */
 function at(data, d, hh) {
-  const H = data.hourly, i = H.time.indexOf(isoDay(d) + 'T' + pad(hh) + ':00');
+  const H = data.hourly,
+    i = ForecastTime.hourIndex(data, isoDay(d), hh); // 3.5 : heure du téléphone → heure du lieu
   if (i < 0 || H.temperature_2m[i] == null || H.weather_code[i] == null) return null;
   return {
-    t: H.temperature_2m[i], feel: H.apparent_temperature?.[i], code: H.weather_code[i],
-    wind: H.wind_speed_10m?.[i], gust: H.wind_gusts_10m?.[i], rainP: H.precipitation_probability?.[i],
-    rain: H.precipitation?.[i], night: H.is_day?.[i] === 0
+    t: H.temperature_2m[i],
+    feel: H.apparent_temperature?.[i],
+    code: H.weather_code[i],
+    wind: H.wind_speed_10m?.[i],
+    gust: H.wind_gusts_10m?.[i],
+    rainP: H.precipitation_probability?.[i],
+    rain: H.precipitation?.[i],
+    direction: H.wind_direction_10m?.[i],
+    cloud: H.cloud_cover?.[i],
+    night: H.is_day?.[i] === 0
   };
 }
 function dayOf(data, d) {
-  const D = data.daily; if (!D) return null;
-  const i = D.time.indexOf(isoDay(d)); if (i < 0 || D.temperature_2m_max[i] == null) return null;
+  const D = data.daily;
+  if (!D) return null;
+  const i = ForecastTime.indexOf(D.time, isoDay(d));
+  if (i < 0 || D.temperature_2m_max[i] == null) return null;
   return {
-    code: D.weather_code[i], max: D.temperature_2m_max[i], min: D.temperature_2m_min[i], rain: D.precipitation_sum?.[i],
-    rainP: D.precipitation_probability_max?.[i], gust: D.wind_gusts_10m_max?.[i], rise: D.sunrise?.[i], set: D.sunset?.[i]
+    code: D.weather_code[i],
+    max: D.temperature_2m_max[i],
+    min: D.temperature_2m_min[i],
+    rain: D.precipitation_sum?.[i],
+    rainP: D.precipitation_probability_max?.[i],
+    gust: D.wind_gusts_10m_max?.[i],
+    rise: D.sunrise?.[i],
+    set: D.sunset?.[i],
+    sunshine: D.sunshine_duration?.[i],
+    radiation: D.shortwave_radiation_sum?.[i]
   };
 }
-const stale = c => { const v = cached.get(key(c)); return !v || Date.now() - v.at > FRESH; };
+const stale = (c, maxAge = FRESH) => {
+  const v = cached.get(key(c));
+  return (
+    !v ||
+    Date.now() - v.at > maxAge ||
+    !Array.isArray(v.data.hourly?.wind_direction_10m) ||
+    !Array.isArray(v.data.hourly?.cloud_cover) ||
+    !Array.isArray(v.data.daily?.shortwave_radiation_sum)
+  );
+};
 
-function saveCache() {
-  if (cached.size > 800) for (const k of Array.from(cached.keys()).slice(0, cached.size - 600)) cached.delete(k);
+// L'écriture localStorage (~0,7 Mo de JSON) est synchrone : on la regroupe au lieu de la refaire à chaque déplacement de carte.
+let cacheTimer = null;
+function flushCache() {
+  clearTimeout(cacheTimer);
+  cacheTimer = null;
   store.set(STORE, Array.from(cached.entries()).slice(-60));
 }
+function saveCache() {
+  if (cached.size > 800) for (const k of Array.from(cached.keys()).slice(0, cached.size - 600)) cached.delete(k);
+  clearTimeout(cacheTimer);
+  cacheTimer = setTimeout(flushCache, 2000);
+  if (Charly.cacheSaved) Charly.cacheSaved();
+}
 
-async function fetchMany(places) {
-  const q = new URLSearchParams({
-    latitude: places.map(c => c.lat.toFixed(4)).join(','), longitude: places.map(c => c.lon.toFixed(4)).join(','),
-    hourly: HOURLY, daily: DAILY, forecast_days: '7', timezone: 'auto'
+// Reconstitue les champs que l'on ne demande plus à l'API, pour garder exactement le format de données de la 2.3.
+function completeForecast(j) {
+  const H = j.hourly,
+    D = j.daily || (j.daily = { time: [] });
+  if (!Array.isArray(D.time) || !Array.isArray(H.time)) return j;
+  const index = new Map(D.time.map((t, i) => [t, i])),
+    n = D.time.length,
+    blank = () => new Array(n).fill(null);
+  if (!Array.isArray(H.is_day))
+    H.is_day = H.time.map(t => {
+      const i = index.get(t.slice(0, 10)),
+        rise = D.sunrise?.[i],
+        set = D.sunset?.[i];
+      if (typeof rise !== 'string' || typeof set !== 'string') return null;
+      const mid = t.slice(0, 14) + '30'; // milieu du créneau horaire
+      return mid >= rise && mid < set ? 1 : 0;
+    });
+  const need = [
+    'weather_code',
+    'temperature_2m_max',
+    'temperature_2m_min',
+    'precipitation_sum',
+    'precipitation_probability_max',
+    'wind_gusts_10m_max'
+  ].filter(k => !Array.isArray(D[k]));
+  if (!need.length) return j;
+  const out = Object.fromEntries(need.map(k => [k, blank()]));
+  const fold = (k, i, v, f) => {
+    if (out[k] && typeof v === 'number' && Number.isFinite(v)) out[k][i] = out[k][i] == null ? v : f(out[k][i], v);
+  };
+  H.time.forEach((t, h) => {
+    const i = index.get(t.slice(0, 10));
+    if (i == null) return;
+    fold('weather_code', i, H.weather_code?.[h], Math.max); // code WMO le plus sévère de la journée
+    fold('temperature_2m_max', i, H.temperature_2m?.[h], Math.max);
+    fold('temperature_2m_min', i, H.temperature_2m?.[h], Math.min);
+    fold('precipitation_sum', i, H.precipitation?.[h], (a, b) => a + b);
+    fold('precipitation_probability_max', i, H.precipitation_probability?.[h], Math.max);
+    fold('wind_gusts_10m_max', i, H.wind_gusts_10m?.[h], Math.max);
   });
-  const r = await fetch(API + '?' + q);
+  if (out.precipitation_sum)
+    out.precipitation_sum = out.precipitation_sum.map(v => (v == null ? null : Math.round(v * 100) / 100));
+  Object.assign(D, out);
+  return j;
+}
+
+async function fetchMany(places, signal) {
+  const q = new URLSearchParams({
+    latitude: places.map(c => c.lat.toFixed(4)).join(','),
+    longitude: places.map(c => c.lon.toFixed(4)).join(','),
+    hourly: HOURLY,
+    daily: DAILY,
+    forecast_days: '7',
+    timezone: 'auto'
+  });
+  const r = await fetch(API + '?' + q, { signal: withTimeout(signal, 20000) });
   if (!r.ok) throw Error('HTTP ' + r.status);
-  const raw = await r.json(), list = Array.isArray(raw) ? raw : [raw];
+  const raw = await r.json(),
+    list = Array.isArray(raw) ? raw : [raw];
   places.forEach((c, i) => {
     const j = list[i];
-    if (j && j.hourly && j.hourly.time) { const k = key(c); cached.delete(k); cached.set(k, { at: Date.now(), data: { hourly: j.hourly, daily: j.daily } }); }
+    if (j && j.hourly && j.hourly.time) {
+      completeForecast(j);
+      const k = key(c);
+      cached.delete(k);
+      cached.set(k, { at: Date.now(), data: { hourly: j.hourly, daily: j.daily, offset: j.utc_offset_seconds } });
+    }
   });
   saveCache();
 }
 
 /* ---------- Sélecteur jour / heure ---------- */
+// 3.3 : les 7 boutons de jour ne sont reconstruits qu'au changement de date, plus à chaque mouvement du curseur.
+let daysBuiltFor = '';
 function syncControls() {
-  const days = $('days'); days.replaceChildren();
-  for (let i = 0; i < 7; i++) {
-    const b = btn(i === day ? 'active' : '', dayShort(i), () => { day = i; followNow = false; syncControls(); draw(); });
-    b.setAttribute('aria-pressed', String(i === day));
-    b.append(h('strong', null, dateFor(i).getDate()));
-    days.append(b);
+  const days = $('days');
+  if (daysBuiltFor !== isoDay(0)) {
+    daysBuiltFor = isoDay(0);
+    days.replaceChildren();
+    for (let i = 0; i < 7; i++) {
+      const b = btn('', dayShort(i), () => {
+        day = i;
+        followNow = false;
+        syncControls();
+        draw();
+      });
+      b.append(h('strong', null, dateFor(i).getDate()));
+      days.append(b);
+    }
   }
+  Array.from(days.children).forEach((b, i) => {
+    b.classList.toggle('active', i === day);
+    b.setAttribute('aria-pressed', String(i === day));
+  });
   $('dateLabel').textContent = dayLong(day);
   $('hour').value = hour;
   $('hourLabel').textContent = pad(hour) + ':00';
+  $('miniDate').textContent = dayLong(day) + ' · ' + pad(hour) + ':00';
   $('now').classList.toggle('on', followNow);
 }
-$('hour').addEventListener('input', e => { hour = +e.target.value; followNow = false; syncControls(); draw(); });
-$('now').onclick = () => { goNow(); draw(); };
-function goNow() { day = 0; hour = new Date().getHours(); followNow = true; syncControls(); }
-function setSheetHidden(hidden, refreshMap = true) {
-  sheetHidden = hidden;
-  document.body.classList.toggle('sheet-hidden', hidden);
-  $('sheet').hidden = hidden;
-  const toggle = $('toggleSheet');
-  toggle.setAttribute('aria-expanded', String(!hidden));
-  toggle.setAttribute('aria-label', hidden ? 'Afficher les prévisions' : 'Masquer les prévisions');
-  toggle.title = hidden ? 'Afficher les prévisions' : 'Masquer les prévisions';
-  toggle.firstElementChild.textContent = hidden ? '▴' : '▾';
-  store.set('charly-sheet-hidden', hidden);
-  if (refreshMap && map) schedule();
+let drawFrame = 0;
+function drawSoon() {
+  if (!drawFrame)
+    drawFrame = requestAnimationFrame(() => {
+      drawFrame = 0;
+      draw();
+    });
 }
-$('toggleSheet').onclick = () => setSheetHidden(!sheetHidden);
-$('handle').onclick = () => setSheetHidden(true);
+$('hour').addEventListener('input', e => {
+  hour = +e.target.value;
+  followNow = false;
+  syncControls();
+  drawSoon();
+});
+$('now').onclick = () => {
+  goNow();
+  draw();
+};
+function goNow() {
+  day = 0;
+  hour = new Date().getHours();
+  followNow = true;
+  syncControls();
+}
+let sheetMode = 'compact'; // 3.4 : chaque démarrage sur le panneau moyen.
+function setSheetMode(mode, refreshMap = true) {
+  if (mode !== sheetMode && mode !== 'detail') $('sheet').scrollTop = 0;
+  sheetMode = mode;
+  sheetHidden = mode === 'immersive';
+  $('sheet').hidden = false;
+  document.body.dataset.sheet = mode;
+  document.body.classList.remove('sheet-hidden', 'collapsed');
+  const toggle = $('toggleSheet');
+  toggle.setAttribute('aria-expanded', String(!sheetHidden));
+  for (const [id, v] of [
+    ['sheetImmersive', 'immersive'],
+    ['sheetCompact', 'compact'],
+    ['sheetDetail', 'detail']
+  ])
+    $(id).setAttribute('aria-pressed', String(mode === v));
+  $('handle').setAttribute(
+    'aria-label',
+    'Panneau ' +
+      { immersive: 'immersif', compact: 'compact', detail: 'détaillé' }[mode] +
+      ' · toucher ou glisser pour changer'
+  );
+  store.set('charly-sheet-mode', mode);
+  store.set('charly-sheet-hidden', sheetHidden);
+  if (refreshMap && map) {
+    schedule();
+    if (selected && !sheetHidden) requestAnimationFrame(() => ensureVisible(selected));
+  }
+}
+// 3.7.4 : ouvrir un lieu (Me localiser, repère, recherche) montre le panneau moyen, jamais le grand d'office ;
+// seul un geste de l'utilisateur (glisser, poignée, bouton « détaillé ») l'agrandit, et ce choix est respecté.
+function setSheetHidden(hidden, refreshMap = true) {
+  setSheetMode(hidden ? 'immersive' : sheetMode === 'detail' ? 'detail' : 'compact', refreshMap);
+}
+$('toggleSheet').onclick = () => setSheetMode('compact');
+$('sheetImmersive').onclick = () => setSheetMode('immersive');
+$('sheetCompact').onclick = () => setSheetMode('compact');
+$('sheetDetail').onclick = () => setSheetMode('detail');
+$('handle').onclick = () =>
+  setSheetMode(sheetMode === 'immersive' ? 'compact' : sheetMode === 'compact' ? 'detail' : 'immersive');
 $('info').onclick = () => $('about').showModal();
 $('close').onclick = () => $('about').close();
 
 /* ---------- Villes visibles ---------- */
+// Groupes d'écran : un repère chiffré représente les lieux qui se chevauchent.
+function screenGroups(points, radius, limit) {
+  const groups = [],
+    bounds = map.getBounds();
+  for (const p of points) {
+    if (!bounds.contains([p.lon, p.lat])) continue;
+    const q = map.project([p.lon, p.lat]),
+      g = groups.find(g => Math.hypot(g.x - q.x, g.y - q.y) < radius);
+    if (g) g.points.push(p);
+    else if (groups.length < limit) groups.push({ x: q.x, y: q.y, points: [p] });
+  }
+  return groups;
+}
+function openMarkerGroup(group, showList) {
+  if (map.getZoom() >= 16) {
+    showList();
+    return;
+  }
+  const p = group.points[0];
+  map.easeTo({
+    center: [p.lon, p.lat],
+    zoom: Math.min(17, map.getZoom() + 2),
+    duration: document.body.classList.contains('reduce-motion') ? 0 : 450
+  });
+}
+// 3.5 : réservoir de repères pour les calques Découvrir et Services. Jusqu'en 3.4, chaque rendu (chaque image
+// du curseur horaire, chaque fin de déplacement) détruisait puis recréait jusqu'à 150 marqueurs DOM.
+// Un repère est maintenant conservé tant que sa clé existe ; seules ses données (lues au clic) sont mises à jour.
+function pinPool() {
+  const pool = new Map();
+  return {
+    // entries : [{ key, lon, lat, data, create(entry) → élément, onClick(data) }]
+    sync(entries) {
+      const seen = new Set();
+      for (const e of entries) {
+        seen.add(e.key);
+        let rec = pool.get(e.key);
+        if (!rec) {
+          rec = { data: e.data, onClick: e.onClick };
+          const el = e.create(e);
+          el.addEventListener('click', ev => {
+            ev.stopPropagation();
+            rec.onClick(rec.data);
+          });
+          rec.marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([e.lon, e.lat]).addTo(map);
+          pool.set(e.key, rec);
+        } else {
+          rec.data = e.data;
+          rec.onClick = e.onClick;
+        }
+      }
+      for (const [k, rec] of pool)
+        if (!seen.has(k)) {
+          rec.marker.remove();
+          pool.delete(k);
+        }
+    },
+    clear() {
+      for (const rec of pool.values()) rec.marker.remove();
+      pool.clear();
+    },
+    get size() {
+      return pool.size;
+    }
+  };
+}
 function blockers() {
-  return [document.querySelector('.top'), $('sheet'), document.querySelector('.tools')].map(e => e.getBoundingClientRect());
+  return [
+    document.querySelector('.top'),
+    $('sheet'),
+    document.querySelector('.tools'),
+    document.querySelector('.map-modes'),
+    $('layerLegend'),
+    document.querySelector('.bottom-nav'),
+    $('status')
+  ].map(e => e.getBoundingClientRect());
 }
 function findCities() {
   const style = map.getStyle();
-  const layers = style ? style.layers.filter(l => l['source-layer'] === 'place' && l.type === 'symbol').map(l => l.id) : [];
-  const w = map.getContainer().clientWidth, hgt = map.getContainer().clientHeight;
-  const all = [], seen = new Set();
+  const layers = style
+    ? style.layers.filter(l => l['source-layer'] === 'place' && l.type === 'symbol').map(l => l.id)
+    : [];
+  const w = map.getContainer().clientWidth,
+    hgt = map.getContainer().clientHeight;
+  const all = [],
+    seen = new Set(),
+    bounds = map.getBounds();
+  if (offlineMap && showSpots)
+    SPOTS.forEach((d, i) => {
+      if (
+        !d.avoid &&
+        cached.has(key(d)) &&
+        (!Charly.spotMapMatch || Charly.spotMapMatch(d)) &&
+        bounds.contains([d.lon, d.lat])
+      ) {
+        all.push({ ...d, kind: 'spot', index: i, spotId: d.id, rank: 1 });
+        seen.add(key(d));
+      }
+    });
   for (const f of layers.length ? map.queryRenderedFeatures({ layers }) : []) {
     if (f.geometry.type !== 'Point') continue;
-    const p = f.properties, cls = p.class || p.type || '';
+    const p = f.properties,
+      cls = p.class || p.type || '';
     const rank = { city: 0, town: 1, village: 2, municipality: 2, hamlet: 3, suburb: 4 }[cls];
     if (rank == null) continue;
-    const name = p['name:fr'] || p.name || p['name:latin']; if (!name) continue;
-    let [lon, lat] = f.geometry.coordinates; lon = ((lon + 180) % 360 + 360) % 360 - 180;
+    const name = p['name:fr'] || p.name || p['name:latin'];
+    if (!name) continue;
+    let [lon, lat] = f.geometry.coordinates;
+    lon = ((((lon + 180) % 360) + 360) % 360) - 180;
     const c = { name, lat, lon, kind: 'city', rank: rank * 100 + (Number(p.rank) || 0) };
-    if (!seen.has(key(c))) { seen.add(key(c)); all.push(c); }
+    if (!seen.has(key(c))) {
+      seen.add(key(c));
+      all.push(c);
+    }
   }
-  if (selected && selected.kind !== 'me' && map.getBounds().contains([selected.lon, selected.lat])) {
+  if (selected && selected.kind !== 'me' && bounds.contains([selected.lon, selected.lat])) {
     const k = key(selected);
     for (let i = all.length - 1; i >= 0; i--) if (key(all[i]) === k) all.splice(i, 1);
-    all.unshift({ ...selected, rank: -1 });
+    if (!selected.avoid) all.unshift({ ...selected, rank: -1 });
   }
   all.sort((a, b) => a.rank - b.rank);
-  const rects = blockers(), chosen = [], pts = [];
+  const rects = blockers(),
+    chosen = [],
+    pts = [];
   for (const c of all) {
     const p = map.project([c.lon, c.lat]);
     if (p.x < 40 || p.x > w - 40 || p.y < 40 || p.y > hgt - 10) continue;
-    if (c.rank >= 0 && rects.some(r => p.x > r.left - 50 && p.x < r.right + 50 && p.y > r.top - 6 && p.y < r.bottom + 46)) continue;
+    if (
+      c.rank >= 0 &&
+      rects.some(r => p.x > r.left - 50 && p.x < r.right + 50 && p.y > r.top - 6 && p.y < r.bottom + 46)
+    )
+      continue;
     if (pts.some(q => Math.abs(q.x - p.x) < 104 && Math.abs(q.y - p.y) < 48)) continue;
-    pts.push(p); chosen.push(c);
+    pts.push(p);
+    chosen.push(c);
     if (chosen.length >= 35) break;
   }
   return chosen;
 }
 
 async function refresh() {
-  if (!map) return;
+  if (!map || !map.getStyle()) return;
+  const universe = activeUniverse();
+  if (universe) {
+    universe.refresh();
+    if (offlineMap) restoreMap();
+    return;
+  }
+  if (navigator.onLine === false || offlineMap) {
+    visible = findCities();
+    draw();
+    status(offlineMap ? 'Carte simplifiée · prévisions enregistrées' : 'Hors ligne · prévisions enregistrées');
+    if (offlineMap) restoreMap();
+    return;
+  }
   const ticket = ++generation;
-  visible = findCities(); draw();
+  visible = findCities();
+  draw();
   if (!visible.length) {
-    if (!map.loaded()) { map.once('idle', schedule); return; }
+    if (!map.loaded()) {
+      map.once('idle', schedule);
+      return;
+    }
     if (!selected) status(map.getZoom() < 5 ? 'Zoome pour voir les villes' : 'Aucune ville par ici', 3000);
     return;
   }
   const missing = visible.filter(stale);
-  if (!missing.length) { if ($('status').textContent.startsWith('Actualisation')) status(''); return; }
+  if (!missing.length) {
+    if ($('status').textContent.startsWith('Actualisation')) status('');
+    return;
+  }
   status('Actualisation météo…');
   try {
     await fetchMany(missing);
-    if (ticket === generation) { draw(); status(''); }
+    if (ticket === generation) {
+      draw();
+      status('');
+    }
   } catch (e) {
-    if (ticket === generation) status(navigator.onLine === false ? 'Hors ligne · dernières prévisions connues' : 'Météo injoignable · dernières prévisions connues', 6000);
+    if (ticket === generation)
+      status(
+        navigator.onLine === false
+          ? 'Hors ligne · dernières prévisions connues'
+          : 'Météo injoignable · dernières prévisions connues',
+        6000
+      );
   }
 }
-function schedule() { clearTimeout(delay); delay = setTimeout(refresh, 350); }
+function schedule() {
+  clearTimeout(delay);
+  delay = setTimeout(refresh, 350);
+}
 
 /* ---------- Marqueurs ---------- */
+// 3.3 : les repères météo sont réutilisés d'un rendu à l'autre. Le curseur horaire ne détruit et ne recrée
+// plus ~35 éléments DOM et marqueurs MapLibre à chaque image : seuls leurs textes et couleurs changent.
+const markerPool = new Map(); // clé du lieu → { marker, el, ico, temp, name, c }
+function clearMarkers() {
+  for (const m of markerPool.values()) m.marker.remove();
+  markerPool.clear();
+}
+function weatherMarker(k, c) {
+  let m = markerPool.get(k);
+  if (m) {
+    if (m.c.lat !== c.lat || m.c.lon !== c.lon) m.marker.setLngLat([c.lon, c.lat]);
+    m.c = c;
+    return m;
+  }
+  const el = btn('wx'),
+    ico = h('span', 'wx-ico'),
+    temp = h('span', 'wx-temp'),
+    name = h('span', 'wx-name');
+  el.append(ico, temp, name);
+  m = {
+    el,
+    ico,
+    temp,
+    name,
+    c,
+    marker: new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -6] })
+      .setLngLat([c.lon, c.lat])
+      .addTo(map)
+  };
+  // Appui long sur un spot : menu d'actions. L'état est lu au moment du geste (m.c peut changer).
+  let holdTimer = null,
+    holdAt = null,
+    held = false;
+  const spotId = () => m.c.kind === 'spot' && m.c.spotId;
+  const cancelHold = () => {
+    clearTimeout(holdTimer);
+    holdTimer = null;
+    holdAt = null;
+  };
+  el.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !spotId()) return;
+    held = false;
+    holdAt = [e.clientX, e.clientY];
+    holdTimer = setTimeout(() => {
+      held = true;
+      cancelHold();
+      Charly.spotContext?.(spotId());
+    }, 650);
+  });
+  el.addEventListener('pointermove', e => {
+    if (holdAt && Math.hypot(e.clientX - holdAt[0], e.clientY - holdAt[1]) > 12) cancelHold();
+  });
+  for (const event of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(event, cancelHold);
+  el.addEventListener('contextmenu', e => {
+    if (!spotId()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    cancelHold();
+    held = true;
+    Charly.spotContext?.(spotId());
+  });
+  el.addEventListener('click', ev => {
+    ev.stopPropagation();
+    if (held) {
+      held = false;
+      return;
+    }
+    const c = m.c;
+    if (selected && key(selected) === key(c)) {
+      setSheetHidden(false);
+      return;
+    }
+    selectPlace(
+      {
+        name: c.name,
+        sub: c.sub || '',
+        lat: c.lat,
+        lon: c.lon,
+        kind: c.kind || 'city',
+        index: c.index,
+        spotId: c.spotId,
+        description: c.description
+      },
+      { fly: false }
+    );
+  });
+  markerPool.set(k, m);
+  return m;
+}
 function draw() {
+  Charly.sky?.update();
   renderPlace();
-  if (!map) return;
-  markers.forEach(m => m.remove()); markers = [];
-  const sk = selected ? key(selected) : null;
+  Charly.updateOverview?.();
+  if (!map || !map.getStyle()) return;
+  const universe = activeUniverse();
+  if (universe) {
+    clearMarkers();
+    universe.draw();
+    return;
+  }
+  const sk = selected ? key(selected) : null,
+    shown = new Set();
   let n = 0;
   for (const c of visible) {
-    const rec = cached.get(key(c)); if (!rec) continue;
-    const w = at(rec.data, day, hour); if (!w) continue;
-    const [ico, label] = sky(w.code, w.night), t = Math.round(w.t);
-    const el = btn('wx' + (key(c) === sk ? ' selected' : ''), null, null, c.name + ', ' + t + ' degrés, ' + label);
-    const temp = h('span', 'wx-temp', t + '°'); temp.style.background = tempColor(w.t);
-    el.append(h('span', 'wx-ico', ico), temp, h('span', 'wx-name', c.name));
-    el.addEventListener('click', ev => {
-      ev.stopPropagation();
-      if (key(c) === sk) { setSheetHidden(false); return; }
-      selectPlace({ name: c.name, sub: c.sub || '', lat: c.lat, lon: c.lon, kind: c.kind || 'city', index: c.index }, { fly: false });
-    });
-    markers.push(new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -6] }).setLngLat([c.lon, c.lat]).addTo(map));
+    const k = key(c),
+      rec = cached.get(k);
+    if (!rec || Date.now() - rec.at > KEEP) continue;
+    const w = at(rec.data, day, hour);
+    if (!w) continue;
+    const layer = Charly.layerMarker ? Charly.layerMarker(w, dayOf(rec.data, day)) : null;
+    const [ico, label] = sky(w.code, w.night),
+      t = Math.round(w.t);
+    const m = weatherMarker(k, c);
+    shown.add(k);
+    m.el.classList.toggle('selected', k === sk);
+    m.el.setAttribute('aria-label', c.name + ', ' + (layer?.description || t + ' degrés, ' + label));
+    m.temp.textContent = layer?.value ?? t + '°';
+    m.temp.style.background = layer?.color ?? tempColor(w.t);
+    m.ico.textContent = layer?.icon ?? ico;
+    const rotate = layer?.angle != null;
+    m.ico.classList.toggle('wind-arrow', rotate);
+    m.ico.style.display = rotate ? 'inline-block' : '';
+    m.ico.style.transform = rotate ? 'rotate(' + layer.angle + 'deg)' : '';
+    if (m.name.textContent !== c.name) m.name.textContent = c.name;
     n++;
   }
+  for (const [k, m] of markerPool)
+    if (!shown.has(k)) {
+      m.marker.remove();
+      markerPool.delete(k);
+    }
   $('count').textContent = n ? n + (n > 1 ? ' lieux' : ' lieu') + ' sur la carte' : 'Déplace la carte pour explorer';
 }
 
@@ -253,96 +854,227 @@ function stat(icon, label, value, note, warn) {
   return s;
 }
 
+let dayParts = { sig: '', nodes: [], strip: null };
+function buildDayParts(d) {
+  const nodes = [];
+  if (Charly.solarCard) {
+    const solar = Charly.solarCard(d);
+    if (solar) nodes.push(solar);
+  }
+  // Heure par heure, sur le jour choisi
+  nodes.push(h('div', 'section-title', 'HEURE PAR HEURE · ' + dayLong(day).toUpperCase()));
+  const strip = h('div', 'hours');
+  for (let i = 0; i < 24; i++) {
+    const x = at(d, day, i);
+    if (!x) continue;
+    const b = btn(
+      '',
+      null,
+      () => {
+        hour = i;
+        followNow = false;
+        syncControls();
+        draw();
+      },
+      i + ' heures'
+    );
+    b.dataset.h = i;
+    b.append(
+      h('span', null, pad(i) + 'h'),
+      h('i', null, sky(x.code, x.night)[0]),
+      h('b', null, Math.round(x.t) + '°'),
+      h('small', null, (x.rainP || 0) >= 20 ? x.rainP + '%' : '')
+    );
+    strip.append(b);
+  }
+  nodes.push(strip);
+  // Semaine
+  const week = [];
+  for (let i = 0; i < 7; i++) {
+    const x = dayOf(d, i);
+    if (x) week.push([i, x]);
+  }
+  if (week.length) {
+    nodes.push(h('div', 'section-title', '7 JOURS'));
+    const lo = Math.min(...week.map(([, x]) => x.min)),
+      hi = Math.max(...week.map(([, x]) => x.max)),
+      span = Math.max(1, hi - lo);
+    const list = h('div', 'week');
+    for (const [i, x] of week) {
+      const b = btn(i === day ? 'active' : '', null, () => {
+        day = i;
+        followNow = false;
+        syncControls();
+        draw();
+      });
+      const bar = h('div', 'bar'),
+        fill = h('i');
+      fill.style.left = ((x.min - lo) / span) * 100 + '%';
+      fill.style.width = Math.max(4, ((x.max - x.min) / span) * 100) + '%';
+      fill.style.background = 'linear-gradient(90deg,' + tempColor(x.min) + ',' + tempColor(x.max) + ')';
+      bar.append(fill);
+      b.append(
+        h('span', 'w-day', dayShort(i)),
+        h('span', 'w-ico', sky(x.code, false)[0]),
+        h('span', 'w-rain', (x.rainP || 0) >= 20 ? '💧' + x.rainP + '%' : ''),
+        h('span', 'w-min', Math.round(x.min) + '°'),
+        bar,
+        h('span', 'w-max', Math.round(x.max) + '°')
+      );
+      b.setAttribute('aria-label', dayLong(i) + ', de ' + Math.round(x.min) + ' à ' + Math.round(x.max) + ' degrés');
+      list.append(b);
+    }
+    nodes.push(list);
+  }
+  return { nodes, strip };
+}
+
 function renderPlace(message) {
   const box = $('place');
   if (!selected) return;
-  const p = selected, rec = cached.get(key(p));
-  const head = h('div', 'place-head'), title = h('div');
-  title.append(h('h2', null, p.name), h('small', null, [p.sub, p.lat.toFixed(4) + ', ' + p.lon.toFixed(4)].filter(Boolean).join(' · ')));
+  const p = selected,
+    rec = cached.get(key(p));
+  const head = h('div', 'place-head'),
+    title = h('div');
+  title.append(
+    h('h2', null, p.name),
+    h('small', null, [p.sub, p.lat.toFixed(4) + ', ' + p.lon.toFixed(4)].filter(Boolean).join(' · '))
+  );
   head.append(title, btn('icon-btn', '✕', closePlace, 'Fermer la fiche'));
   const parts = [head];
+  if (p.avoid) parts.push(h('div', 'avoid-banner', '⛔ Lieu à éviter' + (p.description ? ' · ' + p.description : '')));
+  if (rec) {
+    const old = Date.now() - rec.at > FRESH;
+    parts.push(
+      h(
+        'small',
+        'freshness' + (old ? ' old' : ''),
+        (old ? '⚠ ' : '✓ ') + 'Prévision enregistrée ' + ago(rec.at) + (old ? ' · non actualisée' : '')
+      )
+    );
+  }
   const scrollHours = box.querySelector('.hours')?.scrollLeft;
+  let reused = null,
+    firstDay = -1;
 
-  if (!rec) parts.push(h('div', 'loading', message || 'Chargement de la météo…'));
+  if (!rec || Date.now() - rec.at > KEEP)
+    parts.push(
+      h(
+        'div',
+        'loading',
+        message ||
+          (navigator.onLine === false ? 'Hors connexion : aucune prévision enregistrée' : 'Chargement de la météo…')
+      )
+    );
   else {
-    const d = rec.data, w = at(d, day, hour), dd = dayOf(d, day);
+    const d = rec.data,
+      w = at(d, day, hour),
+      dd = dayOf(d, day);
     if (!w) parts.push(h('div', 'loading', 'Pas de prévision pour ce créneau'));
     else {
       const [ico, label] = sky(w.code, w.night);
-      const now = h('div', 'now'); now.style.setProperty('--tc', tempColor(w.t));
+      const now = h('div', 'now');
+      now.style.setProperty('--tc', tempColor(w.t));
       const main = h('div', 'now-main');
-      main.append(h('div', 'now-temp', Math.round(w.t) + '°'), h('div', 'now-desc', label + (w.feel != null ? ' · ressenti ' + Math.round(w.feel) + '°' : '')));
-      const when = h('div', 'now-when'); when.append(h('strong', null, dayLong(day)), h('span', null, pad(hour) + ':00'));
+      main.append(
+        h('div', 'now-temp', Math.round(w.t) + '°'),
+        h('div', 'now-desc', label + (w.feel != null ? ' · ressenti ' + Math.round(w.feel) + '°' : ''))
+      );
+      const when = h('div', 'now-when'),
+        there = ForecastTime.localLabel(d, isoDay(day), hour);
+      when.append(
+        h('strong', null, dayLong(day)),
+        h('span', null, pad(hour) + ':00' + (there ? ' · ' + there + ' sur place' : ''))
+      );
       now.append(h('span', 'now-ico', ico), main, when);
       parts.push(now, h('p', 'verdict', verdict(w)));
 
       const stats = h('div', 'stats');
-      stats.append(stat('💨', 'Vent', Math.round(w.wind ?? 0) + ' km/h', w.gust != null ? 'rafales ' + Math.round(w.gust) : '', (w.gust || 0) >= 50));
+      stats.append(
+        stat(
+          '💨',
+          'Vent',
+          Math.round(w.wind ?? 0) + ' km/h',
+          [
+            WeatherLayers.cardinal(w.direction) ? 'de ' + WeatherLayers.cardinal(w.direction) : '',
+            w.gust != null ? 'rafales ' + Math.round(w.gust) + ' km/h' : ''
+          ]
+            .filter(Boolean)
+            .join(' · '),
+          (w.gust || 0) >= 50
+        )
+      );
       stats.append(stat('💧', 'Pluie', (w.rainP ?? '—') + ' %', w.rain ? mm(w.rain) : 'au sec', (w.rainP || 0) >= 60));
-      if (dd && dd.rise) stats.append(stat('🌅', 'Soleil', dd.rise.slice(11) + '–' + dd.set.slice(11), dd.rain ? mm(dd.rain) + ' sur la journée' : 'journée sèche'));
+      if (dd && dd.rise)
+        stats.append(
+          stat(
+            '🌅',
+            'Soleil',
+            dd.rise.slice(11) + '–' + dd.set.slice(11),
+            dd.rain ? mm(dd.rain) + ' sur la journée' : 'journée sèche'
+          )
+        );
+      if (Number.isFinite(w.cloud)) stats.append(stat('☁️', 'Nuages', Math.round(w.cloud) + ' %'));
       parts.push(stats);
     }
 
-    // Heure par heure, sur le jour choisi
-    parts.push(h('div', 'section-title', 'HEURE PAR HEURE · ' + dayLong(day).toUpperCase()));
-    const strip = h('div', 'hours');
-    for (let i = 0; i < 24; i++) {
-      const x = at(d, day, i); if (!x) continue;
-      const b = btn(i === hour ? 'active' : '', null, () => { hour = i; followNow = false; syncControls(); draw(); }, i + ' heures');
-      b.append(h('span', null, pad(i) + 'h'), h('i', null, sky(x.code, x.night)[0]), h('b', null, Math.round(x.t) + '°'), h('small', null, (x.rainP || 0) >= 20 ? x.rainP + '%' : ''));
-      strip.append(b);
+    // 3.3 : solaire, bande horaire et semaine ne dépendent que du lieu, du jour et des prévisions.
+    // Ils sont construits une fois et réutilisés tant que seule l'heure change (curseur horaire fluide).
+    const sig = key(p) + '|' + rec.at + '|' + isoDay(day) + '|' + (Charly.solarVersion || 0);
+    if (dayParts.sig !== sig) dayParts = { sig, ...buildDayParts(d) };
+    for (const b of dayParts.strip.children) {
+      const on = +b.dataset.h === hour;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
     }
-    parts.push(strip);
-
-    // Semaine
-    const week = [];
-    for (let i = 0; i < 7; i++) { const x = dayOf(d, i); if (x) week.push([i, x]); }
-    if (week.length) {
-      parts.push(h('div', 'section-title', '7 JOURS'));
-      const lo = Math.min(...week.map(([, x]) => x.min)), hi = Math.max(...week.map(([, x]) => x.max)), span = Math.max(1, hi - lo);
-      const list = h('div', 'week');
-      for (const [i, x] of week) {
-        const b = btn(i === day ? 'active' : '', null, () => { day = i; followNow = false; syncControls(); draw(); });
-        const bar = h('div', 'bar'), fill = h('i');
-        fill.style.left = ((x.min - lo) / span * 100) + '%';
-        fill.style.width = Math.max(4, (x.max - x.min) / span * 100) + '%';
-        fill.style.background = 'linear-gradient(90deg,' + tempColor(x.min) + ',' + tempColor(x.max) + ')';
-        bar.append(fill);
-        b.append(h('span', 'w-day', dayShort(i)), h('span', 'w-ico', sky(x.code, false)[0]),
-          h('span', 'w-rain', (x.rainP || 0) >= 20 ? '💧' + x.rainP + '%' : ''), h('span', 'w-min', Math.round(x.min) + '°'), bar, h('span', 'w-max', Math.round(x.max) + '°'));
-        b.setAttribute('aria-label', dayLong(i) + ', de ' + Math.round(x.min) + ' à ' + Math.round(x.max) + ' degrés');
-        list.append(b);
-      }
-      parts.push(list);
-    }
+    reused = dayParts.nodes;
+    firstDay = parts.length;
+    parts.push(...dayParts.nodes);
   }
 
   // Actions
   const actions = h('div', 'actions');
   const copyLabel = '📋 Copier GPS';
   const copy = btn('', copyLabel, async () => {
-    const v = p.lat.toFixed(6) + ', ' + p.lon.toFixed(6);
-    let ok = false;
-    try {
-      if (window.CharlyBridge) ok = !!window.CharlyBridge.copy(v);
-      else { await navigator.clipboard.writeText(v); ok = true; }
-    } catch (e) { ok = false; }
+    const ok = await copyCoords(p.lat, p.lon);
     copy.textContent = ok ? '✓ Coordonnées copiées' : 'Copie impossible';
-    setTimeout(() => { copy.textContent = copyLabel; }, 1800);
+    setTimeout(() => {
+      copy.textContent = copyLabel;
+    }, 1800);
   });
   actions.append(copy);
-  if (p.kind === 'spot' && window.editSpotById) actions.append(btn('', '✎ Modifier', () => window.editSpotById(p.spotId)));
-  else if (window.addSpotAt) actions.append(btn('', '＋ Spot', () => window.addSpotAt(p.lat,p.lon,p.name)));
-  if (p.kind !== 'me') actions.append(btn('primary', '🧭 Y aller', () => navigateTo(p)));
-  else actions.append(btn('primary', '◎ Recentrer', () => flyToPlace(p, true)));
+  if (p.kind === 'spot' && Charly.editSpot) {
+    actions.append(btn('', '✎ Modifier', () => Charly.editSpot(p.spotId)));
+    if (Charly.spotContext) actions.append(btn('', '••• Actions du spot', () => Charly.spotContext(p.spotId)));
+  } else if (Charly.addSpotAt) {
+    actions.append(btn('', '＋ Spot', () => Charly.addSpotAt(p.lat, p.lon, p.name)));
+    actions.append(btn('avoid-button', '⛔ À éviter', () => Charly.addSpotAt(p.lat, p.lon, p.name, '', '', true)));
+  }
+  if (p.kind !== 'me' && !p.avoid) actions.append(btn('primary', '🧭 Y aller', () => navigateTo(p)));
+  else if (p.kind === 'me') actions.append(btn('primary', '◎ Recentrer', () => flyToPlace(p, true)));
   parts.push(actions);
 
-  box.replaceChildren(...parts);
+  // Blocs du jour déjà en place : on ne remplace que ce qui les entoure (pas de détachement, pas de re-mise en page complète).
+  if (
+    reused &&
+    reused.length &&
+    reused[0].parentNode === box &&
+    reused.every((n, i) => box.children[firstDay + i] === n)
+  ) {
+    const before = parts.slice(0, firstDay),
+      after = parts.slice(firstDay + reused.length);
+    for (const n of Array.from(box.children)) if (!reused.includes(n)) n.remove();
+    reused[0].before(...before);
+    reused[reused.length - 1].after(...after);
+  } else box.replaceChildren(...parts);
   const strip = box.querySelector('.hours');
   if (strip) {
     if (scrollHours != null) strip.scrollLeft = scrollHours;
     const act = strip.querySelector('.active');
-    if (act && (act.offsetLeft < strip.scrollLeft || act.offsetLeft + act.offsetWidth > strip.scrollLeft + strip.clientWidth))
+    if (
+      act &&
+      (act.offsetLeft < strip.scrollLeft || act.offsetLeft + act.offsetWidth > strip.scrollLeft + strip.clientWidth)
+    )
       strip.scrollLeft = act.offsetLeft - strip.clientWidth / 2 + act.offsetWidth / 2;
   }
 }
@@ -353,6 +1085,11 @@ function navigateTo(p) {
 }
 
 function selectPlace(p, opt = {}) {
+  const universe = activeUniverse();
+  if (universe) {
+    universe.focus(p);
+    return;
+  }
   selected = p;
   if (opt.reveal !== false) setSheetHidden(false, false);
   document.body.classList.add('has-place');
@@ -362,110 +1099,270 @@ function selectPlace(p, opt = {}) {
   highlightSpot();
   renderPlace();
   if (opt.fly !== false) requestAnimationFrame(() => flyToPlace(p));
-  else { draw(); schedule(); requestAnimationFrame(() => ensureVisible(p)); }
+  else {
+    draw();
+    schedule();
+    requestAnimationFrame(() => ensureVisible(p));
+  }
   if (p.kind !== 'me') store.set('charly-last-place', p);
-  if (stale(p)) fetchMany([p]).then(() => draw()).catch(() => {
-    if (selected === p && !cached.has(key(p))) renderPlace(navigator.onLine === false ? 'Hors ligne : pas encore de prévision pour ce lieu' : 'Météo indisponible pour l’instant');
-  });
+  if (Charly.syncAlerts) Charly.syncAlerts();
+  if (stale(p) && navigator.onLine !== false)
+    fetchMany([p])
+      .then(() => draw())
+      .catch(() => {
+        if (selected === p && !cached.has(key(p)))
+          renderPlace(
+            navigator.onLine === false
+              ? 'Hors ligne : pas encore de prévision pour ce lieu'
+              : 'Météo indisponible pour l’instant'
+          );
+      });
 }
 
 function closePlace() {
   selected = null;
+  if (Charly.syncAlerts) Charly.syncAlerts();
   document.body.classList.remove('has-place');
-  $('place').hidden = true; $('place').replaceChildren();
+  if (sheetMode === 'detail') setSheetMode('compact', false);
+  $('place').hidden = true;
+  $('place').replaceChildren();
   store.set('charly-last-place', null);
-  highlightSpot(); draw(); schedule();
+  highlightSpot();
+  draw();
+  schedule();
 }
 
 // Zone de carte réellement visible entre la barre de recherche et le panneau (déplié au maximum).
 function freeArea() {
-  const H = map.getContainer().clientHeight, W = map.getContainer().clientWidth;
-  const top = document.querySelector('.top').getBoundingClientRect().bottom + 10;
+  const H = map.getContainer().clientHeight,
+    W = map.getContainer().clientWidth;
+  const top =
+    Math.max(
+      document.querySelector('.top').getBoundingClientRect().bottom,
+      document.querySelector('.map-modes').getBoundingClientRect().bottom
+    ) + 10;
   const wide = window.innerWidth >= 760;
-  const bottom = wide || sheetHidden ? H - 20 : Math.min($('sheet').getBoundingClientRect().top, H * 0.36) - 10;
+  const bottom = wide
+    ? document.querySelector('.bottom-nav').getBoundingClientRect().top - 15
+    : $('sheet').getBoundingClientRect().top - 12;
   const left = wide && !sheetHidden ? $('sheet').getBoundingClientRect().right + 10 : 0;
   return { top, bottom, left, right: W, H, W };
 }
 function flyToPlace(p, keepZoom) {
-  if (!map) return;
+  if (!map || !map.isStyleLoaded()) return;
   const a = freeArea();
   const target = [(a.left + a.right) / 2, (a.top + a.bottom) / 2 + 24];
-  map.flyTo({ center: [p.lon, p.lat], zoom: keepZoom ? map.getZoom() : Math.max(map.getZoom(), 10),
-    offset: [target[0] - a.W / 2, target[1] - a.H / 2], duration: 900, essential: true });
+  map.flyTo({
+    center: [p.lon, p.lat],
+    zoom: keepZoom ? map.getZoom() : Math.max(map.getZoom(), 10),
+    offset: [target[0] - a.W / 2, target[1] - a.H / 2],
+    duration: document.body.classList.contains('reduce-motion') ? 0 : 650
+  });
 }
 function ensureVisible(p) {
   if (!map) return;
-  const a = freeArea(), q = map.project([p.lon, p.lat]);
+  const a = freeArea(),
+    q = map.project([p.lon, p.lat]);
   if (q.y < a.top + 40 || q.y > a.bottom || q.x < a.left + 30 || q.x > a.right - 30) flyToPlace(p, true);
 }
 
 /* ---------- Mes spots ---------- */
 function spotFeatures() {
-  return SPOTS.map((d, i) => ({ type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [d.lon, d.lat] }, properties: { index: i, name: d.name } }));
+  return SPOTS.map((d, i) => ({
+    type: 'Feature',
+    id: i,
+    geometry: { type: 'Point', coordinates: [d.lon, d.lat] },
+    properties: { index: i, name: d.name, favorite: !!d.favorite, avoid: !!d.avoid }
+  })).filter(f => !Charly.spotMapMatch || Charly.spotMapMatch(SPOTS[f.id]));
 }
 function updateSpots() {
-  if (map && map.getSource('charly-spots')) map.getSource('charly-spots').setData({type:'FeatureCollection', features:spotFeatures()});
+  if (map && map.getStyle() && map.getSource('charly-spots'))
+    map.getSource('charly-spots').setData({ type: 'FeatureCollection', features: spotFeatures() });
   highlightSpot();
 }
-function addSpots() {
+// Source et couches des spots : à refaire après chaque changement de fond (setStyle les efface).
+function addSpotLayers() {
+  if (!map.getStyle() || map.getSource('charly-spots')) return;
   const features = spotFeatures();
   map.addSource('charly-spots', { type: 'geojson', data: { type: 'FeatureCollection', features } });
   const vis = showSpots ? 'visible' : 'none';
-  map.addLayer({ id: 'charly-halo', type: 'circle', source: 'charly-spots', layout: { visibility: vis }, filter: ['==', ['get', 'index'], -1],
-    paint: { 'circle-radius': 16, 'circle-color': '#17807a', 'circle-opacity': 0.22, 'circle-stroke-width': 2, 'circle-stroke-color': '#17807a' } });
-  map.addLayer({ id: 'charly-dots', type: 'circle', source: 'charly-spots', layout: { visibility: vis },
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 3.5, 10, 6, 15, 8], 'circle-color': '#0f4c4f', 'circle-stroke-width': 2, 'circle-stroke-color': '#ffc94a' } });
-  try {
-    map.addLayer({ id: 'charly-labels', type: 'symbol', source: 'charly-spots', minzoom: 11, layout: { visibility: vis, 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-max-width': 9 },
-      paint: { 'text-color': '#0f4c4f', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 } });
-  } catch (e) { /* étiquettes facultatives */ }
+  map.addLayer({
+    id: 'charly-halo',
+    type: 'circle',
+    source: 'charly-spots',
+    layout: { visibility: vis },
+    filter: ['==', ['get', 'index'], -1],
+    paint: {
+      'circle-radius': 16,
+      'circle-color': '#1678bb',
+      'circle-opacity': 0.22,
+      'circle-stroke-width': 2,
+      'circle-stroke-color': '#1678bb'
+    }
+  });
+  map.addLayer({
+    id: 'charly-dots',
+    type: 'circle',
+    source: 'charly-spots',
+    layout: { visibility: vis },
+    paint: {
+      'circle-radius': [
+        'interpolate',
+        ['linear'],
+        ['zoom'],
+        3,
+        ['case', ['get', 'avoid'], 7, 3.5],
+        10,
+        ['case', ['get', 'avoid'], 9, 6],
+        15,
+        ['case', ['get', 'avoid'], 10, 8]
+      ],
+      'circle-color': ['case', ['get', 'avoid'], '#c92d42', ['get', 'favorite'], '#b96b00', '#105282'],
+      'circle-stroke-width': 2,
+      'circle-stroke-color': ['case', ['get', 'avoid'], '#fff0f0', '#ffce54']
+    }
+  });
+  if (map.getStyle().glyphs)
+    try {
+      map.addLayer({
+        id: 'charly-labels',
+        type: 'symbol',
+        source: 'charly-spots',
+        minzoom: 11,
+        layout: {
+          visibility: vis,
+          'text-field': ['case', ['get', 'avoid'], ['concat', '⛔ ', ['get', 'name']], ['get', 'name']],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 12,
+          'text-offset': [0, 1.2],
+          'text-anchor': 'top',
+          'text-max-width': 9
+        },
+        paint: {
+          'text-color': ['case', ['get', 'avoid'], '#a8192c', '#105282'],
+          'text-halo-color': '#ffffff',
+          'text-halo-width': 1.6
+        }
+      });
+    } catch (e) {
+      /* étiquettes facultatives */
+    }
+  applySpotsVisibility();
+  highlightSpot();
+}
+// Gestionnaires d'événements : une seule fois (ils survivent aux changements de style).
+function addSpots() {
+  addSpotLayers();
   map.on('click', e => {
-    if (!showSpots || (window.spotMapClickBlocked && window.spotMapClickBlocked())) return;
-    const p = e.point, r = 16;
-    const fs = map.queryRenderedFeatures([[p.x - r, p.y - r], [p.x + r, p.y + r]], { layers: ['charly-dots'] });
+    if (!showSpots || (Charly.spotMapClickBlocked && Charly.spotMapClickBlocked())) return;
+    const p = e.point,
+      r = 16;
+    const fs = map.queryRenderedFeatures(
+      [
+        [p.x - r, p.y - r],
+        [p.x + r, p.y + r]
+      ],
+      { layers: ['charly-dots'] }
+    );
     if (!fs.length) return;
     fs.sort((a, b) => map.project(a.geometry.coordinates).dist(p) - map.project(b.geometry.coordinates).dist(p));
     selectSpot(fs[0].properties.index);
   });
-  map.on('mouseenter', 'charly-dots', () => { map.getCanvas().style.cursor = 'pointer'; });
-  map.on('mouseleave', 'charly-dots', () => { map.getCanvas().style.cursor = ''; });
+  map.on('mouseenter', 'charly-dots', () => {
+    map.getCanvas().style.cursor = 'pointer';
+  });
+  map.on('mouseleave', 'charly-dots', () => {
+    map.getCanvas().style.cursor = '';
+  });
   highlightSpot();
 }
 function selectSpot(i) {
-  const d = SPOTS[i]; if (!d) return;
-  selectPlace({ name: d.name, sub: '◆ ' + d.country, lat: d.lat, lon: d.lon, kind: 'spot', index: i, spotId: d.id, description: d.description || '' });
+  if (!SPOTS[i]) return;
+  if (activeUniverse()) Charly.chooseLayer?.('weather');
+  selectPlace(spotPlace(i));
 }
 function highlightSpot() {
-  if (!map || !map.getLayer('charly-halo')) return;
+  if (!map || !map.getStyle() || !map.getLayer('charly-halo')) return;
   map.setFilter('charly-halo', ['==', ['get', 'index'], selected && selected.kind === 'spot' ? selected.index : -1]);
 }
 function applySpotsVisibility() {
   $('favorites').setAttribute('aria-pressed', String(showSpots));
-  if (!map) return;
-  for (const id of ['charly-dots', 'charly-halo', 'charly-labels']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showSpots ? 'visible' : 'none');
+  $('spotsVisibility').textContent = showSpots ? 'Repères visibles' : 'Repères masqués';
+  if (!map || !map.getStyle()) return;
+  for (const id of ['charly-dots', 'charly-halo', 'charly-labels'])
+    if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showSpots ? 'visible' : 'none');
 }
 $('favorites').onclick = () => {
-  showSpots = !showSpots; store.set('charly-show-spots', showSpots); applySpotsVisibility();
+  showSpots = !showSpots;
+  store.set('charly-show-spots', showSpots);
+  applySpotsVisibility();
+  $('spotsVisibility').textContent = showSpots ? 'Repères visibles' : 'Repères masqués';
   status(showSpots ? '◆ Spots affichés' : 'Spots masqués', 1500);
 };
 
 /* ---------- Recherche ---------- */
+// 3.3 : texte normalisé mémorisé par spot (persist() crée de nouveaux objets quand un spot change).
+const spotText = new WeakMap();
+function textOf(d) {
+  let t = spotText.get(d);
+  if (!t) {
+    t = {
+      name: norm(d.name),
+      all: [d.name, d.country, d.category, d.description].map(s => norm(s || '')).join('\u0001')
+    };
+    spotText.set(d, t);
+  }
+  return t;
+}
 function localMatches(q) {
-  const n = norm(q), out = [];
-  SPOTS.forEach((d, i) => { const name = norm(d.name); if (name.includes(n)) out.push({ d, i, score: name.startsWith(n) ? 0 : 1 }); });
+  const n = norm(q),
+    out = [];
+  SPOTS.forEach((d, i) => {
+    const t = textOf(d);
+    if (t.all.includes(n)) out.push({ d, i, score: t.name.startsWith(n) ? 0 : 1 });
+  });
   return out.sort((a, b) => a.score - b.score).slice(0, 6);
 }
 function resultButton(icon, title, sub, onclick) {
-  const b = btn('', null, () => { hideResults(); onclick(); });
-  const t = h('span'); t.append(document.createTextNode(title)); if (sub) t.append(h('span', 'r-sub', sub));
+  const b = btn('', null, () => {
+    hideResults();
+    onclick();
+  });
+  const t = h('span');
+  t.append(document.createTextNode(title));
+  if (sub) t.append(h('span', 'r-sub', sub));
   b.append(h('span', 'r-ico', icon), t);
   return b;
 }
 function renderResults(local, remote) {
-  const box = $('results'), parts = [];
+  const box = $('results'),
+    parts = [];
+  const q = $('query').value.trim(),
+    gps = Charly.parseCoordinates?.(q);
+  if (gps)
+    parts.push(
+      h('h3', null, 'COORDONNÉES GPS'),
+      resultButton('⌖', gps.lat.toFixed(5) + ', ' + gps.lon.toFixed(5), 'Afficher sur la carte', () =>
+        selectPlace({ ...gps, name: 'Coordonnées GPS', kind: 'search', sub: 'Position saisie' })
+      )
+    );
+  const nearby = Charly.searchNearby?.(q) || [];
+  if (nearby.length) {
+    parts.push(h('h3', null, 'LIEUX AUTOUR DE LA CARTE'));
+    for (const x of nearby) parts.push(resultButton(x.icon, x.name, x.sub, x.open));
+  }
   if (local.length) {
     parts.push(h('h3', null, 'MES SPOTS'));
-    for (const { d, i } of local) parts.push(resultButton('◆', d.name, d.country, () => { if (!showSpots) { showSpots = true; applySpotsVisibility(); } selectSpot(i); }));
+    for (const { d, i } of local)
+      parts.push(
+        resultButton(d.avoid ? '⛔' : '◆', d.name, (d.avoid ? 'À éviter · ' : '') + d.country, () => {
+          if (!showSpots) {
+            showSpots = true;
+            applySpotsVisibility();
+          }
+          selectSpot(i);
+        })
+      );
   }
   if (remote === 'loading') parts.push(h('div', 'r-empty', 'Recherche des villes…'));
   else if (remote === 'error') parts.push(h('div', 'r-empty', 'Recherche de villes indisponible (connexion ?)'));
@@ -474,52 +1371,111 @@ function renderResults(local, remote) {
       parts.push(h('h3', null, 'VILLES'));
       for (const c of remote) {
         const sub = [c.admin1, c.country].filter(Boolean).join(', ');
-        parts.push(resultButton('⌖', c.name, sub, () => {
-          $('query').value = c.name;
-          selectPlace({ name: c.name, sub, lat: c.latitude, lon: c.longitude, kind: 'search' });
-        }));
+        parts.push(
+          resultButton('⌖', c.name, sub, () => {
+            $('query').value = c.name;
+            selectPlace({ name: c.name, sub, lat: c.latitude, lon: c.longitude, kind: 'search' });
+          })
+        );
       }
-    } else if (!local.length) parts.push(h('div', 'r-empty', 'Rien trouvé. Même Charly ne connaît pas ce coin-là.'));
-  } else if (!local.length) parts.push(h('div', 'r-empty', 'Appuie sur Entrée pour chercher une ville'));
-  else parts.push(h('div', 'r-empty', 'Entrée pour chercher aussi les villes'));
+    } else if (!local.length && !gps && !nearby.length)
+      parts.push(h('div', 'r-empty', 'Rien trouvé. Même Charly ne connaît pas ce coin-là.'));
+  } else if (navigator.onLine === false) parts.push(h('div', 'r-empty', 'Hors ligne · recherche limitée à tes spots'));
+  else if (q.length < 3) parts.push(h('div', 'r-empty', 'Encore une lettre pour chercher les villes…'));
   box.replaceChildren(...parts);
   box.hidden = false;
 }
-let lastRemote = { q: '', list: null };
-function remoteFor(q) { return lastRemote.q === q ? lastRemote.list : null; }
-function hideResults() { $('results').hidden = true; }
+// 3.3 : les villes sont cherchées automatiquement après une courte pause de frappe (plus besoin d'Entrée).
+const geoCache = new Map();
+let geoTimer = null,
+  geoController = null;
+function remoteFor(q) {
+  return geoCache.has(q) ? geoCache.get(q) : null;
+}
+function hideResults() {
+  $('results').hidden = true;
+}
+const wantsCities = q => q.length >= 3 && navigator.onLine !== false && !Charly.parseCoordinates?.(q);
+async function searchCities(q) {
+  clearTimeout(geoTimer);
+  const current = () => $('query').value.trim() === q;
+  if (geoCache.has(q)) {
+    if (current()) renderResults(localMatches(q), geoCache.get(q));
+    return;
+  }
+  geoController?.abort();
+  const ctl = (geoController = new AbortController());
+  try {
+    const r = await fetch(GEO + '?' + new URLSearchParams({ name: q, count: 8, language: 'fr' }), {
+      signal: withTimeout(ctl.signal, 10000)
+    });
+    if (!r.ok) throw Error();
+    const list = (await r.json()).results || [];
+    geoCache.set(q, list);
+    if (geoCache.size > 40) geoCache.delete(geoCache.keys().next().value);
+    if (current()) renderResults(localMatches(q), list);
+  } catch (err) {
+    if (geoController === ctl && current()) renderResults(localMatches(q), 'error');
+  } finally {
+    if (geoController === ctl) geoController = null;
+  }
+}
 $('query').addEventListener('input', () => {
   const q = $('query').value.trim();
-  if (q.length < 2) { hideResults(); return; }
-  renderResults(localMatches(q), remoteFor(q));
+  clearTimeout(geoTimer);
+  if (q.length < 2) {
+    geoController?.abort();
+    hideResults();
+    return;
+  }
+  const cached = remoteFor(q),
+    auto = !cached && wantsCities(q);
+  renderResults(localMatches(q), cached || (auto ? 'loading' : null));
+  if (auto) geoTimer = setTimeout(() => searchCities(q), 450);
 });
-$('query').addEventListener('focus', () => { if ($('query').value.trim().length >= 2) renderResults(localMatches($('query').value.trim()), remoteFor($('query').value.trim())); });
+$('query').addEventListener('focus', () => {
+  if ($('query').value.trim().length >= 2)
+    renderResults(localMatches($('query').value.trim()), remoteFor($('query').value.trim()));
+});
 $('search').onsubmit = async e => {
   e.preventDefault();
-  const q = $('query').value.trim(); if (!q) return;
+  const q = $('query').value.trim();
+  if (!q) return;
   $('query').blur();
   const local = localMatches(q);
-  renderResults(local, 'loading');
-  try {
-    const r = await fetch(GEO + '?' + new URLSearchParams({ name: q, count: 8, language: 'fr' }));
-    if (!r.ok) throw Error();
-    const j = await r.json();
-    lastRemote = { q, list: j.results || [] };
-    if ($('query').value.trim() === q) renderResults(local, lastRemote.list);
-  } catch (err) { renderResults(local, 'error'); }
+  if (Charly.parseCoordinates?.(q)) {
+    renderResults(local, []);
+    return;
+  }
+  renderResults(local, remoteFor(q) || 'loading');
+  await searchCities(q);
 };
-document.addEventListener('pointerdown', e => { if (!e.target.closest('.top')) hideResults(); });
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('.top')) hideResults();
+});
 
 /* ---------- Ma position ---------- */
 function showUser(lat, lon) {
   if (!map) return;
   if (!userMarker) {
-    const el = btn('me-camper', null, event => {
-      event.stopPropagation();
-      const point = userMarker.getLngLat();
-      selectPlace({ name: 'Ma position', sub: 'Ici et maintenant', lat: point.lat, lon: point.lng, kind: 'me' }, { fly: false });
-    }, 'Mon camping-car · afficher la météo');
-    const image = h('img'); image.src = './campervan.svg'; image.alt = ''; image.draggable = false;
+    const el = btn(
+      'me-camper',
+      null,
+      event => {
+        event.stopPropagation();
+        const point = userMarker.getLngLat();
+        if (activeUniverse()) Charly.chooseLayer?.('weather');
+        selectPlace(
+          { name: 'Ma position', sub: 'Ici et maintenant', lat: point.lat, lon: point.lng, kind: 'me' },
+          { fly: false }
+        );
+      },
+      'Mon camping-car · afficher la météo'
+    );
+    const image = h('img');
+    image.src = './campervan.svg';
+    image.alt = '';
+    image.draggable = false;
     el.append(image);
     userMarker = new maplibregl.Marker({ element: el, anchor: 'bottom' });
   }
@@ -529,62 +1485,184 @@ $('locate').onclick = () => {
   if (!navigator.geolocation) return status('Géolocalisation indisponible', 4000);
   $('locate').classList.add('busy');
   status('Je cherche où tu es garé…');
-  navigator.geolocation.getCurrentPosition(pos => {
-    $('locate').classList.remove('busy'); status('');
-    const lat = pos.coords.latitude, lon = pos.coords.longitude;
-    showUser(lat, lon);
-    selectPlace({ name: 'Ma position', sub: 'Ici et maintenant', lat, lon, kind: 'me' });
-  }, err => {
-    $('locate').classList.remove('busy');
-    status(err.code === 1 ? 'Position refusée · autorise-la dans les réglages Android' : 'Position introuvable pour l’instant', 5000);
-  }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      $('locate').classList.remove('busy');
+      status('');
+      const lat = pos.coords.latitude,
+        lon = pos.coords.longitude;
+      showUser(lat, lon);
+      selectPlace({ name: 'Ma position', sub: 'Ici et maintenant', lat, lon, kind: 'me' });
+    },
+    err => {
+      $('locate').classList.remove('busy');
+      status(
+        err.code === 1
+          ? 'Position refusée · autorise-la dans les réglages Android'
+          : 'Position introuvable pour l’instant',
+        5000
+      );
+    },
+    { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+  );
 };
 
 /* ---------- Cycle de vie (appelé par l’activité Android) ---------- */
-window.charlyBack = () => {
-  if (window.spotBack && window.spotBack()) return true;
-  if ($('about').open) { $('about').close(); return true; }
-  if (!$('results').hidden) { hideResults(); return true; }
-  if (selected) { closePlace(); return true; }
+window.charlyBack = () => Charly.backHandlers.some(h => h.close() === true);
+onBack(100, () => {
+  if ($('about').open) {
+    $('about').close();
+    return true;
+  }
+  if (!$('results').hidden) {
+    hideResults();
+    return true;
+  }
+  if (selected) {
+    closePlace();
+    return true;
+  }
+  // 3.5 : seul le panneau détaillé se replie ; depuis le panneau compact ou immersif, retour quitte l'application
+  // (la 3.4 imposait un appui de plus pour passer en immersif).
+  if (sheetMode === 'detail') {
+    setSheetMode('compact');
+    return true;
+  }
   return false;
+});
+window.charlyPause = () => {
+  if (cacheTimer) flushCache();
 };
+window.addEventListener('pagehide', window.charlyPause);
 window.charlyResume = () => {
-  if (followNow) goNow(); else syncControls();
-  draw(); schedule();
-  if (selected && stale(selected)) fetchMany([selected]).then(() => draw()).catch(() => {});
+  restoreMap();
+  if (followNow) goNow();
+  else syncControls();
+  draw();
+  schedule();
+  if (selected && stale(selected))
+    fetchMany([selected])
+      .then(() => draw())
+      .catch(() => {});
 };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) window.charlyResume(); });
-setInterval(() => { if (followNow && new Date().getHours() !== hour) { goNow(); draw(); } }, 60e3);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) window.charlyPause();
+  else window.charlyResume();
+});
+setInterval(() => {
+  if (followNow && new Date().getHours() !== hour) {
+    goNow();
+    draw();
+  }
+}, 60e3);
 
+// 3.5 : une seule écriture par changement réel de hauteur (chaque écriture recalcule le style de toute la page).
+let sheetH = -1;
 new ResizeObserver(() => {
-  document.documentElement.style.setProperty('--sheet-h', $('sheet').offsetHeight + 'px');
+  const v = $('sheet').offsetHeight;
+  if (v === sheetH) return;
+  sheetH = v;
+  document.documentElement.style.setProperty('--sheet-h', v + 'px');
 }).observe($('sheet'));
 
 /* ---------- Démarrage ---------- */
 syncControls();
-setSheetHidden(sheetHidden, false);
+setSheetMode(sheetMode, false);
 applySpotsVisibility();
 try {
   const view = store.get('charly-view', null);
+  offlineMap = navigator.onLine === false;
+  const bareStyle = {
+    version: 8,
+    sources: {},
+    layers: [{ id: 'offline-background', type: 'background', paint: { 'background-color': '#e2edf5' } }]
+  };
   map = new maplibregl.Map({
-    container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
-    center: view && Array.isArray(view.c) ? view.c : [5, 46], zoom: view && typeof view.z === 'number' ? view.z : 5,
-    minZoom: 2, maxZoom: 17, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false
+    container: 'map',
+    style: offlineMap ? bareStyle : STYLE_URL,
+    center: view && Array.isArray(view.c) ? view.c : [2.85, 42.9],
+    zoom: view && typeof view.z === 'number' ? view.z : 7,
+    minZoom: 2,
+    maxZoom: 17,
+    attributionControl: { compact: true },
+    dragRotate: false,
+    pitchWithRotate: false
   });
   map.touchZoomRotate.disableRotation();
-  map.on('load', () => {
+  let initialized = false;
+  function mapReady() {
+    if (initialized) return;
+    initialized = true;
     addSpots();
-    if(window.installSpotMapActions) window.installSpotMapActions();
-    status('');
-    const last = store.get('charly-last-place', null);
+    if (Charly.installSpotMapActions) Charly.installSpotMapActions();
+    status(offlineMap ? 'Carte simplifiée · fond non disponible' : '');
+    const last = activeUniverse() ? null : store.get('charly-last-place', null);
     if (last && last.kind === 'spot') {
-      const i = last.spotId ? SPOTS.findIndex(d=>d.id===last.spotId) : SPOTS.findIndex(d=>d.lat===last.lat && d.lon===last.lon && d.name===last.name);
-      if(i>=0){const d=SPOTS[i];selectPlace({name:d.name,sub:'◆ '+d.country,lat:d.lat,lon:d.lon,kind:'spot',index:i,spotId:d.id,description:d.description},{fly:false,reveal:false});}
-    } else if (last && typeof last.lat === 'number' && typeof last.lon === 'number') selectPlace(last, { fly: false, reveal: false });
+      const i = last.spotId
+        ? SPOTS.findIndex(d => d.id === last.spotId)
+        : SPOTS.findIndex(d => d.lat === last.lat && d.lon === last.lon && d.name === last.name);
+      if (i >= 0) selectPlace(spotPlace(i), { fly: false, reveal: false });
+    } else if (last && typeof last.lat === 'number' && typeof last.lon === 'number')
+      selectPlace(last, { fly: false, reveal: false });
     schedule();
+  }
+  map.on('load', mapReady);
+  map.on('style.load', mapReady);
+  function fallback() {
+    if (initialized || offlineMap) return;
+    offlineMap = true;
+    map.setStyle(bareStyle, { diff: false });
+    status('Fond de carte indisponible · carte simplifiée');
+  }
+  // 2.4 : la 2.3 restait en carte simplifiée jusqu'au redémarrage si elle avait été lancée sans réseau.
+  let restoring = false,
+    lastRestore = 0;
+  function useBare(message) {
+    restoring = false;
+    offlineMap = true;
+    map.once('style.load', () => {
+      addSpotLayers();
+      schedule();
+    });
+    map.setStyle(bareStyle, { diff: false });
+    status(message, 5000);
+  }
+  restoreMap = () => {
+    if (!initialized || !offlineMap || restoring || navigator.onLine === false || Date.now() - lastRestore < 90e3)
+      return;
+    restoring = true;
+    lastRestore = Date.now();
+    status('Réseau retrouvé · chargement de la carte…');
+    const giveUp = setTimeout(() => {
+      if (restoring) useBare('Fond de carte toujours indisponible · nouvel essai plus tard');
+    }, 15000);
+    map.once('style.load', () => {
+      clearTimeout(giveUp);
+      if (!restoring) return;
+      restoring = false;
+      offlineMap = false;
+      addSpotLayers();
+      status('Carte rétablie', 2500);
+      schedule();
+    });
+    map.setStyle(STYLE_URL, { diff: false });
+  };
+  window.addEventListener('online', () => {
+    lastRestore = 0;
+    restoreMap();
   });
-  map.on('moveend', () => { schedule(); const c = map.getCenter(); store.set('charly-view', { c: [+c.lng.toFixed(5), +c.lat.toFixed(5)], z: +map.getZoom().toFixed(2) }); });
-  map.on('error', () => { if (!map.isStyleLoaded()) status('Carte indisponible · vérifie la connexion'); });
+  setInterval(restoreMap, 60e3);
+  setTimeout(() => {
+    if (!initialized) fallback();
+  }, 12000);
+  map.on('moveend', () => {
+    schedule();
+    const c = map.getCenter();
+    store.set('charly-view', { c: [+c.lng.toFixed(5), +c.lat.toFixed(5)], z: +map.getZoom().toFixed(2) });
+  });
+  map.on('error', () => {
+    if (!map.isStyleLoaded() && !initialized) fallback();
+  });
 } catch (e) {
   status('Carte indisponible : WebGL ou connexion nécessaire');
 }

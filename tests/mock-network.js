@@ -1,0 +1,102 @@
+'use strict';
+// Réseau simulé commun aux tests d'interface : Open-Meteo, Wikipédia, Postpass ; tout le reste est bloqué
+// (le fond OpenFreeMap n'est donc jamais chargé : carte simplifiée, rendu déterministe).
+const fs = require('node:fs'),
+  path = require('node:path');
+const fx = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f)));
+function forecast(u, offset, now) {
+  const start = new Date(now || Date.now());
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - 1);
+  const pad = n => String(n).padStart(2, '0');
+  const time = Array.from({ length: 192 }, (_, i) => {
+    const d = new Date(start.getTime() + i * 3600e3);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':00';
+  });
+  const lat = +u.searchParams.get('latitude').split(',')[0];
+  const value = (k, t, i) =>
+    k === 'temperature_2m' || k === 'apparent_temperature'
+      ? 8 + (i % 24) / 2 + (lat % 1) * 4
+      : k === 'weather_code'
+        ? [0, 1, 2, 3, 61, 80][i % 6]
+        : k === 'wind_direction_10m'
+          ? (i * 37) % 360
+          : k === 'wind_gusts_10m'
+            ? 20 + (i % 9) * 6
+            : k === 'precipitation'
+              ? i % 7 === 0
+                ? 1.2
+                : 0
+              : (i * 13) % 100;
+  const hourly = { time };
+  for (const k of u.searchParams.get('hourly').split(',')) hourly[k] = time.map((t, i) => value(k, t, i));
+  const days = [...new Set(time.map(t => t.slice(0, 10)))],
+    daily = { time: days };
+  for (const k of (u.searchParams.get('daily') || '').split(',').filter(Boolean))
+    daily[k] = days.map((x, i) =>
+      k === 'sunrise'
+        ? x + 'T08:10'
+        : k === 'sunset'
+          ? x + 'T17:45'
+          : k === 'sunshine_duration'
+            ? 18000 + i * 1800
+            : 9 + i
+    );
+  const one = { utc_offset_seconds: offset, hourly, daily },
+    n = u.searchParams.get('latitude').split(',').length;
+  return n === 1 ? one : Array.from({ length: n }, () => one);
+}
+async function mockNetwork(page, { offset = 3600, now } = {}) {
+  await page.route('**/*', r => {
+    const u = new URL(r.request().url()),
+      cors = { 'access-control-allow-origin': '*' };
+    if (u.hostname === '127.0.0.1') return r.continue();
+    if (u.hostname.endsWith('.wikipedia.org')) return r.fulfill({ headers: cors, json: fx('figueras-wikipedia.json') });
+    if (u.hostname === 'postpass.geofabrik.de') return r.fulfill({ headers: cors, json: fx('figueras-water.json') });
+    if (u.hostname === 'geocoding-api.open-meteo.com')
+      return r.fulfill({
+        headers: cors,
+        json: {
+          results: [{ name: 'Narbonne', latitude: 43.18, longitude: 3.0, admin1: 'Occitanie', country: 'France' }]
+        }
+      });
+    if (u.hostname === 'api.open-meteo.com') return r.fulfill({ headers: cors, json: forecast(u, offset, now) });
+    return r.abort();
+  });
+}
+// Les tests chargent toujours les spots fictifs (fixtures/demo-spots.js), jamais destinations.js :
+// ce fichier contient les spots personnels de la version privée et une liste vide dans la version publique.
+const DEMO_SPOTS = path.join(__dirname, 'fixtures', 'demo-spots.js');
+function asset(root, url) {
+  const u = url === '/' ? '/index.html' : url.split('?')[0];
+  if (u === '/destinations.js') return DEMO_SPOTS;
+  const p = path.resolve(root, '.' + u);
+  return p.startsWith(root + path.sep) ? p : null;
+}
+function serve(root) {
+  const http = require('node:http');
+  const server = http.createServer((req, res) => {
+    const p = asset(root, req.url);
+    if (!p || !fs.existsSync(p)) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    res.setHeader(
+      'Content-Type',
+      p.endsWith('.js')
+        ? 'application/javascript'
+        : p.endsWith('.css')
+          ? 'text/css'
+          : p.endsWith('.svg')
+            ? 'image/svg+xml'
+            : p.endsWith('.png')
+              ? 'image/png'
+              : 'text/html'
+    );
+    fs.createReadStream(p).pipe(res);
+  });
+  return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
+}
+const launchArgs = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+module.exports = { mockNetwork, serve, launchArgs, fx, asset, DEMO_SPOTS };

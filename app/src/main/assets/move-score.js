@@ -1,0 +1,144 @@
+'use strict';
+/* 3.8 : « Je bouge ou je reste ? » — logique pure, testée sans navigateur.
+   On ne compare plus « où fait-il le plus beau » mais « est-ce que ça vaut la route ».
+   Unité commune : la « bonne heure » (une heure de jour notée de 0 à 1 selon l'envie).
+   Rester : on profite d'ici dès maintenant. Partir : la route ne rapporte rien, on ne profite du spot qu'à l'arrivée.
+   Le gain est la différence de bonnes heures jusqu'à 20 h. */
+const CharlyMove = (() => {
+  const finite = v => typeof v === 'number' && Number.isFinite(v);
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const END = 20; // fin de journée utile (heure du téléphone)
+  const ROAD = 1.3, // détour route / vol d'oiseau
+    SPEED = 65; // km/h moyens en van, pauses comprises
+  const MAX_DRIVE = 3.5; // au-delà, ce n'est plus « bouger », c'est un voyage
+  const BANDS = [
+    { id: 'near', label: 'Tout près', max: 0.75, min: 1 },
+    { id: 'hour', label: 'Une heure de route', max: 1.5, min: 1.5 },
+    { id: 'far', label: 'Le grand saut', max: MAX_DRIVE, min: 3 }
+  ];
+  // Poids par envie : soleil, sec, calme, douceur.
+  const WANTS = {
+    sun: { sun: 0.6, dry: 0.25, warm: 0.15 },
+    dry: { dry: 0.7, sun: 0.15, calm: 0.15 },
+    calm: { calm: 0.7, dry: 0.2, sun: 0.1 },
+    mild: { warm: 0.6, sun: 0.2, dry: 0.2 }
+  };
+  const MAX_KM = (MAX_DRIVE * SPEED) / ROAD;
+
+  const distance = (a, b) => {
+    const rad = Math.PI / 180,
+      dlat = (b.lat - a.lat) * rad,
+      dlon = (b.lon - a.lon) * rad;
+    const x = Math.sin(dlat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dlon / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, x)));
+  };
+  const drive = km => (km * ROAD) / SPEED; // heures
+  function duration(h) {
+    const m = Math.max(5, Math.round((h * 60) / 5) * 5);
+    return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+  }
+
+  // Une heure notée selon l'envie ; null si une donnée manque.
+  function hourScore(H, i, want, ideal) {
+    const t = H.temperature_2m?.[i],
+      gust = H.wind_gusts_10m?.[i],
+      prob = H.precipitation_probability?.[i],
+      rain = H.precipitation?.[i],
+      cloud = H.cloud_cover?.[i],
+      code = H.weather_code?.[i];
+    if (![t, gust, prob, rain, code].every(finite)) return null;
+    const wet = code >= 51 || rain >= 0.3;
+    const sun = wet ? 0 : finite(cloud) ? clamp(1 - cloud / 100) : ({ 0: 1, 1: 0.8, 2: 0.45, 3: 0.1 }[code] ?? 0);
+    const parts = {
+      sun,
+      dry: clamp(1 - Math.max(prob / 100, rain / 2)),
+      calm: clamp(1 - Math.max(0, gust - 20) / 40),
+      warm: clamp(1 - Math.abs(t - ideal) / 12)
+    };
+    const w = WANTS[want] || WANTS.sun;
+    let q = 0;
+    for (const k in w) q += w[k] * parts[k];
+    return { q, t, gust, prob, rain, code, ...parts };
+  }
+
+  // Bilan d'un lieu de l'heure `from` (incluse) à END, heures du téléphone, heures de jour seulement.
+  function stats(data, date, from, want, ideal, hourIndex) {
+    const H = data?.hourly;
+    if (!H || !Array.isArray(H.time)) return null;
+    const s = { hours: 0, value: 0, sunHours: 0, probMax: 0, gustMax: 0, tMax: -Infinity, rain: 0, code: 0 };
+    for (let h = Math.max(0, Math.ceil(from)); h < END; h++) {
+      const i = hourIndex(data, date, h);
+      if (i < 0) return null;
+      const day = H.is_day?.[i];
+      if (day === 0 || (day == null && (h < 9 || h > 18))) continue;
+      const r = hourScore(H, i, want, ideal);
+      if (!r) return null;
+      s.hours++;
+      s.value += r.q;
+      s.sunHours += r.sun;
+      s.probMax = Math.max(s.probMax, r.prob);
+      s.gustMax = Math.max(s.gustMax, r.gust);
+      s.tMax = Math.max(s.tMax, r.t);
+      s.rain += r.rain;
+      s.code = Math.max(s.code, r.code);
+    }
+    s.quality = s.hours ? Math.round((s.value / s.hours) * 100) : null;
+    if (!s.hours) s.tMax = null;
+    return s;
+  }
+
+  // Ce que le spot apporte de plus qu'ici, en mots.
+  function facts(here, there, want, ideal) {
+    const out = [];
+    const sun = Math.round(there.sunHours - here.sunHours);
+    if (sun >= 1) out.push('+' + sun + ' h de soleil');
+    if (here.probMax - there.probMax >= 25)
+      out.push('pluie ' + Math.round(there.probMax) + ' % au lieu de ' + Math.round(here.probMax) + ' %');
+    if (here.gustMax - there.gustMax >= 15)
+      out.push('rafales ' + Math.round(there.gustMax) + ' au lieu de ' + Math.round(here.gustMax) + ' km/h');
+    const dt = Math.round(there.tMax - here.tMax);
+    if (Math.abs(dt) >= 3 && Math.abs(there.tMax - ideal) < Math.abs(here.tMax - ideal))
+      out.push((dt > 0 ? '+' : '−') + Math.abs(dt) + '°');
+    if (!out.length) out.push(want === 'calm' ? 'un peu plus calme' : 'un peu plus agréable');
+    return out;
+  }
+
+  /* here : { data } ; spots : [{ d, data, km }] ; when : { date, today, now } (now = heure décimale du téléphone).
+     Renvoie le bilan d'ici, les options par rayon d'action et le verdict. */
+  function plan({ here, spots, date, today, now, want = 'sun', ideal = 22, hourIndex }) {
+    const depart = today ? Math.max(8, now) : 9;
+    const late = today && END - Math.ceil(depart) < 3;
+    const H = stats(here.data, date, depart, want, ideal, hourIndex);
+    if (!H) return { error: 'here' };
+    const rows = [];
+    for (const x of spots) {
+      if (x.km < 3 || x.km > MAX_KM) continue;
+      const hours = drive(x.km),
+        arrive = depart + Math.max(1, Math.ceil(hours)); // ranger le camp + route : au moins une heure perdue
+      if (END - arrive < 2) continue;
+      const S = stats(x.data, date, arrive, want, ideal, hourIndex);
+      if (!S || !S.hours) continue;
+      const band = BANDS.find(b => hours <= b.max);
+      rows.push({ ...x, band, drive: hours, arrive, stats: S, gain: S.value - H.value });
+    }
+    rows.sort((a, b) => b.gain - a.gain || a.km - b.km);
+    const options = [];
+    for (const b of BANDS) {
+      const best = rows.find(r => r.band === b && r.gain >= b.min);
+      if (best) options.push({ ...best, facts: facts(H, best.stats, want, ideal) });
+    }
+    const top = rows[0] || null;
+    return {
+      depart,
+      late,
+      here: H,
+      options,
+      verdict: options.length ? 'move' : 'stay',
+      best: options.length ? options.reduce((a, b) => (b.gain > a.gain ? b : a)) : null,
+      runnerUp: top,
+      compared: rows.length
+    };
+  }
+
+  return { plan, stats, hourScore, facts, distance, drive, duration, BANDS, WANTS, MAX_KM, END };
+})();

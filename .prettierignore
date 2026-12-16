@@ -1,0 +1,4 @@
+app/src/main/assets/vendor/
+app/src/main/assets/destinations.js
+tests/fixtures/
+tools/private-fingerprints.json

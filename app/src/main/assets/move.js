@@ -1,0 +1,342 @@
+'use strict';
+/* 3.8 : « Je bouge ou je reste ? » — remplace « Comparer ».
+   Un verdict plutôt qu'un classement : la météo d'ici sert de référence, chaque spot doit « payer » sa route.
+   Aucun formulaire : une envie, aujourd'hui ou demain, et le calcul part tout seul. */
+(() => {
+  const M = CharlyMove,
+    dlg = $('compareDialog'),
+    status = $('moveStatus'),
+    progress = $('moveProgress'),
+    verdictEl = $('moveVerdict'),
+    cardsEl = $('moveCards');
+  const FRESH_MOVE = 60 * 60e3; // une prévision de moins d'une heure suffit pour décider
+  const WANT_LABEL = { sun: 'soleil', dry: 'au sec', calm: 'calme', mild: 'douceur' };
+  let want = ['sun', 'dry', 'calm', 'mild'].includes(store.get('charly-move-want'))
+      ? store.get('charly-move-want')
+      : 'sun',
+    when = 0,
+    origin = null,
+    runId = 0,
+    controller = null,
+    gpsToken = 0;
+  const ideal = () => {
+    const t = +store.get('charly-compare-prefs', {})?.temp; // température idéale réglée en 3.4, gardée
+    return Number.isFinite(t) && t >= 5 && t <= 35 ? t : 22;
+  };
+
+  function press(group, attr, value) {
+    for (const b of $(group).querySelectorAll('button'))
+      b.setAttribute('aria-pressed', String(b.dataset[attr] === value));
+  }
+  for (const b of $('moveWant').querySelectorAll('button'))
+    b.onclick = () => {
+      want = b.dataset.want;
+      store.set('charly-move-want', want);
+      press('moveWant', 'want', want);
+      run();
+    };
+  for (const b of $('moveWhen').querySelectorAll('button'))
+    b.onclick = () => {
+      when = +b.dataset.when;
+      press('moveWhen', 'when', String(when));
+      run();
+    };
+
+  function setOrigin() {
+    if (userMarker) {
+      const p = userMarker.getLngLat();
+      origin = { lat: p.lat, lon: p.lng, name: 'ta position', kind: 'gps' };
+    } else if (selected && selected.kind !== 'me') {
+      origin = { lat: selected.lat, lon: selected.lon, name: selected.name, kind: 'place' };
+    } else {
+      const c = map?.getCenter();
+      origin = c ? { lat: c.lat, lon: c.lng, name: 'le centre de la carte', kind: 'map' } : null;
+    }
+    $('moveFrom').textContent = origin ? 'Depuis ' + origin.name : 'Position inconnue';
+    $('moveGps').hidden = !origin || origin.kind === 'gps' || !navigator.geolocation;
+  }
+  $('moveGps').onclick = () => {
+    const token = ++gpsToken;
+    status.textContent = 'Recherche de ta position…';
+    navigator.geolocation.getCurrentPosition(
+      p => {
+        if (token !== gpsToken || !dlg.open) return;
+        origin = { lat: p.coords.latitude, lon: p.coords.longitude, name: 'ta position', kind: 'gps' };
+        $('moveFrom').textContent = 'Depuis ta position';
+        $('moveGps').hidden = true;
+        run();
+      },
+      () => {
+        if (token === gpsToken && dlg.open) status.textContent = 'GPS indisponible : je reste sur ' + origin.name + '.';
+      },
+      { timeout: 15000, maximumAge: 60000 }
+    );
+  };
+
+  function stop() {
+    runId++;
+    controller?.abort();
+    controller = null;
+    progress.hidden = true;
+    dlg.classList.remove('move-busy');
+  }
+  function open() {
+    stop();
+    gpsToken++;
+    const now = new Date();
+    when = now.getHours() >= 17 ? 1 : 0; // en fin de journée, la vraie question porte sur demain (voir aussi run)
+    press('moveWant', 'want', want);
+    press('moveWhen', 'when', String(when));
+    setOrigin();
+    verdictEl.hidden = true;
+    cardsEl.replaceChildren();
+    dlg.showModal();
+    run(true);
+  }
+  function close() {
+    stop();
+    gpsToken++;
+    dlg.close();
+  }
+  $('compareOpen').onclick = open;
+  $('compareClose').onclick = close;
+  dlg.addEventListener('cancel', e => {
+    e.preventDefault();
+    close();
+  });
+  onBack(60, () => {
+    if (!dlg.open) return false;
+    close();
+    return true;
+  });
+
+  const fmtHours = v => {
+    const r = Math.round(v * 2) / 2;
+    return r.toLocaleString('fr-FR') + ' bonne' + (r > 1 ? 's' : '') + ' heure' + (r > 1 ? 's' : '');
+  };
+  function skyOf(s) {
+    if (s.probMax >= 60 && s.rain >= 1) return '🌧️';
+    const r = s.hours ? s.sunHours / s.hours : 0;
+    return r > 0.6 ? '☀️' : r > 0.3 ? '⛅' : '☁️';
+  }
+  const brief = s =>
+    skyOf(s) +
+    ' ' +
+    Math.round(s.tMax) +
+    '° · ' +
+    Math.round(s.sunHours) +
+    ' h de soleil · pluie ' +
+    Math.round(s.probMax) +
+    ' % · rafales ' +
+    Math.round(s.gustMax) +
+    ' km/h';
+  const hourLabel = h => Math.floor(h) + ' h' + (h % 1 ? ' 30' : '');
+
+  function openSpot(d) {
+    const i = SPOTS.findIndex(s => s.id === d.id);
+    if (i < 0) return;
+    const chosen = when;
+    close();
+    day = chosen;
+    hour = chosen ? 12 : new Date().getHours();
+    followNow = !chosen;
+    syncControls();
+    if (activeUniverse()) $('weatherMode').click();
+    showSpots = true;
+    store.set('charly-show-spots', true);
+    applySpotsVisibility();
+    selectSpot(i);
+  }
+
+  function render(p) {
+    const label = when ? 'demain' : 'aujourd’hui';
+    verdictEl.hidden = false;
+    verdictEl.dataset.verdict = p.verdict;
+    const here = h(
+      'p',
+      'move-here',
+      'Ici ' + label + ' (dès ' + hourLabel(Math.ceil(p.depart)) + ') : ' + brief(p.here)
+    );
+    if (p.ending) {
+      const left = p.here.hours;
+      verdictEl.dataset.verdict = 'stay';
+      const tomorrow = btn('move-tomorrow', 'Voir demain →', () =>
+        $('moveWhen').querySelector('[data-when="1"]').click()
+      );
+      verdictEl.replaceChildren(
+        h('strong', 'move-word', 'Reste.'),
+        h(
+          'p',
+          'move-sentence',
+          (left
+            ? 'Il ne reste qu’' + (left > 1 ? left + ' heures' : 'une heure') + ' de jour'
+            : 'Le jour est déjà tombé') + ' : la route mangerait tout. Pose-toi, et regarde plutôt demain.'
+        ),
+        tomorrow
+      );
+      cardsEl.replaceChildren();
+      return;
+    }
+    if (p.verdict === 'move') {
+      const b = p.best;
+      verdictEl.replaceChildren(
+        h('strong', 'move-word', 'Bouge !'),
+        h(
+          'p',
+          'move-sentence',
+          b.d.name +
+            ', à ' +
+            M.duration(b.drive) +
+            ' : ' +
+            b.facts.join(', ') +
+            '. Tu y gagnes ' +
+            fmtHours(b.gain) +
+            '.'
+        ),
+        here
+      );
+    } else {
+      const r = p.runnerUp;
+      const why = !p.compared
+        ? SPOTS.some(d => !d.avoid)
+          ? 'Aucun de tes spots à moins de ' + M.duration(3.5) + ' de route.'
+          : 'Tu n’as pas encore de spot : ajoute tes lieux favoris pour que Charly compare la météo.'
+        : r && r.gain > 0
+          ? 'Le mieux ailleurs, ' +
+            r.d.name +
+            ' (' +
+            M.duration(r.drive) +
+            '), ne rapporte que ' +
+            fmtHours(r.gain) +
+            ' : pas la peine de démonter le camp.'
+          : 'Nulle part mieux à portée de volant (' +
+            p.compared +
+            ' spots regardés). ' +
+            (p.here.quality < 35
+              ? 'Le ciel boude partout : rouler n’y changera rien, journée crêpes et cartes routières.'
+              : 'Profite, la route ne t’apporterait rien.');
+      verdictEl.replaceChildren(h('strong', 'move-word', 'Reste.'), h('p', 'move-sentence', why), here);
+    }
+    cardsEl.replaceChildren();
+    for (const o of p.options) {
+      const card = h('article', 'move-card');
+      card.dataset.band = o.band.id;
+      if (o === p.best) card.classList.add('best');
+      const head = h('div', 'move-card-head');
+      head.append(
+        h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)),
+        h('span', 'move-sky', skyOf(o.stats))
+      );
+      const facts = h('div', 'move-facts');
+      for (const f of o.facts) facts.append(h('span', null, f));
+      const go = btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name);
+      const see = btn('', 'Voir la météo', () => openSpot(o.d), 'Voir la météo de ' + o.d.name);
+      const actions = h('div', 'move-actions');
+      actions.append(go, see);
+      card.append(
+        head,
+        h('strong', 'move-name', o.d.name),
+        h(
+          'small',
+          'move-meta',
+          (o.d.country ? o.d.country + ' · ' : '') +
+            Math.round(o.km) +
+            ' km à vol d’oiseau · arrivée vers ' +
+            hourLabel(o.arrive)
+        ),
+        facts,
+        h('small', 'move-stats', 'Sur place : ' + brief(o.stats)),
+        actions
+      );
+      cardsEl.append(card);
+    }
+  }
+
+  async function run(auto = false) {
+    stop();
+    if (!origin) {
+      status.textContent = 'Position inconnue : ouvre la carte ou active le GPS.';
+      return;
+    }
+    const id = runId;
+    controller = new AbortController();
+    const signal = controller.signal;
+    const spots = SPOTS.filter(d => !d.avoid)
+      .map(d => ({ d, km: M.distance(origin, d) }))
+      .filter(x => x.km <= M.MAX_KM);
+    const here = { lat: origin.lat, lon: origin.lon };
+    const pending = [here, ...spots.map(x => x.d)].filter(c => stale(c, FRESH_MOVE));
+    const unique = [...new Map(pending.map(c => [key(c), c])).values()];
+    dlg.classList.add('move-busy');
+    status.textContent =
+      'Charly regarde le ciel sur ' + spots.length + ' spot' + (spots.length > 1 ? 's' : '') + ' à portée…';
+    progress.hidden = !unique.length;
+    progress.max = unique.length || 1;
+    progress.value = 0;
+    let offline = false;
+    for (let i = 0; i < unique.length; i += 20) {
+      try {
+        await fetchMany(unique.slice(i, i + 20), signal);
+      } catch {
+        if (signal.aborted || id !== runId) return;
+        offline = true;
+        break;
+      }
+      if (id !== runId) return;
+      progress.value = Math.min(unique.length, i + 20);
+    }
+    if (id !== runId) return;
+    progress.hidden = true;
+    dlg.classList.remove('move-busy');
+    controller = null;
+    const now = new Date();
+    const compute = w =>
+      M.plan({
+        here: { data: cached.get(key(here))?.data },
+        spots: spots.map(x => ({ ...x, data: cached.get(key(x.d))?.data })).filter(x => x.data),
+        date: isoDay(w),
+        today: w === 0,
+        now: now.getHours() + now.getMinutes() / 60,
+        want,
+        ideal: ideal(),
+        hourIndex: ForecastTime.hourIndex
+      });
+    let p = compute(when),
+      note = '';
+    // 3.8.1 : la bascule vers demain n'a lieu qu'à l'ouverture ; un choix « Aujourd'hui » est toujours respecté
+    // (en 3.8, il était aussitôt annulé après 17 h : le sélecteur semblait bloqué).
+    const ending = x => x.late || (!x.error && x.here.hours < 2);
+    if (auto && when === 0 && ending(p)) {
+      when = 1;
+      press('moveWhen', 'when', '1');
+      p = compute(1);
+      note = 'La journée touche à sa fin : voici pour demain. ';
+    } else if (when === 0 && ending(p)) p.ending = true;
+    if (p.error) {
+      verdictEl.hidden = true;
+      cardsEl.replaceChildren();
+      status.textContent = offline
+        ? 'Pas de réseau et pas de prévision enregistrée ici : impossible de trancher.'
+        : 'Prévision incomplète ici : réessaie dans un instant.';
+      return;
+    }
+    render(p);
+    if (p.ending) {
+      status.textContent = 'Envie : ' + WANT_LABEL[want] + ' · aujourd’hui touche à sa fin.';
+      return;
+    }
+    status.textContent =
+      note +
+      'Envie : ' +
+      WANT_LABEL[want] +
+      ' · ' +
+      p.compared +
+      ' spot' +
+      (p.compared > 1 ? 's' : '') +
+      ' comparé' +
+      (p.compared > 1 ? 's' : '') +
+      (offline ? ' · réseau coupé, prévisions enregistrées' : '') +
+      '.';
+  }
+  Charly.move = { open, run };
+})();

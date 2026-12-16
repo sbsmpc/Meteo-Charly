@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré par design/icones/build-a.py : ne pas modifier à la main. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+  <group android:pivotX="512" android:pivotY="512" android:scaleX="0.74" android:scaleY="0.74" android:translateY="-30">
+    <path android:fillColor="#141A3C"
+        android:pathData="M499 651 L525 651 Q525 651 525 651 L525 981 Q525 981 525 981 L499 981 Q499 981 499 981 L499 651 Q499 651 499 651 Z"/>
+    <path android:fillColor="#141A3C"
+        android:pathData="M482 651 A30 30 0 1 0 542 651 A30 30 0 1 0 482 651 Z"/>
+    <path android:fillColor="#141A3C"
+        android:pathData="M229 637 L776 637 Q790 637 790 651 L790 651 Q790 665 776 665 L229 665 Q215 665 215 651 L215 651 Q215 637 229 637 Z"/>
+    <path android:fillColor="#141A3C"
+        android:pathData="M770 600 L884 651 L770 702 Z"/>
+    <path android:fillColor="#141A3C"
+        android:pathData="M180 651 L236 588 L288 588 L234 651 L288 714 L236 714 Z M254 651 L302 598 L336 598 L284 651 L336 704 L302 704 Z"/>
+    <path android:fillColor="#141A3C" android:fillType="evenOdd"
+        android:pathData="M330 588 L330 472 Q330 420 382 420 L598 420 Q640 420 662 452 L702 518 Q714 538 714 560 L714 588 Z M384 452 L462 452 Q478 452 478 468 L478 498 Q478 514 462 514 L384 514 Q368 514 368 498 L368 468 Q368 452 384 452 Z M516 452 L568 452 Q584 452 584 468 L584 498 Q584 514 568 514 L516 514 Q500 514 500 498 L500 468 Q500 452 516 452 Z M608 452 L640 452 Q652 452 660 466 L680 500 Q688 514 672 514 L608 514 Z"/>
+    <path android:fillColor="#141A3C" android:fillType="evenOdd"
+        android:pathData="M364 606 A40 40 0 1 0 444 606 A40 40 0 1 0 364 606 Z M390 606 A14 14 0 1 0 418 606 A14 14 0 1 0 390 606 Z M596 606 A40 40 0 1 0 676 606 A40 40 0 1 0 596 606 Z M622 606 A14 14 0 1 0 650 606 A14 14 0 1 0 622 606 Z"/>
+  </group>
+</vector>

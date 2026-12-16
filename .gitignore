@@ -13,3 +13,8 @@ local.properties
 .env
 .env.*
 .DS_Store
+/node_modules/
+/dist/
+/tests/visual/out/
+# Jamais dans le dépôt public : clé du garde-fou, spots personnels, outils privés.
+/private/

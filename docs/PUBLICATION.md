@@ -1,5 +1,11 @@
 # Compilation et publication GitHub
 
+## Vérification automatique
+Chaque envoi sur GitHub lance `.github/workflows/build.yml` :
+1. **Garde-fou** (`tools/check-private.js --public`) : `destinations.js` doit être la liste vide, et aucun fichier ne doit contenir un nom, une description ou une position des spots personnels de l'auteur. Le dépôt ne contient que leurs empreintes HMAC (`tools/private-fingerprints.json`), illisibles sans la clé ; la clé est le secret GitHub `CHARLY_PRIVATE_KEY` (Settings → Secrets and variables → Actions). Sans ce secret, la vérification échoue.
+2. **Tests** : `npm test` dans Chromium.
+3. **Compilation** : `bash build.sh` avec une clé de développement éphémère.
+
 ## Sources
 Décompresser l'archive dans un dossier séparé. Dans un dépôt GitHub vide, initialiser Git, ajouter les fichiers de ce dossier seulement, puis pousser vers le dépôt. Si le dépôt a déjà un README ou une licence, le cloner d'abord, copier les fichiers du projet dans ce clone, vérifier le diff et pousser sans forcer.
 
@@ -22,6 +28,6 @@ unset METEO_KEYSTORE_PASSWORD METEO_KEY_PASSWORD
 Utiliser la même clé pour toutes les mises à jour officielles. Sauvegarder la clé en lieu sûr. Sans la clé, il n'est pas possible de produire une mise à jour signée de la même manière.
 
 ## Release
-Dans GitHub : Releases → Draft a new release. Créer le tag `v1.5` sur la branche principale, ajouter le titre et les notes de version, puis joindre l'APK signé et le fichier SHA-256. Publier la release. Ne pas placer l'APK dans le code source du dépôt.
+Dans GitHub : Releases → Draft a new release. Créer le tag de la version (par exemple `v3.8.2`) sur la branche principale, ajouter le titre et les notes de version, puis joindre l'APK signé et le fichier SHA-256. Publier la release. Ne pas placer l'APK dans le code source du dépôt.
 
-Vérification locale : `sha256sum -c Meteo-Charly-1.5.apk.sha256`.
+Vérification locale : `sha256sum -c Meteo-Charly-3.8.2.apk.sha256`.
