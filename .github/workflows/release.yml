@@ -17,15 +17,28 @@ jobs:
     name: Release signée
     runs-on: ubuntu-latest
     steps:
+      - name: Release déjà créée à la main ?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Une release publiée à la main (APK signé hors de GitHub) crée elle-même son tag : rien à refaire.
+          if gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "La release $GITHUB_REF_NAME existe déjà : rien à faire." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "EXISTS=1" >> "$GITHUB_ENV"
+          fi
       - uses: actions/checkout@v5
+        if: env.EXISTS != '1'
       - uses: actions/setup-node@v5
+        if: env.EXISTS != '1'
         with:
           node-version: '22'
       - name: Aucun spot personnel
+        if: env.EXISTS != '1'
         env:
           CHARLY_PRIVATE_KEY: ${{ secrets.CHARLY_PRIVATE_KEY }}
         run: node tools/check-private.js --public
       - name: Le tag correspond à la version de l'app
+        if: env.EXISTS != '1'
         run: |
           VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml)
           test "v$VERSION" = "$GITHUB_REF_NAME" || { echo "::error::Tag $GITHUB_REF_NAME, mais l'app est en $VERSION."; exit 1; }
@@ -33,12 +46,15 @@ jobs:
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Le tag doit pointer sur main."; exit 1; }
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v5
+        if: env.EXISTS != '1'
         with:
           distribution: temurin
           java-version: '17'
       - name: Composants du SDK Android
+        if: env.EXISTS != '1'
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
       - name: Compilation
+        if: env.EXISTS != '1'
         env:
           METEO_KEYSTORE_BASE64: ${{ secrets.METEO_KEYSTORE_BASE64 }}
           METEO_KEYSTORE_PASSWORD: ${{ secrets.METEO_KEYSTORE_PASSWORD }}
@@ -86,6 +102,7 @@ jobs:
           (cd dist && sha256sum "Meteo-Charly-$VERSION.apk" > "Meteo-Charly-$VERSION.apk.sha256")
           cat dist/*.sha256
       - name: Brouillon de release
+        if: env.EXISTS != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
