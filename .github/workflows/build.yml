@@ -59,8 +59,16 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Composants du SDK Android
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        # sdkmanager est fourni par l'image GitHub mais pas dans le PATH.
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
       - name: Syntaxe JavaScript
         run: for f in app/src/main/assets/*.js; do node --check "$f"; done
       - name: Compilation avec une clé de développement éphémère
         run: bash build.sh
+      # APK de test, signé avec la clé éphémère : à installer pour essayer, jamais à publier.
+      - name: APK de test
+        uses: actions/upload-artifact@v5
+        with:
+          name: meteo-charly-apk-de-test
+          path: build/meteo-charly.apk
+          retention-days: 14
