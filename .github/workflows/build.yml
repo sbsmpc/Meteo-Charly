@@ -64,11 +64,18 @@ jobs:
       - name: Syntaxe JavaScript
         run: for f in app/src/main/assets/*.js; do node --check "$f"; done
       - name: Compilation avec une clé de développement éphémère
-        run: bash build.sh
-      # APK de test, signé avec la clé éphémère : à installer pour essayer, jamais à publier.
-      - name: APK de test
+        run: |
+          bash build.sh
+          test "$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump packagename build/meteo-charly.apk)" = fr.meteoch.charly
+      # APK d'essai « Charly test » : autre identifiant, il s'installe à côté de l'app officielle sans la toucher.
+      # Signé avec la clé éphémère : à installer pour essayer, jamais à publier.
+      - name: Compilation de la variante d'essai
+        run: |
+          METEO_VARIANT=test bash build.sh
+          test "$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump packagename build/meteo-charly.apk)" = fr.meteoch.charly.test
+      - name: APK d'essai
         uses: actions/upload-artifact@v6
         with:
-          name: meteo-charly-apk-de-test
+          name: charly-test-apk
           path: build/meteo-charly.apk
           retention-days: 14
