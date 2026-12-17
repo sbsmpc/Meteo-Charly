@@ -1,6 +1,8 @@
 name: Release signée
-# Créer le tag vX.Y.Z sur main (même numéro que versionName) : GitHub vérifie, compile, signe avec la clé
-# officielle gardée en secret et prépare un BROUILLON de release. Rien n'est public avant le clic sur « Publish ».
+# Créer le tag vX.Y.Z sur main (même numéro que versionName) : GitHub vérifie, compile et prépare un BROUILLON de
+# release. Rien n'est public avant le clic sur « Publish ».
+# Deux modes : avec les secrets de la clé, l'APK est signé ici ; sans eux (clé gardée hors de GitHub), le brouillon
+# reçoit un APK NON SIGNÉ à signer à la main avec apksigner, puis à remplacer (voir docs/PUBLICATION.md).
 # Secrets : CHARLY_PRIVATE_KEY, METEO_KEYSTORE_BASE64, METEO_KEYSTORE_PASSWORD, METEO_KEY_PASSWORD (si différent),
 # METEO_KEY_ALIAS (si autre que « meteo »). Variable facultative : METEO_CERT_SHA256 (empreinte attendue du
 # certificat ; la release est refusée si la clé ne correspond pas). Voir docs/PUBLICATION.md.
@@ -36,14 +38,25 @@ jobs:
           java-version: '17'
       - name: Composants du SDK Android
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
-      - name: Compilation signée avec la clé officielle
+      - name: Compilation
         env:
           METEO_KEYSTORE_BASE64: ${{ secrets.METEO_KEYSTORE_BASE64 }}
           METEO_KEYSTORE_PASSWORD: ${{ secrets.METEO_KEYSTORE_PASSWORD }}
           METEO_KEY_PASSWORD: ${{ secrets.METEO_KEY_PASSWORD }}
           METEO_KEY_ALIAS: ${{ secrets.METEO_KEY_ALIAS }}
         run: |
-          test -n "$METEO_KEYSTORE_BASE64" || { echo "::error::Secret METEO_KEYSTORE_BASE64 absent."; exit 1; }
+          mkdir dist
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          if [ -z "$METEO_KEYSTORE_BASE64" ]; then
+            METEO_UNSIGNED=1 bash build.sh
+            test "$("$TOOLS/aapt2" dump packagename build/meteo-charly-non-signe.apk)" = fr.meteoch.charly
+            "$TOOLS/zipalign" -c 4 build/meteo-charly-non-signe.apk
+            cp build/meteo-charly-non-signe.apk "dist/Meteo-Charly-$VERSION-NON-SIGNE.apk"
+            echo "SIGNED=0" >> "$GITHUB_ENV"
+            echo "### APK non signé" >> "$GITHUB_STEP_SUMMARY"
+            echo "À signer avec la clé officielle puis à remplacer dans le brouillon avant publication." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           test -n "$METEO_KEYSTORE_PASSWORD" || { echo "::error::Secret METEO_KEYSTORE_PASSWORD absent."; exit 1; }
           export METEO_KEYSTORE="$RUNNER_TEMP/officielle.jks"
           printf '%s' "$METEO_KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$METEO_KEYSTORE"
@@ -51,7 +64,9 @@ jobs:
           [ -n "$METEO_KEY_ALIAS" ] || unset METEO_KEY_ALIAS
           bash build.sh
           rm -f "$METEO_KEYSTORE"
-      - name: Vérification de l'APK
+          echo "SIGNED=1" >> "$GITHUB_ENV"
+      - name: Vérification de l'APK signé
+        if: env.SIGNED == '1'
         env:
           EXPECTED: ${{ vars.METEO_CERT_SHA256 }}
         run: |
@@ -67,7 +82,6 @@ jobs:
             echo "::error::Ce n'est pas la clé officielle attendue (METEO_CERT_SHA256) : release refusée."
             exit 1
           fi
-          mkdir dist
           cp build/meteo-charly.apk "dist/Meteo-Charly-$VERSION.apk"
           (cd dist && sha256sum "Meteo-Charly-$VERSION.apk" > "Meteo-Charly-$VERSION.apk.sha256")
           cat dist/*.sha256
@@ -77,6 +91,9 @@ jobs:
         run: |
           awk -v v="$VERSION" '$0 ~ "^## "v" " {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
           test -s notes.md || echo "Voir CHANGELOG.md." > notes.md
+          if [ "$SIGNED" = 0 ]; then
+            printf '> ⚠️ **Brouillon : APK NON SIGNÉ.** Le signer avec la clé officielle, remplacer le fichier et ajouter son SHA-256 avant de publier.\n\n' | cat - notes.md > notes2.md && mv notes2.md notes.md
+          fi
           printf '\n---\nVérifier le téléchargement : `sha256sum -c Meteo-Charly-%s.apk.sha256`\n' "$VERSION" >> notes.md
           gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
             --title "Météo Charly $VERSION" --notes-file notes.md
