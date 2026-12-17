@@ -318,7 +318,9 @@
               k.category,
               [k.label + (f.length ? ' · ' + f.join(' · ') : ''), 'Source : ' + osmUrl(p) + ' · © OpenStreetMap'].join(
                 '\n'
-              )
+              ),
+              false,
+              D.has(p, 'paid') && !D.has(p, 'free')
             );
           }),
       btn('', '↗ Naviguer', () => navigateTo(p)),

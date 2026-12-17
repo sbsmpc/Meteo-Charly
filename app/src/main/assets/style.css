@@ -3420,13 +3420,21 @@ body[data-night] :is(.night-open, .sheet, .bottom-nav, .tools, .map-modes, .imme
   transform: rotate(45deg);
 }
 /* 3.8 : « Je bouge ou je reste ? » — un verdict, puis au plus trois options par rayon d'action. */
+/* 3.9 (#8) : deux envies, côte à côte, icône et libellé sur une ligne. */
 #compareDialog .move-want {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 4px;
 }
 #compareDialog .move-want button {
-  min-height: 64px;
-  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  font-size: 14px;
+}
+#compareDialog .move-want button span {
+  font-size: 20px;
 }
 .move-options {
   display: flex;
@@ -3477,6 +3485,9 @@ body[data-night] :is(.night-open, .sheet, .bottom-nav, .tools, .map-modes, .imme
 }
 .move-verdict[data-verdict='move'] {
   background: linear-gradient(135deg, #d9480f, #f2a541);
+}
+.move-verdict[data-verdict='water'] {
+  background: linear-gradient(135deg, #0a5c8a, #3aa6d8);
 }
 .move-word {
   display: block;

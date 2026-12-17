@@ -68,7 +68,12 @@ function split(b) {
         `✓ ${box.map(v => v.toFixed(2)).join(',')} : ${found.length} lieux · ${state.todo.length} carrés restants`
       );
     } catch (e) {
-      if (box[2] - box[0] <= MIN) {
+      if (/HTTP (429|5\d\d)/.test(e.message)) {
+        // Serveur saturé : découper n'aiderait pas, on attend et on réessaie le même carré.
+        console.error(`⏸ ${e.message} : pause d'une minute`);
+        state.todo.unshift(box);
+        await sleep(60000);
+      } else if (box[2] - box[0] <= MIN) {
         console.error(`✗ ${box.join(',')} : ${e.message} — nouvel essai plus tard`);
         state.todo.push(box);
         await sleep(30000);

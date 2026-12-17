@@ -17,6 +17,9 @@ const CharlyNight = (() => {
   // 3.7 : mots entiers seulement (« Bar Los Aires » n'est pas une aire).
   const SLEEP =
     /(^|[^\p{L}])(bivouac|nuit|dormir|dodo|aire|camping|parking|parkplatz|stellplatz|área|area|aparcamiento|aparcament|estacionamiento|autocaravanas?|sosta|van)([^\p{L}]|$)/iu;
+  // « Gratuit seulement » (3.9, #7) : une aire OSM doit être déclarée gratuite (prix inconnu = écartée) ;
+  // un spot perso est gratuit tant que sa case « Payant » n'est pas cochée (#9).
+  const freeOk = c => (c.kind === 'spot' ? !c.paid : c.free === true);
   const sleepSpot = d => {
     if (!d || d.avoid) return false;
     if (d.favorite) return true;
@@ -196,5 +199,5 @@ const CharlyNight = (() => {
           ? 'Nuit mitigée dans le coin : voici le moins pire.'
           : 'Nuit agitée partout : cale bien le van.';
   }
-  return { sql, parse, price, cost, cell, nightStats, score, facts, sentence, headline, distance, sleepSpot, KIND };
+  return { sql, parse, price, cost, cell, nightStats, score, facts, sentence, headline, distance, sleepSpot, freeOk, KIND };
 })();
