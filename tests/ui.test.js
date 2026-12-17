@@ -94,8 +94,25 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
     await page.locator('#sheetDetail').click();
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'detail');
+    // Journal des changements du panneau et des clics : s'affiche si le geste ne donne pas le résultat attendu.
+    await page.evaluate(() => {
+      window.sheetLog = [];
+      const t0 = performance.now(),
+        log = m => window.sheetLog.push(Math.round(performance.now() - t0) + 'ms ' + m);
+      new MutationObserver(() => log('panneau → ' + document.body.dataset.sheet)).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['data-sheet']
+      });
+      for (const type of ['pointerdown', 'pointerup', 'click'])
+        document.addEventListener(type, e => log(type + ' sur ' + (e.target.id || e.target.className)), true);
+    });
     await drag(page.locator('#handle'), 70, { steps: 5 });
-    assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
+    await page.waitForTimeout(400);
+    assert.equal(
+      await page.locator('body').getAttribute('data-sheet'),
+      'compact',
+      'glisser la poignée vers le bas : ' + (await page.evaluate(() => window.sheetLog.join(' | ')))
+    );
     await page.locator('#energyMode').click();
     assert.equal(await page.locator('body').getAttribute('data-universe'), 'energy');
     await page.locator('[data-context-mode=sun]').click();
