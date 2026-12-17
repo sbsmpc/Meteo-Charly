@@ -19,6 +19,8 @@ Deuxième version publique. La numérotation rejoint celle du développement : l
 - Prévisions à l'heure du lieu (un spot portugais consulté depuis la France n'est plus décalé d'une heure).
 - Un spot enregistré illisible ne fait plus perdre les autres ; copie de secours automatique.
 - Moins de requêtes Open-Meteo (13 variables au lieu de 20, prévisions réutilisées), délais limités sur les réseaux lents, retour automatique de la carte quand le réseau revient.
+- Réseau capricieux : la carte ne reste plus vide 15 s quand le fond est indisponible, toucher un spot recentre la carte même pendant le chargement, et les lieux de « Où dort-on ce soir ? » s'affichent sans attendre la fin du chargement.
+- Mise à jour depuis une version précédente : tes spots, favoris et listes restent sur le téléphone.
 - Tests automatisés de la logique et de l'interface, sur des spots fictifs.
 
 **Confidentialité**

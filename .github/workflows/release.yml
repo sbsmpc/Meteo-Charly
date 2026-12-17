@@ -1,0 +1,82 @@
+name: Release signée
+# Créer le tag vX.Y.Z sur main (même numéro que versionName) : GitHub vérifie, compile, signe avec la clé
+# officielle gardée en secret et prépare un BROUILLON de release. Rien n'est public avant le clic sur « Publish ».
+# Secrets : CHARLY_PRIVATE_KEY, METEO_KEYSTORE_BASE64, METEO_KEYSTORE_PASSWORD, METEO_KEY_PASSWORD (si différent),
+# METEO_KEY_ALIAS (si autre que « meteo »). Variable facultative : METEO_CERT_SHA256 (empreinte attendue du
+# certificat ; la release est refusée si la clé ne correspond pas). Voir docs/PUBLICATION.md.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency: release-${{ github.ref_name }}
+jobs:
+  release:
+    name: Release signée
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Aucun spot personnel
+        env:
+          CHARLY_PRIVATE_KEY: ${{ secrets.CHARLY_PRIVATE_KEY }}
+        run: node tools/check-private.js --public
+      - name: Le tag correspond à la version de l'app
+        run: |
+          VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml)
+          test "v$VERSION" = "$GITHUB_REF_NAME" || { echo "::error::Tag $GITHUB_REF_NAME, mais l'app est en $VERSION."; exit 1; }
+          git fetch -q origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Le tag doit pointer sur main."; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Composants du SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+      - name: Compilation signée avec la clé officielle
+        env:
+          METEO_KEYSTORE_BASE64: ${{ secrets.METEO_KEYSTORE_BASE64 }}
+          METEO_KEYSTORE_PASSWORD: ${{ secrets.METEO_KEYSTORE_PASSWORD }}
+          METEO_KEY_PASSWORD: ${{ secrets.METEO_KEY_PASSWORD }}
+          METEO_KEY_ALIAS: ${{ secrets.METEO_KEY_ALIAS }}
+        run: |
+          test -n "$METEO_KEYSTORE_BASE64" || { echo "::error::Secret METEO_KEYSTORE_BASE64 absent."; exit 1; }
+          test -n "$METEO_KEYSTORE_PASSWORD" || { echo "::error::Secret METEO_KEYSTORE_PASSWORD absent."; exit 1; }
+          export METEO_KEYSTORE="$RUNNER_TEMP/officielle.jks"
+          printf '%s' "$METEO_KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$METEO_KEYSTORE"
+          [ -n "$METEO_KEY_PASSWORD" ] || unset METEO_KEY_PASSWORD
+          [ -n "$METEO_KEY_ALIAS" ] || unset METEO_KEY_ALIAS
+          bash build.sh
+          rm -f "$METEO_KEYSTORE"
+      - name: Vérification de l'APK
+        env:
+          EXPECTED: ${{ vars.METEO_CERT_SHA256 }}
+        run: |
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          test "$("$TOOLS/aapt2" dump packagename build/meteo-charly.apk)" = fr.meteoch.charly
+          CERT=$("$TOOLS/apksigner" verify --print-certs build/meteo-charly.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          SUBJECT=$("$TOOLS/apksigner" verify --print-certs build/meteo-charly.apk | sed -n 's/.*certificate DN: //p' | head -1)
+          echo "Certificat : $SUBJECT"
+          echo "Empreinte SHA-256 : $CERT"
+          echo "### Certificat de signature" >> "$GITHUB_STEP_SUMMARY"
+          echo "$SUBJECT — \`$CERT\`" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$EXPECTED" ] && [ "$(echo "$EXPECTED" | tr -d ': ' | tr A-F a-f)" != "$CERT" ]; then
+            echo "::error::Ce n'est pas la clé officielle attendue (METEO_CERT_SHA256) : release refusée."
+            exit 1
+          fi
+          mkdir dist
+          cp build/meteo-charly.apk "dist/Meteo-Charly-$VERSION.apk"
+          (cd dist && sha256sum "Meteo-Charly-$VERSION.apk" > "Meteo-Charly-$VERSION.apk.sha256")
+          cat dist/*.sha256
+      - name: Brouillon de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="$VERSION" '$0 ~ "^## "v" " {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
+          test -s notes.md || echo "Voir CHANGELOG.md." > notes.md
+          printf '\n---\nVérifier le téléchargement : `sha256sum -c Meteo-Charly-%s.apk.sha256`\n' "$VERSION" >> notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
+            --title "Météo Charly $VERSION" --notes-file notes.md

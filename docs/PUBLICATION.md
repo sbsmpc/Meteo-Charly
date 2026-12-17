@@ -35,7 +35,26 @@ unset METEO_KEYSTORE_PASSWORD METEO_KEY_PASSWORD
 
 Utiliser la même clé pour toutes les mises à jour officielles. Sauvegarder la clé en lieu sûr. Sans la clé, il n'est pas possible de produire une mise à jour signée de la même manière.
 
-## Release
+## Release automatique (recommandé)
+`.github/workflows/release.yml` se lance quand un tag `vX.Y.Z` est créé sur `main` :
+garde-fou, contrôle que le tag correspond à `versionName`, compilation signée avec la clé officielle, contrôle de l'identifiant et du certificat, puis **brouillon** de release avec l'APK, son fichier SHA-256 et les notes tirées du CHANGELOG. La release ne devient publique qu'au clic sur « Publish release ».
+
+Secrets à créer une fois (Settings → Secrets and variables → Actions → New repository secret) :
+
+| Secret | Contenu |
+| --- | --- |
+| `METEO_KEYSTORE_BASE64` | le fichier de clé (`.jks` ou `.keystore`) encodé en base64 |
+| `METEO_KEYSTORE_PASSWORD` | mot de passe du fichier de clé |
+| `METEO_KEY_PASSWORD` | mot de passe de la clé, seulement s'il diffère |
+| `METEO_KEY_ALIAS` | alias de la clé, seulement s'il n'est pas `meteo` |
+
+Encoder la clé : `base64 -w0 cle.jks > cle.txt` (Linux), `base64 -i cle.jks -o cle.txt` (macOS), `certutil -encodehex -f cle.jks cle.txt 0x40000001` (Windows) ; coller le contenu de `cle.txt` dans le secret, puis supprimer `cle.txt`.
+
+Variable facultative mais conseillée (onglet Variables, pas Secrets) : `METEO_CERT_SHA256`, l'empreinte SHA-256 du certificat officiel. Une release signée avec une autre clé est alors refusée. L'empreinte s'affiche dans le résumé de chaque release.
+
+Les secrets ne sont jamais transmis aux pull requests venues d'un fork ; la release ne tourne que sur un tag créé par un mainteneur.
+
+## Release à la main
 Dans GitHub : Releases → Draft a new release. Créer le tag de la version (par exemple `v3.8.2`) sur la branche principale, ajouter le titre et les notes de version, puis joindre l'APK signé et le fichier SHA-256. Publier la release. Ne pas placer l'APK dans le code source du dépôt.
 
 Vérification locale : `sha256sum -c Meteo-Charly-3.8.2.apk.sha256`.
