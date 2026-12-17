@@ -52,6 +52,16 @@ Encoder la clé : `base64 -w0 cle.jks > cle.txt` (Linux), `base64 -i cle.jks -o 
 
 Variable facultative mais conseillée (onglet Variables, pas Secrets) : `METEO_CERT_SHA256`, l'empreinte SHA-256 du certificat officiel. Une release signée avec une autre clé est alors refusée. L'empreinte s'affiche dans le résumé de chaque release.
 
+**Sans ces secrets** (clé gardée hors de GitHub), le brouillon reçoit `Meteo-Charly-X.Y.Z-NON-SIGNE.apk`, aligné mais non signé. Le signer avec la clé officielle, vérifier, puis remplacer le fichier dans le brouillon :
+
+```bash
+apksigner sign --ks cle.jks --ks-key-alias meteo --out Meteo-Charly-X.Y.Z.apk Meteo-Charly-X.Y.Z-NON-SIGNE.apk
+apksigner verify --print-certs Meteo-Charly-X.Y.Z.apk
+sha256sum Meteo-Charly-X.Y.Z.apk > Meteo-Charly-X.Y.Z.apk.sha256
+```
+
+Supprimer l'APK non signé du brouillon, joindre l'APK signé et son `.sha256`, retirer l'avertissement des notes, puis publier.
+
 Les secrets ne sont jamais transmis aux pull requests venues d'un fork ; la release ne tourne que sur un tag créé par un mainteneur.
 
 ## Release à la main

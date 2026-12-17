@@ -25,6 +25,12 @@ javac -source 8 -target 8 -classpath "$JAR" -d build/classes $(find app/src/main
 "$TOOLS/d8" --lib "$JAR" --min-api 26 --output build/dex $(find build/classes -name '*.class')
 (cd build/dex && zip -q ../unsigned.apk classes.dex)
 "$TOOLS/zipalign" -f 4 build/unsigned.apk build/aligned.apk
+# METEO_UNSIGNED=1 : APK aligné mais NON signé, à signer ailleurs avec la clé officielle (qui reste hors de GitHub).
+if [[ "${METEO_UNSIGNED:-}" == 1 ]]; then
+  cp build/aligned.apk build/meteo-charly-non-signe.apk
+  echo "APK non signé : build/meteo-charly-non-signe.apk (à signer avec apksigner et la clé officielle)."
+  exit 0
+fi
 if [[ -n "${METEO_KEYSTORE:-}" ]]; then
   KEY="$METEO_KEYSTORE"
   [[ -f "$KEY" ]] || { echo "Clé de signature introuvable." >&2; exit 1; }

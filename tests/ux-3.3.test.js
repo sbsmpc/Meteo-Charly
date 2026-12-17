@@ -5,6 +5,7 @@ const { chromium } = require('playwright'),
   http = require('node:http'),
   fs = require('node:fs'),
   path = require('node:path');
+const { drag } = require('./mock-network');
 const root = path.resolve(__dirname, '../app/src/main/assets');
 const server = http.createServer((req, res) => {
   const p = require('./mock-network').asset(root, req.url) || '';
@@ -155,12 +156,7 @@ const server = http.createServer((req, res) => {
     );
 
     // Panneau : glisser depuis le bord de la barre (hors poignée) change sa taille.
-    await page.waitForTimeout(400); // 3.7.4 : laisser le panneau finir de s'agrandir
-    const grip = await page.locator('.sheet-grip').boundingBox();
-    await page.mouse.move(grip.x + 20, grip.y + grip.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(grip.x + 20, grip.y + grip.height / 2 + 250, { steps: 6 });
-    await page.mouse.up();
+    await drag(page.locator('.sheet-grip'), 250, { x: 20 }); // 3.7.4 : drag() attend la fin de l'agrandissement
     assert.equal(
       await page.locator('body').getAttribute('data-sheet'),
       'immersive',
