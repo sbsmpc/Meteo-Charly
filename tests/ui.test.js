@@ -4,6 +4,7 @@ const { chromium } = require('playwright'),
   http = require('node:http'),
   fs = require('node:fs'),
   path = require('node:path');
+const { drag } = require('./mock-network');
 const root = path.resolve(__dirname, '../app/src/main/assets');
 const server = http.createServer((req, res) => {
   const p = require('./mock-network').asset(root, req.url) || '';
@@ -93,22 +94,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
     await page.locator('#sheetDetail').click();
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'detail');
-    // Attendre la fin de l'animation du panneau (lente sur la CI) avant de saisir la poignée.
-    await page.waitForFunction(
-      () => {
-        const top = document.getElementById('handle').getBoundingClientRect().top,
-          still = window.lastHandleTop === top;
-        window.lastHandleTop = top;
-        return still;
-      },
-      null,
-      { polling: 150 }
-    );
-    const handle = await page.locator('#handle').boundingBox();
-    await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2 + 70, { steps: 5 });
-    await page.mouse.up();
+    await drag(page.locator('#handle'), 70, { steps: 5 });
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
     await page.locator('#energyMode').click();
     assert.equal(await page.locator('body').getAttribute('data-universe'), 'energy');

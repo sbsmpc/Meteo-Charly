@@ -108,4 +108,17 @@ function serve(root) {
   return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
 }
 const launchArgs = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
-module.exports = { mockNetwork, serve, launchArgs, fx, asset, DEMO_SPOTS };
+// Glisser verticalement un élément. hover() attend qu'il soit immobile (fin d'animation) et réellement touchable
+// (rien par-dessus) : une attente fixe suivie d'une mesure de position échouait au hasard sur la CI, plus lente.
+async function drag(locator, dy, { x, steps = 6 } = {}) {
+  const box = await locator.boundingBox(),
+    position = { x: x ?? box.width / 2, y: box.height / 2 };
+  await locator.hover({ position });
+  const b = await locator.boundingBox(),
+    mouse = locator.page().mouse,
+    start = { x: b.x + position.x, y: b.y + position.y };
+  await mouse.down();
+  await mouse.move(start.x, start.y + dy, { steps });
+  await mouse.up();
+}
+module.exports = { mockNetwork, serve, launchArgs, fx, asset, drag, DEMO_SPOTS };
