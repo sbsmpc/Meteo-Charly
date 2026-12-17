@@ -28,6 +28,7 @@ const SpotData = (() => {
       category: clean(d.category, 80),
       favorite: d.favorite === true,
       avoid: d.avoid === true,
+      paid: d.paid === true, // 3.9 (#9) : décoché = gratuit
       lists: Array.isArray(d.lists) ? [...new Set(d.lists.map(x => clean(x, 80)).filter(Boolean))].slice(0, 50) : []
     };
   }
@@ -151,6 +152,7 @@ const SpotData = (() => {
             '</charly:favorite><charly:avoid>' +
             String(!!d.avoid) +
             '</charly:avoid>' +
+            (d.paid ? '<charly:paid>true</charly:paid>' : '') +
             (d.lists || []).map(x => '<charly:list>' + xml(x) + '</charly:list>').join('') +
             '</extensions></wpt>'
         )
@@ -182,6 +184,7 @@ const SpotData = (() => {
         category: n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'category')[0]?.textContent,
         favorite: n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'favorite')[0]?.textContent === 'true',
         avoid: n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'avoid')[0]?.textContent === 'true',
+        paid: n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'paid')[0]?.textContent === 'true',
         lists: Array.from(n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'list')).map(e => e.textContent)
       };
       if (valid(d)) points.push(normalize(d, id()));

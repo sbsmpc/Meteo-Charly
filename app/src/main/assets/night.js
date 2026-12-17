@@ -17,6 +17,7 @@
     run = 0,
     when = 0,
     radius = store.get('charly-night-radius', 60),
+    freeOnly = store.get('charly-night-free', false) === true,
     origin = null,
     results = [],
     pendingDots = null,
@@ -191,7 +192,16 @@
       if (!N.sleepSpot(d)) return;
       const dist = N.distance(origin, d);
       if (dist <= radius)
-        list.push({ ...d, kind: 'spot', index, spotKind: d.category, named: true, favorite: !!d.favorite, dist });
+        list.push({
+          ...d,
+          kind: 'spot',
+          index,
+          spotKind: d.category,
+          named: true,
+          favorite: !!d.favorite,
+          free: !d.paid, // #9 : ta case « Payant » fait foi
+          dist
+        });
     });
     for (const s of osm?.sites || []) {
       const dist = N.distance(origin, s);
@@ -199,7 +209,7 @@
       // Un spot perso au même endroit qu'une aire : on garde ton nom et tes favoris, avec les infos OSM.
       const mine = list.find(x => x.kind === 'spot' && N.distance(x, s) < 0.08);
       if (mine) {
-        Object.assign(mine, { water: s.water, free: s.free, price: s.price, dump: s.dump, osmKind: s.kind });
+        Object.assign(mine, { water: s.water, price: mine.paid ? s.price : null, dump: s.dump, osmKind: s.kind });
         continue;
       }
       list.push({ ...s, dist });
@@ -267,11 +277,16 @@
       [osm] = await Promise.all([loadOSM([b[0][0], b[0][1], b[1][0], b[1][1]]), wait(900)]);
     if (token !== run) return;
     let list = candidates(osm);
+    if (freeOnly) list = list.filter(N.freeOk);
     if (!list.length) {
       panel.classList.remove('searching');
       return say(
         osm
-          ? 'Aucun lieu de nuit recensé à ' + radius + ' km. Élargis le rayon ?'
+          ? (freeOnly ? 'Aucun lieu gratuit confirmé' : 'Aucun lieu de nuit recensé') +
+              ' à ' +
+              radius +
+              ' km. Élargis le rayon' +
+              (freeOnly ? ' ou accepte les lieux payants ?' : ' ?')
           : 'Recherche des aires indisponible' +
               (navigator.onLine === false ? ' hors connexion' : '') +
               ', et aucun de tes spots ne ressemble à un lieu de nuit par ici.'
@@ -315,7 +330,15 @@
     const top = [];
     for (const x of ranked) if (top.length < 3 && !top.some(t => N.distance(t, x) < 1.5)) top.push(x);
     results = top;
-    say(N.headline(top[0]) + ' ' + ranked.length + ' lieux comparés.');
+    const many = ranked.length > 1;
+    say(
+      N.headline(top[0]) +
+        ' ' +
+        ranked.length +
+        (many ? ' lieux' : ' lieu') +
+        (freeOnly ? (many ? ' gratuits' : ' gratuit') : '') +
+        (many ? ' comparés.' : ' comparé.')
+    );
     renderCards(top);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (token !== run) return;
@@ -427,7 +450,13 @@
       b.setAttribute('aria-pressed', String(+b.dataset.when === when));
     for (const b of $('nightRadius').querySelectorAll('button'))
       b.setAttribute('aria-pressed', String(+b.dataset.radius === radius));
+    $('nightFree').setAttribute('aria-pressed', String(freeOnly));
   }
+  $('nightFree').onclick = () => {
+    freeOnly = !freeOnly;
+    store.set('charly-night-free', freeOnly);
+    search();
+  };
   for (const b of $('nightWhen').querySelectorAll('button'))
     b.onclick = () => {
       when = +b.dataset.when;

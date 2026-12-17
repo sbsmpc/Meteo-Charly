@@ -140,5 +140,24 @@ const CharlyMove = (() => {
     };
   }
 
-  return { plan, stats, hourScore, facts, distance, drive, duration, BANDS, WANTS, MAX_KM, END };
+  /* 3.9 : « Besoin d'eau » — pas de pari météo : les trois lieux avec eau les plus proches en route,
+     à plus de 300 m les uns des autres. places : [{ lat, lon, name, ... }]. */
+  function water({ origin, places, limit = 3 }) {
+    const rows = [];
+    for (const d of places) {
+      const km = distance(origin, d);
+      if (km <= MAX_KM) rows.push({ d, km });
+    }
+    rows.sort((a, b) => a.km - b.km);
+    const options = [];
+    for (const r of rows) {
+      if (options.length >= limit) break;
+      if (options.some(o => distance(o.d, r.d) < 0.3)) continue;
+      const hours = drive(r.km);
+      options.push({ ...r, drive: hours, band: BANDS.find(b => hours <= b.max) || BANDS[BANDS.length - 1] });
+    }
+    return { options, compared: rows.length };
+  }
+
+  return { plan, water, stats, hourScore, facts, distance, drive, duration, BANDS, WANTS, MAX_KM, END };
 })();

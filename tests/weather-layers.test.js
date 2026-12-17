@@ -26,5 +26,5 @@ assert.equal(L.marker('cloud', w, d, s).value, '50%');
 assert.equal(L.marker('gust', w, d, s).value, '42');
 assert.equal(L.marker('wind', { wind: 2 }, d, s).value, '—');
 assert.equal(L.marker('weather', w, d, s), null);
-assert.equal(L.modes.length, 10);
+assert.equal(L.modes.length, 11);
 console.log('OK — huit calques, direction du vent et estimation solaire');

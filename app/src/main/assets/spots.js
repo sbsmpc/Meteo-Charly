@@ -273,6 +273,7 @@
     $('spotLists').value = (d?.lists || []).join(', ');
     $('spotFavorite').checked = !!d?.favorite;
     $('spotAvoid').checked = !!d?.avoid;
+    $('spotPaid').checked = !!d?.paid;
     $('categorySuggestions').replaceChildren(
       ...[
         ...new Set([
@@ -326,7 +327,8 @@
       category: $('spotCategory').value,
       lists: $('spotLists').value.split(','),
       favorite: $('spotFavorite').checked,
-      avoid: $('spotAvoid').checked
+      avoid: $('spotAvoid').checked,
+      paid: $('spotPaid').checked
     };
     if (!SpotData.valid(d)) {
       $('spotError').textContent = 'Renseigne un nom et des coordonnées valides (latitude ±90, longitude ±180).';
@@ -379,8 +381,8 @@
     picking = true;
     status('Touche la carte pour choisir le spot. Retour pour annuler.');
   };
-  Charly.addSpotAt = (lat, lon, name = '', category = '', description = '', avoid = false) =>
-    openEditor({ lat, lon, name, category, description, avoid }, false);
+  Charly.addSpotAt = (lat, lon, name = '', category = '', description = '', avoid = false, paid = false) =>
+    openEditor({ lat, lon, name, category, description, avoid, paid }, false);
   Charly.toggleFavorite = id => persist(SPOTS.map(x => (x.id === id ? { ...x, favorite: !x.favorite } : x)));
   Charly.editSpot = id => {
     const d = SPOTS.find(x => x.id === id);
@@ -511,6 +513,7 @@
               category: d.category,
               favorite: d.favorite,
               avoid: d.avoid || next[i].avoid,
+              paid: d.paid,
               lists: d.lists
             };
             updated++;

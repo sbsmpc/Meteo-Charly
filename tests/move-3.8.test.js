@@ -115,8 +115,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.match(await page.locator('.move-card').first().innerText(), /arrivée vers 11 h/);
 
     // Envie et jour changent le verdict sans autre clic.
-    await page.locator('#moveWant [data-want=calm]').click();
-    assert.equal(await page.evaluate(() => store.get('charly-move-want')), 'calm');
+    await page.locator('#moveWant [data-want=water]').click();
+    assert.equal(await page.evaluate(() => store.get('charly-move-want')), 'water');
+    await page.locator('#moveWant [data-want=sun]').click();
     await page.locator('#moveWhen [data-when="1"]').click();
     await page.waitForFunction(() => /ici demain/i.test(document.querySelector('.move-here').textContent));
 

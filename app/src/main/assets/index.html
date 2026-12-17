@@ -60,6 +60,9 @@
           <button type="button" data-radius="30">30 km</button><button type="button" data-radius="60">60 km</button
           ><button type="button" data-radius="120">120 km</button>
         </div>
+        <div class="night-chips">
+          <button id="nightFree" type="button" aria-pressed="false">Gratuit seulement</button>
+        </div>
       </div>
       <p id="nightStatus" class="night-status" role="status"></p>
       <div id="nightCards" class="night-cards"></div>
@@ -167,6 +170,19 @@
           <button id="waterSearch" type="button" class="primary">Rechercher dans cette zone</button>
           <div id="waterPreview"></div>
           <small class="muted">Données OSM · Vérifie la signalisation sur place.</small>
+        </section>
+        <section id="airesPanel" hidden>
+          <div class="discovery-head">
+            <h2>🚐 Aires &amp; vidange</h2>
+            <button id="airesListOpen" type="button">Liste ›</button>
+          </div>
+          <div class="water-filters" id="airesFilters"></div>
+          <p id="airesSummary" role="status"></p>
+          <div id="airesPreview"></div>
+          <button id="airesSearch" type="button">Mettre à jour cette zone</button>
+          <small id="airesCredit" class="muted"
+            >© contributeurs OpenStreetMap · vérifie la réglementation sur place.</small
+          >
         </section>
         <div id="localOverview" class="local-overview" hidden></div>
         <div class="topline">
@@ -342,10 +358,8 @@
         <button id="compareClose" type="button" aria-label="Fermer">✕</button>
       </div>
       <div id="moveWant" class="compare-goals move-want" role="group" aria-label="Mon envie">
-        <button type="button" data-want="sun" aria-pressed="true"><span>☀️</span>Soleil</button>
-        <button type="button" data-want="dry" aria-pressed="false"><span>🌂</span>Au sec</button>
-        <button type="button" data-want="calm" aria-pressed="false"><span>🍃</span>Calme</button>
-        <button type="button" data-want="mild" aria-pressed="false"><span>🌡️</span>Douceur</button>
+        <button type="button" data-want="sun" aria-pressed="true"><span>☀️</span>Meilleur temps</button>
+        <button type="button" data-want="water" aria-pressed="false"><span>💧</span>Besoin d’eau</button>
       </div>
       <div class="move-options">
         <div id="moveWhen" class="night-chips" role="group" aria-label="Quand ?">
@@ -367,6 +381,10 @@
           te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3
           h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont
           exclus. Consulte les alertes officielles avant de prendre la route.
+        </p>
+        <p>
+          « Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes
+          OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange.
         </p>
       </details>
     </dialog>
@@ -455,7 +473,8 @@
             placeholder="Hiver, Bretagne, à découvrir…"
         /></label>
         <label class="avoid-toggle"><input id="spotAvoid" type="checkbox" /> ⛔ Lieu à éviter</label
-        ><label class="compare-check"><input id="spotFavorite" type="checkbox" /> Favori ★</label>
+        ><label class="compare-check"><input id="spotFavorite" type="checkbox" /> Favori ★</label
+        ><label class="compare-check"><input id="spotPaid" type="checkbox" /> Payant €</label>
         <label id="spotDescriptionLabel"
           >Description / raison à éviter<textarea id="spotDescription" rows="3" maxlength="4000"></textarea>
         </label>
@@ -533,6 +552,16 @@
       <button id="close" type="button" class="primary">Fermer</button>
     </dialog>
 
+    <dialog id="airesDialog" class="spot-dialog">
+      <div class="spot-head">
+        <div>
+          <small id="airesKicker">AIRES &amp; VIDANGE</small>
+          <h2 id="airesTitle">À proximité</h2>
+        </div>
+        <button id="airesClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="airesContent"></div>
+    </dialog>
     <dialog id="waterDialog" class="spot-dialog">
       <div class="spot-head">
         <div>
@@ -559,6 +588,8 @@
     <script src="./discovery.js"></script>
     <script src="./water-data.js"></script>
     <script src="./water.js"></script>
+    <script src="./aires-data.js"></script>
+    <script src="./aires.js"></script>
     <script src="./ux.js"></script>
     <script src="./welcome.js"></script>
     <script src="./sky.js"></script>

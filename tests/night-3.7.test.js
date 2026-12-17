@@ -108,7 +108,7 @@ const OSM = {
     assert.deepEqual(prices, {
       'Aire Alpha': 'Gratuit',
       'Aire Gamma': '€ 12 €/nuit',
-      'Parking du Belvédère': null
+      'Parking du Belvédère': 'Gratuit' // #9 : un spot sans case « Payant » est gratuit
     });
     assert.equal(await page.locator('.night-pin-euro').count(), 1, 'un seul repère payant');
 
@@ -119,6 +119,21 @@ const OSM = {
     // Demain soir : nouvelle recherche.
     await page.click('#nightWhen [data-when="1"]');
     assert.equal(await page.textContent('#nightTitle'), 'Où dort-on demain soir ?');
+    await page.waitForFunction(() => document.querySelectorAll('.night-card').length === 3, null, { timeout: 20000 });
+
+    // 3.9 (#7) : « Gratuit seulement » — plus aucune aire payante ni au prix inconnu, choix mémorisé.
+    await page.click('#nightFree');
+    assert.equal(await page.getAttribute('#nightFree', 'aria-pressed'), 'true');
+    assert.equal(await page.evaluate(() => store.get('charly-night-free')), true);
+    await page.waitForFunction(() => /lieux? gratuits? comparés?|gratuit confirmé/.test($('nightStatus').textContent), null, {
+      timeout: 20000
+    });
+    const freeNames = await page.$$eval('.night-card .night-title strong', els => els.map(e => e.textContent));
+    assert.ok(freeNames.includes('Aire Alpha'), 'l’aire gratuite reste');
+    for (const n of ['Aire Gamma', 'Camping Beta']) assert.ok(!freeNames.includes(n), n + ' écartée');
+    assert.equal(await page.locator('.night-card .night-price.paid').count(), 0);
+    await page.click('#nightFree');
+    assert.equal(await page.evaluate(() => store.get('charly-night-free')), false);
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length === 3, null, { timeout: 20000 });
 
     // Retour Android : ferme tout et rend le panneau météo.

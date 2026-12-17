@@ -10,8 +10,9 @@
     verdictEl = $('moveVerdict'),
     cardsEl = $('moveCards');
   const FRESH_MOVE = 60 * 60e3; // une prévision de moins d'une heure suffit pour décider
-  const WANT_LABEL = { sun: 'soleil', dry: 'au sec', calm: 'calme', mild: 'douceur' };
-  let want = ['sun', 'dry', 'calm', 'mild'].includes(store.get('charly-move-want'))
+  // 3.9 : deux envies seulement (#8) ; un ancien choix « au sec », « calme » ou « douceur » revient à « meilleur temps ».
+  const WANT_LABEL = { sun: 'meilleur temps', water: 'besoin d’eau' };
+  let want = ['sun', 'water'].includes(store.get('charly-move-want'))
       ? store.get('charly-move-want')
       : 'sun',
     when = 0,
@@ -252,12 +253,188 @@
     }
   }
 
+  /* ---------- « Besoin d'eau » ---------- */
+  const WATER_WORDS =
+    /(^|[^\p{L}])(eau|water|agua|acqua|wasser|vidange|fontaine|robinet|borne)([^\p{L}]|$)/iu;
+  const near = (a, b, km) => Math.abs(a.lat - b.lat) < 0.01 && M.distance(a, b) < km;
+  async function waterPlaces() {
+    const A = Charly.aires;
+    if (A) await A.load();
+    const pub = (A?.places || []).filter(p => AiresData.has(p, 'water'));
+    const mine = SPOTS.filter(
+      d => !d.avoid && (WATER_WORDS.test([d.name, d.description, d.category].join(' ')) || pub.some(p => near(p, d, 0.08)))
+    );
+    return [
+      ...mine.map(d => ({ lat: d.lat, lon: d.lon, name: d.name, country: d.country, spot: d, facts: ['ton spot', 'eau'] })),
+      ...pub
+        .filter(p => !mine.some(d => near(p, d, 0.08)))
+        .map(p => ({ lat: p.lat, lon: p.lon, name: p.name, place: p, facts: AiresData.facts(p) }))
+    ];
+  }
+  // Secours en ligne (3.9) : peu ou pas d'eau connue à moins d'une demi-heure → robinets et bornes OSM autour,
+  // via Postpass comme « Points d'eau ». Ne bloque jamais : 20 s au plus, et la cause d'un échec est dite.
+  async function waterOnline(signal) {
+    if (navigator.onLine === false) return { state: 'offline', places: [] };
+    if (typeof WaterData !== 'object') return { state: 'skipped', places: [] };
+    const dlat = 0.35,
+      dlon = dlat / Math.cos((origin.lat * Math.PI) / 180),
+      box = [origin.lon - dlon, origin.lat - dlat, origin.lon + dlon, origin.lat + dlat];
+    const c = new AbortController(),
+      stopIt = () => c.abort();
+    signal.addEventListener('abort', stopIt);
+    const t = setTimeout(stopIt, 20000);
+    try {
+      const r = await fetch(
+        'https://postpass.geofabrik.de/api/interpreter?' + new URLSearchParams({ data: WaterData.sql(box) }),
+        { signal: c.signal }
+      );
+      if (!r.ok) throw Error('HTTP ' + r.status);
+      const places = WaterData.detailed(await r.json())
+        .filter(w => w.cat === 'potable' || w.cat === 'fill')
+        .map(w => ({
+          lat: w.lat,
+          lon: w.lon,
+          name: w.name,
+          water: w,
+          facts: [w.cat === 'fill' ? 'remplissage réservoir' : 'eau potable']
+        }));
+      return { state: 'ok', places };
+    } catch {
+      return { state: signal.aborted ? 'aborted' : 'down', places: [] };
+    } finally {
+      clearTimeout(t);
+      signal.removeEventListener('abort', stopIt);
+    }
+  }
+  function showPlace(o) {
+    if (o.spot) return openSpot(o.spot);
+    close();
+    map?.flyTo({ center: [o.lon, o.lat], zoom: Math.max(map.getZoom(), o.place ? 13 : 15), duration: 0 });
+    if (o.place) Charly.aires?.detail(o.place);
+  }
+  // Pourquoi on n'a rien (ou peu) : dit en clair plutôt qu'un « rien » muet.
+  function waterWhy(online, noBundle) {
+    const out = [];
+    if (noBundle) out.push('les aires embarquées sont absentes de cette version');
+    if (online === 'down') out.push('le serveur OpenStreetMap ne répond pas');
+    if (online === 'offline') out.push('pas de réseau pour chercher les robinets autour');
+    return out;
+  }
+  function renderWater(p, briefs, why) {
+    verdictEl.hidden = false;
+    cardsEl.replaceChildren();
+    const b = p.options[0];
+    if (!b) {
+      verdictEl.dataset.verdict = 'stay';
+      verdictEl.replaceChildren(
+        h('strong', 'move-word', 'Pas d’eau connue.'),
+        h(
+          'p',
+          'move-sentence',
+          (why.length
+            ? 'Je n’ai pas pu tout regarder : ' + why.join(', ') + '. '
+            : 'Aucun point d’eau recensé à moins de ' + M.duration(3.5) + ' de route. ') +
+            'En attendant, note « eau » dans la description de tes spots qui en ont : Charly les retrouvera toujours, même sans réseau.'
+        )
+      );
+      return;
+    }
+    verdictEl.dataset.verdict = 'water';
+    verdictEl.replaceChildren(
+      h('strong', 'move-word', '💧 De l’eau à ' + M.duration(b.drive) + '.'),
+      h('p', 'move-sentence', b.d.name + ' : ' + b.d.facts.join(' · ') + '.')
+    );
+    for (const o of p.options) {
+      const card = h('article', 'move-card');
+      card.dataset.band = o.band.id;
+      if (o === b) card.classList.add('best');
+      const head = h('div', 'move-card-head');
+      head.append(h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)), h('span', 'move-sky', '💧'));
+      const facts = h('div', 'move-facts');
+      for (const f of o.d.facts) facts.append(h('span', null, f));
+      const actions = h('div', 'move-actions');
+      actions.append(
+        btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name),
+        btn(
+          '',
+          o.d.spot ? 'Voir la météo' : o.d.place ? 'Voir la fiche' : 'Voir sur la carte',
+          () => showPlace(o.d),
+          'Voir ' + o.d.name
+        )
+      );
+      card.append(
+        head,
+        h('strong', 'move-name', o.d.name),
+        h('small', 'move-meta', (o.d.country ? o.d.country + ' · ' : '') + Math.round(o.km) + ' km à vol d’oiseau'),
+        facts
+      );
+      const s = briefs.get(o);
+      if (s) card.append(h('small', 'move-stats', 'Sur place ' + (when ? 'demain' : 'aujourd’hui') + ' : ' + brief(s)));
+      card.append(actions);
+      cardsEl.append(card);
+    }
+  }
+  async function runWater() {
+    const id = runId;
+    status.textContent = 'Charly cherche de l’eau autour de ' + origin.name + '…';
+    const offlinePlaces = await waterPlaces();
+    if (id !== runId) return;
+    let p = M.water({ origin, places: offlinePlaces }),
+      online = 'skipped';
+    if (p.options.length < 3 || p.options[0].drive > 0.5) {
+      status.textContent = 'Charly cherche aussi les robinets et bornes autour, en ligne…';
+      controller = new AbortController();
+      dlg.classList.add('move-busy');
+      const r = await waterOnline(controller.signal);
+      if (id !== runId) return;
+      dlg.classList.remove('move-busy');
+      controller = null;
+      online = r.state;
+      if (r.places.length) p = M.water({ origin, places: [...offlinePlaces, ...r.places] });
+    }
+    const why = waterWhy(online, !!Charly.aires?.failed);
+    // Météo sur place pour les trois cartes, en bonus (et jamais bloquante).
+    const briefs = new Map(),
+      pending = p.options.map(o => o.d).filter(c => stale(c, FRESH_MOVE));
+    let offline = false;
+    if (pending.length) {
+      controller = new AbortController();
+      dlg.classList.add('move-busy');
+      try {
+        await fetchMany(pending, controller.signal);
+      } catch {
+        offline = true;
+      }
+      if (id !== runId) return;
+      dlg.classList.remove('move-busy');
+      controller = null;
+    }
+    const now = new Date(),
+      from = when ? 9 : Math.max(8, now.getHours() + now.getMinutes() / 60);
+    for (const o of p.options) {
+      const data = cached.get(key(o.d))?.data,
+        s = data && M.stats(data, isoDay(when), from, 'sun', ideal(), ForecastTime.hourIndex);
+      if (s && s.hours) briefs.set(o, s);
+    }
+    renderWater(p, briefs, why);
+    status.textContent =
+      'Envie : besoin d’eau · ' +
+      p.compared +
+      ' lieu' +
+      (p.compared > 1 ? 'x' : '') +
+      ' avec eau à portée' +
+      (p.options.length && why.length ? ' · ' + why.join(', ') : '') +
+      (offline && !why.length ? ' · réseau coupé' : '') +
+      '.';
+  }
+
   async function run(auto = false) {
     stop();
     if (!origin) {
       status.textContent = 'Position inconnue : ouvre la carte ou active le GPS.';
       return;
     }
+    if (want === 'water') return runWater();
     const id = runId;
     controller = new AbortController();
     const signal = controller.signal;
