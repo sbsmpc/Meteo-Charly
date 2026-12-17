@@ -1,6 +1,13 @@
 'use strict';
-// Réseau simulé commun aux tests d'interface : Open-Meteo, Wikipédia, Postpass ; tout le reste est bloqué
-// (le fond OpenFreeMap n'est donc jamais chargé : carte simplifiée, rendu déterministe).
+// Réseau simulé commun aux tests d'interface : Open-Meteo, Wikipédia, Postpass, et un fond OpenFreeMap minimal
+// (un aplat, sans tuiles) qui se charge tout de suite ; tout le reste est bloqué. Avec le fond bloqué, l'app
+// passait en carte simplifiée puis retentait le fond à un moment imprévisible : tests aléatoires sur la CI.
+// Le repli et le retour du fond ont leurs propres tests (offline-restore, ux-3.3).
+const STYLE = {
+  version: 8,
+  sources: {},
+  layers: [{ id: 'test-background', type: 'background', paint: { 'background-color': '#e2edf5' } }]
+};
 const fs = require('node:fs'),
   path = require('node:path');
 const fx = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f)));
@@ -60,6 +67,8 @@ async function mockNetwork(page, { offset = 3600, now } = {}) {
           results: [{ name: 'Narbonne', latitude: 43.18, longitude: 3.0, admin1: 'Occitanie', country: 'France' }]
         }
       });
+    if (u.hostname === 'tiles.openfreemap.org' && u.pathname.startsWith('/styles/'))
+      return r.fulfill({ headers: cors, json: STYLE });
     if (u.hostname === 'api.open-meteo.com') return r.fulfill({ headers: cors, json: forecast(u, offset, now) });
     return r.abort();
   });

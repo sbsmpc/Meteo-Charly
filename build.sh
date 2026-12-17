@@ -9,7 +9,18 @@ JAR="$SDK/platforms/android-35/android.jar"
 rm -rf build/classes build/dex
 mkdir -p build/classes build/dex
 "$TOOLS/aapt2" compile --dir app/src/main/res -o build/res.zip
-"$TOOLS/aapt2" link -I "$JAR" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets -o build/unsigned.apk build/res.zip
+# METEO_VARIANT=test : APK d'essai installable À CÔTÉ de l'app officielle (autre identifiant, nom « Charly test »,
+# données séparées). Sans cela, Android le prend pour une mise à jour de l'app installée et le refuse.
+MANIFEST=app/src/main/AndroidManifest.xml
+RENAME=()
+if [[ "${METEO_VARIANT:-}" == test ]]; then
+  MANIFEST=build/AndroidManifest-test.xml
+  sed 's/android:label="Météo Charly"/android:label="Charly test"/' app/src/main/AndroidManifest.xml > "$MANIFEST"
+  grep -q 'android:label="Charly test"' "$MANIFEST" || { echo "Nom de l'app introuvable dans le manifeste." >&2; exit 1; }
+  RENAME=(--rename-manifest-package fr.meteoch.charly.test)
+  echo "Variante d'essai : fr.meteoch.charly.test (« Charly test »)."
+fi
+"$TOOLS/aapt2" link -I "$JAR" --manifest "$MANIFEST" ${RENAME[@]+"${RENAME[@]}"} -A app/src/main/assets -o build/unsigned.apk build/res.zip
 javac -source 8 -target 8 -classpath "$JAR" -d build/classes $(find app/src/main/java -name '*.java')
 "$TOOLS/d8" --lib "$JAR" --min-api 26 --output build/dex $(find build/classes -name '*.class')
 (cd build/dex && zip -q ../unsigned.apk classes.dex)
