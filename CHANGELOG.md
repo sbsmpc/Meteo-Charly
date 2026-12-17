@@ -1,7 +1,7 @@
 # Historique des versions publiques
 
 ## 3.9 — à venir
-- 🚐 **Aires & vidange** dans l'univers Services : aires de camping-car, parkings autorisés aux camping-cars et aires de vidange de toute l'Europe (et du Maroc), intégrés à l'app et consultables sans réseau. Filtres (aires, parkings, vidange, eau sur place, gratuit), prix et services quand OpenStreetMap les connaît.
+- 🚐 **Aires & vidange** dans l'univers Services : aires de camping-car, parkings autorisés aux camping-cars et aires de vidange intégrés à l'app et consultables sans réseau : pour l'instant l'Europe de l'Ouest (Portugal, Espagne, Maroc, France, Benelux, îles Britanniques), le reste arrive (#11) et se consulte en ligne d'ici là. Filtres (aires, parkings, vidange, eau sur place, gratuit), prix et services quand OpenStreetMap les connaît.
 - **Adopter** : un lieu public rejoint tes spots en un geste, nom et catégorie préremplis ; un lieu déjà dans tes spots est reconnu.
 - « Mettre à jour cette zone » interroge OpenStreetMap en direct ; le résultat est gardé sur le téléphone.
 - Services rouvre le dernier calque utilisé (points d'eau ou aires).

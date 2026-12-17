@@ -18,7 +18,7 @@ Application Android libre, sans compte ni publicité, pensée pour les vanlifers
 **Sur la carte**
 - **Ciel vivant** : la carte prend la lumière de l'heure choisie (aube, heure dorée, nuit), le vent souffle en particules animées, la pluie tombe là où elle est prévue.
 - Prévisions heure par heure et sur 7 jours : température, ressenti, pluie, vent et rafales, nuages, soleil.
-- Quatre univers : **Météo** (températures, pluie, vent, rafales, nuages), **Découvrir** (lieux à visiter, Wikipédia et OpenStreetMap), **Services** (points d'eau, et **aires de camping-car, parkings autorisés et vidanges de toute l'Europe**, consultables sans réseau, avec un bouton « Adopter » qui les copie dans tes spots) et **Énergie** (ensoleillement et potentiel solaire de tes panneaux). La barre se replie pour laisser la place à la carte.
+- Quatre univers : **Météo** (températures, pluie, vent, rafales, nuages), **Découvrir** (lieux à visiter, Wikipédia et OpenStreetMap), **Services** (points d'eau, et **aires de camping-car, parkings autorisés et vidanges d'Europe de l'Ouest**, consultables sans réseau, avec un bouton « Adopter » qui les copie dans tes spots) et **Énergie** (ensoleillement et potentiel solaire de tes panneaux). La barre se replie pour laisser la place à la carte.
 - Thème clair ou sombre, taille de texte réglable, animations réductibles.
 
 **Les deux questions du soir**

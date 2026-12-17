@@ -1,3 +1,21 @@
 # Coïncidences vérifiées : données publiques situées à moins de 100 m d'un spot personnel.
 # Format : chemin du fichier, espace, empreinte affichée par tools/check-private.js.
 tests/fixtures/figueras-wikipedia.json a05b1958fed6746f9bb84972 # église Saint-Pierre (Wikipédia)
+# 3.9 : aires publiques OpenStreetMap (public-spots.json) à moins de 100 m d'un spot personnel ou de même nom.
+app/src/main/assets/public-spots.json 0cda09616358edfc854f9a79 # aire publique OSM
+app/src/main/assets/public-spots.json 1b26323a45e93d526a61bc00 # aire publique OSM
+app/src/main/assets/public-spots.json 1fd792b47b6dda1d2626032a # aire publique OSM
+app/src/main/assets/public-spots.json 35b4a0bde55d756a9aa887b8 # aire publique OSM
+app/src/main/assets/public-spots.json 57a5c5d55707f257786e9370 # aire publique OSM
+app/src/main/assets/public-spots.json 5aaa548c82f4ded4e36cb4a5 # aire publique OSM
+app/src/main/assets/public-spots.json 690671377f7a8381462d33b0 # aire publique OSM
+app/src/main/assets/public-spots.json 73d1eda59a9fa20b98f570ac # aire publique OSM
+app/src/main/assets/public-spots.json 77854e6bba72cd609bcabb1c # aire publique OSM
+app/src/main/assets/public-spots.json 85c0aca44d0f94c618a5439a # aire publique OSM
+app/src/main/assets/public-spots.json 8b3308e349faa04f85e6c96c # aire publique OSM
+app/src/main/assets/public-spots.json 942103715de69cf15a8bdd77 # aire publique OSM
+app/src/main/assets/public-spots.json ca7ed7d688700d48565a2877 # aire publique OSM
+app/src/main/assets/public-spots.json d43d71c67c1ae663949cdad7 # aire publique OSM
+app/src/main/assets/public-spots.json d963b69f68d36b54d5308e8f # aire publique OSM
+app/src/main/assets/public-spots.json de7f03bb97c813fe2286d52d # aire publique OSM
+app/src/main/assets/public-spots.json fda4bd9fc7f9a1a2b82566ed # aire publique OSM
