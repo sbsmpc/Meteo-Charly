@@ -1,6 +1,6 @@
 # Confidentialité
 
-_Dernière mise à jour : version 3.8.2._
+_Dernière mise à jour : version 3.9._
 
 Météo Charly ne demande aucun compte et n'intègre ni publicité, ni module d'analyse d'audience, ni traceur. Il n'existe aucun serveur Météo Charly : l'application parle directement aux services publics listés ci-dessous, uniquement pour afficher ce que tu demandes.
 
