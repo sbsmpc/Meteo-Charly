@@ -150,9 +150,19 @@ const server = http.createServer((req, res) => {
       { same: true, active: true, now: true, one: 1 },
       'fiche : bande horaire conservée, heure et bloc « maintenant » à jour'
     );
+    // Quatre chiffres clés sur deux colonnes. La fiche peut être encore en cours d'affichage sur la CI (grille
+    // « none ») : on attend qu'elle soit posée avant de compter ses colonnes.
+    await page.waitForFunction(
+      () => getComputedStyle(document.querySelector('.stats')).gridTemplateColumns !== 'none',
+      null,
+      {
+        timeout: 5000
+      }
+    );
     assert.equal(
       await page.locator('.stats').evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length),
-      2
+      2,
+      'chiffres clés sur deux colonnes'
     );
 
     // Panneau : glisser depuis le bord de la barre (hors poignée) change sa taille.
