@@ -260,7 +260,10 @@
   async function waterPlaces() {
     const A = Charly.aires;
     if (A) await A.load();
-    const pub = (A?.places || []).filter(p => AiresData.has(p, 'water'));
+    // #12 : une aire trop basse ou interdite à ton poids n'est pas proposée.
+    const pub = (A?.places || []).filter(
+      p => AiresData.has(p, 'water') && !(typeof Vehicle === 'object' && Vehicle.problems(p).length)
+    );
     const mine = SPOTS.filter(
       d => !d.avoid && (WATER_WORDS.test([d.name, d.description, d.category].join(' ')) || pub.some(p => near(p, d, 0.08)))
     );

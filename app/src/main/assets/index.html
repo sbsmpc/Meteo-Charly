@@ -250,6 +250,18 @@
           ><button data-text-zoom="130" type="button">A Très grand</button>
         </div>
       </div>
+      <div class="shortcut-settings vehicle-settings">
+        <h3>Mon véhicule</h3>
+        <p class="muted">Pour écarter les aires et parkings trop bas ou interdits à ton poids. Vide : aucune limitation.</p>
+        <label
+          >Hauteur (m)
+          <input id="vehicleHeight" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 2,90" /></label
+        ><label
+          >Poids total (t)
+          <input id="vehicleWeight" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 3,5"
+        /></label>
+        <p id="vehicleNote" class="muted" role="status"></p>
+      </div>
       <div class="shortcut-settings">
         <h3>Mes raccourcis</h3>
         <p class="muted">Choisis le calque ouvert par défaut dans chaque univers.</p>
@@ -575,11 +587,13 @@
     <script src="./vendor/maplibre-gl.js"></script>
     <script src="./destinations.js"></script>
     <script src="./spot-data.js"></script>
+    <script src="./limits.js"></script>
     <script src="./weather-layers.js"></script>
     <script src="./forecast-time.js"></script>
     <script src="./app.js"></script>
     <script src="./layers-ui.js"></script>
     <script src="./spots.js"></script>
+    <script src="./vehicle.js"></script>
     <script src="./travel.js"></script>
     <script src="./move-score.js"></script>
     <script src="./move.js"></script>

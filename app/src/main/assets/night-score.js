@@ -86,7 +86,8 @@ const CharlyNight = (() => {
         water: t.drinking_water === 'yes' || t.water_point === 'yes',
         dump: t.sanitary_dump_station === 'yes' || t.sanitary_dump_station === 'customers',
         power: !!t.power_supply && t.power_supply !== 'no',
-        source: 'OSM'
+        source: 'OSM',
+        ...(typeof CharlyLimits === 'object' ? CharlyLimits.fromTags(t) : {}) // 3.9 (#12)
       });
     }
     return { sites, water };

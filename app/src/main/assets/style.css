@@ -2408,6 +2408,19 @@ body[data-sheet='compact'] .sheet .local-overview {
   gap: 7px;
   margin: 8px 0;
 }
+.vehicle-settings input {
+  width: 7em;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: right;
+}
+.vehicle-settings p {
+  margin: 4px 0;
+  font-size: 13px;
+}
 .shortcut-settings select {
   min-width: 0;
   max-width: 65%;
@@ -3718,4 +3731,23 @@ body.reduce-motion .map-modes {
 }
 .aires-pin {
   font-size: 16px;
+}
+/* 3.9 (#12) : lieu incompatible avec le gabarit réglé dans Plus — visible mais en retrait. */
+.water-pin.aires-blocked {
+  opacity: 0.45;
+  filter: grayscale(0.8);
+}
+.discovery-row.aires-blocked {
+  opacity: 0.6;
+}
+.aires-warning {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff1e6;
+  color: #9a3412;
+  font-weight: 600;
+}
+:root[data-theme='dark'] .aires-warning {
+  background: #3b2412;
+  color: #fdba74;
 }
