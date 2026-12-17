@@ -108,17 +108,58 @@ function serve(root) {
   return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
 }
 const launchArgs = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
-// Glisser verticalement un élément. hover() attend qu'il soit immobile (fin d'animation) et réellement touchable
-// (rien par-dessus) : une attente fixe suivie d'une mesure de position échouait au hasard sur la CI, plus lente.
+// Glisser verticalement un élément. Une attente fixe suivie d'une mesure échouait au hasard sur la CI, plus lente :
+// le panneau bougeait encore (animation, contenu affiché tard) et l'appui tombait à côté. On attend donc que
+// l'élément soit immobile sur deux images ET réellement sous le pointeur, juste avant d'appuyer ; sinon on réessaie.
 async function drag(locator, dy, { x, steps = 6 } = {}) {
-  const box = await locator.boundingBox(),
-    position = { x: x ?? box.width / 2, y: box.height / 2 };
-  await locator.hover({ position });
-  const b = await locator.boundingBox(),
-    mouse = locator.page().mouse,
-    start = { x: b.x + position.x, y: b.y + position.y };
-  await mouse.down();
-  await mouse.move(start.x, start.y + dy, { steps });
-  await mouse.up();
+  const page = locator.page();
+  let last = '';
+  for (let attempt = 0; attempt < 20; attempt++) {
+    await locator.waitFor({ state: 'visible' });
+    const at = await locator.evaluate(
+      (el, x) =>
+        new Promise(done => {
+          const box = () => el.getBoundingClientRect();
+          const a = box();
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              const b = box(),
+                px = b.left + (x ?? b.width / 2),
+                py = b.top + b.height / 2,
+                hit = document.elementFromPoint(px, py);
+              done({
+                still: a.top === b.top && a.left === b.left && a.height === b.height,
+                under: !!hit && (hit === el || el.contains(hit)),
+                what: hit ? hit.tagName.toLowerCase() + (hit.id ? '#' + hit.id : '') + '.' + hit.classList : 'rien',
+                px,
+                py
+              });
+            })
+          );
+        }),
+      x
+    );
+    last = at.still ? 'recouvert par ' + at.what : 'encore en mouvement';
+    if (!at.still || !at.under) {
+      await page.waitForTimeout(150);
+      continue;
+    }
+    // Le panneau peut encore bouger entre la vérification et l'appui (contenu qui apparaît) : on note ce que
+    // l'appui a vraiment touché, et on recommence le geste s'il est tombé à côté.
+    await locator.evaluate(el =>
+      document.addEventListener('pointerdown', e => (window.dragHit = el === e.target || el.contains(e.target)), {
+        capture: true,
+        once: true
+      })
+    );
+    await page.mouse.move(at.px, at.py);
+    await page.mouse.down();
+    await page.mouse.move(at.px, at.py + dy, { steps });
+    await page.mouse.up();
+    if (await page.evaluate(() => window.dragHit)) return;
+    last = "l'appui est tombé à côté";
+    await page.waitForTimeout(150);
+  }
+  throw new Error("drag : impossible de saisir l'élément (" + last + ')');
 }
 module.exports = { mockNetwork, serve, launchArgs, fx, asset, drag, DEMO_SPOTS };
