@@ -68,19 +68,6 @@
   /* ---------- Carte : points candidats et podium ---------- */
   const SRC = 'night-candidates';
   function setDots(list) {
-    // Carte encore en chargement (téléphone lent, réseau faible) : on attend qu'elle soit prête
-    // au lieu d'abandonner, sinon les points des candidats ne s'affichent jamais.
-    if (!map.isStyleLoaded()) {
-      if (!pendingDots)
-        map.once('idle', () => {
-          const later = pendingDots;
-          pendingDots = null;
-          if (later) setDots(later);
-        });
-      pendingDots = list;
-      return;
-    }
-    pendingDots = null;
     const data = {
       type: 'FeatureCollection',
       features: list.map(c => ({
@@ -89,8 +76,26 @@
         properties: { score: c.rank ? c.rank.score : -1 }
       }))
     };
-    if (map.getSource(SRC)) return map.getSource(SRC).setData(data);
-    map.addSource(SRC, { type: 'geojson', data });
+    // Un calque n'a besoin que du style, pas des tuiles : isStyleLoaded() reste faux tant que des tuiles
+    // arrivent (carte qui bouge, réseau lent) et les points n'apparaissaient alors pas.
+    try {
+      if (map.getSource(SRC)) {
+        pendingDots = null;
+        return map.getSource(SRC).setData(data);
+      }
+      map.addSource(SRC, { type: 'geojson', data });
+      pendingDots = null;
+    } catch {
+      // Style pas encore prêt (démarrage, changement de fond) : on réessaie dès qu'il l'est.
+      if (!pendingDots)
+        map.once('style.load', () => {
+          const later = pendingDots;
+          pendingDots = null;
+          if (later) setDots(later);
+        });
+      pendingDots = list;
+      return;
+    }
     map.addLayer({
       id: SRC,
       type: 'circle',

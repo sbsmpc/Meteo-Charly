@@ -93,7 +93,17 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
     await page.locator('#sheetDetail').click();
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'detail');
-    await page.waitForTimeout(300);
+    // Attendre la fin de l'animation du panneau (lente sur la CI) avant de saisir la poignée.
+    await page.waitForFunction(
+      () => {
+        const top = document.getElementById('handle').getBoundingClientRect().top,
+          still = window.lastHandleTop === top;
+        window.lastHandleTop = top;
+        return still;
+      },
+      null,
+      { polling: 150 }
+    );
     const handle = await page.locator('#handle').boundingBox();
     await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
     await page.mouse.down();

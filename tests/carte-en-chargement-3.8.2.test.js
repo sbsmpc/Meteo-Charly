@@ -1,6 +1,7 @@
 'use strict';
-// 3.8.2 : toucher un spot recentre la carte même si elle charge encore (réseau lent, tuiles en route).
-// MapLibre répond isStyleLoaded() === false tant qu'une source charge : la caméra ne doit pas en dépendre.
+// 3.8.2 : carte encore en chargement (réseau lent, tuiles en route). MapLibre répond isStyleLoaded() === false
+// tant qu'une source charge : ni le recentrage sur un spot ni les points de « Où dort-on ce soir ? » ne doivent
+// en dépendre.
 const { chromium } = require('playwright'),
   assert = require('node:assert/strict'),
   path = require('node:path');
@@ -12,12 +13,19 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: launchArgs });
   let failed = false;
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 820 } }),
+    const page = await browser.newPage({
+        viewport: { width: 390, height: 820 },
+        geolocation: { latitude: 42.262, longitude: 2.958 },
+        permissions: ['geolocation']
+      }),
       errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await mockNetwork(page);
     await page.route('https://lent.test/**', () => {}); // ne répond jamais : la carte reste « en chargement »
-    await page.addInitScript(() => localStorage.setItem('charly-reduce-motion', 'true'));
+    await page.addInitScript(() => {
+      localStorage.setItem('charly-view', JSON.stringify({ c: [2.96, 42.26], z: 9 }));
+      localStorage.setItem('charly-reduce-motion', 'true');
+    });
     await page.goto('http://127.0.0.1:' + server.address().port);
     await page.waitForFunction(() => window.map && map.isStyleLoaded());
     await page.evaluate(() => map.addSource('lent', { type: 'geojson', data: 'https://lent.test/x.geojson' }));
@@ -29,8 +37,12 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       before,
       { timeout: 5000 }
     );
+    await page.click('#nightOpen');
+    await page.waitForFunction(() => document.querySelectorAll('.night-card').length >= 1, null, { timeout: 20000 });
+    assert.equal(await page.evaluate(() => map.isStyleLoaded()), false, 'la carte charge encore');
+    assert.equal(await page.evaluate(() => !!map.getLayer('night-candidates')), true, 'points des candidats affichés');
     assert.deepEqual(errors, []);
-    console.log('Recentrage sur un spot pendant le chargement de la carte OK');
+    console.log('Carte en chargement : recentrage sur un spot et points « Où dort-on ce soir ? » OK');
   } catch (e) {
     failed = true;
     console.error(e);
