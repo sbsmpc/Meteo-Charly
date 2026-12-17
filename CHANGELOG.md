@@ -7,6 +7,7 @@
 - Services rouvre le dernier calque utilisé (points d'eau ou aires).
 - **Où dort-on ce soir ?** : nouveau filtre « Gratuit seulement » ; les aires au prix inconnu sont écartées, tes spots restent sauf si leur case « Payant » est cochée (#7).
 - **Bouger ?** simplifié à deux envies : ☀️ *Meilleur temps* et 💧 *Besoin d'eau*, qui propose les trois lieux avec eau les plus proches en route, aires embarquées comprises, même hors connexion (#8).
+- 🚐 **Mon véhicule** (Plus) : hauteur et poids, vides = aucune limitation (#13). Les aires et parkings trop bas ou interdits à ton poids (`maxheight` / `maxweight` d'OpenStreetMap) sont écartés de « Où dort-on ce soir ? » et de « Besoin d'eau », et signalés en retrait dans la couche Aires, avec la limite dans la fiche (#12). Une limite inconnue n'écarte jamais un lieu.
 - **Spot payant** : nouvelle case « Payant € » dans la fiche d'un spot, décochée par défaut (= gratuit), gardée dans l'export GPX ; adopter une aire payante la coche d'office (#9).
 
 ## 3.8.2 — la grande mise à jour

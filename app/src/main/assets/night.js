@@ -278,6 +278,10 @@
     if (token !== run) return;
     let list = candidates(osm);
     if (freeOnly) list = list.filter(N.freeOk);
+    // 3.9 (#12) : gabarit — un lieu trop bas ou interdit au poids du véhicule n'est pas proposé.
+    const before = list.length;
+    if (typeof Vehicle === 'object') list = list.filter(c => !Vehicle.problems(c).length);
+    const tooBig = before - list.length;
     if (!list.length) {
       panel.classList.remove('searching');
       return say(
@@ -285,7 +289,9 @@
           ? (freeOnly ? 'Aucun lieu gratuit confirmé' : 'Aucun lieu de nuit recensé') +
               ' à ' +
               radius +
-              ' km. Élargis le rayon' +
+              ' km' +
+              (tooBig ? ' pour ton gabarit (' + tooBig + ' trop bas ou trop légers)' : '') +
+              '. Élargis le rayon' +
               (freeOnly ? ' ou accepte les lieux payants ?' : ' ?')
           : 'Recherche des aires indisponible' +
               (navigator.onLine === false ? ' hors connexion' : '') +
@@ -337,7 +343,9 @@
         ranked.length +
         (many ? ' lieux' : ' lieu') +
         (freeOnly ? (many ? ' gratuits' : ' gratuit') : '') +
-        (many ? ' comparés.' : ' comparé.')
+        (many ? ' comparés' : ' comparé') +
+        (tooBig ? ' · ' + tooBig + ' écarté' + (tooBig > 1 ? 's' : '') + ' pour ton gabarit' : '') +
+        '.'
     );
     renderCards(top);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));

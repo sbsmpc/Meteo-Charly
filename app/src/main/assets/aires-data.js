@@ -3,6 +3,8 @@
 // d'OpenStreetMap. Partagé par l'appli (recherche en ligne, fichier intégré) et tools/build-public-spots.js,
 // pour que le fichier Europe et la recherche en ligne suivent exactement les mêmes règles.
 const AiresData = (() => {
+  // Limites de gabarit : global dans l'app (limits.js chargé avant), module dans l'outil de récolte.
+  const L = typeof CharlyLimits === 'object' ? CharlyLimits : require('./limits.js');
   const KINDS = [
     { id: 'aire', label: 'Aire camping-car', icon: '🚐', color: '#26286b', category: 'Aire de camping-car' },
     { id: 'parking', label: 'Parking autorisé', icon: '🅿️', color: '#21834a', category: 'Parking' },
@@ -80,7 +82,8 @@ const AiresData = (() => {
       name: name || kind(k).label,
       named: !!name,
       flags,
-      price: free ? null : p ? p.text : null
+      price: free ? null : p ? p.text : null,
+      ...L.fromTags(t) // 3.9 (#12) : maxheight (m), maxweight (t), null si inconnus
     };
   }
   function parse(doc) {
@@ -99,7 +102,12 @@ const AiresData = (() => {
   // Une ligne par lieu : [id, lat, lon, type, nom ('' = nom générique), services, prix ('' = inconnu)].
   const KIND_CODE = { aire: 0, parking: 1, vidange: 2 };
   function pack(list) {
-    return list.map(p => [p.id, p.lat, p.lon, KIND_CODE[p.kind], p.named ? p.name : '', p.flags, p.price || '']);
+    // Colonnes 7 et 8 (3.9) : hauteur et poids maximum, omises quand on ne les connaît pas.
+    return list.map(p => {
+      const r = [p.id, p.lat, p.lon, KIND_CODE[p.kind], p.named ? p.name : '', p.flags, p.price || ''];
+      if (finite(p.maxheight) || finite(p.maxweight)) r.push(p.maxheight ?? '', p.maxweight ?? '');
+      return r;
+    });
   }
   function unpack(rows) {
     const out = [];
@@ -115,7 +123,9 @@ const AiresData = (() => {
         name: r[4] || k.label,
         named: !!r[4],
         flags: r[5] | 0,
-        price: r[6] || null
+        price: r[6] || null,
+        maxheight: finite(r[7]) ? r[7] : null,
+        maxweight: finite(r[8]) ? r[8] : null
       });
     }
     return out;
@@ -166,7 +176,7 @@ const AiresData = (() => {
     if (has(p, 'power')) out.push('électricité');
     if (has(p, 'toilets')) out.push('WC');
     if (has(p, 'customers')) out.push('clients');
-    return out;
+    return out.concat(L.labels(p));
   }
   return { KINDS, FLAGS, kind, sql, price, place, parse, pack, unpack, dedupe, merge, distance, has, facts };
 })();

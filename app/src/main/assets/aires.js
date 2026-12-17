@@ -105,11 +105,15 @@
       (p.km == null ? '' : ' · ' + p.km.toFixed(1) + ' km')
     );
   }
+  // #12 : ce qui coince pour le véhicule réglé dans Plus ([] si rien ou si on ne sait pas).
+  const blocked = p => (typeof Vehicle === 'object' ? Vehicle.problems(p) : []);
   function row(p) {
-    const b = btn('discovery-row', null, () => detail(p));
+    const b = btn('discovery-row', null, () => detail(p)),
+      no = blocked(p).length;
+    if (no) b.classList.add('aires-blocked');
     b.append(
-      h('strong', null, D.kind(p.kind).icon + ' ' + p.name + (adopted(p) ? ' ✓' : '')),
-      h('small', null, subtitle(p))
+      h('strong', null, D.kind(p.kind).icon + ' ' + p.name + (adopted(p) ? ' ✓' : '') + (no ? ' ⚠️' : '')),
+      h('small', null, (no ? 'Pas pour ton gabarit · ' : '') + subtitle(p))
     );
     return b;
   }
@@ -175,7 +179,9 @@
         '|' +
         places.length +
         '|' +
-        SPOTS.length; // après une adoption, la coche « ✓ » doit apparaître
+        SPOTS.length + // après une adoption, la coche « ✓ » doit apparaître
+        '|' +
+        JSON.stringify(typeof Vehicle === 'object' ? Vehicle.get() : null);
     if (signature === lastDraw) return;
     lastDraw = signature;
     const preview = $('airesPreview');
@@ -187,7 +193,7 @@
           k = D.kind(p.kind),
           multiple = g.points.length > 1;
         return {
-          key: multiple ? 'g:' + p.id + ':' + g.points.length : 'p:' + p.id,
+          key: multiple ? 'g:' + p.id + ':' + g.points.length : 'p:' + p.id + (blocked(p).length ? ':x' : ''),
           lon: p.lon,
           lat: p.lat,
           data: multiple ? g : p,
@@ -200,6 +206,7 @@
               multiple ? g.points.length + ' aires et services · zoomer ou afficher la liste' : p.name + ' · ' + k.label
             );
             el.style.setProperty('--pin', multiple ? '#26286b' : k.color);
+            if (!multiple && blocked(p).length) el.classList.add('aires-blocked');
             return el;
           }
         };
@@ -289,6 +296,8 @@
       )
     );
     if (p.kind === 'parking') content.append(h('p', 'muted', 'Parking signalé comme autorisé aux camping-cars.'));
+    const no = blocked(p);
+    if (no.length) content.append(h('p', 'aires-warning', '⚠️ Pas pour ton gabarit : ' + no.join(', ') + '.'));
     if (mine) content.append(h('p', 'aires-adopted', '✓ Déjà dans tes spots : « ' + mine.name + ' »'));
     content.append(
       h(
@@ -405,6 +414,7 @@
     setMode,
     search: searchPlaces
   });
+  if (typeof Vehicle === 'object') Vehicle.onChange(() => refresh());
   Charly.aires = {
     load,
     detail,
