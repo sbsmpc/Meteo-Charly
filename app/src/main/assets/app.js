@@ -1149,7 +1149,9 @@ function freeArea() {
   return { top, bottom, left, right: W, H, W };
 }
 function flyToPlace(p, keepZoom) {
-  if (!map || !map.isStyleLoaded()) return;
+  // Pas de test isStyleLoaded() : MapLibre répond « non » tant que des tuiles arrivent (réseau lent, carte
+  // qui bouge), et le spot touché n'était alors jamais recentré. La caméra n'a pas besoin du style chargé.
+  if (!map) return;
   const a = freeArea();
   const target = [(a.left + a.right) / 2, (a.top + a.bottom) / 2 + 24];
   map.flyTo({
