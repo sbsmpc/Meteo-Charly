@@ -1635,10 +1635,20 @@ try {
     restoring = true;
     lastRestore = Date.now();
     status('Réseau retrouvé · chargement de la carte…');
-    const giveUp = setTimeout(() => {
-      if (restoring) useBare('Fond de carte toujours indisponible · nouvel essai plus tard');
-    }, 15000);
+    // 3.8.2 : un échec du fond (réseau encore absent) rend tout de suite la carte simplifiée, au lieu de laisser
+    // la carte sans style — donc sans spots ni calques — jusqu'à l'abandon au bout de 15 s.
+    let arrived = false;
+    const fail = () => {
+      if (!restoring || arrived) return;
+      clearTimeout(giveUp);
+      map.off('error', fail);
+      useBare('Fond de carte toujours indisponible · nouvel essai plus tard');
+    };
+    const giveUp = setTimeout(fail, 15000);
+    map.on('error', fail);
     map.once('style.load', () => {
+      arrived = true;
+      map.off('error', fail);
       clearTimeout(giveUp);
       if (!restoring) return;
       restoring = false;

@@ -28,7 +28,15 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
     await page.goto('http://127.0.0.1:' + server.address().port);
     await page.waitForFunction(() => window.map && map.isStyleLoaded());
-    await page.evaluate(() => map.addSource('lent', { type: 'geojson', data: 'https://lent.test/x.geojson' }));
+    // Le fond (bloqué ici) peut être retenté puis abandonné juste après le démarrage : on attend un style stable.
+    await page.waitForFunction(() => {
+      try {
+        map.addSource('lent', { type: 'geojson', data: 'https://lent.test/x.geojson' });
+        return true;
+      } catch {
+        return false;
+      }
+    });
     await page.waitForFunction(() => !map.isStyleLoaded());
     const before = await page.evaluate(() => map.getCenter().toArray());
     await page.evaluate(() => selectSpot(SPOTS.findIndex(s => Math.abs(s.lat - map.getCenter().lat) > 0.05)));
