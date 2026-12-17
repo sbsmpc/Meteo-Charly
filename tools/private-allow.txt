@@ -19,3 +19,4 @@ app/src/main/assets/public-spots.json d43d71c67c1ae663949cdad7 # aire publique O
 app/src/main/assets/public-spots.json d963b69f68d36b54d5308e8f # aire publique OSM
 app/src/main/assets/public-spots.json de7f03bb97c813fe2286d52d # aire publique OSM
 app/src/main/assets/public-spots.json fda4bd9fc7f9a1a2b82566ed # aire publique OSM
+app/src/main/assets/public-spots.json 93213d460d0b56026f52561b # aire publique OSM
