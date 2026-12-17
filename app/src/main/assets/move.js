@@ -271,13 +271,56 @@
         .map(p => ({ lat: p.lat, lon: p.lon, name: p.name, place: p, facts: AiresData.facts(p) }))
     ];
   }
+  // Secours en ligne (3.9) : peu ou pas d'eau connue à moins d'une demi-heure → robinets et bornes OSM autour,
+  // via Postpass comme « Points d'eau ». Ne bloque jamais : 20 s au plus, et la cause d'un échec est dite.
+  async function waterOnline(signal) {
+    if (navigator.onLine === false) return { state: 'offline', places: [] };
+    if (typeof WaterData !== 'object') return { state: 'skipped', places: [] };
+    const dlat = 0.35,
+      dlon = dlat / Math.cos((origin.lat * Math.PI) / 180),
+      box = [origin.lon - dlon, origin.lat - dlat, origin.lon + dlon, origin.lat + dlat];
+    const c = new AbortController(),
+      stopIt = () => c.abort();
+    signal.addEventListener('abort', stopIt);
+    const t = setTimeout(stopIt, 20000);
+    try {
+      const r = await fetch(
+        'https://postpass.geofabrik.de/api/interpreter?' + new URLSearchParams({ data: WaterData.sql(box) }),
+        { signal: c.signal }
+      );
+      if (!r.ok) throw Error('HTTP ' + r.status);
+      const places = WaterData.detailed(await r.json())
+        .filter(w => w.cat === 'potable' || w.cat === 'fill')
+        .map(w => ({
+          lat: w.lat,
+          lon: w.lon,
+          name: w.name,
+          water: w,
+          facts: [w.cat === 'fill' ? 'remplissage réservoir' : 'eau potable']
+        }));
+      return { state: 'ok', places };
+    } catch {
+      return { state: signal.aborted ? 'aborted' : 'down', places: [] };
+    } finally {
+      clearTimeout(t);
+      signal.removeEventListener('abort', stopIt);
+    }
+  }
   function showPlace(o) {
     if (o.spot) return openSpot(o.spot);
     close();
-    map?.flyTo({ center: [o.lon, o.lat], zoom: Math.max(map.getZoom(), 13), duration: 0 });
-    Charly.aires?.detail(o.place);
+    map?.flyTo({ center: [o.lon, o.lat], zoom: Math.max(map.getZoom(), o.place ? 13 : 15), duration: 0 });
+    if (o.place) Charly.aires?.detail(o.place);
   }
-  function renderWater(p, briefs) {
+  // Pourquoi on n'a rien (ou peu) : dit en clair plutôt qu'un « rien » muet.
+  function waterWhy(online, noBundle) {
+    const out = [];
+    if (noBundle) out.push('les aires embarquées sont absentes de cette version');
+    if (online === 'down') out.push('le serveur OpenStreetMap ne répond pas');
+    if (online === 'offline') out.push('pas de réseau pour chercher les robinets autour');
+    return out;
+  }
+  function renderWater(p, briefs, why) {
     verdictEl.hidden = false;
     cardsEl.replaceChildren();
     const b = p.options[0];
@@ -288,9 +331,10 @@
         h(
           'p',
           'move-sentence',
-          'Aucun point d’eau recensé à moins de ' +
-            M.duration(3.5) +
-            ' de route. Essaie Services › Points d’eau, qui cherche en ligne autour de la carte.'
+          (why.length
+            ? 'Je n’ai pas pu tout regarder : ' + why.join(', ') + '. '
+            : 'Aucun point d’eau recensé à moins de ' + M.duration(3.5) + ' de route. ') +
+            'En attendant, note « eau » dans la description de tes spots qui en ont : Charly les retrouvera toujours, même sans réseau.'
         )
       );
       return;
@@ -311,7 +355,12 @@
       const actions = h('div', 'move-actions');
       actions.append(
         btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name),
-        btn('', o.d.spot ? 'Voir la météo' : 'Voir la fiche', () => showPlace(o.d), 'Voir ' + o.d.name)
+        btn(
+          '',
+          o.d.spot ? 'Voir la météo' : o.d.place ? 'Voir la fiche' : 'Voir sur la carte',
+          () => showPlace(o.d),
+          'Voir ' + o.d.name
+        )
       );
       card.append(
         head,
@@ -328,8 +377,22 @@
   async function runWater() {
     const id = runId;
     status.textContent = 'Charly cherche de l’eau autour de ' + origin.name + '…';
-    const p = M.water({ origin, places: await waterPlaces() });
+    const offlinePlaces = await waterPlaces();
     if (id !== runId) return;
+    let p = M.water({ origin, places: offlinePlaces }),
+      online = 'skipped';
+    if (p.options.length < 3 || p.options[0].drive > 0.5) {
+      status.textContent = 'Charly cherche aussi les robinets et bornes autour, en ligne…';
+      controller = new AbortController();
+      dlg.classList.add('move-busy');
+      const r = await waterOnline(controller.signal);
+      if (id !== runId) return;
+      dlg.classList.remove('move-busy');
+      controller = null;
+      online = r.state;
+      if (r.places.length) p = M.water({ origin, places: [...offlinePlaces, ...r.places] });
+    }
+    const why = waterWhy(online, !!Charly.aires?.failed);
     // Météo sur place pour les trois cartes, en bonus (et jamais bloquante).
     const briefs = new Map(),
       pending = p.options.map(o => o.d).filter(c => stale(c, FRESH_MOVE));
@@ -353,14 +416,15 @@
         s = data && M.stats(data, isoDay(when), from, 'sun', ideal(), ForecastTime.hourIndex);
       if (s && s.hours) briefs.set(o, s);
     }
-    renderWater(p, briefs);
+    renderWater(p, briefs, why);
     status.textContent =
       'Envie : besoin d’eau · ' +
       p.compared +
       ' lieu' +
       (p.compared > 1 ? 'x' : '') +
       ' avec eau à portée' +
-      (offline ? ' · réseau coupé' : '') +
+      (p.options.length && why.length ? ' · ' + why.join(', ') : '') +
+      (offline && !why.length ? ' · réseau coupé' : '') +
       '.';
   }
 

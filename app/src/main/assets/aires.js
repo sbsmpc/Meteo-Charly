@@ -410,6 +410,9 @@
     detail,
     get places() {
       return places;
+    },
+    get failed() {
+      return failed; // fichier embarqué absent ou illisible
     }
   };
   setMode(Charly.layerMode);

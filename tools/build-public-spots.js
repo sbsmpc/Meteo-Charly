@@ -58,7 +58,9 @@ function split(b) {
   });
   fs.mkdirSync(path.dirname(STATE), { recursive: true });
   let done = 0;
-  while (state.todo.length) {
+  // --finish : écrit le fichier avec ce qui est déjà récolté ; les carrés restants attendent la prochaine reprise.
+  const finish = process.argv.includes('--finish');
+  while (state.todo.length && !finish) {
     const box = state.todo.shift();
     try {
       const found = await query(box);
@@ -94,6 +96,7 @@ function split(b) {
     source: 'OpenStreetMap via Postpass (Geofabrik)',
     license: '© contributeurs OpenStreetMap · ODbL 1.0 · https://www.openstreetmap.org/copyright',
     count,
+    pending: state.todo.length, // carrés non récoltés (0 = zone complète)
     rows: D.pack(places)
   };
   fs.writeFileSync(OUT, JSON.stringify(doc));

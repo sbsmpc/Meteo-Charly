@@ -136,7 +136,59 @@ const BUNDLE = {
     assert.equal(await page.isChecked('#spotPaid'), true, 'aire payante adoptée : case cochée');
 
     assert.deepEqual(errors, []);
-    console.log('Retours 3.9 : gratuit seulement, Bouger météo / eau, spot payant OK');
+
+    // Sans réponse : fichier des aires absent et Postpass en panne → la cause est dite, pas un « rien » muet.
+    const ask = async postpass => {
+      const p2 = await browser.newPage({ viewport: { width: 390, height: 820 }, timezoneId: 'Europe/Paris' });
+      p2.on('pageerror', e => errors.push(e.message));
+      await mockNetwork(p2, { offset: 7200, now: new Date('2026-07-14T10:00:00+02:00') });
+      await p2.route('**/public-spots.json', r => r.fulfill({ status: 404, body: '' }));
+      await p2.route('https://postpass.geofabrik.de/**', postpass);
+      await p2.addInitScript(() => {
+        localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 8 }));
+        localStorage.setItem('charly-reduce-motion', 'true');
+        localStorage.setItem('charly-move-want', JSON.stringify('water'));
+      });
+      await p2.goto('http://127.0.0.1:' + server.address().port);
+      await p2.waitForFunction(() => window.map && map.getStyle());
+      await p2.evaluate(() => {
+        map.jumpTo({ center: [3, 43], zoom: 8 });
+        SPOTS.splice(0, SPOTS.length, { id: 'x', name: 'Col venteux', country: 'France', lat: 43.1, lon: 3.1 });
+      });
+      await p2.locator('#compareOpen').click();
+      await p2.waitForFunction(() => !$('moveVerdict').hidden, null, { timeout: 25000 });
+      return p2;
+    };
+    let p2 = await ask(r => r.fulfill({ status: 503, body: '' }));
+    assert.equal(await p2.locator('.move-word').innerText(), 'Pas d’eau connue.');
+    const why = await p2.locator('.move-sentence').innerText();
+    assert.match(why, /aires embarquées sont absentes/);
+    assert.match(why, /serveur OpenStreetMap ne répond pas/);
+    await p2.close();
+
+    // Le secours en ligne trouve un robinet : carte « eau potable », « Voir sur la carte ».
+    p2 = await ask(r =>
+      r.fulfill({
+        headers: { 'access-control-allow-origin': '*' },
+        json: {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              geometry: { type: 'Point', coordinates: [3.05, 43.02] },
+              properties: { osm_type: 'N', osm_id: 7, tags: { amenity: 'drinking_water', name: 'Fontaine de la place' } }
+            }
+          ]
+        }
+      })
+    );
+    assert.equal(await p2.locator('.move-card .move-name').first().innerText(), 'Fontaine de la place');
+    assert.match(await p2.locator('.move-card').first().innerText(), /eau potable[\s\S]*Voir sur la carte/);
+    assert.match(await p2.locator('#moveStatus').innerText(), /aires embarquées sont absentes/);
+    await p2.close();
+
+    assert.deepEqual(errors, []);
+    console.log('Retours 3.9 : gratuit seulement, Bouger météo / eau (et sans réponse), spot payant OK');
   } catch (e) {
     failed = true;
     console.error(e);
