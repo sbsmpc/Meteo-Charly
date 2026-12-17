@@ -10,6 +10,8 @@
 
    node tools/check-private.js                 vérifie le dépôt (destinations.js exclu en version privée)
    node tools/check-private.js --public        + destinations.js doit être la liste vide ; clé obligatoire
+   node tools/check-private.js --public --fork  idem, mais tolère l'absence de clé (pull request venue d'un
+                                                fork : GitHub n'y transmet pas les secrets)
    node tools/check-private.js --build FICHIER  recalcule les empreintes depuis les spots personnels
 
    Clé : variable CHARLY_PRIVATE_KEY, sinon fichier indiqué par CHARLY_PRIVATE_KEY_FILE,
@@ -191,11 +193,14 @@ if (flag('--public')) {
   }
 }
 if (!k) {
-  if (flag('--public')) {
+  if (flag('--public') && !flag('--fork')) {
     console.error('✗ Clé absente : ajoute le secret CHARLY_PRIVATE_KEY au dépôt (Settings → Secrets → Actions).');
     process.exit(1);
   }
-  console.log('Garde-fou spots personnels : clé absente, vérification des empreintes sautée.');
+  console.log(
+    'Garde-fou spots personnels : clé absente, vérification des empreintes sautée' +
+      (flag('--fork') ? ' (fork ; elle sera refaite sur main après fusion).' : '.')
+  );
   process.exit(failed ? 1 : 0);
 }
 const found = check(k);

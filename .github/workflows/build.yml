@@ -1,7 +1,10 @@
 name: Vérification et compilation
 on:
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -15,10 +18,18 @@ jobs:
           node-version: '22'
       # Échoue si destinations.js n'est pas la liste vide, si un spot personnel apparaît dans un fichier,
       # ou si le secret CHARLY_PRIVATE_KEY manque (voir docs/PUBLICATION.md).
+      # Une pull request venue d'un fork ne reçoit pas les secrets : seule la liste vide y est vérifiée,
+      # la vérification complète refait son travail sur main après la fusion.
       - name: Aucun spot personnel
         env:
           CHARLY_PRIVATE_KEY: ${{ secrets.CHARLY_PRIVATE_KEY }}
-        run: node tools/check-private.js --public
+          FORK: ${{ github.event.pull_request.head.repo.fork == true }}
+        run: |
+          if [ "$FORK" = "true" ]; then
+            node tools/check-private.js --public --fork
+          else
+            node tools/check-private.js --public
+          fi
 
   tests:
     name: Tests

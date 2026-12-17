@@ -1,8 +1,8 @@
 # Compilation et publication GitHub
 
 ## Vérification automatique
-Chaque envoi sur GitHub lance `.github/workflows/build.yml` :
-1. **Garde-fou** (`tools/check-private.js --public`) : `destinations.js` doit être la liste vide, et aucun fichier ne doit contenir un nom, une description ou une position des spots personnels de l'auteur. Le dépôt ne contient que leurs empreintes HMAC (`tools/private-fingerprints.json`), illisibles sans la clé ; la clé est le secret GitHub `CHARLY_PRIVATE_KEY` (Settings → Secrets and variables → Actions). Sans ce secret, la vérification échoue.
+Chaque envoi sur `main`, chaque tag `v*` et chaque pull request lancent `.github/workflows/build.yml` :
+1. **Garde-fou** (`tools/check-private.js --public`) : `destinations.js` doit être la liste vide, et aucun fichier ne doit contenir un nom, une description ou une position des spots personnels de l'auteur. Le dépôt ne contient que leurs empreintes HMAC (`tools/private-fingerprints.json`), illisibles sans la clé ; la clé est le secret GitHub `CHARLY_PRIVATE_KEY` (Settings → Secrets and variables → Actions). Sans ce secret, la vérification échoue. Exception : une pull request venue d'un fork ne reçoit pas les secrets ; seule la liste vide y est vérifiée (`--fork`), et la vérification complète se refait sur `main` après la fusion.
 2. **Tests** : `npm test` dans Chromium.
 3. **Compilation** : `bash build.sh` avec une clé de développement éphémère.
 
