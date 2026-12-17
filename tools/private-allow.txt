@@ -1,0 +1,3 @@
+# Coïncidences vérifiées : données publiques situées à moins de 100 m d'un spot personnel.
+# Format : chemin du fichier, espace, empreinte affichée par tools/check-private.js.
+tests/fixtures/figueras-wikipedia.json a05b1958fed6746f9bb84972 # église Saint-Pierre (Wikipédia)

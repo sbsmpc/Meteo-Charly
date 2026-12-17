@@ -1,5 +1,29 @@
 # Historique des versions publiques
 
+## 3.8.2 — la grande mise à jour
+
+Deuxième version publique. La numérotation rejoint celle du développement : les versions 1.6 à 3.8.1 n'ont pas été publiées séparément, tout ce qui suit arrive d'un coup.
+
+**Nouveau**
+- 🌙 **Où dort-on ce soir ?** Aires, campings et parkings autorisés autour de toi (OpenStreetMap), météo de la nuit (rafales, pluie, froid, soleil au réveil), podium de trois avec prix quand il est connu.
+- 🧭 **Bouger ?** (remplace la comparaison) : verdict « Bouge ! » ou « Reste. » qui tient compte du temps de route ; envie soleil, au sec, calme ou douceur ; aujourd'hui ou demain.
+- **Ciel vivant** : lumière du soleil à l'heure choisie, vent en particules, pluie animée (désactivable).
+- Quatre univers sur la carte : Météo (dix calques), **Découvrir** (lieux à visiter via Wikipédia et OpenStreetMap), **Services** (points d'eau), **Énergie** (ensoleillement et potentiel solaire de tes panneaux). Barre repliable.
+- **Alertes météo** facultatives sur tes favoris (rafales, pluie, froid, chaleur, orages) et **prévisions hors connexion** pour tes spots.
+- Spots : catégories, listes, favoris, **lieux à éviter**, appui long pour créer, rappel de sauvegarde GPX, annulation d'une suppression.
+- Accueil au premier lancement : ajouter un premier spot, importer un GPX ou explorer d'abord.
+- Nouvelle icône « la girouette » (icône adaptative Android, version monochrome, écran de démarrage).
+- Thème sombre, taille du texte réglable, réduction des animations ; navigation basse Explorer, Mes spots, Bouger ?, Plus.
+
+**Fiabilité**
+- Prévisions à l'heure du lieu (un spot portugais consulté depuis la France n'est plus décalé d'une heure).
+- Un spot enregistré illisible ne fait plus perdre les autres ; copie de secours automatique.
+- Moins de requêtes Open-Meteo (13 variables au lieu de 20, prévisions réutilisées), délais limités sur les réseaux lents, retour automatique de la carte quand le réseau revient.
+- Tests automatisés de la logique et de l'interface, sur des spots fictifs.
+
+**Confidentialité**
+- Nouveaux services contactés, uniquement à la demande : Postpass/Geofabrik (OpenStreetMap) et Wikipédia. Voir [PRIVACY.md](PRIVACY.md).
+
 ## 1.5 — première version publique
 - Démarrage sans aucun spot préenregistré.
 - Carte météo interactive, détails à 7 jours et prévisions horaires, GPS et gestion locale des spots.

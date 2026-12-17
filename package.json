@@ -1,0 +1,17 @@
+{
+  "name": "meteo-charly",
+  "version": "3.8.2",
+  "private": true,
+  "description": "Météo Charly — la météo des voyageurs en van (Android, WebView + MapLibre)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/run.js",
+    "format": "prettier --write \"app/src/main/assets/*.{js,css,html}\" \"tests/*.js\"",
+    "snap": "node tests/visual/snap.js"
+  },
+  "devDependencies": {
+    "csso": "^5.0.5",
+    "playwright": "1.63.0",
+    "prettier": "^3.3.0"
+  }
+}

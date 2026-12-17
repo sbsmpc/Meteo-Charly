@@ -1,25 +1,36 @@
-# ☀️ Météo Charly
+<p align="center"><img src="app/src/main/assets/icon-192.png" alt="Icône Météo Charly : une girouette dont le coq est un van, devant un soleil couchant" width="128" /></p>
 
-**La météo qui suit tes aventures.**
+<h1 align="center">Météo Charly</h1>
 
-Application Android libre, légère et sans publicité, pensée pour les voyageurs, les camping-caristes et les nomades. Compare la météo des villes sur une carte interactive et choisis ton prochain spot en fonction des prévisions.
+<p align="center"><strong>La météo qui suit ton van.</strong><br />Où dormir ce soir, faut-il bouger demain, et quel ciel t'attend au réveil.</p>
 
-![Icône Météo Charly](app/src/main/assets/icon-192.png)
+<p align="center">
+  <img src="https://img.shields.io/badge/version-3.8.2-26286b" alt="Version 3.8.2" />
+  <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 et plus" />
+  <img src="https://img.shields.io/badge/licence-MIT-blue" alt="Licence MIT" />
+  <img src="https://img.shields.io/badge/pub-z%C3%A9ro-f2a541" alt="Zéro publicité" />
+</p>
 
-![Version](https://img.shields.io/badge/version-1.5-0f4c4f)
-![Android](https://img.shields.io/badge/Android-8%2B-3ddc84)
-![Licence](https://img.shields.io/badge/licence-MIT-blue)
+Application Android libre, sans compte ni publicité, pensée pour les vanlifers, camping-caristes et nomades. Une carte météo vivante, tes spots à toi, et deux questions auxquelles elle répond pour de vrai : **où dort-on ce soir ?** et **je bouge ou je reste ?**
 
 ## Fonctionnalités
 
-- Carte interactive avec pictogrammes météo et températures sur les villes visibles, selon le zoom.
-- Prévisions horaires et journalières sur 7 jours : température, ressenti, pluie, vent, rafales et soleil.
-- Recherche de villes et de spots, panneau météo masquable, position GPS représentée par un camping-car.
-- Gestion de tes propres spots : ajout par GPS, appui long ou coordonnées, édition, suppression, recherche et filtre par pays.
-- Import/export de points GPX (waypoints), détection des doublons, copie des coordonnées et ouverture d'une application de navigation.
-- Aucun compte, abonnement ni publicité. Aucun serveur applicatif à installer.
+**Sur la carte**
+- **Ciel vivant** : la carte prend la lumière de l'heure choisie (aube, heure dorée, nuit), le vent souffle en particules animées, la pluie tombe là où elle est prévue.
+- Prévisions heure par heure et sur 7 jours : température, ressenti, pluie, vent et rafales, nuages, soleil.
+- Quatre univers : **Météo** (températures, pluie, vent, rafales, nuages), **Découvrir** (lieux à visiter, Wikipédia et OpenStreetMap), **Services** (points d'eau : potable, remplissage du réservoir) et **Énergie** (ensoleillement et potentiel solaire de tes panneaux). La barre se replie pour laisser la place à la carte.
+- Thème clair ou sombre, taille de texte réglable, animations réductibles.
 
-**La version publique démarre avec une liste de spots vide.** Les points que tu crées ou importes sont conservés localement.
+**Les deux questions du soir**
+- 🌙 **Où dort-on ce soir ?** Charly cherche les aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et propose un podium de trois. Prix affiché quand OpenStreetMap le connaît (« € 12 €/nuit », « Gratuit »).
+- 🧭 **Bouger ?** Un verdict plutôt qu'un classement : la météo d'ici sert de référence, chaque spot doit « payer » sa route. « Bouge ! À 35 min, +6 h de soleil » ou « Reste. Rien ne vaut la route. »
+
+**Tes spots**
+- Ajout par appui long sur la carte, à ta position ou par coordonnées ; catégories, listes, favoris et **lieux à éviter**.
+- Import et export GPX (avec catégories, listes et favoris), rappel de sauvegarde.
+- **Alertes météo** facultatives sur tes favoris (rafales, pluie, froid, chaleur, orages) et prévisions enregistrées pour consulter **hors connexion**.
+
+**La version publique démarre avec une liste de spots vide** : un accueil propose d'ajouter ton premier spot ou d'importer un GPX. Tout reste sur ton téléphone.
 
 ## Installation
 
@@ -31,21 +42,24 @@ En cas de mise à jour, conserve l'installation existante si les deux APK porten
 
 ## Connexion et confidentialité
 
-Internet est nécessaire pour charger les cartes, rechercher des villes et actualiser les prévisions. Les derniers résultats météo consultés peuvent rester en cache ; ce n'est pas une carte hors ligne complète. Les points, leurs descriptions et préférences sont stockés sur le téléphone.
+Internet est nécessaire pour charger les cartes, rechercher des villes, actualiser les prévisions et chercher les lieux proches. Les prévisions de tes spots peuvent être enregistrées pour une consultation hors connexion ; le fond de carte, lui, n'est pas disponible hors ligne. Tes spots, leurs descriptions et tes préférences restent sur le téléphone.
 Voir [Confidentialité](PRIVACY.md).
 
 ## Architecture
 
-- Application Android Java, WebView embarquée ; interface HTML, CSS et JavaScript.
+- Application Android Java, WebView embarquée ; interface HTML, CSS et JavaScript, sans framework ni étape de compilation web.
+- Tests : `npm install` puis `npm test` (logique et interface dans Chromium, réseau simulé, spots fictifs).
 - [MapLibre GL JS](https://maplibre.org/) 5.6.1, inclus localement.
 - [OpenFreeMap](https://openfreemap.org/) et données [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - [Open-Meteo](https://open-meteo.com/) : prévisions et géocodage ; API publique gratuite sous conditions, notamment usage non commercial et limites de requêtes. Données sous CC BY 4.0.
+- [Postpass](https://postpass.geofabrik.de/) (Geofabrik) : requêtes OpenStreetMap pour les points d'eau, aires et campings. Données © contributeurs OpenStreetMap, licence ODbL.
+- [Wikipédia](https://www.wikipedia.org/) : lieux à découvrir (textes sous CC BY-SA).
 
 Les services tiers sont indépendants du projet et peuvent évoluer. Les prévisions ne remplacent pas les alertes officielles ni le jugement du conducteur.
 
 ## Installer la dernière version APK (android)
 
-[Télécharger](https://github.com/sbsmpc/Meteo-Charly/releases/latest/download/Meteo-Charly-1.5.apk)
+Télécharge l'APK de la [dernière version publiée](https://github.com/sbsmpc/Meteo-Charly/releases/latest).
 
 ## Compiler depuis les sources
 
@@ -60,7 +74,9 @@ Résultat : `build/meteo-charly.apk`, signé avec une clé locale de développem
 
 ## Contribuer
 
-Les signalements de bugs et propositions sont bienvenus. Voir [CONTRIBUTING.md](CONTRIBUTING.md). Ne publie jamais de coordonnées personnelles, de fichiers GPX privés ou de clés de signature.
+Les signalements de bugs et propositions sont bienvenus. Voir [CONTRIBUTING.md](CONTRIBUTING.md). Ne publie jamais de coordonnées personnelles, de fichiers GPX privés ou de clés de signature : une vérification automatique bloque d'ailleurs tout envoi qui contiendrait des spots personnels de l'auteur.
+
+Historique des versions : [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 

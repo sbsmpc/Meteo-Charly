@@ -1,14 +1,36 @@
 # Confidentialité
 
-Météo Charly ne demande aucun compte et n'intègre ni publicité ni module d'analyse d'audience.
+_Dernière mise à jour : version 3.8.2._
+
+Météo Charly ne demande aucun compte et n'intègre ni publicité, ni module d'analyse d'audience, ni traceur. Il n'existe aucun serveur Météo Charly : l'application parle directement aux services publics listés ci-dessous, uniquement pour afficher ce que tu demandes.
 
 ## Données locales
-Les spots, descriptions, coordonnées, préférences, dernière vue de carte et cache météo sont conservés dans le stockage local de l'application. L'import et l'export GPX utilisent le sélecteur de fichiers Android. Une désinstallation ou l'effacement des données efface ces informations ; un export GPX permet de sauvegarder les spots.
+Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux à éviter), les préférences, la dernière vue de carte, le cache météo et les prévisions enregistrées pour une consultation hors connexion restent dans le stockage de l'application, sur le téléphone. La version publique démarre sans aucun spot intégré.
+
+L'import et l'export GPX passent par le sélecteur de fichiers Android : rien n'est envoyé ailleurs. Une désinstallation ou l'effacement des données de l'application efface ces informations ; un export GPX permet de les sauvegarder. La liste complète des spots n'est jamais synchronisée ni envoyée en bloc.
+
+## Localisation
+La position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Bouger ? », ajout d'un spot à ta position). Elle n'est ni enregistrée dans un historique ni utilisée en arrière-plan. Les coordonnées peuvent être envoyées aux services ci-dessous pour obtenir la météo ou les lieux proches.
 
 ## Services externes
-- OpenFreeMap reçoit les requêtes de carte (zones visualisées et informations de connexion).
-- Open-Meteo reçoit les coordonnées des lieux pour lesquels une prévision est demandée, ainsi que les recherches de villes envoyées au géocodage.
-- La localisation GPS est demandée à Android lorsque l'utilisateur active une fonction de localisation. Les coordonnées peuvent être envoyées à Open-Meteo pour obtenir une prévision.
-- La fonction « Y aller » transmet la destination à l'application de navigation choisie ; en l'absence d'application compatible, elle ouvre Google Maps dans le navigateur. Google Maps n'est pas nécessaire à la météo ni à la carte principale.
+| Service | Ce qu'il reçoit | Pourquoi |
+|---|---|---|
+| [OpenFreeMap](https://openfreemap.org/) | Zones de carte affichées | Fond de carte |
+| [Open-Meteo](https://open-meteo.com/) (prévisions) | Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises | Prévisions météo |
+| [Open-Meteo](https://open-meteo.com/) (géocodage) | Texte des recherches de villes | Recherche de lieux |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (univers Services), aires et campings de « Où dort-on ce soir ? » |
+| [Wikipédia](https://www.wikipedia.org/) | Coordonnées du centre de la zone explorée | Lieux à découvrir (univers Découvrir) |
+| Application de navigation choisie, ou [Google Maps](https://maps.google.com/) dans le navigateur à défaut | Destination choisie | Bouton « Y aller » |
 
-Les fournisseurs externes peuvent recevoir l'adresse IP et les métadonnées techniques habituelles des requêtes réseau. Consulter leurs conditions : [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/). Aucune synchronisation de la liste complète des spots n'est effectuée.
+**Alertes météo (facultatives).** Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Cette vérification n'utilise pas ta position GPS. Désactiver les alertes dans le menu « Plus » l'arrête.
+
+Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et les métadonnées techniques habituelles. Leurs conditions s'appliquent : [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/about/privacy.html), [Wikimédia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
+
+## Autorisations Android
+- **Internet** : cartes, prévisions, recherches.
+- **Localisation (précise ou approximative)** : fonctions listées plus haut, à ta demande.
+- **Notifications** : alertes météo, si tu les actives.
+- **Démarrage du téléphone** : reprogrammer les alertes après un redémarrage, si elles sont actives.
+
+## Contact
+Questions ou demandes : ouvre une issue sur le dépôt du projet.

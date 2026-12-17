@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré par design/icones/build-a.py : ne pas modifier à la main. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+  <path android:pathData="M0 0 L1024 0 Q1024 0 1024 0 L1024 1024 Q1024 1024 1024 1024 L0 1024 Q0 1024 0 1024 L0 0 Q0 0 0 0 Z">
+    <aapt:attr name="android:fillColor">
+      <gradient android:type="linear" android:startX="512" android:startY="0" android:endX="512" android:endY="1024">
+        <item android:offset="0" android:color="#26286B"/>
+        <item android:offset="0.55" android:color="#B9467E"/>
+        <item android:offset="1" android:color="#FF8F5A"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path android:fillColor="#FFB25E" android:fillAlpha="0.25" android:pathData="M276 528 A236 236 0 1 0 748 528 A236 236 0 1 0 276 528 Z"/>
+  <path android:pathData="M316 528 A196 196 0 1 0 708 528 A196 196 0 1 0 316 528 Z">
+    <aapt:attr name="android:fillColor">
+      <gradient android:type="radial" android:centerX="512" android:centerY="528" android:gradientRadius="196">
+        <item android:offset="0" android:color="#FFE8A6"/>
+        <item android:offset="0.7" android:color="#FFC96B"/>
+        <item android:offset="1" android:color="#FFB25E"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+</vector>
