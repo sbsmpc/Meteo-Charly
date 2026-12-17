@@ -93,7 +93,8 @@ const OSM = {
     assert.equal(cards[0].name, 'Aire Alpha', 'eau sur place et la plus proche');
     assert.match(cards[0].sentence, /eau sur place\.$/);
     assert.ok(+(await page.textContent('#nightStatus')).match(/(\d+) lieux comparés/)[1] >= 4);
-    assert.equal(await page.evaluate(() => !!map.getLayer('night-candidates')), true);
+    // Le calque arrive quand la carte est prête : sur une machine lente, il peut suivre les cartes de peu.
+    await page.waitForFunction(() => !!map.getLayer('night-candidates'), null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelectorAll('.night-pin').length === 3);
     // 3.7.3 : prix visibles — « € 12 €/nuit » pour Gamma, « Gratuit » pour Alpha, rien si on ne sait pas.
     const prices = await page.$$eval('.night-card', els =>

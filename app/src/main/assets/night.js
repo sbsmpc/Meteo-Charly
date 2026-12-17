@@ -19,6 +19,7 @@
     radius = store.get('charly-night-radius', 60),
     origin = null,
     results = [],
+    pendingDots = null,
     pins = [],
     focused = -1,
     previousSheet = null,
@@ -67,7 +68,19 @@
   /* ---------- Carte : points candidats et podium ---------- */
   const SRC = 'night-candidates';
   function setDots(list) {
-    if (!map.isStyleLoaded()) return;
+    // Carte encore en chargement (téléphone lent, réseau faible) : on attend qu'elle soit prête
+    // au lieu d'abandonner, sinon les points des candidats ne s'affichent jamais.
+    if (!map.isStyleLoaded()) {
+      if (!pendingDots)
+        map.once('idle', () => {
+          const later = pendingDots;
+          pendingDots = null;
+          if (later) setDots(later);
+        });
+      pendingDots = list;
+      return;
+    }
+    pendingDots = null;
     const data = {
       type: 'FeatureCollection',
       features: list.map(c => ({
@@ -98,6 +111,7 @@
     });
   }
   function clearMap() {
+    pendingDots = null;
     for (const m of pins) m.remove();
     pins = [];
     if (map?.getLayer(SRC)) map.removeLayer(SRC);
