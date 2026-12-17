@@ -25,6 +25,7 @@ const WeatherLayers = (() => {
     { id: 'sun', icon: '☀️', name: 'Ensoleillement', desc: 'Heures de soleil · journée entière' },
     { id: 'discovery', icon: '🧭', name: 'Découverte', desc: 'Activités, patrimoine et loisirs autour de la carte' },
     { id: 'waterpoints', icon: '🚰', name: 'Points d’eau', desc: 'Fontaines, robinets et remplissage du réservoir' },
+    { id: 'aires', icon: '🚐', name: 'Aires & vidange', desc: 'Aires de camping-car, parkings autorisés et vidange' },
     { id: 'solar', icon: '⚡', name: 'Production solaire', desc: 'Énergie estimée en kWh · journée entière' }
   ];
   function marker(mode, w, d, settings) {

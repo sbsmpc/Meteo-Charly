@@ -1,5 +1,11 @@
 # Historique des versions publiques
 
+## 3.9 — à venir
+- 🚐 **Aires & vidange** dans l'univers Services : aires de camping-car, parkings autorisés aux camping-cars et aires de vidange de toute l'Europe (et du Maroc), intégrés à l'app et consultables sans réseau. Filtres (aires, parkings, vidange, eau sur place, gratuit), prix et services quand OpenStreetMap les connaît.
+- **Adopter** : un lieu public rejoint tes spots en un geste, nom et catégorie préremplis ; un lieu déjà dans tes spots est reconnu.
+- « Mettre à jour cette zone » interroge OpenStreetMap en direct ; le résultat est gardé sur le téléphone.
+- Services rouvre le dernier calque utilisé (points d'eau ou aires).
+
 ## 3.8.2 — la grande mise à jour
 
 Deuxième version publique. La numérotation rejoint celle du développement : les versions 1.6 à 3.8.1 n'ont pas été publiées séparément, tout ce qui suit arrive d'un coup.

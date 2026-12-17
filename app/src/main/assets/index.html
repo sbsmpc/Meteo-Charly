@@ -168,6 +168,19 @@
           <div id="waterPreview"></div>
           <small class="muted">Données OSM · Vérifie la signalisation sur place.</small>
         </section>
+        <section id="airesPanel" hidden>
+          <div class="discovery-head">
+            <h2>🚐 Aires &amp; vidange</h2>
+            <button id="airesListOpen" type="button">Liste ›</button>
+          </div>
+          <div class="water-filters" id="airesFilters"></div>
+          <p id="airesSummary" role="status"></p>
+          <div id="airesPreview"></div>
+          <button id="airesSearch" type="button">Mettre à jour cette zone</button>
+          <small id="airesCredit" class="muted"
+            >© contributeurs OpenStreetMap · vérifie la réglementation sur place.</small
+          >
+        </section>
         <div id="localOverview" class="local-overview" hidden></div>
         <div class="topline">
           <div>
@@ -533,6 +546,16 @@
       <button id="close" type="button" class="primary">Fermer</button>
     </dialog>
 
+    <dialog id="airesDialog" class="spot-dialog">
+      <div class="spot-head">
+        <div>
+          <small id="airesKicker">AIRES &amp; VIDANGE</small>
+          <h2 id="airesTitle">À proximité</h2>
+        </div>
+        <button id="airesClose" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="airesContent"></div>
+    </dialog>
     <dialog id="waterDialog" class="spot-dialog">
       <div class="spot-head">
         <div>
@@ -559,6 +582,8 @@
     <script src="./discovery.js"></script>
     <script src="./water-data.js"></script>
     <script src="./water.js"></script>
+    <script src="./aires-data.js"></script>
+    <script src="./aires.js"></script>
     <script src="./ux.js"></script>
     <script src="./welcome.js"></script>
     <script src="./sky.js"></script>

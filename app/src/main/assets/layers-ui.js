@@ -20,26 +20,27 @@
   const groups = {
     weather: ['weather', 'temperature', 'rain', 'wind', 'gust', 'cloud'],
     discover: ['discovery'],
-    water: ['waterpoints'],
+    water: ['waterpoints', 'aires'],
     energy: ['sun', 'solar']
   };
   const getGroup = m => Object.keys(groups).find(k => groups[k].includes(m)) || 'weather';
   const defaults = {
     weather: store.get('charly-ux-weather', 'weather'),
+    water: store.get('charly-ux-water', 'waterpoints'),
     energy: store.get('charly-ux-energy', 'solar')
   };
-  for (const k of ['weather', 'energy'])
-    if (!groups[k].includes(defaults[k])) defaults[k] = k === 'weather' ? 'weather' : 'solar';
+  for (const k of ['weather', 'water', 'energy']) if (!groups[k].includes(defaults[k])) defaults[k] = groups[k][0];
   const headings = {
     weather: ['MÉTÉO', 'Prévisions sur la carte'],
     discover: ['DÉCOUVRIR', 'Explorer les alentours'],
-    water: ['SERVICES', 'Trouver de l’eau'],
+    water: ['SERVICES', 'Eau, aires et vidange'],
     energy: ['ÉNERGIE', 'Anticiper le soleil']
   };
   function update() {
     Charly.layerMode = window.charlyLayerMode = mode;
     document.body.classList.toggle('discovery-mode', mode === 'discovery');
-    document.body.classList.toggle('water-mode', mode === 'waterpoints');
+    // 3.9 : points d'eau et aires partagent la mise en page de l'univers Services.
+    document.body.classList.toggle('water-mode', mode === 'waterpoints' || mode === 'aires');
     for (const universe of Charly.universes.values()) universe.setMode(mode);
     const m = WeatherLayers.modes.find(x => x.id === mode);
     legend.hidden = false;
@@ -79,6 +80,8 @@
       setSheetMode('compact');
     } else mode = next;
     store.set('charly-layer', mode);
+    // 3.9 : Services rouvre le dernier calque choisi (points d'eau ou aires).
+    if (getGroup(mode) === 'water') store.set('charly-ux-water', (defaults.water = mode));
     update();
     if (dlg.open) close();
     draw();
@@ -86,7 +89,7 @@
   }
   $('weatherMode').onclick = () => choose(defaults.weather);
   $('activityMode').onclick = () => choose('discovery');
-  $('waterMode').onclick = () => choose('waterpoints');
+  $('waterMode').onclick = () => choose(defaults.water);
   $('energyMode').onclick = () => choose(defaults.energy);
   Charly.chooseLayer = choose;
   // 3.8.1 : barre des univers repliable en un seul bouton rond (icône de l'univers actif) pour agrandir la carte.

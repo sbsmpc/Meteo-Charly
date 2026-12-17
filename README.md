@@ -18,7 +18,7 @@ Application Android libre, sans compte ni publicité, pensée pour les vanlifers
 **Sur la carte**
 - **Ciel vivant** : la carte prend la lumière de l'heure choisie (aube, heure dorée, nuit), le vent souffle en particules animées, la pluie tombe là où elle est prévue.
 - Prévisions heure par heure et sur 7 jours : température, ressenti, pluie, vent et rafales, nuages, soleil.
-- Quatre univers : **Météo** (températures, pluie, vent, rafales, nuages), **Découvrir** (lieux à visiter, Wikipédia et OpenStreetMap), **Services** (points d'eau : potable, remplissage du réservoir) et **Énergie** (ensoleillement et potentiel solaire de tes panneaux). La barre se replie pour laisser la place à la carte.
+- Quatre univers : **Météo** (températures, pluie, vent, rafales, nuages), **Découvrir** (lieux à visiter, Wikipédia et OpenStreetMap), **Services** (points d'eau, et **aires de camping-car, parkings autorisés et vidanges de toute l'Europe**, consultables sans réseau, avec un bouton « Adopter » qui les copie dans tes spots) et **Énergie** (ensoleillement et potentiel solaire de tes panneaux). La barre se replie pour laisser la place à la carte.
 - Thème clair ou sombre, taille de texte réglable, animations réductibles.
 
 **Les deux questions du soir**
@@ -53,6 +53,7 @@ Voir [Confidentialité](PRIVACY.md).
 - [OpenFreeMap](https://openfreemap.org/) et données [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - [Open-Meteo](https://open-meteo.com/) : prévisions et géocodage ; API publique gratuite sous conditions, notamment usage non commercial et limites de requêtes. Données sous CC BY 4.0.
 - [Postpass](https://postpass.geofabrik.de/) (Geofabrik) : requêtes OpenStreetMap pour les points d'eau, aires et campings. Données © contributeurs OpenStreetMap, licence ODbL.
+- Aires d'Europe intégrées à l'app (`app/src/main/assets/public-spots.json`), extraites d'OpenStreetMap par `tools/build-public-spots.js` : © contributeurs OpenStreetMap, base de données sous licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), distincte de la licence du code.
 - [Wikipédia](https://www.wikipedia.org/) : lieux à découvrir (textes sous CC BY-SA).
 
 Les services tiers sont indépendants du projet et peuvent évoluer. Les prévisions ne remplacent pas les alertes officielles ni le jugement du conducteur.
