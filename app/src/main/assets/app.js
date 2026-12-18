@@ -1505,11 +1505,12 @@ function showUser(lat, lon) {
       'Mon camping-car · afficher la météo'
     );
     const image = h('img');
-    image.src = './campervan.svg';
+    image.src = './me-van.svg'; // 3.9.1 : médaillon assorti à l'icône de l'app
     image.alt = '';
     image.draggable = false;
     el.append(image);
-    userMarker = new maplibregl.Marker({ element: el, anchor: 'bottom' });
+    // Le bout de la pointe (11 px sous le médaillon) tombe pile sur la position.
+    userMarker = new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -11] });
   }
   userMarker.setLngLat([lon, lat]).addTo(map);
 }
