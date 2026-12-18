@@ -140,6 +140,56 @@ const CharlyMove = (() => {
     };
   }
 
+  /* #28 : « Je dois partir » — on part quoi qu'il arrive (délogé, lieu bruyant…). Pas de seuil « ça vaut la route » :
+     le meilleur ailleurs (à plus de 3 km d'ici), classé par la qualité moyenne du temps sur place,
+     moins 10 points par heure de route. Arrivée après la tombée du jour : `tomorrow` (données du lendemain)
+     sert à classer, sinon le plus près d'abord. Chaque option dit si c'est mieux, pareil ou moins bien qu'ici. */
+  const PER_HOUR = 10,
+    SAME = 8; // écart de qualité (sur 100) en dessous duquel c'est « comme ici »
+  function escape({ here, spots, date, today, now, want = 'sun', ideal = 22, hourIndex, tomorrow = null }) {
+    const depart = today ? Math.max(8, now) : 9;
+    const H = stats(here.data, date, depart, want, ideal, hourIndex) || { hours: 0, quality: null };
+    const rows = [];
+    for (const x of spots) {
+      if (x.km < 3 || x.km > MAX_KM) continue;
+      const hours = drive(x.km),
+        arrive = depart + Math.max(1, Math.ceil(hours));
+      let S = END - arrive >= 1 ? stats(x.data, date, arrive, want, ideal, hourIndex) : null,
+        nextDay = false;
+      if ((!S || !S.hours) && tomorrow) {
+        S = stats(x.data, tomorrow, 8, want, ideal, hourIndex);
+        nextDay = !!S?.hours;
+      }
+      if (S && !S.hours) S = null;
+      const band = BANDS.find(b => hours <= b.max);
+      const score = S ? S.quality - PER_HOUR * hours : null;
+      rows.push({ ...x, band, drive: hours, arrive, stats: S, nextDay, score });
+    }
+    rows.sort((a, b) =>
+      a.score == null || b.score == null
+        ? (a.score == null) - (b.score == null) || a.km - b.km
+        : b.score - a.score || a.km - b.km
+    );
+    // Comparé à ici : même base horaire quand c'est possible (aujourd'hui), sinon la qualité seule.
+    const vs = r => {
+      if (!r.stats || H.quality == null || r.nextDay) return null;
+      const d = r.stats.quality - H.quality;
+      return d >= SAME ? 'better' : d <= -SAME ? 'worse' : 'same';
+    };
+    const options = [];
+    for (const b of BANDS) {
+      const best = rows.find(r => r.band === b);
+      if (best)
+        options.push({
+          ...best,
+          vs: vs(best),
+          facts: best.stats && vs(best) === 'better' && !best.nextDay ? facts(H, best.stats, want, ideal) : []
+        });
+    }
+    const best = options.length ? options.find(o => o.d === rows[0].d) || options[0] : null;
+    return { depart, here: H, options, best, compared: rows.length, verdict: 'forced' };
+  }
+
   /* 3.9 : « Besoin d'eau » — pas de pari météo : les trois lieux avec eau les plus proches en route,
      à plus de 300 m les uns des autres. places : [{ lat, lon, name, ... }]. */
   function water({ origin, places, limit = 3 }) {
@@ -159,5 +209,5 @@ const CharlyMove = (() => {
     return { options, compared: rows.length };
   }
 
-  return { plan, water, stats, hourScore, facts, distance, drive, duration, BANDS, WANTS, MAX_KM, END };
+  return { plan, escape, water, stats, hourScore, facts, distance, drive, duration, BANDS, WANTS, MAX_KM, END };
 })();

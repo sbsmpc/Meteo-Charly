@@ -116,4 +116,51 @@ assert.deepEqual(
   ),
   ['+8°']
 );
+// #28 : « Je dois partir ». Beau temps ici : « Reste. » en temps normal, mais on part quand même.
+{
+  const spots = [
+    spot('Trop près', 2, day('sun')),
+    spot('Gris proche', 20, day('cloud')),
+    spot('Pluie à côté', 10, day('rain')),
+    spot('Soleil loin', 100, day('sun'))
+  ];
+  const normal = M.plan({ ...base, today: true, now: 9, here: { data: day('sun') }, spots });
+  assert.equal(normal.verdict, 'stay');
+  const f = M.escape({ ...base, today: true, now: 9, here: { data: day('sun') }, spots });
+  assert.equal(f.verdict, 'forced');
+  assert.equal(f.compared, 3, '« Trop près » (moins de 3 km) écarté');
+  assert.ok(f.options.length >= 2);
+  assert.equal(f.best.d.name, 'Soleil loin', 'le meilleur temps, même 2 h de route');
+  assert.equal(f.best.vs, 'same', 'aussi beau qu’ici');
+  const near = f.options.find(o => o.band.id === 'near');
+  assert.equal(near.d.name, 'Gris proche', 'tout près : le gris passe avant la pluie');
+  assert.equal(near.vs, 'worse');
+  assert.deepEqual(plain(near.facts), [], 'pas de faux avantages quand c’est moins bien');
+}
+// Pluie ici : partir vers le soleil est « mieux », avec les faits.
+{
+  const f = M.escape({
+    ...base,
+    today: true,
+    now: 9,
+    here: { data: day('rain') },
+    spots: [spot('Soleil', 40, day('sun'))]
+  });
+  assert.equal(f.best.vs, 'better');
+  assert.ok(f.best.facts.some(x => /soleil/.test(x)));
+  assert.ok(f.best.score > 0);
+}
+// À 19 h, plus de jour à l'arrivée : classé selon le lendemain, et dit comme tel.
+{
+  const spots = [spot('Pluie demain', 15, day('rain')), spot('Soleil demain', 40, day('sun'))];
+  const f = M.escape({ ...base, today: true, now: 19, here: { data: day('cloud') }, spots, tomorrow: date });
+  assert.equal(f.best.d.name, 'Soleil demain');
+  assert.equal(f.best.nextDay, true);
+  assert.equal(f.best.vs, null, 'pas de comparaison avec ici sur deux jours différents');
+  // Sans données du lendemain : le plus près d'abord.
+  const g = M.escape({ ...base, today: true, now: 19, here: { data: day('cloud') }, spots });
+  assert.equal(g.best.d.name, 'Pluie demain');
+  assert.equal(g.best.stats, null);
+}
+
 console.log('move-score: ok');
