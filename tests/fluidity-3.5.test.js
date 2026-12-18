@@ -89,6 +89,10 @@ const server = http.createServer((req, res) => {
     // Services : les repères survivent aux rendus du curseur horaire.
     await page.evaluate(() => map.jumpTo({ center: [2.956, 42.263], zoom: 13 }));
     await page.evaluate(() => $('waterMode').click());
+    // Le panneau Services doit être actif (et la carte au bon zoom) avant « Rechercher » : sinon, sur une CI lente,
+    // le clic arrive trop tôt et est ignoré.
+    await page.waitForFunction(() => Charly.layerMode === 'waterpoints' && !$('waterSearch').closest('[hidden]'));
+    await page.waitForFunction(() => map.getZoom() >= 12 && !map.isMoving());
     await page.locator('#waterSearch').click();
     await page.waitForFunction(() =>
       document.querySelector('#waterSummary').textContent.includes('Recherche détaillée terminée')

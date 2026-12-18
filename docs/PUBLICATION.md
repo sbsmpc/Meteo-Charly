@@ -83,4 +83,4 @@ Les métadonnées vivent dans `fastlane/metadata/android/<langue>/` (`fr-FR` et 
 
 Captures : `node tools/store-screenshots.js` les régénère en 1 080 × 1 920 avec de vraies données réseau (OpenFreeMap, Open-Meteo, Postpass) et des **spots d'exemple fictifs**. Ne jamais faire de captures avec ses vrais spots.
 
-**IzzyOnDroid** reprend tel quel l'APK signé des GitHub Releases : les installations GitHub et IzzyOnDroid restent interchangeables. Inclusion : une demande sur https://codeberg.org/IzzyOnDroid/repo/issues (modèle « App inclusion »), avec le lien du dépôt.
+**IzzyOnDroid** reprend tel quel l'APK signé des GitHub Releases : les installations GitHub et IzzyOnDroid restent interchangeables. Inclusion : une demande sur https://codeberg.org/IzzyOnDroid/repodata/issues (le dépôt GitLab historique est archivé), avec le lien du dépôt.
