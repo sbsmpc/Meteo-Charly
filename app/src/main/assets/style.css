@@ -4325,3 +4325,112 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 .actions > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+
+/* ---------- #34 : photos d'un spot ---------- */
+.photos {
+  margin-top: 10px;
+}
+.photos-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.photos-head small {
+  color: var(--muted);
+}
+.photos-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.photo-thumb,
+.photo-add {
+  flex: 0 0 auto;
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  border-radius: 12px;
+}
+.photo-thumb {
+  background: var(--teal-soft) center / cover no-repeat;
+  border: 0;
+}
+.photo-add {
+  border: 1.5px dashed var(--teal-2);
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 22px;
+  width: 50px;
+}
+.photos.empty .photo-add {
+  width: 56px;
+  height: 44px;
+  font-size: 20px;
+}
+.photos.empty .photos-head {
+  margin-bottom: 4px;
+}
+.photos.empty .photos-head strong {
+  font-weight: 600;
+  color: var(--muted);
+}
+.photos-off {
+  color: var(--muted);
+}
+.photo-viewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #071321;
+  color: #fff;
+  display: none;
+}
+.photo-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.photo-viewer::backdrop {
+  background: #071321;
+}
+.photo-full {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.photo-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px calc(10px + var(--safe-b));
+}
+.photo-bar button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 18px;
+}
+.photo-bar button:disabled {
+  opacity: 0.35;
+}
+.photo-bar .photo-del {
+  margin-left: auto;
+}
+.photo-count {
+  font-variant-numeric: tabular-nums;
+  min-width: 44px;
+  text-align: center;
+}

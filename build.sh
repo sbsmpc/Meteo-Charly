@@ -15,7 +15,10 @@ MANIFEST=app/src/main/AndroidManifest.xml
 RENAME=()
 if [[ "${METEO_VARIANT:-}" == test ]]; then
   MANIFEST=build/AndroidManifest-test.xml
-  sed 's/android:label="Météo Charly"/android:label="Charly test"/' app/src/main/AndroidManifest.xml > "$MANIFEST"
+  # L'autorité du fournisseur de l'appareil photo (#34) doit suivre l'identifiant, sinon les deux apps se gênent.
+  sed -e 's/android:label="Météo Charly"/android:label="Charly test"/' \
+    -e 's/android:authorities="fr.meteoch.charly.camera"/android:authorities="fr.meteoch.charly.test.camera"/' \
+    app/src/main/AndroidManifest.xml > "$MANIFEST"
   grep -q 'android:label="Charly test"' "$MANIFEST" || { echo "Nom de l'app introuvable dans le manifeste." >&2; exit 1; }
   RENAME=(--rename-manifest-package fr.meteoch.charly.test)
   echo "Variante d'essai : fr.meteoch.charly.test (« Charly test »)."
