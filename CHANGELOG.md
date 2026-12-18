@@ -1,5 +1,10 @@
 # Historique des versions publiques
 
+## 4.0.1 — Retours de route
+- **Recherche de coordonnées dans tous les formats** : celles copiées de Google Maps en français (« 39,7494120, -0,1712880 »), à point (« 39.749, -0.171 »), en degrés-minutes-secondes (« 39°44'57.9"N 0°10'16.6"W »), ou un lien Google Maps, OpenStreetMap ou `geo:` collé tel quel.
+- **Recherche d'adresses** : rues, numéros, plages, lieux-dits, via Photon (données OpenStreetMap), avec les résultats proches de la carte en premier. Les villes restent proposées en tête.
+- **Mes spots d'un geste** : un bouton sur la carte les masque ou les affiche (le réglage du menu suit).
+
 ## 4.0 — Une seule barre, quatre questions
 - **Nouvelle interface** : une seule barre en bas, ☀️ **Météo** · 🌙 **Dormir** · 💧 **Eau** · 🧭 **Bouger**. Chaque onglet répond tout de suite, sans bouton « Rechercher » ; le toucher de nouveau relance le calcul. La barre reste visible au-dessus des panneaux, et l'app rouvre sur le dernier onglet utilisé.
 - **Eau** : le point d'eau ou la vidange les plus proches, maintenant (plus de choix du jour). **Bouger** se concentre sur le meilleur temps, aujourd'hui ou demain.

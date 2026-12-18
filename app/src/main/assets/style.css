@@ -3889,6 +3889,16 @@ body.reduce-motion .map-modes {
 .tools {
   gap: 10px;
 }
+.tools #spotsFab svg .fab-slash {
+  display: none;
+}
+.tools #spotsFab[aria-pressed='false'] {
+  color: var(--muted);
+}
+.tools #spotsFab[aria-pressed='false'] svg .fab-slash {
+  display: inline;
+}
+.tools #spotsFab svg,
 .tools #layersFab svg {
   width: 22px;
   height: 22px;
