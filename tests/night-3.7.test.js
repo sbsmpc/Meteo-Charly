@@ -125,9 +125,13 @@ const OSM = {
     await page.click('#nightFree');
     assert.equal(await page.getAttribute('#nightFree', 'aria-pressed'), 'true');
     assert.equal(await page.evaluate(() => store.get('charly-night-free')), true);
-    await page.waitForFunction(() => /lieux? gratuits? comparés?|gratuit confirmé/.test($('nightStatus').textContent), null, {
-      timeout: 20000
-    });
+    await page.waitForFunction(
+      () => /lieux? gratuits? comparés?|gratuit confirmé/.test($('nightStatus').textContent),
+      null,
+      {
+        timeout: 20000
+      }
+    );
     const freeNames = await page.$$eval('.night-card .night-title strong', els => els.map(e => e.textContent));
     assert.ok(freeNames.includes('Aire Alpha'), 'l’aire gratuite reste');
     for (const n of ['Aire Gamma', 'Camping Beta']) assert.ok(!freeNames.includes(n), n + ' écartée');
@@ -147,7 +151,7 @@ const OSM = {
     assert.deepEqual(after, { panel: true, layer: false, pins: 0, night: null });
     assert.equal(await page.isVisible('#sheet'), true);
     // Le bouton est là quel que soit le calque ; depuis Découvrir, la fermeture ramène Découvrir.
-    await page.click('#activityMode');
+    await page.evaluate(() => $('activityMode').click());
     await page.waitForFunction(() => Charly.layerMode === 'discovery');
     assert.equal(await page.isVisible('#nightOpen'), true, 'bouton visible dans Découvrir');
     await page.click('#nightOpen');
@@ -159,7 +163,7 @@ const OSM = {
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length === 3, null, { timeout: 20000 });
     await page.click('#nightClose');
     assert.equal(await page.evaluate(() => Charly.layerMode), 'discovery');
-    await page.click('#energyMode');
+    await page.evaluate(() => $('energyMode').click());
     assert.equal(await page.isVisible('#nightOpen'), true, 'bouton visible dans Énergie');
     assert.deepEqual(errors, []);
     console.log('Où dort-on ce soir ? : recherche, podium, lieux à éviter, navigation, retour OK');

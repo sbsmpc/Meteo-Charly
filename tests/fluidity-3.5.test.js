@@ -44,6 +44,10 @@ const server = http.createServer((req, res) => {
         return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: fx('figueras-wikipedia.json') });
       if (u.hostname === 'postpass.geofabrik.de')
         return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: fx('figueras-water.json') });
+      // Fond de carte minimal servi tout de suite (comme mockNetwork) : bloqué, l'app passait en carte simplifiée
+      // puis rechargeait le fond à un moment imprévisible, ce qui effaçait parfois les repères sur la CI.
+      if (u.hostname === 'tiles.openfreemap.org' && u.pathname.startsWith('/styles/'))
+        return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: require('./mock-network').STYLE });
       if (u.hostname !== 'api.open-meteo.com') return r.abort();
       // Lieu à UTC+0 (Portugal en hiver) : créneaux à l'heure UTC, sur 8 jours à partir d'hier.
       const start = new Date();
@@ -84,7 +88,7 @@ const server = http.createServer((req, res) => {
 
     // Services : les repères survivent aux rendus du curseur horaire.
     await page.evaluate(() => map.jumpTo({ center: [2.956, 42.263], zoom: 13 }));
-    await page.locator('#waterMode').click();
+    await page.evaluate(() => $('waterMode').click());
     await page.locator('#waterSearch').click();
     await page.waitForFunction(() =>
       document.querySelector('#waterSummary').textContent.includes('Recherche détaillée terminée')
@@ -119,7 +123,7 @@ const server = http.createServer((req, res) => {
 
     // Découvrir : idem.
     await page.evaluate(() => map.jumpTo({ center: [2.96, 42.267], zoom: 13 }));
-    await page.locator('#activityMode').click();
+    await page.evaluate(() => $('activityMode').click());
     await page.waitForFunction(() => document.querySelectorAll('.discovery-pin').length > 0, {}, { timeout: 20000 });
     await page.waitForTimeout(500);
     const disc = await page.evaluate(() => {
@@ -134,7 +138,7 @@ const server = http.createServer((req, res) => {
     assert(disc.kept, 'repères Découvrir recréés à chaque rendu');
 
     // Aperçu « près du centre » : pas reconstruit quand son contenu ne change pas.
-    await page.locator('#weatherMode').click();
+    await page.evaluate(() => $('weatherMode').click());
     await page.evaluate(() => {
       visible = [{ name: 'Lisboa', lat: 38.72, lon: -9.14, kind: 'city', rank: 0 }];
       map.jumpTo({ center: [-9.14, 38.72], zoom: 9 });

@@ -5,7 +5,7 @@
 <p align="center"><strong>La météo qui suit ton van.</strong><br />Où dormir ce soir, faut-il bouger demain, et quel ciel t'attend au réveil.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.9-26286b" alt="Version 3.9" />
+  <img src="https://img.shields.io/badge/version-4.0-26286b" alt="Version 4.0" />
   <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 et plus" />
   <img src="https://img.shields.io/badge/licence-MIT-blue" alt="Licence MIT" />
   <img src="https://img.shields.io/badge/pub-z%C3%A9ro-f2a541" alt="Zéro publicité" />
@@ -18,12 +18,12 @@ Application Android libre, sans compte ni publicité, pensée pour les vanlifers
 **Sur la carte**
 - **Ciel vivant** : la carte prend la lumière de l'heure choisie (aube, heure dorée, nuit), le vent souffle en particules animées, la pluie tombe là où elle est prévue.
 - Prévisions heure par heure et sur 7 jours : température, ressenti, pluie, vent et rafales, nuages, soleil.
-- Quatre univers : **Météo** (températures, pluie, vent, rafales, nuages), **Découvrir** (lieux à visiter, Wikipédia et OpenStreetMap), **Services** (points d'eau, et **aires de camping-car, parkings autorisés et vidanges de toute l'Europe**, consultables sans réseau, avec un bouton « Adopter » qui les copie dans tes spots) et **Énergie** (ensoleillement et potentiel solaire de tes panneaux). La barre se replie pour laisser la place à la carte.
+- **Une seule barre, quatre questions** : ☀️ **Météo** (températures, pluie, vent, rafales, nuages, et en calque l'ensoleillement et le potentiel solaire de tes panneaux), 🌙 **Dormir** (« Où dort-on ce soir ? »), 💧 **Eau** (le point d'eau ou la vidange les plus proches, parmi **les aires de camping-car, parkings autorisés et vidanges de toute l'Europe** intégrés à l'app et consultables sans réseau) et 🧭 **Bouger** (où trouver du meilleur temps). Chaque onglet répond dès qu'on le touche ; le reste vit dans le menu ☰.
 - Thème clair ou sombre, taille de texte réglable, animations réductibles.
 
 **Les deux questions du soir**
 - 🌙 **Où dort-on ce soir ?** Charly cherche les aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et propose un podium de trois. Prix affiché quand OpenStreetMap le connaît (« € 12 €/nuit », « Gratuit »).
-- 🧭 **Bouger ?** Un verdict plutôt qu'un classement : la météo d'ici sert de référence, chaque spot doit « payer » sa route. « Bouge ! À 35 min, +6 h de soleil » ou « Reste. Rien ne vaut la route. »
+- 🧭 **Bouger** : un verdict plutôt qu'un classement : la météo d'ici sert de référence, chaque spot doit « payer » sa route. « Bouge ! À 35 min, +6 h de soleil » ou « Reste. Rien ne vaut la route. »
 
 **Tes spots**
 - Ajout par appui long sur la carte, à ta position ou par coordonnées ; catégories, listes, favoris et **lieux à éviter**.

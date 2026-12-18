@@ -1,0 +1,139 @@
+'use strict';
+// 4.0 : une seule barre, quatre questions — Météo · Dormir · Eau · Bouger. La barre reste visible au-dessus
+// des panneaux, l'onglet actif suit l'état réel (✕, retour Android), ☰ regroupe le reste, dernier onglet rouvert.
+process.env.TZ = 'Europe/Paris';
+const { chromium } = require('playwright'),
+  assert = require('node:assert/strict'),
+  path = require('node:path');
+const { mockNetwork, serve, launchArgs } = require('./mock-network');
+const root = path.resolve(__dirname, '../app/src/main/assets');
+
+(async () => {
+  const server = await serve(root),
+    browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: launchArgs });
+  let failed = false;
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 820 }, timezoneId: 'Europe/Paris' }),
+      errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await mockNetwork(page);
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('seeded')) {
+        sessionStorage.setItem('seeded', '1');
+        localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 9 }));
+        localStorage.setItem('charly-reduce-motion', 'true');
+        localStorage.setItem('charly-layer', JSON.stringify('discovery')); // ancien univers retiré
+      }
+    });
+    const url = 'http://127.0.0.1:' + server.address().port;
+    await page.goto(url);
+    await page.waitForFunction(() => window.map && map.getStyle());
+
+    const current = () => page.$eval('.bottom-nav [aria-current=page]', e => e.dataset.tab);
+    const navVisible = () => page.locator('.bottom-nav').isVisible();
+
+    // Une seule barre de quatre onglets ; plus d'univers ni de bouton flottant ; ☰ en haut.
+    assert.deepEqual(await page.$$eval('.bottom-nav button', els => els.map(e => e.innerText.trim())), [
+      'Météo',
+      'Dormir',
+      'Eau',
+      'Bouger'
+    ]);
+    assert.equal(await page.locator('.map-modes').isVisible(), false);
+    assert.equal(await page.locator('#sheetImmersive').isVisible(), false, 'feuille sans boutons de taille');
+    assert.equal(await page.locator('#menuOpen').isVisible(), true);
+    assert.equal(await page.evaluate(() => Charly.layerMode), 'weather', 'ancien univers Découvrir oublié');
+    assert.equal(await current(), 'weather');
+
+    // Calques : bouton sur la carte, seulement Météo et Énergie.
+    await page.locator('#layersFab').click();
+    assert.deepEqual(await page.locator('.layer-group').allInnerTexts(), ['MÉTÉO', 'ÉNERGIE']);
+    await page.locator('#layerClose').click();
+
+    // Dormir : la recherche part toute seule, la barre reste là.
+    await page.locator('#nightOpen').click();
+    await page.waitForFunction(() => !$('nightPanel').hidden);
+    assert.equal(await current(), 'night');
+    assert.ok(await navVisible(), 'barre visible au-dessus du panneau de nuit');
+    const panelBottom = await page.$eval('#nightPanel', e => e.getBoundingClientRect().bottom),
+      navTop = await page.$eval('.bottom-nav', e => e.getBoundingClientRect().top);
+    assert.ok(panelBottom <= navTop + 1, 'le panneau ne recouvre pas la barre');
+
+    // Eau : ferme la nuit, ouvre « Où trouver de l'eau ? ».
+    await page.locator('#waterTab').click();
+    assert.equal(await page.evaluate(() => Charly.night.isOpen), false);
+    assert.equal(await page.textContent('#moveTitle'), 'Où trouver de l’eau ?');
+    assert.equal(await page.evaluate(() => Charly.move.want), 'water');
+    assert.equal(await current(), 'water');
+    assert.ok(await navVisible());
+    assert.equal(await page.locator('#moveWant').isVisible(), false, 'l’envie est fixée par l’onglet');
+    assert.equal(
+      await page.locator('#moveWhen').isVisible(),
+      false,
+      'l’eau se cherche maintenant : pas de jour à choisir'
+    );
+
+    // Bouger : même panneau, meilleur temps.
+    await page.locator('#compareOpen').click();
+    assert.equal(await page.locator('#moveWhen').isVisible(), true, 'Bouger garde Aujourd’hui / Demain');
+    assert.equal(await page.textContent('#moveTitle'), 'Je bouge ou je reste ?');
+    assert.equal(await current(), 'move');
+    // L'onglet est cliquable pendant que le panneau est ouvert (panneau non modal).
+    await page.locator('#exploreNav').click();
+    assert.equal(await page.evaluate(() => $('compareDialog').open), false);
+    assert.equal(await current(), 'weather');
+
+    // ✕ et retour Android ramènent sur Météo.
+    await page.locator('#compareOpen').click();
+    await page.locator('#compareClose').click();
+    assert.equal(await current(), 'weather');
+    await page.locator('#nightOpen').click();
+    await page.waitForFunction(() => !$('nightPanel').hidden);
+    assert.equal(await page.evaluate(() => charlyBack()), true);
+    assert.equal(await current(), 'weather');
+    await page.locator('#waterTab').click();
+    await page.keyboard.press('Escape');
+    assert.equal(await current(), 'weather');
+
+    // Météo, déjà actif : agrandit la carte, puis rouvre les prévisions.
+    await page.locator('#exploreNav').click();
+    assert.equal(await page.locator('body').getAttribute('data-sheet'), 'immersive');
+    await page.locator('#exploreNav').click();
+    assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
+
+    // ☰ : Mes spots ferme le menu et ouvre le gestionnaire ; au retour, la feuille reste visible.
+    await page.locator('#menuOpen').click();
+    assert.equal(await page.locator('#layerOpen').count(), 0, 'calques : seulement le bouton de la carte');
+    await page.locator('#manageSpots').click();
+    assert.equal(await page.evaluate(() => $('menuDialog').open), false);
+    assert.equal(await page.evaluate(() => $('spotManager').open), true);
+    await page.evaluate(() => charlyBack());
+    await page.locator('#menuOpen').click();
+    await page.locator('#menuClose').click();
+    assert.equal(
+      await page.$eval('#sheet', e => getComputedStyle(e).visibility),
+      'visible',
+      '☰ ne masque pas la feuille'
+    );
+
+    // Dernier onglet rouvert au démarrage.
+    await page.locator('#waterTab').click();
+    assert.equal(await page.evaluate(() => store.get('charly-tab')), 'water');
+    await page.reload();
+    await page.waitForFunction(() => window.map && map.getStyle());
+    await page.waitForFunction(() => $('compareDialog').open, null, { timeout: 15000 });
+    assert.equal(await current(), 'water');
+    await page.locator('#exploreNav').click();
+    assert.equal(await page.evaluate(() => store.get('charly-tab')), 'weather');
+
+    assert.deepEqual(errors, []);
+    console.log('Onglets 4.0 : barre unique, Dormir, Eau, Bouger, ☰, retour et dernier onglet OK');
+  } catch (e) {
+    failed = true;
+    console.error(e);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  process.exit(failed ? 1 : 0);
+})();

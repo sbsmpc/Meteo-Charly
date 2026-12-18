@@ -98,9 +98,9 @@ const FRESH = {
     await page.waitForFunction(() => window.map && map.isStyleLoaded());
 
     // Services s'ouvre sur les points d'eau ; le sélecteur propose « Aires & vidange ».
-    await page.click('#waterMode');
+    await page.evaluate(() => $('waterMode').click());
     assert.equal(await page.evaluate(() => Charly.layerMode), 'waterpoints');
-    await page.click('[data-context-mode=aires]');
+    await page.evaluate(() => document.querySelector('[data-context-mode=aires]').click());
     assert.equal(await page.isVisible('#airesPanel'), true);
     assert.equal(await page.isVisible('#waterPanel'), false);
     assert.equal(await page.textContent('#universeTitle'), 'Eau, aires et vidange');
@@ -154,8 +154,8 @@ const FRESH = {
     // Relance : Services rouvre « Aires & vidange » et la zone mise à jour est conservée.
     await page.reload();
     await page.waitForFunction(() => window.map && map.isStyleLoaded());
-    await page.click('#weatherMode');
-    await page.click('#waterMode');
+    await page.evaluate(() => $('weatherMode').click());
+    await page.evaluate(() => $('waterMode').click());
     assert.equal(await page.evaluate(() => Charly.layerMode), 'aires');
     await page.waitForFunction(() => /^1 lieu /.test(document.querySelector('#airesSummary').textContent));
     assert.equal(await page.evaluate(() => Charly.aires.places.some(p => p.name === 'Nouvelle aire')), true);

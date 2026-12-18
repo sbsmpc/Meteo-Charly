@@ -34,11 +34,11 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // 3.4 : démarrage moyen, même si l'on a quitté en immersif.
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
-    await page.locator('#sheetImmersive').click();
+    await page.evaluate(() => $('sheetImmersive').click());
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
-    assert.equal(await page.locator('#compareOpen').innerText(), 'Bouger ?');
+    assert.equal(await page.locator('#compareOpen').innerText(), 'Bouger');
 
     // Pluie ici (centre de carte 43 N, 3 E) ; soleil à 30 km, à 100 km, à 300 km (trop loin) et sur un lieu à éviter.
     await page.evaluate(() => {
@@ -115,15 +115,15 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.match(await page.locator('.move-card').first().innerText(), /arrivée vers 11 h/);
 
     // Envie et jour changent le verdict sans autre clic.
-    await page.locator('#moveWant [data-want=water]').click();
+    await page.locator('#waterTab').click();
     assert.equal(await page.evaluate(() => store.get('charly-move-want')), 'water');
-    await page.locator('#moveWant [data-want=sun]').click();
+    await page.locator('#compareOpen').click();
     await page.locator('#moveWhen [data-when="1"]').click();
     await page.waitForFunction(() => /ici demain/i.test(document.querySelector('.move-here').textContent));
 
     // Il fait beau ici aussi : « Reste. »
     await page.evaluate(() => weather({ lat: 43, lon: 3 }, 'sun'));
-    await page.locator('#moveWant [data-want=sun]').click();
+    await page.locator('#compareOpen').click();
     await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Reste.');
     assert.match(await page.locator('.move-sentence').innerText(), /Nulle part mieux à portée de volant/);
     assert.equal(await page.locator('.move-card').count(), 0);

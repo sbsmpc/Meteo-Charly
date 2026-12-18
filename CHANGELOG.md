@@ -1,7 +1,15 @@
 # Historique des versions publiques
 
-## 3.9.1 — à venir
+## 4.0 — Une seule barre, quatre questions
+- **Nouvelle interface** : une seule barre en bas, ☀️ **Météo** · 🌙 **Dormir** · 💧 **Eau** · 🧭 **Bouger**. Chaque onglet répond tout de suite, sans bouton « Rechercher » ; le toucher de nouveau relance le calcul. La barre reste visible au-dessus des panneaux, et l'app rouvre sur le dernier onglet utilisé.
+- **Eau** : le point d'eau ou la vidange les plus proches, maintenant (plus de choix du jour). **Bouger** se concentre sur le meilleur temps, aujourd'hui ou demain.
+- **Menu ☰** en haut : Mes spots, alertes, solaire, véhicule, apparence, À propos. Les **calques** (météo et soleil) ont leur bouton sur la carte.
+- Retirés de l'écran : les quatre univers, le bouton flottant « Où dort-on », les boutons de taille du panneau. « Découvrir » quitte l'app.
+- **Barrières de hauteur voisines** (#16) : un portique à moins de 60 m d'un parking ou d'une vidange plus bas que ton véhicule donne un avertissement « ⚠️ Portique de 2,15 m à 3 m : vérifie l'entrée », sans jamais écarter le lieu. Les aires dédiées ne sont pas concernées. Données Europe recollectées.
+- **Ta position** : nouveau repère, un rond avec le van, une pointe exactement sur ta position et une pulsation douce (coupée avec « Réduire les animations »).
 - **À propos** refait : ce qui vit sur ton téléphone (spots, véhicule, aires embarquées et leur date), ta vie privée en trois lignes, tous les crédits avec leur licence (Open-Meteo, OpenFreeMap, OpenStreetMap, Postpass, Wikipédia, MapLibre), liens vers le code, les signalements et la confidentialité.
+- **Construction reproductible** : deux compilations du même code donnent le même APK, octet pour octet (préparation F-Droid / IzzyOnDroid, #17).
+- Correctif : fermer le menu ne masque plus les prévisions.
 
 ## 3.9 — Aires & vidange
 - 🚐 **Aires & vidange** dans l'univers Services : aires de camping-car, parkings autorisés aux camping-cars et aires de vidange de toute l'Europe (et du Maroc), près de 30 000 lieux intégrés à l'app et consultables sans réseau. Filtres (aires, parkings, vidange, eau sur place, gratuit), prix et services quand OpenStreetMap les connaît.

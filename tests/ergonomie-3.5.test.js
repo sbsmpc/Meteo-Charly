@@ -38,11 +38,11 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.waitForFunction(() => window.map && map.getStyle());
 
     // Retour : détaillé → compact, puis compact → quitter (plus d'étape « immersif »).
-    await page.locator('#sheetDetail').click();
+    await page.evaluate(() => $('sheetDetail').click());
     assert.equal(await page.evaluate(() => charlyBack()), true);
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
     assert.equal(await page.evaluate(() => charlyBack()), false, 'compact : retour quitte');
-    await page.locator('#sheetImmersive').click();
+    await page.evaluate(() => $('sheetImmersive').click());
     assert.equal(await page.evaluate(() => charlyBack()), false, 'immersif : retour quitte');
     await page.evaluate(() => selectSpot(0));
     assert.equal(await page.evaluate(() => charlyBack()), true, 'une fiche ouverte se ferme d’abord');
@@ -50,14 +50,17 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // Calques : pastille explicite, fenêtre rangée par univers.
     assert.match(await page.locator('#layerLegend').innerText(), /Météo/);
-    await page.locator('#layerLegend').click();
-    assert.deepEqual(await page.locator('.layer-group').allInnerTexts(), ['MÉTÉO', 'DÉCOUVRIR', 'SERVICES', 'ÉNERGIE']);
+    await page.evaluate(() => $('layerLegend').click());
+    assert.deepEqual(
+      await page.locator('.layer-group').allInnerTexts(),
+      ['MÉTÉO', 'ÉNERGIE'] /* 4.0 : l'eau a son onglet */
+    );
     await page.locator('[data-mode=gust]').click();
     assert.match(await page.locator('#layerLegend').innerText(), /Rafales/);
-    await page.locator('#weatherMode').click();
+    await page.evaluate(() => $('weatherMode').click());
 
     // Rappel de sauvegarde : modifications non exportées depuis 8 jours.
-    await page.locator('#manageSpots').click();
+    await page.evaluate(() => $('manageSpots').click());
     assert(await page.locator('#backupReminder').isVisible());
     assert.match(await page.locator('#backupReminderText').innerText(), /8 jours/);
     await page.locator('#backupNow').click();
@@ -126,7 +129,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Thème sombre : le bouton ⚙ solaire n'est plus un carré blanc.
     await page.locator('[data-theme-choice=dark]').click();
     await page.locator('#menuClose').click();
-    await page.locator('#energyMode').click();
+    await page.evaluate(() => $('energyMode').click());
     await page.evaluate(() => selectSpot(1));
     await page.evaluate(() => setSheetMode('detail')); // 3.7.4 : fiche en panneau moyen par défaut
     await page.waitForSelector('.solar-config');

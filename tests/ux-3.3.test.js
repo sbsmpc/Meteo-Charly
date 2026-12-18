@@ -130,7 +130,7 @@ const server = http.createServer((req, res) => {
       {},
       { timeout: 20000 }
     );
-    await page.locator('#sheetDetail').click();
+    await page.evaluate(() => $('sheetDetail').click());
     assert.match(await page.locator('#place .freshness').innerText(), /^✓ Prévision enregistrée à l’instant$/);
     assert.equal(await page.locator('.context-bar').isVisible(), false, 'en-tête de contexte masqué sur une fiche');
     const card = await page.evaluate(() => {
@@ -174,7 +174,7 @@ const server = http.createServer((req, res) => {
     );
 
     // Fenêtres : bouton de fermeture compact.
-    await page.locator('#manageSpots').click();
+    await page.evaluate(() => $('manageSpots').click());
     assert((await page.locator('#spotClose').boundingBox()).width <= 48);
     assert.deepEqual(errors, []);
     console.log('OK — repères réutilisés, recherche automatique, fraîcheur, panneau glissable, fenêtres compactes');
