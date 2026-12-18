@@ -4,6 +4,7 @@
 - **API cible 36 (Android 16)**, exigée par Google Play depuis août 2026 (#17). Compilation avec la plateforme 36 et les build-tools 36.0.0.
 - **Affichage bord à bord** : imposé par Android 15 et plus, il est désormais géré par l'app. La carte reste entre les barres système, la barre d'état garde le bleu Charly (ou la nuit), et le clavier ne cache plus la recherche. Même rendu dès Android 11.
 - **Retour prédictif** : le geste retour d'Android 13 et plus passe par la nouvelle interface. Il ferme toujours d'abord la fiche, la recherche ou le panneau ouvert.
+- **Correctif** : sur les téléphones de 360 px de large, le bouton ☰ sortait de l'écran ; la recherche rétrécit maintenant pour lui laisser sa place.
 - **Métadonnées Fastlane** (titre, descriptions en français et en anglais, icône, bannière, notes de version, captures) pour IzzyOnDroid, F-Droid et plus tard Google Play.
 
 ## 4.0.3 — Eau, cap du voyage, Dormir réductible, « Je dois partir »
