@@ -514,7 +514,37 @@ $('sheetCompact').onclick = () => setSheetMode('compact');
 $('sheetDetail').onclick = () => setSheetMode('detail');
 $('handle').onclick = () =>
   setSheetMode(sheetMode === 'immersive' ? 'compact' : sheetMode === 'compact' ? 'detail' : 'immersive');
-$('info').onclick = () => $('about').showModal();
+// 3.9.1 : « À propos » dit ce qui vit sur ce téléphone (spots, véhicule, date des aires embarquées).
+function openAbout() {
+  const list = $('aboutLocal'),
+    mine = SPOTS.filter(d => !d.avoid).length,
+    avoid = SPOTS.length - mine,
+    v = typeof Vehicle === 'object' ? Vehicle.get() : {};
+  const items = [
+    mine
+      ? mine.toLocaleString('fr-FR') + ' spot' + (mine > 1 ? 's' : '') + (avoid ? ' et ' + avoid + ' lieu' + (avoid > 1 ? 'x' : '') + ' à éviter' : '')
+      : 'Aucun spot pour l’instant : appui long sur la carte pour en créer un.',
+    v.height != null || v.weight != null
+      ? 'Véhicule : ' +
+        [v.height != null && CharlyLimits.meters(v.height), v.weight != null && CharlyLimits.tons(v.weight)]
+          .filter(Boolean)
+          .join(' · ')
+      : 'Véhicule non renseigné (Plus › Mon véhicule)'
+  ];
+  list.replaceChildren(...items.map(t => h('li', null, t)));
+  const aires = h('li', null, 'Aires d’Europe embarquées…');
+  list.append(aires);
+  Promise.resolve(Charly.aires?.load()).then(() => {
+    const A = Charly.aires;
+    aires.textContent = !A || A.failed
+      ? 'Aires embarquées indisponibles dans cette version'
+      : A.places.length.toLocaleString('fr-FR') +
+        ' aires, parkings et vidanges embarqués' +
+        (A.generated ? ' (OpenStreetMap du ' + new Date(A.generated + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ')' : '');
+  });
+  $('about').showModal();
+}
+$('info').onclick = openAbout;
 $('close').onclick = () => $('about').close();
 
 /* ---------- Villes visibles ---------- */

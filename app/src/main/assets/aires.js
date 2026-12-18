@@ -423,6 +423,9 @@
     },
     get failed() {
       return failed; // fichier embarqué absent ou illisible
+    },
+    get generated() {
+      return generated; // date de la récolte (AAAA-MM-JJ)
     }
   };
   setMode(Charly.layerMode);

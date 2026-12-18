@@ -1,0 +1,106 @@
+'use strict';
+// 3.9.1 : « À propos » — version alignée sur le manifeste (partout), crédits complets avec licences,
+// « Sur ce téléphone » (spots, véhicule, aires embarquées), liens, ouverture depuis ⓘ et depuis Plus.
+const { chromium } = require('playwright'),
+  assert = require('node:assert/strict'),
+  fs = require('node:fs'),
+  path = require('node:path');
+const { mockNetwork, serve, launchArgs } = require('./mock-network');
+const root = path.resolve(__dirname, '../app/src/main/assets');
+
+// Une seule vérité pour la version : le manifeste. L'app, package.json et le README doivent suivre.
+const manifest = fs.readFileSync(path.resolve(__dirname, '../app/src/main/AndroidManifest.xml'), 'utf8');
+const version = manifest.match(/android:versionName="([^"]+)"/)[1];
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.ok(html.includes('À propos de Météo Charly ' + version + '<'), 'bouton du menu Plus');
+assert.ok(html.includes('Version ' + version + ' ·'), 'en-tête de l’À propos');
+for (const m of html.matchAll(/(?:Météo Charly|Version|version) (\d+\.\d+(?:\.\d+)?)\b/g))
+  assert.equal(m[1], version, 'version affichée oubliée : « ' + m[0] + ' »');
+const pkg = require('../package.json').version;
+assert.ok(pkg === version || pkg === version + '.0', 'package.json ' + pkg + ' ≠ ' + version);
+assert.ok(fs.readFileSync(path.resolve(__dirname, '../README.md'), 'utf8').includes('version-' + version + '-'));
+
+const BUNDLE = {
+  version: 1,
+  generated: '2026-12-17',
+  rows: [
+    ['N1', 43, 3, 0, 'Aire A', 0, ''],
+    ['N2', 44, 4, 2, '', 1, '']
+  ]
+};
+
+(async () => {
+  const server = await serve(root),
+    browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: launchArgs });
+  let failed = false;
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 820 } }),
+      errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await mockNetwork(page);
+    await page.route('**/public-spots.json', r => r.fulfill({ json: BUNDLE }));
+    await page.addInitScript(() => {
+      localStorage.setItem('charly-reduce-motion', 'true');
+      localStorage.setItem('charly-vehicle', JSON.stringify({ height: 2.9, weight: null }));
+    });
+    await page.goto('http://127.0.0.1:' + server.address().port);
+    await page.waitForFunction(() => window.map && map.getStyle());
+    await page.evaluate(() =>
+      SPOTS.splice(
+        0,
+        SPOTS.length,
+        { id: 'a', name: 'Plage', country: 'France', lat: 43, lon: 3 },
+        { id: 'b', name: 'Col', country: 'France', lat: 44, lon: 4 },
+        { id: 'c', name: 'Bruyant', country: 'France', lat: 45, lon: 5, avoid: true }
+      )
+    );
+
+    // Depuis ⓘ (barre de recherche).
+    await page.click('#info');
+    assert.equal(await page.evaluate(() => $('about').open), true);
+    await page.waitForFunction(() => /2 aires, parkings et vidanges embarqués/.test($('aboutLocal').textContent));
+    const local = await page.$$eval('#aboutLocal li', els => els.map(e => e.textContent));
+    assert.deepEqual(local, [
+      '2 spots et 1 lieu à éviter',
+      'Véhicule : 2,90 m',
+      '2 aires, parkings et vidanges embarqués (OpenStreetMap du 17 décembre 2026)'
+    ]);
+    const credits = await page.textContent('.about-credits');
+    for (const t of ['Open-Meteo', 'CC BY 4.0', 'OpenFreeMap', 'OpenStreetMap', 'ODbL 1.0', 'Postpass', 'Wikipédia', 'CC BY-SA 4.0', 'MapLibre'])
+      assert.ok(credits.includes(t), t);
+    const links = await page.$$eval('#about a', els => els.map(a => a.href));
+    assert.ok(links.every(h => h.startsWith('https://')), 'liens https seulement (ouverts dans le navigateur)');
+    assert.ok(links.includes('https://github.com/sbsmpc/Meteo-Charly/blob/main/PRIVACY.md'));
+    assert.equal(
+      await page.locator('#about').evaluate(e => e.scrollWidth <= e.clientWidth + 1),
+      true,
+      'aucun débordement horizontal'
+    );
+    await page.click('#close');
+    assert.equal(await page.evaluate(() => $('about').open), false);
+
+    // Depuis Plus, sans spot ni véhicule.
+    await page.evaluate(() => {
+      SPOTS.splice(0, SPOTS.length);
+      $('vehicleHeight').value = '';
+      $('vehicleHeight').dispatchEvent(new Event('change'));
+      $('menuDialog').showModal();
+    });
+    await page.click('#menuAbout');
+    assert.match(await page.textContent('#aboutLocal'), /Aucun spot pour l’instant/);
+    assert.match(await page.textContent('#aboutLocal'), /Véhicule non renseigné/);
+    // Retour Android : ferme l'À propos.
+    assert.equal(await page.evaluate(() => window.charlyBack()), true);
+    assert.equal(await page.evaluate(() => $('about').open), false);
+
+    assert.deepEqual(errors, []);
+    console.log('À propos : version alignée, crédits, sur ce téléphone, liens, retour OK');
+  } catch (e) {
+    failed = true;
+    console.error(e);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  process.exit(failed ? 1 : 0);
+})();

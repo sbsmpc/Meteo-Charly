@@ -544,23 +544,65 @@
         <button id="askNo" type="button">Annuler</button><button id="askYes" type="button" class="primary">Oui</button>
       </div>
     </dialog>
-    <dialog id="about">
-      <h2>☀ Météo Charly</h2>
-      <p>
-        La météo de la route, sans pub, sans compte, sans blabla. Les villes apparaissent selon le zoom ; tes spots sont
-        les points ◆.
+    <dialog id="about" class="about-dialog" aria-labelledby="aboutTitle">
+      <header class="about-head">
+        <img src="./icon.svg" alt="" width="56" height="56" />
+        <div>
+          <h2 id="aboutTitle">Météo Charly</h2>
+          <small id="aboutVersion">Version 3.9 · logiciel libre (MIT)</small>
+        </div>
+      </header>
+      <p class="about-pitch">
+        La météo de la route pour la vie en van : où dormir ce soir, où trouver de l’eau, s’il vaut la peine de bouger.
+        Sans pub, sans compte, sans blabla. Le ciel, lui, n’a signé aucun contrat : vérifie toujours sur place.
       </p>
-      <p>
-        Prévisions horaires sur 7 jours, à l’heure locale de chaque lieu. La météo reste une prévision : le ciel n’a
-        signé aucun contrat.
-      </p>
-      <p>
-        Cartographie : <a href="https://openfreemap.org/">OpenFreeMap</a>, ©
-        <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>. Météo :
-        <a href="https://open-meteo.com/">Open-Meteo</a> (usage non commercial). Moteur :
-        <a href="https://maplibre.org/">MapLibre</a>.
-      </p>
-      <p class="muted">Logiciel libre · licence MIT · version 3.9</p>
+      <section class="about-block">
+        <h3>Sur ce téléphone</h3>
+        <ul id="aboutLocal" class="about-list"></ul>
+      </section>
+      <section class="about-block">
+        <h3>Ta vie privée</h3>
+        <ul class="about-list">
+          <li>Aucun compte, aucune publicité, aucun pisteur.</li>
+          <li>Tes spots et réglages restent sur le téléphone ; exporte-les en GPX pour les sauvegarder.</li>
+          <li>
+            Pour la météo, la carte et les lieux, l’app interroge directement les services ci-dessous avec la zone
+            affichée, jamais ton identité.
+          </li>
+        </ul>
+      </section>
+      <section class="about-block">
+        <h3>Données et crédits</h3>
+        <ul class="about-list about-credits">
+          <li>
+            <strong>Météo</strong> · <a href="https://open-meteo.com/">Open-Meteo</a>, données
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </li>
+          <li>
+            <strong>Carte</strong> · <a href="https://openfreemap.org/">OpenFreeMap</a>, ©
+            <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>
+          </li>
+          <li>
+            <strong>Aires, eau, lieux</strong> · ©
+            <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>, base
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, via
+            <a href="https://postpass.geofabrik.de/">Postpass (Geofabrik)</a>
+          </li>
+          <li>
+            <strong>Découvrir</strong> · <a href="https://fr.wikipedia.org/">Wikipédia</a>, textes
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>
+          </li>
+          <li>
+            <strong>Moteur de carte</strong> · <a href="https://maplibre.org/">MapLibre GL JS</a> (licence BSD)
+          </li>
+          <li><strong>Lever du soleil</strong> · formules astronomiques de la NOAA</li>
+        </ul>
+      </section>
+      <nav class="about-links" aria-label="Liens">
+        <a href="https://github.com/sbsmpc/Meteo-Charly">Code source</a>
+        <a href="https://github.com/sbsmpc/Meteo-Charly/issues">Signaler un problème</a>
+        <a href="https://github.com/sbsmpc/Meteo-Charly/blob/main/PRIVACY.md">Confidentialité</a>
+      </nav>
       <button id="close" type="button" class="primary">Fermer</button>
     </dialog>
 
