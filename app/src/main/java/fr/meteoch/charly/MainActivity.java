@@ -92,6 +92,17 @@ public class MainActivity extends Activity {
         } catch (Exception e) { pendingExport = null; notice("Impossible d’ouvrir le sélecteur de fichiers."); }
       });
     }
+    /** #35 : partage d'un spot (WhatsApp, Signal, SMS…) par la feuille de partage d'Android. */
+    @JavascriptInterface public void share(String title, String text) {
+      if (text == null || text.isEmpty() || text.length() > 4000) return;
+      final String subject = title == null ? "" : title.length() > 120 ? title.substring(0, 120) : title;
+      runOnUiThread(() -> {
+        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
+          .putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, subject);
+        try { startActivity(Intent.createChooser(send, "Partager « " + subject + " »")); }
+        catch (Exception e) { notice("Aucune application pour partager."); }
+      });
+    }
     @JavascriptInterface public boolean copy(String value) {
       if (value == null || value.length() > 60 || !value.matches("-?[0-9]{1,3}(\\.[0-9]{1,8})?, -?[0-9]{1,3}(\\.[0-9]{1,8})?")) return false;
       runOnUiThread(() -> {

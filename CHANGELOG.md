@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.1 — Tes spots, partagés et illustrés (en préparation)
+- **Partager un spot** (#35) : bouton « 📤 Partager » sur la fiche et dans le menu ••• du spot. WhatsApp, Signal, SMS ou toute autre app : le message contient le nom, ta note (280 caractères au plus), les coordonnées, un lien Google Maps et un lien OpenStreetMap, lisibles sans l'app. Un lieu à éviter part avec son avertissement.
+
 ## 4.0.4 — Android 16
 - **API cible 36 (Android 16)**, exigée par Google Play depuis août 2026 (#17). Compilation avec la plateforme 36 et les build-tools 36.0.0.
 - **Affichage bord à bord** : imposé par Android 15 et plus, il est désormais géré par l'app. La carte reste entre les barres système, la barre d'état garde le bleu Charly (ou la nuit), et le clavier ne cache plus la recherche. Même rendu dès Android 11.

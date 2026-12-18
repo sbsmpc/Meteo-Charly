@@ -299,7 +299,7 @@ const server = http.createServer((req, res) => {
     // 3.7.4 : la fiche s'ouvre en panneau moyen ; les actions sont dans le panneau détaillé.
     await page.evaluate(() => $('sheetDetail').click());
     await page.locator('button', { hasText: 'Actions du spot' }).click();
-    assert.equal(await page.locator('#contextActions button').count(), 6);
+    assert.equal(await page.locator('#contextActions button').count(), 7); // #35 : + Partager ce spot
     await page.locator('#contextActions button').last().click();
     await page.locator('#spotCancel').click();
     await page.locator('#menuOpen').click();
@@ -323,7 +323,7 @@ const server = http.createServer((req, res) => {
     await page.waitForTimeout(1100);
     await page.mouse.up();
     await page.locator('#contextDialog').waitFor({ state: 'visible', timeout: 5000 });
-    await page.locator('#contextActions button').nth(4).click();
+    await page.locator('#contextActions button').filter({ hasText: 'Surveiller' }).click();
     await page.locator('#travelDialog').waitFor({ state: 'visible' });
     await page.locator('#travelClose').click();
     assert.deepEqual(errors, []);

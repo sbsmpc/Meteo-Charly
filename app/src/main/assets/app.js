@@ -152,6 +152,43 @@ async function copyCoords(lat, lon) {
 async function copyCoordsWithStatus(lat, lon) {
   status((await copyCoords(lat, lon)) ? 'Coordonnées copiées' : 'Copie impossible', 2500);
 }
+/* #35 : partager un spot ou un lieu par WhatsApp, Signal, SMS… Un texte lisible sans l'app : nom, note,
+   coordonnées et deux liens de carte. Ta note part avec : c'est toi qui choisis l'app et le destinataire. */
+function shareText(p) {
+  const lat = p.lat.toFixed(6),
+    lon = p.lon.toFixed(6),
+    note = String(p.description || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  return [
+    '📍 ' + (p.name || 'Un lieu'),
+    p.avoid ? '⛔ Lieu à éviter' : null,
+    note ? (note.length > 280 ? note.slice(0, 279) + '…' : note) : null,
+    lat + ', ' + lon,
+    'Google Maps : https://maps.google.com/?q=' + lat + ',' + lon,
+    'OpenStreetMap : https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=16/' + lat + '/' + lon,
+    '— partagé avec Météo Charly'
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+async function sharePlace(p) {
+  const text = shareText(p),
+    title = p.name || 'Un lieu';
+  try {
+    if (window.CharlyBridge?.share) return void window.CharlyBridge.share(title, text);
+    if (navigator.share) return void (await navigator.share({ title, text }));
+  } catch (e) {
+    if (e?.name === 'AbortError') return; // partage annulé par l'utilisateur
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    status('Texte du partage copié : colle-le dans ta messagerie', 3500);
+  } catch {
+    status('Partage impossible', 2500);
+  }
+}
+Charly.sharePlace = sharePlace;
 // Lieu affichable (fiche météo) d'un spot, à partir de son indice dans SPOTS.
 const spotSub = d => (d.avoid ? '⛔ À éviter · ' : '◆ ') + d.country;
 function spotPlace(i) {
@@ -1116,6 +1153,13 @@ function renderPlace(message) {
     actions.append(btn('', '＋ Spot', () => Charly.addSpotAt(p.lat, p.lon, p.name)));
     actions.append(btn('avoid-button', '⛔ À éviter', () => Charly.addSpotAt(p.lat, p.lon, p.name, '', '', true)));
   }
+  // #35 : un spot partage aussi sa note ; un lieu quelconque, son nom et ses coordonnées.
+  actions.append(
+    btn('', '📤 Partager', () => {
+      const d = p.kind === 'spot' ? SPOTS.find(x => x.id === p.spotId) : null;
+      sharePlace(d || p);
+    })
+  );
   if (p.kind !== 'me' && !p.avoid) actions.append(btn('primary', '🧭 Y aller', () => navigateTo(p)));
   else if (p.kind === 'me') actions.append(btn('primary', '◎ Recentrer', () => flyToPlace(p, true)));
   parts.push(actions);
