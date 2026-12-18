@@ -288,7 +288,7 @@
           <select id="energyDefault"></select
         ></label>
       </div>
-      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.0.1</button>
+      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.0.2</button>
     </dialog>
     <dialog id="contextDialog" class="spot-dialog context-dialog">
       <div class="spot-head">
@@ -377,12 +377,143 @@
       </details>
     </dialog>
     <dialog id="compareDialog" class="spot-dialog move-dialog">
+      <!-- 4.0.2 : accueil illustré de Bouger, à la première utilisation (puis via « ? »). -->
+      <section id="moveIntro" class="move-intro" aria-labelledby="moveIntroTitle" hidden>
+        <div class="move-intro-pic">
+          <svg class="move-intro-art" viewBox="0 14 300 164" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="miSkyL" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#64748b" />
+                <stop offset="1" stop-color="#a5b4c8" />
+              </linearGradient>
+              <linearGradient id="miSkyR" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#38bdf8" />
+                <stop offset="1" stop-color="#fde68a" />
+              </linearGradient>
+              <linearGradient id="miMix" x1="0" x2="1">
+                <stop offset="0.38" stop-color="#fff" stop-opacity="0" />
+                <stop offset="0.62" stop-color="#fff" stop-opacity="1" />
+              </linearGradient>
+              <mask id="miFade"><rect width="300" height="178" fill="url(#miMix)" /></mask>
+            </defs>
+            <rect width="300" height="178" fill="url(#miSkyL)" />
+            <rect width="300" height="178" fill="url(#miSkyR)" mask="url(#miFade)" />
+            <g transform="translate(240 64)">
+              <circle r="30" fill="#fde047" opacity=".35" />
+              <circle r="19" fill="#facc15" />
+              <path
+                d="M0-30v-7M0 30v7M-30 0h-7M30 0h7M-21-21l-5-5M21 21l5 5M21-21l5-5M-21 21l-5 5"
+                stroke="#facc15"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </g>
+            <g class="move-intro-rain" transform="translate(60 60)">
+              <path
+                d="M-30 16a14 14 0 0 1 4-27 20 20 0 0 1 37-4 14 14 0 0 1 21 13 12 12 0 0 1-2 18z"
+                fill="#e2e8f0"
+                stroke="#475569"
+                stroke-width="2"
+              />
+              <path
+                d="M-18 24l-4 10M-4 24l-4 10M10 24l-4 10M24 24l-4 10M-11 40l-3 7M3 40l-3 7M17 40l-3 7"
+                stroke="#3b82f6"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </g>
+            <path d="M0 132 Q60 104 120 124 T240 116 T300 112 V178 H0Z" fill="#86c99a" />
+            <path d="M0 150 Q80 128 160 146 T300 136 V178 H0Z" fill="#5fae78" />
+            <path
+              d="M44 160 C110 170 120 130 175 138 S240 150 262 132"
+              fill="none"
+              stroke="#fff"
+              stroke-width="9"
+              stroke-linecap="round"
+              opacity=".9"
+            />
+            <path
+              class="move-intro-road"
+              d="M44 160 C110 170 120 130 175 138 S240 150 262 132"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="2.2"
+              stroke-dasharray="7 7"
+              stroke-linecap="round"
+            />
+            <g transform="translate(18 128) scale(0.8125 0.8333)">
+              <rect x="2" y="6" width="50" height="22" rx="6" fill="#f8fafc" stroke="#13294b" stroke-width="2.4" />
+              <path
+                d="M52 12h5l5 8v8h-10z"
+                fill="#f8fafc"
+                stroke="#13294b"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+              <rect x="8" y="11" width="11" height="8" rx="2" fill="#7dd3fc" stroke="#13294b" stroke-width="1.8" />
+              <rect x="23" y="11" width="11" height="8" rx="2" fill="#7dd3fc" stroke="#13294b" stroke-width="1.8" />
+              <path d="M54 14h3.5l3 5H54z" fill="#7dd3fc" />
+              <rect x="2" y="21" width="50" height="3" fill="#f59e0b" />
+              <circle cx="15" cy="29" r="5" fill="#13294b" />
+              <circle cx="15" cy="29" r="2" fill="#cbd5e1" />
+              <circle cx="48" cy="29" r="5" fill="#13294b" />
+              <circle cx="48" cy="29" r="2" fill="#cbd5e1" />
+            </g>
+            <g transform="translate(262 126)">
+              <path
+                d="M0 6c-9-9-13-14-13-21a13 13 0 0 1 26 0c0 7-4 12-13 21z"
+                fill="#f59e0b"
+                stroke="#fff"
+                stroke-width="2.2"
+              />
+              <path d="M0-21l2.6 5.4 6 .9-4.3 4.2 1 6L0-7.3-5.3-4.5l1-6-4.3-4.2 6-.9z" fill="#fff" />
+            </g>
+            <g transform="translate(150 104)">
+              <rect x="-31" y="-13" width="62" height="24" rx="12" fill="#fff" stroke="#13294b" stroke-width="1.6" />
+              <text x="0" y="4" font-size="12" font-weight="800" text-anchor="middle" fill="#13294b">⏱ 35 min</text>
+            </g>
+            <g transform="translate(214 92)">
+              <rect x="-30" y="-12" width="60" height="22" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" />
+              <text x="0" y="4" font-size="11.5" font-weight="800" text-anchor="middle" fill="#c2410c">+6 h ☀</text>
+            </g>
+          </svg>
+        </div>
+        <div class="move-intro-body">
+          <small class="move-intro-kicker">NOUVEAU · BOUGER</small>
+          <h2 id="moveIntroTitle">Il pleut ici ? Charly cherche le soleil pour toi.</h2>
+          <p>Chaque kilomètre doit se mériter : Charly ne te dit de bouger que si le soleil gagné vaut la route.</p>
+          <ul class="move-intro-steps">
+            <li>
+              <span aria-hidden="true">📍</span
+              ><span><b>Ici sert de référence</b> : ta position, ou le centre de la carte.</span>
+            </li>
+            <li id="moveIntroSpots">
+              <span aria-hidden="true">◆</span
+              ><span><b>Tes spots jusqu’à 3 h 30</b> de route, aujourd’hui ou demain.</span>
+            </li>
+          </ul>
+          <div class="move-intro-verdicts">
+            <div class="go"><strong>Bouge !</strong>À 35 min, +6 h de soleil</div>
+            <div class="stay"><strong>Reste.</strong>La route n’apporterait rien</div>
+          </div>
+          <button id="moveIntroGo" type="button" class="primary">C’est parti !</button>
+        </div>
+      </section>
       <div class="spot-head">
         <div>
-          <h2 id="moveTitle">Je bouge ou je reste ?</h2>
+          <h2 id="moveTitle">Je bouge ou je reste ?</h2>
           <small id="moveFrom">Depuis ta position</small>
         </div>
         <button id="compareClose" type="button" aria-label="Fermer">✕</button>
+        <button
+          id="moveHelp"
+          type="button"
+          class="move-help"
+          aria-label="Comment marche Bouger ?"
+          title="Comment marche Bouger ?"
+        >
+          ?
+        </button>
       </div>
       <div id="moveWant" class="compare-goals move-want" role="group" aria-label="Mon envie" hidden>
         <button type="button" data-want="sun" aria-pressed="true"><span>☀️</span>Meilleur temps</button>
@@ -392,6 +523,13 @@
         <div id="moveWhen" class="night-chips" role="group" aria-label="Quand ?">
           <button type="button" data-when="0" aria-pressed="true">Aujourd’hui</button>
           <button type="button" data-when="1" aria-pressed="false">Demain</button>
+        </div>
+        <div class="water-need">
+          <div id="waterNeed" class="night-chips" role="group" aria-label="Je cherche">
+            <button type="button" data-need="water" aria-pressed="true">💧 Eau</button
+            ><button type="button" data-need="dump" aria-pressed="false">♻️ Vidange</button>
+          </div>
+          <button id="waterFree" type="button" class="water-free" aria-pressed="false">Gratuit</button>
         </div>
         <button id="moveGps" type="button" class="move-gps" hidden>📍 Depuis ma position</button>
       </div>
@@ -564,7 +702,7 @@
         <img src="./icon.svg" alt="" width="56" height="56" />
         <div>
           <h2 id="aboutTitle">Météo Charly</h2>
-          <small id="aboutVersion">Version 4.0.1 · logiciel libre (MIT)</small>
+          <small id="aboutVersion">Version 4.0.2 · logiciel libre (MIT)</small>
         </div>
       </header>
       <p class="about-pitch">

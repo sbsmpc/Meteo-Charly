@@ -3955,6 +3955,36 @@ body.reduce-motion .map-modes {
 #compareDialog[data-want='water'] #moveWhen {
   display: none;
 }
+/* 4.0.2 : puces de l'onglet Eau — Eau ou Vidange, et Gratuit. */
+.water-need {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#compareDialog[data-want='water'] .water-need {
+  display: flex;
+}
+#waterNeed button {
+  white-space: nowrap;
+}
+.water-free {
+  width: auto;
+  flex: none;
+  white-space: nowrap;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font-weight: 650;
+  font-size: 13px;
+}
+.water-free[aria-pressed='true'] {
+  background: #15803d;
+  border-color: #15803d;
+  color: #fff;
+}
 body[data-night] .bottom-nav.tabs {
   display: grid;
 }
@@ -3991,4 +4021,142 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
     width: 560px;
     margin-left: -280px;
   }
+}
+
+/* ---------- 4.0.2 : accueil illustré de Bouger ---------- */
+#compareDialog.move-intro-on > :not(#moveIntro) {
+  display: none !important;
+}
+.move-intro {
+  margin: -16px -16px 0;
+}
+.move-intro-pic {
+  height: 150px;
+  overflow: hidden;
+  border-radius: 26px 26px 0 0;
+}
+.move-intro-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.move-intro-art text {
+  font-family: inherit;
+}
+.move-intro-road {
+  animation: move-intro-road 1.6s linear infinite;
+}
+@keyframes move-intro-road {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.move-intro-rain path:last-child {
+  animation: move-intro-rain 1.1s ease-in-out infinite;
+}
+@keyframes move-intro-rain {
+  50% {
+    transform: translateY(3px);
+    opacity: 0.6;
+  }
+}
+.reduce-motion .move-intro-road,
+.reduce-motion .move-intro-rain path {
+  animation: none;
+}
+.move-intro-body {
+  padding: 12px 18px 4px;
+}
+.move-intro-kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: #b45309;
+}
+.move-intro h2 {
+  margin: 2px 0 6px;
+  font-size: 20px;
+  line-height: 1.15;
+}
+.move-intro p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.move-intro-steps {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.move-intro-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+.move-intro-steps li > span:first-child {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--teal-soft, #eef4fb);
+}
+.move-intro-verdicts {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.move-intro-verdicts > div {
+  flex: 1;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #fff;
+}
+.move-intro-verdicts strong {
+  display: block;
+  font-size: 16px;
+}
+.move-intro-verdicts .go {
+  background: linear-gradient(120deg, #f59e0b, #ea580c);
+}
+.move-intro-verdicts .stay {
+  background: linear-gradient(120deg, #26286b, #3b4fa0);
+}
+#moveIntroGo {
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 14px;
+  background: #26286b;
+  color: #fff;
+  font-weight: 750;
+  font-size: 15px;
+}
+/* « ? » après ✕ dans le DOM (le focus d'ouverture reste sur ✕), mais affiché avant. */
+#compareDialog .spot-head > div {
+  flex: 1;
+  min-width: 0;
+}
+#compareClose {
+  order: 2;
+}
+.move-help {
+  order: 1;
+  flex: none;
+  align-self: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal);
+  background: transparent;
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 15px;
+}
+#compareDialog[data-want='water'] .move-help {
+  display: none;
 }

@@ -62,7 +62,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Eau : ferme la nuit, ouvre « Où trouver de l'eau ? ».
     await page.locator('#waterTab').click();
     assert.equal(await page.evaluate(() => Charly.night.isOpen), false);
-    assert.equal(await page.textContent('#moveTitle'), 'Où trouver de l’eau ?');
+    assert.equal(await page.textContent('#moveTitle'), 'Où trouver de l’eau\u00a0?');
     assert.equal(await page.evaluate(() => Charly.move.want), 'water');
     assert.equal(await current(), 'water');
     assert.ok(await navVisible());
@@ -76,7 +76,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Bouger : même panneau, meilleur temps.
     await page.locator('#compareOpen').click();
     assert.equal(await page.locator('#moveWhen').isVisible(), true, 'Bouger garde Aujourd’hui / Demain');
-    assert.equal(await page.textContent('#moveTitle'), 'Je bouge ou je reste ?');
+    assert.equal(await page.textContent('#moveTitle'), 'Je bouge ou je reste\u00a0?');
     assert.equal(await current(), 'move');
     // L'onglet est cliquable pendant que le panneau est ouvert (panneau non modal).
     await page.locator('#exploreNav').click();

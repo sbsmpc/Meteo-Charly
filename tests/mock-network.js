@@ -53,7 +53,9 @@ function forecast(u, offset, now) {
     n = u.searchParams.get('latitude').split(',').length;
   return n === 1 ? one : Array.from({ length: n }, () => one);
 }
-async function mockNetwork(page, { offset = 3600, now } = {}) {
+async function mockNetwork(page, { offset = 3600, now, intro = false } = {}) {
+  // 4.0.2 : l'accueil illustré de Bouger est réputé déjà vu, sauf dans le test qui le vérifie.
+  if (!intro) await page.addInitScript(() => localStorage.setItem('charly-move-intro-seen', 'true'));
   await page.route('**/*', r => {
     const u = new URL(r.request().url()),
       cors = { 'access-control-allow-origin': '*' };
