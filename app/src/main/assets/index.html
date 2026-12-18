@@ -23,8 +23,8 @@
         <input
           id="query"
           type="search"
-          placeholder="Ville, spot ou GPS…"
-          aria-label="Rechercher une ville, un spot ou des coordonnées GPS"
+          placeholder="Ville, adresse, spot ou GPS…"
+          aria-label="Rechercher une ville, une adresse, un spot ou des coordonnées GPS"
           enterkeyhint="search"
         />
         <button id="info" type="button" class="icon-btn" aria-label="À propos" hidden>ⓘ</button>
@@ -38,6 +38,13 @@
     <div class="tools">
       <button id="layersFab" type="button" aria-label="Calques de la carte" title="Calques de la carte">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>
+      </button>
+      <button id="spotsFab" type="button" aria-pressed="true" aria-label="Masquer mes spots" title="Masquer mes spots">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z" />
+          <circle cx="12" cy="10" r="2.5" />
+          <path class="fab-slash" d="M4 3l16 18" />
+        </svg>
       </button>
       <button id="locate" type="button" aria-label="Ma position" title="Ma position">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -281,7 +288,7 @@
           <select id="energyDefault"></select
         ></label>
       </div>
-      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.0</button>
+      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.0.1</button>
     </dialog>
     <dialog id="contextDialog" class="spot-dialog context-dialog">
       <div class="spot-head">
@@ -557,7 +564,7 @@
         <img src="./icon.svg" alt="" width="56" height="56" />
         <div>
           <h2 id="aboutTitle">Météo Charly</h2>
-          <small id="aboutVersion">Version 4.0 · logiciel libre (MIT)</small>
+          <small id="aboutVersion">Version 4.0.1 · logiciel libre (MIT)</small>
         </div>
       </header>
       <p class="about-pitch">
@@ -595,6 +602,10 @@
             <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>, base
             <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, via
             <a href="https://postpass.geofabrik.de/">Postpass (Geofabrik)</a>
+          </li>
+          <li>
+            <strong>Recherche d’adresses</strong> · <a href="https://photon.komoot.io/">Photon (komoot)</a>, ©
+            <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>
           </li>
           <li>
             <strong>Découvrir</strong> · <a href="https://fr.wikipedia.org/">Wikipédia</a>, textes
@@ -638,6 +649,7 @@
     <script src="./limits.js"></script>
     <script src="./weather-layers.js"></script>
     <script src="./forecast-time.js"></script>
+    <script src="./geo-search.js"></script>
     <script src="./app.js"></script>
     <script src="./layers-ui.js"></script>
     <script src="./spots.js"></script>

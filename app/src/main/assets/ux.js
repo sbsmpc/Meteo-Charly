@@ -8,13 +8,8 @@
   };
   const toolbar = $('activityToolbar');
   $('discoveryPanel').prepend(toolbar);
-  Charly.parseCoordinates = q => {
-    const m = q.match(/^\s*([+-]?\d+(?:\.\d+)?)\s*[,; ]\s*([+-]?\d+(?:\.\d+)?)\s*$/);
-    if (!m) return null;
-    const lat = +m[1],
-      lon = +m[2];
-    return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat, lon } : null;
-  };
+  // 4.0.1 : tous les formats (virgule de Google Maps en français, degrés-minutes-secondes, liens).
+  Charly.parseCoordinates = CharlyGeoSearch.parse;
   Charly.searchNearby = q => {
     const n = norm(q);
     if (n.length < 2) return [];

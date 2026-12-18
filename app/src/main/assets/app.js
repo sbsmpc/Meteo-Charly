@@ -1331,12 +1331,16 @@ function highlightSpot() {
 }
 function applySpotsVisibility() {
   $('favorites').setAttribute('aria-pressed', String(showSpots));
+  // 4.0.1 : même interrupteur sur la carte, à portée de pouce.
+  $('spotsFab').setAttribute('aria-pressed', String(showSpots));
+  $('spotsFab').setAttribute('aria-label', showSpots ? 'Masquer mes spots' : 'Afficher mes spots');
+  $('spotsFab').title = showSpots ? 'Masquer mes spots' : 'Afficher mes spots';
   $('spotsVisibility').textContent = showSpots ? 'Repères visibles' : 'Repères masqués';
   if (!map || !map.getStyle()) return;
   for (const id of ['charly-dots', 'charly-halo', 'charly-labels'])
     if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showSpots ? 'visible' : 'none');
 }
-$('favorites').onclick = () => {
+$('favorites').onclick = $('spotsFab').onclick = () => {
   showSpots = !showSpots;
   store.set('charly-show-spots', showSpots);
   applySpotsVisibility();
@@ -1408,21 +1412,26 @@ function renderResults(local, remote) {
         })
       );
   }
-  if (remote === 'loading') parts.push(h('div', 'r-empty', 'Recherche des villes…'));
+  if (remote === 'loading') parts.push(h('div', 'r-empty', 'Recherche des villes et adresses…'));
   else if (remote === 'error') parts.push(h('div', 'r-empty', 'Recherche de villes indisponible (connexion ?)'));
   else if (Array.isArray(remote)) {
-    if (remote.length) {
-      parts.push(h('h3', null, 'VILLES'));
-      for (const c of remote) {
-        const sub = [c.admin1, c.country].filter(Boolean).join(', ');
+    // 4.0.1 : villes (Open-Meteo) puis adresses et lieux (Photon, OpenStreetMap).
+    const groups = [
+      ['VILLES', remote.filter(x => x.group === 'city')],
+      ['ADRESSES ET LIEUX', remote.filter(x => x.group === 'address')]
+    ];
+    for (const [title, list] of groups) {
+      if (!list.length) continue;
+      parts.push(h('h3', null, title));
+      for (const c of list)
         parts.push(
-          resultButton('⌖', c.name, sub, () => {
+          resultButton(c.group === 'city' ? '⌖' : '📍', c.name, c.sub, () => {
             $('query').value = c.name;
-            selectPlace({ name: c.name, sub, lat: c.latitude, lon: c.longitude, kind: 'search' });
+            selectPlace({ name: c.name, sub: c.sub, lat: c.lat, lon: c.lon, kind: 'search' });
           })
         );
-      }
-    } else if (!local.length && !gps && !nearby.length)
+    }
+    if (!remote.length && !local.length && !gps && !nearby.length)
       parts.push(h('div', 'r-empty', 'Rien trouvé. Même Charly ne connaît pas ce coin-là.'));
   } else if (navigator.onLine === false) parts.push(h('div', 'r-empty', 'Hors ligne · recherche limitée à tes spots'));
   else if (q.length < 3) parts.push(h('div', 'r-empty', 'Encore une lettre pour chercher les villes…'));
@@ -1450,11 +1459,28 @@ async function searchCities(q) {
   geoController?.abort();
   const ctl = (geoController = new AbortController());
   try {
-    const r = await fetch(GEO + '?' + new URLSearchParams({ name: q, count: 8, language: 'fr' }), {
-      signal: withTimeout(ctl.signal, 10000)
-    });
-    if (!r.ok) throw Error();
-    const list = (await r.json()).results || [];
+    const getJSON = async url => {
+      const r = await fetch(url, { signal: withTimeout(ctl.signal, 10000) });
+      if (!r.ok) throw Error(r.status);
+      return r.json();
+    };
+    const c = map?.getCenter(),
+      [cities, addresses] = await Promise.allSettled([
+        getJSON(GEO + '?' + new URLSearchParams({ name: q, count: 8, language: 'fr' })),
+        getJSON(CharlyGeoSearch.photonUrl(q, c ? { lat: c.lat, lon: c.lng } : null))
+      ]);
+    if (cities.status === 'rejected' && addresses.status === 'rejected') throw Error();
+    const list = (cities.value?.results || []).map(x => ({
+      group: 'city',
+      name: x.name,
+      sub: [x.admin1, x.country].filter(Boolean).join(', '),
+      lat: x.latitude,
+      lon: x.longitude
+    }));
+    // Une ville déjà proposée n'est pas répétée dans les adresses.
+    for (const a of CharlyGeoSearch.photon(addresses.value))
+      if (!list.some(x => x.name === a.name && Math.abs(x.lat - a.lat) < 0.05 && Math.abs(x.lon - a.lon) < 0.05))
+        list.push({ ...a, group: 'address' });
     geoCache.set(q, list);
     if (geoCache.size > 40) geoCache.delete(geoCache.keys().next().value);
     if (current()) renderResults(localMatches(q), list);
