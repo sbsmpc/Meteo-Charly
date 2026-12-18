@@ -34,7 +34,9 @@
           else setSheetMode(sheetMode === 'immersive' ? 'compact' : 'immersive');
         } else if (activeUniverse()) Charly.chooseLayer?.('weather');
       } else if (next === 'night') {
+        // #27 : toucher de nouveau Dormir réduit ou agrandit le panneau.
         if (!Charly.night.isOpen) Charly.night.open();
+        else Charly.night.toggleSize();
       } else if (next === 'water' || next === 'move') {
         const want = next === 'water' ? 'water' : 'sun';
         Charly.move.open(want); // toucher de nouveau l'onglet relance le calcul (la météo a pu changer)

@@ -4160,3 +4160,73 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 #compareDialog[data-want='water'] .move-help {
   display: none;
 }
+
+/* ---------- #27 : panneau Dormir réductible ---------- */
+.night-panel {
+  padding-top: 0;
+}
+.night-grip {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--card);
+  touch-action: none;
+  cursor: grab;
+}
+.night-grip::before {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 5px;
+  margin: 8px auto 0;
+  border-radius: 3px;
+  background: #c3ccd8;
+}
+.night-grip:focus-visible::before {
+  background: var(--teal);
+}
+.night-head {
+  touch-action: none;
+}
+.night-panel {
+  transition: max-height 0.3s ease;
+}
+.reduce-motion .night-panel {
+  transition: none;
+}
+/* Réduit : titre, phrase de Charly, cartes compactes (nom, score, prix, distance). */
+.night-panel.reduced :is(.night-options, .night-credit, .night-sentence, .night-actions, .night-head .kicker) {
+  display: none;
+}
+.night-panel.reduced .night-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.night-panel.reduced .night-head button {
+  width: 32px;
+  height: 32px;
+}
+.night-panel.reduced .night-status {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.night-panel.reduced .night-cards {
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+.night-panel.reduced .night-card {
+  padding: 9px 12px;
+  flex-basis: min(78%, 320px);
+}
+:root[data-theme='dark'] .night-grip::before {
+  background: #4b5a70;
+}
+.night-panel.reduced .night-head {
+  align-items: center;
+}

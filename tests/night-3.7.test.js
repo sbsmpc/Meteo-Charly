@@ -140,7 +140,9 @@ const OSM = {
     assert.equal(await page.evaluate(() => store.get('charly-night-free')), false);
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length === 3, null, { timeout: 20000 });
 
-    // Retour Android : ferme tout et rend le panneau météo.
+    // Retour Android : réduit d'abord le panneau (#27), puis ferme tout et rend le panneau météo.
+    assert.equal(await page.evaluate(() => window.charlyBack()), true);
+    assert.equal(await page.evaluate(() => !$('nightPanel').hidden && Charly.night.reduced), true);
     assert.equal(await page.evaluate(() => window.charlyBack()), true);
     const after = await page.evaluate(() => ({
       panel: $('nightPanel').hidden,

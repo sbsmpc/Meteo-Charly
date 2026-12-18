@@ -43,6 +43,7 @@
     if (selected) closePlace();
     isOpen = true;
     document.body.dataset.night = 'on';
+    setReduced(store.get(REDUCED, false), false);
     panel.hidden = false;
     search();
   }
@@ -62,9 +63,50 @@
   }
   onBack(45, () => {
     if (!isOpen) return false;
-    close();
+    // #27 : le retour réduit d'abord le panneau, puis le ferme.
+    if (!reduced) setReduced(true);
+    else close();
     return true;
   });
+
+  /* ---------- #27 : panneau réductible ---------- */
+  // Réduit : le titre, la phrase de Charly et une bande de cartes compactes ; la carte reste visible.
+  const REDUCED = 'charly-night-reduced',
+    grip = $('nightGrip');
+  let reduced = false;
+  function setReduced(on, refit = true) {
+    reduced = !!on;
+    panel.classList.toggle('reduced', reduced);
+    grip.setAttribute('aria-expanded', String(!reduced));
+    grip.setAttribute('aria-label', reduced ? 'Agrandir le panneau' : 'Réduire le panneau');
+    store.set(REDUCED, reduced);
+    if (!refit || !isOpen || !results.length) return;
+    // La carte se recadre sur la place libérée (ou reprise) par le panneau.
+    requestAnimationFrame(() => (focused >= 0 ? showCard(focused, false) : fitTop()));
+  }
+  // Un glissement se termine parfois par un « click » : on l'ignore juste après un glissement.
+  let dragY = null,
+    draggedAt = 0;
+  grip.onclick = () => {
+    if (Date.now() - draggedAt > 400) setReduced(!reduced);
+  };
+  // Glisser vers le bas réduit, vers le haut agrandit (sur la poignée ou l'en-tête).
+  for (const el of [grip, panel.querySelector('.night-head')]) {
+    el.addEventListener('pointerdown', e => {
+      if (e.target.closest('button:not(#nightGrip)')) return;
+      dragY = e.clientY;
+      el.setPointerCapture?.(e.pointerId);
+    });
+    el.addEventListener('pointerup', e => {
+      if (dragY == null) return;
+      const dy = e.clientY - dragY;
+      dragY = null;
+      if (Math.abs(dy) < 30) return; // un simple toucher : la poignée gère le clic
+      draggedAt = Date.now();
+      if (dy > 0 !== reduced) setReduced(dy > 0);
+    });
+    el.addEventListener('pointercancel', () => (dragY = null));
+  }
 
   /* ---------- Carte : points candidats et podium ---------- */
   const SRC = 'night-candidates';
@@ -137,6 +179,8 @@
       el.append(pin);
       el.onclick = e => {
         e.stopPropagation();
+        // #27 : toucher un repère réduit le panneau pour laisser voir la carte.
+        if (!reduced) setReduced(true, false);
         showCard(i, true);
       };
       return new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([c.lon, c.lat]).addTo(map);
@@ -350,17 +394,22 @@
     renderCards(top);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (token !== run) return;
-    const pts = [...top, origin];
+    fitTop(2200);
+    await wait(1600);
+    if (token !== run) return;
+    addPins(top);
+  }
+
+  function fitTop(duration = 900) {
+    if (!results.length || !origin) return;
+    const pts = [...results, origin];
     map.fitBounds(
       [
         [Math.min(...pts.map(p => p.lon)), Math.min(...pts.map(p => p.lat))],
         [Math.max(...pts.map(p => p.lon)), Math.max(...pts.map(p => p.lat))]
       ],
-      { padding: padding(), maxZoom: 12, duration: motion() ? 2200 : 0 }
+      { padding: padding(), maxZoom: 12, duration: motion() ? duration : 0 }
     );
-    await wait(1600);
-    if (token !== run) return;
-    addPins(top);
   }
 
   /* ---------- Cartes ---------- */
@@ -505,6 +554,11 @@
     },
     get results() {
       return results;
-    }
+    },
+    get reduced() {
+      return reduced;
+    },
+    setReduced,
+    toggleSize: () => setReduced(!reduced)
   };
 })();
