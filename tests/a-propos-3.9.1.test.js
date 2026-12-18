@@ -18,7 +18,9 @@ for (const m of html.matchAll(/(?:Météo Charly|Version|version) (\d+\.\d+(?:\.
   assert.equal(m[1], version, 'version affichée oubliée : « ' + m[0] + ' »');
 const pkg = require('../package.json').version;
 assert.ok(pkg === version || pkg === version + '.0', 'package.json ' + pkg + ' ≠ ' + version);
-assert.ok(fs.readFileSync(path.resolve(__dirname, '../README.md'), 'utf8').includes('version-' + version + '-'));
+// Badge du README public (le dépôt privé a son propre README, sans badge).
+const readme = fs.readFileSync(path.resolve(__dirname, '../README.md'), 'utf8');
+if (/shields\.io\/badge\/version-/.test(readme)) assert.ok(readme.includes('version-' + version + '-'), 'badge du README');
 
 const BUNDLE = {
   version: 1,
