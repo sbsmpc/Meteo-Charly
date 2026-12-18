@@ -91,7 +91,9 @@
     stop();
     gpsToken++;
     const now = new Date();
-    when = now.getHours() >= 17 ? 1 : 0; // en fin de journée, la vraie question porte sur demain (voir aussi run)
+    // En fin de journée, la vraie question porte sur demain (voir aussi run). L'eau, elle, se cherche maintenant :
+    // 4.0, pas de choix du jour dans l'onglet Eau.
+    when = want === 'water' ? 0 : now.getHours() >= 17 ? 1 : 0;
     press('moveWant', 'want', want);
     press('moveWhen', 'when', String(when));
     setOrigin();

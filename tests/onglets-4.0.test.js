@@ -67,9 +67,15 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await current(), 'water');
     assert.ok(await navVisible());
     assert.equal(await page.locator('#moveWant').isVisible(), false, 'l’envie est fixée par l’onglet');
+    assert.equal(
+      await page.locator('#moveWhen').isVisible(),
+      false,
+      'l’eau se cherche maintenant : pas de jour à choisir'
+    );
 
     // Bouger : même panneau, meilleur temps.
     await page.locator('#compareOpen').click();
+    assert.equal(await page.locator('#moveWhen').isVisible(), true, 'Bouger garde Aujourd’hui / Demain');
     assert.equal(await page.textContent('#moveTitle'), 'Je bouge ou je reste ?');
     assert.equal(await current(), 'move');
     // L'onglet est cliquable pendant que le panneau est ouvert (panneau non modal).
@@ -97,6 +103,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // ☰ : Mes spots ferme le menu et ouvre le gestionnaire ; au retour, la feuille reste visible.
     await page.locator('#menuOpen').click();
+    assert.equal(await page.locator('#layerOpen').count(), 0, 'calques : seulement le bouton de la carte');
     await page.locator('#manageSpots').click();
     assert.equal(await page.evaluate(() => $('menuDialog').open), false);
     assert.equal(await page.evaluate(() => $('spotManager').open), true);

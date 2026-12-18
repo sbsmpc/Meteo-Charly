@@ -3942,6 +3942,9 @@ body.reduce-motion .map-modes {
   color: #d8b4fe;
 }
 /* Dormir, Eau, Bouger : un panneau posé au-dessus de la barre, qui reste toujours visible. */
+#compareDialog[data-want='water'] #moveWhen {
+  display: none;
+}
 body[data-night] .bottom-nav.tabs {
   display: grid;
 }

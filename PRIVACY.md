@@ -10,7 +10,7 @@ Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux
 L'import et l'export GPX passent par le sélecteur de fichiers Android : rien n'est envoyé ailleurs. Une désinstallation ou l'effacement des données de l'application efface ces informations ; un export GPX permet de les sauvegarder. La liste complète des spots n'est jamais synchronisée ni envoyée en bloc.
 
 ## Localisation
-La position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Bouger ? », ajout d'un spot à ta position). Elle n'est ni enregistrée dans un historique ni utilisée en arrière-plan. Les coordonnées peuvent être envoyées aux services ci-dessous pour obtenir la météo ou les lieux proches.
+La position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Eau », « Bouger », ajout d'un spot à ta position). Elle n'est ni enregistrée dans un historique ni utilisée en arrière-plan. Les coordonnées peuvent être envoyées aux services ci-dessous pour obtenir la météo ou les lieux proches.
 
 ## Services externes
 | Service | Ce qu'il reçoit | Pourquoi |
@@ -18,11 +18,11 @@ La position GPS n'est demandée à Android que lorsque tu utilises une fonction 
 | [OpenFreeMap](https://openfreemap.org/) | Zones de carte affichées | Fond de carte |
 | [Open-Meteo](https://open-meteo.com/) (prévisions) | Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises | Prévisions météo |
 | [Open-Meteo](https://open-meteo.com/) (géocodage) | Texte des recherches de villes | Recherche de lieux |
-| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (univers Services), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
 | [Wikipédia](https://www.wikipedia.org/) | Coordonnées du centre de la zone explorée | Lieux à découvrir (univers Découvrir) |
 | Application de navigation choisie, ou [Google Maps](https://maps.google.com/) dans le navigateur à défaut | Destination choisie | Bouton « Y aller » |
 
-**Alertes météo (facultatives).** Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Cette vérification n'utilise pas ta position GPS. Désactiver les alertes dans le menu « Plus » l'arrête.
+**Alertes météo (facultatives).** Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Cette vérification n'utilise pas ta position GPS. Désactiver les alertes dans le menu ☰ l'arrête.
 
 Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et les métadonnées techniques habituelles. Leurs conditions s'appliquent : [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/about/privacy.html), [Wikimédia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
 

@@ -70,7 +70,6 @@
     Charly.updateOverview?.();
     legend.title = m.desc;
     legend.setAttribute('aria-label', m.name + ' · ' + m.desc + ' · Changer de calque');
-    $('layerOpen').setAttribute('aria-pressed', String(mode !== 'weather'));
     for (const el of choices.querySelectorAll('[data-mode]'))
       el.setAttribute('aria-pressed', String(el.dataset.mode === mode));
   }
@@ -162,7 +161,6 @@
   function close() {
     dlg.close();
   }
-  $('layerOpen').onclick = () => open();
   $('layersFab').onclick = () => open();
   $('solarOpen').onclick = () => open(true);
   legend.onclick = () => open();
