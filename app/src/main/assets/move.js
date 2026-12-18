@@ -17,7 +17,8 @@
     origin = null,
     runId = 0,
     controller = null,
-    gpsToken = 0;
+    gpsToken = 0,
+    forced = false; // #28 : « Je dois partir », le temps d'une ouverture
   const ideal = () => {
     const t = +store.get('charly-compare-prefs', {})?.temp; // température idéale réglée en 3.4, gardée
     return Number.isFinite(t) && t >= 5 && t <= 35 ? t : 22;
@@ -100,6 +101,7 @@
     press('moveWant', 'want', want);
     press('moveWhen', 'when', String(when));
     setOrigin();
+    forced = false;
     verdictEl.hidden = true;
     cardsEl.replaceChildren();
     // Panneau posé au-dessus de la barre des onglets (non modal), qui reste utilisable.
@@ -232,7 +234,7 @@
             ? 'Il ne reste qu’' + (left > 1 ? left + ' heures' : 'une heure') + ' de jour'
             : 'Le jour est déjà tombé') + ' : la route mangerait tout. Pose-toi, et regarde plutôt demain.'
         ),
-        tomorrow
+        verdictButtons(tomorrow, forceBtn())
       );
       cardsEl.replaceChildren();
       return;
@@ -275,8 +277,71 @@
             (p.here.quality < 35
               ? 'Le ciel boude partout : rouler n’y changera rien, journée crêpes et cartes routières.'
               : 'Profite, la route ne t’apporterait rien.');
-      verdictEl.replaceChildren(h('strong', 'move-word', 'Reste.'), h('p', 'move-sentence', why), here);
+      verdictEl.replaceChildren(
+        h('strong', 'move-word', 'Reste.'),
+        h('p', 'move-sentence', why),
+        here,
+        verdictButtons(p.compared ? forceBtn() : null)
+      );
     }
+    renderCards(p);
+  }
+
+  /* ---------- #28 : « Je dois partir » ---------- */
+  const verdictButtons = (...b) => {
+    const row = h('div', 'move-verdict-actions');
+    row.append(...b.filter(Boolean));
+    return row;
+  };
+  const forceBtn = () =>
+    btn(
+      'move-force',
+      '🚐 Je dois partir',
+      () => {
+        forced = true;
+        run();
+      },
+      'Je dois partir : proposer le meilleur ailleurs, même si c’est moins bien qu’ici'
+    );
+  const VS = { better: 'Mieux qu’ici', same: 'Comme ici', worse: 'Moins beau qu’ici' };
+  function renderForced(f) {
+    verdictEl.hidden = false;
+    verdictEl.dataset.verdict = 'forced';
+    const back = btn('move-force', '← Revenir au verdict', () => {
+      forced = false;
+      run();
+    });
+    const b = f.best;
+    let word, sentence;
+    if (!b) {
+      word = 'Nulle part où aller.';
+      sentence = SPOTS.some(d => !d.avoid)
+        ? 'Aucun de tes spots entre 3 km et ' + M.duration(3.5) + ' de route.'
+        : 'Tu n’as pas encore de spot : ajoute tes lieux favoris (appui long sur la carte).';
+    } else {
+      const where = b.d.name + ', à ' + M.duration(b.drive);
+      if (!b.stats) {
+        word = 'Le plus près :';
+        sentence = where + '. Pas de prévision exploitable à l’arrivée : au moins, la route sera courte.';
+      } else if (b.nextDay) {
+        word = 'Pour demain matin :';
+        sentence = where + ' : c’est là que tu te réveilleras sous le meilleur ciel.';
+      } else if (b.vs === 'better') {
+        word = 'Bonne nouvelle.';
+        sentence = where + ', est même mieux qu’ici : ' + b.facts.join(', ') + '.';
+      } else if (b.vs === 'worse') {
+        word = 'Le moins pire :';
+        sentence = where + '. Moins beau qu’ici, mais il faut bien dormir quelque part.';
+      } else {
+        word = 'Pars sans regret.';
+        sentence = where + ' : le temps y sera comparable à ici.';
+      }
+    }
+    verdictEl.replaceChildren(h('strong', 'move-word', word), h('p', 'move-sentence', sentence), verdictButtons(back));
+    renderCards(f);
+  }
+
+  function renderCards(p) {
     cardsEl.replaceChildren();
     for (const o of p.options) {
       const card = h('article', 'move-card');
@@ -285,12 +350,20 @@
       const head = h('div', 'move-card-head');
       head.append(
         h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)),
-        h('span', 'move-sky', skyOf(o.stats))
+        h('span', 'move-sky', o.stats ? skyOf(o.stats) : '❔')
       );
       const facts = h('div', 'move-facts');
       for (const f of o.facts) facts.append(h('span', null, f));
+      // #28 : en mode « je dois partir », chaque option dit franchement ce qu'elle vaut face à ici.
+      if (p.verdict === 'forced' && !o.facts.length)
+        facts.append(
+          h('span', 'move-vs ' + (o.vs || 'none'), o.nextDay ? 'Classé sur demain' : VS[o.vs] || 'Prévision inconnue')
+        );
       const go = btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name);
       const see = btn('', 'Voir la météo', () => openSpot(o.d), 'Voir la météo de ' + o.d.name);
+      const onSite = o.stats
+        ? 'Sur place' + (o.nextDay ? ' demain' : '') + ' : ' + brief(o.stats)
+        : 'Pas de prévision à l’arrivée';
       const actions = h('div', 'move-actions');
       actions.append(go, see);
       card.append(
@@ -305,7 +378,7 @@
             hourLabel(o.arrive)
         ),
         facts,
-        h('small', 'move-stats', 'Sur place : ' + brief(o.stats)),
+        h('small', 'move-stats', onSite),
         actions
       );
       cardsEl.append(card);
@@ -613,6 +686,29 @@
       note = '';
     // 3.8.1 : la bascule vers demain n'a lieu qu'à l'ouverture ; un choix « Aujourd'hui » est toujours respecté
     // (en 3.8, il était aussitôt annulé après 17 h : le sélecteur semblait bloqué).
+    if (forced) {
+      const f = M.escape({
+        here: { data: cached.get(key(here))?.data },
+        spots: spots.map(x => ({ ...x, data: cached.get(key(x.d))?.data })).filter(x => x.data),
+        date: isoDay(when),
+        today: when === 0,
+        tomorrow: when === 0 ? isoDay(1) : null,
+        now: now.getHours() + now.getMinutes() / 60,
+        want,
+        ideal: ideal(),
+        hourIndex: ForecastTime.hourIndex
+      });
+      renderForced(f);
+      status.textContent =
+        'Je dois partir · ' +
+        f.compared +
+        ' spot' +
+        (f.compared > 1 ? 's' : '') +
+        ' ailleurs' +
+        (offline ? ' · réseau coupé, prévisions enregistrées' : '') +
+        '.';
+      return;
+    }
     const ending = x => x.late || (!x.error && x.here.hours < 2);
     if (auto && when === 0 && ending(p)) {
       when = 1;

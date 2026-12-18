@@ -4230,3 +4230,52 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 .night-panel.reduced .night-head {
   align-items: center;
 }
+
+/* ---------- #28 : Bouger, « Je dois partir » ---------- */
+.move-verdict[data-verdict='forced'] {
+  background: linear-gradient(135deg, #0f5b57, #2a9d8f);
+}
+.move-verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.move-verdict-actions:empty {
+  display: none;
+}
+.move-verdict-actions .move-tomorrow {
+  margin-top: 0;
+}
+.move-force {
+  padding: 9px 14px;
+  border-radius: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+.move-facts .move-vs.better {
+  background: #dcfce7;
+  color: #166534;
+}
+.move-facts .move-vs.same {
+  background: #e0f2fe;
+  color: #075985;
+}
+.move-facts .move-vs.worse {
+  background: #fee2e2;
+  color: #991b1b;
+}
+:root[data-theme='dark'] .move-facts .move-vs.better {
+  background: #14532d;
+  color: #bbf7d0;
+}
+:root[data-theme='dark'] .move-facts .move-vs.same {
+  background: #0c4a6e;
+  color: #bae6fd;
+}
+:root[data-theme='dark'] .move-facts .move-vs.worse {
+  background: #7f1d1d;
+  color: #fecaca;
+}

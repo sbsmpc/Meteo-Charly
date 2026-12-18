@@ -133,6 +133,36 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       'aucun débordement horizontal'
     );
 
+    // #28 : « Je dois partir » — on part quand même : le meilleur ailleurs, dit franchement face à ici.
+    await page.locator('.move-force').click();
+    await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'forced');
+    assert.equal(await page.locator('.move-word').innerText(), 'Pars sans regret.');
+    assert.match(
+      await page.locator('.move-sentence').innerText(),
+      /^Plage proche, à 35 min : le temps y sera comparable/
+    );
+    assert.equal(await page.locator('.move-card').count(), 2);
+    assert.equal(await page.locator('.move-card.best .move-name').innerText(), 'Plage proche');
+    assert.match(await page.locator('.move-card.best .move-vs').innerText(), /Comme ici/);
+    assert.match(await page.locator('#moveStatus').innerText(), /^Je dois partir · 2 spots ailleurs/);
+    // Pluie partout ailleurs : « Le moins pire », sans faux avantages.
+    await page.evaluate(() => {
+      for (const s of SPOTS) weather(s, 'rain');
+      Charly.move.run();
+    });
+    await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Le moins pire :');
+    assert.match(await page.locator('.move-card.best .move-vs').innerText(), /Moins beau qu’ici/);
+    // Retour au verdict normal, et une nouvelle ouverture repart du verdict normal.
+    await page.locator('#moveVerdict button', { hasText: 'Revenir au verdict' }).click();
+    await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Reste.');
+    await page.locator('.move-force').click();
+    await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'forced');
+    await page.evaluate(() => {
+      for (const s of SPOTS) weather(s, 'sun');
+    });
+    await page.locator('#compareOpen').click();
+    await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Reste.');
+
     // De nouveau la pluie : « Y aller » lance la navigation, « Voir la météo » ouvre la fiche du spot.
     await page.evaluate(() => weather({ lat: 43, lon: 3 }, 'rain'));
     await page.locator('#moveWhen [data-when="0"]').click();
