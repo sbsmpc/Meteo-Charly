@@ -59,7 +59,28 @@
     if (Charly.syncAlerts) Charly.syncAlerts();
     return true;
   }
-  let rendered = false;
+  let rendered = false,
+    shown = [];
+  // #36 : partager la sélection affichée (liste, catégorie, favoris, pays, recherche).
+  function shareTitle() {
+    const f = filterState();
+    if (f.list) return '« ' + f.list + ' »';
+    const bits = [
+      f.category || null,
+      f.favorite ? 'favoris' : null,
+      f.kind === 'avoid' ? 'à éviter' : null,
+      f.country || null
+    ].filter(Boolean);
+    return bits.length ? 'Mes spots · ' + bits.join(' · ') : 'Mes spots';
+  }
+  $('spotShare').onclick = async () => {
+    if (!shown.length) return;
+    if (shown.length > 20 && !(await ask('Partager ces ' + shown.length + ' spots en un seul message ?', 'Partager')))
+      return;
+    const r = await Charly.shareSpots(shown, shareTitle());
+    if (r === 'copied') notice('Liste copiée : colle-la dans ta messagerie.');
+    else if (r === 'failed') notice('Partage impossible.');
+  };
   function render() {
     const countries = [...new Set(SPOTS.map(d => d.country))].sort((a, b) => a.localeCompare(b, 'fr'));
     const select = $('spotCountryFilter'),
@@ -77,7 +98,10 @@
       const el = $(id),
         old = el.value || (!rendered ? savedFilters[id === 'spotCategoryFilter' ? 'category' : 'list'] : ''),
         opts = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-      el.replaceChildren(new Option(title, ''), ...opts.map(v => new Option(v, v)));
+      el.replaceChildren(
+        new Option(title, ''),
+        ...opts.map(v => new Option((id === 'spotCategoryFilter' ? SpotTypes.ofCategory(v).emoji + ' ' : '') + v, v))
+      );
       el.value = opts.includes(old) ? old : '';
     }
     rendered = true;
@@ -96,6 +120,8 @@
       SPOTS.length +
       ' spots' +
       (SPOTS.some(x => x.avoid) ? ' · ' + SPOTS.filter(x => x.avoid).length + ' à éviter' : '');
+    shown = filtered;
+    $('spotShare').disabled = !filtered.length;
     const list = $('spotList');
     list.replaceChildren();
     if (!filtered.length) {
@@ -129,10 +155,11 @@
           },
           'Voir la météo de ' + d.name
         );
-      main.append(
-        h('strong', null, (d.avoid ? '⛔ ' : '') + d.name),
-        h('small', null, d.lat.toFixed(6) + ', ' + d.lon.toFixed(6))
-      );
+      const type = SpotTypes.of(d),
+        name = h('strong', null, type.emoji + ' ' + d.name);
+      if (d.paid && !d.avoid) name.append(h('span', 'paid-tag', '€'));
+      if (!d.avoid) row.style.setProperty('--type', type.color); // #36 : liseré de la couleur du type
+      main.append(name, h('small', null, d.lat.toFixed(6) + ', ' + d.lon.toFixed(6)));
       if (d.avoid) main.append(h('small', 'avoid-tag', 'Lieu à éviter'));
       if (d.category || d.lists?.length)
         main.append(h('small', null, [d.category, ...(d.lists || [])].filter(Boolean).join(' · ')));
@@ -419,14 +446,14 @@
       start = null;
     }
     function contextAt(pt) {
-      if (!showSpots || !map.getLayer('charly-dots')) return false;
+      if (!showSpots || !spotLayers().length) return false;
       const [x, y] = pt,
         fs = map.queryRenderedFeatures(
           [
             [x - 16, y - 16],
             [x + 16, y + 16]
           ],
-          { layers: ['charly-dots'] }
+          { layers: spotLayers() }
         );
       const d = fs.length && SPOTS[fs[0].properties.index];
       if (!d || !Charly.spotContext) return false;

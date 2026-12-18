@@ -172,25 +172,54 @@ function shareText(p) {
     .filter(Boolean)
     .join('\n');
 }
-async function sharePlace(p) {
-  const text = shareText(p),
-    title = p.name || 'Un lieu';
+// #36 : une liste de spots (filtre de « Mes spots ») en un seul message, 100 spots au plus.
+const LIST_MAX = 100;
+function listShareText(spots, title) {
+  const some = spots.slice(0, LIST_MAX),
+    n = spots.length;
+  const lines = [
+    '📋 ' + title + ' · ' + n + (n > 1 ? ' spots' : ' spot') + (n > LIST_MAX ? ' (les ' + LIST_MAX + ' premiers)' : '')
+  ];
+  for (const d of some) {
+    const lat = d.lat.toFixed(6),
+      lon = d.lon.toFixed(6);
+    lines.push(
+      '',
+      SpotTypes.of(d).emoji + ' ' + d.name + (d.avoid ? ' (à éviter)' : d.paid ? ' €' : ''),
+      lat + ', ' + lon + ' · https://maps.google.com/?q=' + lat + ',' + lon
+    );
+  }
+  lines.push('', '— partagé avec Météo Charly');
+  return lines.join('\n');
+}
+/** Feuille de partage d'Android, sinon partage du navigateur, sinon copie. Renvoie 'shared', 'copied' ou 'failed'. */
+async function shareRaw(title, text) {
   try {
-    if (window.CharlyBridge?.share) return void window.CharlyBridge.share(title, text);
-    if (navigator.share) return void (await navigator.share({ title, text }));
+    if (window.CharlyBridge?.share) return (window.CharlyBridge.share(title, text), 'shared');
+    if (navigator.share) return (await navigator.share({ title, text }), 'shared');
   } catch (e) {
-    if (e?.name === 'AbortError') return; // partage annulé par l'utilisateur
+    if (e?.name === 'AbortError') return 'shared'; // partage annulé par l'utilisateur
   }
   try {
     await navigator.clipboard.writeText(text);
     status('Texte du partage copié : colle-le dans ta messagerie', 3500);
+    return 'copied';
   } catch {
     status('Partage impossible', 2500);
+    return 'failed';
   }
 }
+const sharePlace = p => shareRaw(p.name || 'Un lieu', shareText(p));
 Charly.sharePlace = sharePlace;
+Charly.shareSpots = (spots, title) => shareRaw(title, listShareText(spots, title));
 // Lieu affichable (fiche météo) d'un spot, à partir de son indice dans SPOTS.
-const spotSub = d => (d.avoid ? '⛔ À éviter · ' : '◆ ') + d.country;
+const spotSub = d => {
+  if (d.avoid) return '⛔ À éviter · ' + d.country;
+  const t = SpotTypes.of(d); // #36 : type, payant, favori
+  return [t.emoji + ' ' + (d.category || 'Spot'), d.country, d.paid ? '€ payant' : null, d.favorite ? '★ favori' : null]
+    .filter(Boolean)
+    .join(' · ');
+};
 function spotPlace(i) {
   const d = SPOTS[i];
   return {
@@ -822,6 +851,11 @@ function clearMarkers() {
   for (const m of markerPool.values()) m.marker.remove();
   markerPool.clear();
 }
+// #36 : sur la pastille météo, l'emoji du type et « € » si le spot est payant.
+function spotPillName(c) {
+  const d = SPOTS[c.index]?.id === c.spotId ? SPOTS[c.index] : SPOTS.find(x => x.id === c.spotId);
+  return d ? SpotTypes.of(d).emoji + ' ' + c.name + (d.paid && !d.avoid ? ' €' : '') : c.name;
+}
 function weatherMarker(k, c) {
   let m = markerPool.get(k);
   if (m) {
@@ -938,7 +972,8 @@ function draw() {
     m.ico.classList.toggle('wind-arrow', rotate);
     m.ico.style.display = rotate ? 'inline-block' : '';
     m.ico.style.transform = rotate ? 'rotate(' + layer.angle + 'deg)' : '';
-    if (m.name.textContent !== c.name) m.name.textContent = c.name;
+    const pill = c.kind === 'spot' ? spotPillName(c) : c.name;
+    if (m.name.textContent !== pill) m.name.textContent = pill;
     n++;
   }
   for (const [k, m] of markerPool)
@@ -1281,12 +1316,21 @@ function ensureVisible(p) {
 }
 
 /* ---------- Mes spots ---------- */
+const ICON_ZOOM = 8; // #36 : à partir de ce zoom, icône du type (emoji, € si payant, ★ si favori)
+const spotLayers = () => ['charly-dots', 'charly-icons'].filter(id => map.getLayer(id));
 function spotFeatures() {
   return SPOTS.map((d, i) => ({
     type: 'Feature',
     id: i,
     geometry: { type: 'Point', coordinates: [d.lon, d.lat] },
-    properties: { index: i, name: d.name, favorite: !!d.favorite, avoid: !!d.avoid }
+    properties: {
+      index: i,
+      name: d.name,
+      favorite: !!d.favorite,
+      avoid: !!d.avoid,
+      color: SpotTypes.of(d).color, // #36 : couleur et icône du type
+      icon: SpotTypes.iconName(d)
+    }
   })).filter(f => !Charly.spotMapMatch || Charly.spotMapMatch(SPOTS[f.id]));
 }
 function updateSpots() {
@@ -1307,7 +1351,7 @@ function addSpotLayers() {
     layout: { visibility: vis },
     filter: ['==', ['get', 'index'], -1],
     paint: {
-      'circle-radius': 16,
+      'circle-radius': 19,
       'circle-color': '#1678bb',
       'circle-opacity': 0.22,
       'circle-stroke-width': 2,
@@ -1331,9 +1375,25 @@ function addSpotLayers() {
         15,
         ['case', ['get', 'avoid'], 10, 8]
       ],
-      'circle-color': ['case', ['get', 'avoid'], '#c92d42', ['get', 'favorite'], '#b96b00', '#105282'],
+      'circle-color': ['get', 'color'],
       'circle-stroke-width': 2,
-      'circle-stroke-color': ['case', ['get', 'avoid'], '#fff0f0', '#ffce54']
+      'circle-stroke-color': ['case', ['get', 'avoid'], '#fff0f0', ['get', 'favorite'], '#ffce54', '#ffffff'],
+      // #36 : de près, l'icône du type prend le relais (le point reste pour le toucher).
+      'circle-opacity': ['step', ['zoom'], 1, ICON_ZOOM, 0],
+      'circle-stroke-opacity': ['step', ['zoom'], 1, ICON_ZOOM, 0]
+    }
+  });
+  map.addLayer({
+    id: 'charly-icons',
+    type: 'symbol',
+    source: 'charly-spots',
+    minzoom: ICON_ZOOM,
+    layout: {
+      visibility: vis,
+      'icon-image': ['get', 'icon'],
+      'icon-allow-overlap': true,
+      'icon-ignore-placement': true,
+      'symbol-sort-key': ['case', ['get', 'favorite'], 1, 0]
     }
   });
   if (map.getStyle().glyphs)
@@ -1348,7 +1408,7 @@ function addSpotLayers() {
           'text-field': ['case', ['get', 'avoid'], ['concat', '⛔ ', ['get', 'name']], ['get', 'name']],
           'text-font': ['Noto Sans Regular'],
           'text-size': 12,
-          'text-offset': [0, 1.2],
+          'text-offset': [0, 1.5],
           'text-anchor': 'top',
           'text-max-width': 9
         },
@@ -1376,17 +1436,25 @@ function addSpots() {
         [p.x - r, p.y - r],
         [p.x + r, p.y + r]
       ],
-      { layers: ['charly-dots'] }
+      { layers: spotLayers() }
     );
     if (!fs.length) return;
     fs.sort((a, b) => map.project(a.geometry.coordinates).dist(p) - map.project(b.geometry.coordinates).dist(p));
     selectSpot(fs[0].properties.index);
   });
-  map.on('mouseenter', 'charly-dots', () => {
-    map.getCanvas().style.cursor = 'pointer';
-  });
-  map.on('mouseleave', 'charly-dots', () => {
-    map.getCanvas().style.cursor = '';
+  for (const id of ['charly-dots', 'charly-icons']) {
+    map.on('mouseenter', id, () => {
+      map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', id, () => {
+      map.getCanvas().style.cursor = '';
+    });
+  }
+  // #36 : icônes de spot dessinées à la demande (et redessinées après un changement de fond de carte).
+  map.on('styleimagemissing', e => {
+    if (!String(e.id).startsWith('spot:') || map.hasImage(e.id)) return;
+    const img = SpotTypes.draw(e.id, 2);
+    if (img) map.addImage(e.id, img, { pixelRatio: 2 });
   });
   highlightSpot();
 }
@@ -1407,7 +1475,7 @@ function applySpotsVisibility() {
   $('spotsFab').title = showSpots ? 'Masquer mes spots' : 'Afficher mes spots';
   $('spotsVisibility').textContent = showSpots ? 'Repères visibles' : 'Repères masqués';
   if (!map || !map.getStyle()) return;
-  for (const id of ['charly-dots', 'charly-halo', 'charly-labels'])
+  for (const id of ['charly-dots', 'charly-icons', 'charly-halo', 'charly-labels'])
     if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showSpots ? 'visible' : 'none');
 }
 $('favorites').onclick = $('spotsFab').onclick = () => {

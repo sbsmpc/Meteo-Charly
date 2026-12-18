@@ -102,9 +102,9 @@ public class MainActivity extends Activity {
         } catch (Exception e) { pendingExport = null; notice("Impossible d’ouvrir le sélecteur de fichiers."); }
       });
     }
-    /** #35 : partage d'un spot (WhatsApp, Signal, SMS…) par la feuille de partage d'Android. */
+    /** #35, #36 : partage d'un spot ou d'une liste (WhatsApp, Signal, SMS…) par la feuille de partage d'Android. */
     @JavascriptInterface public void share(String title, String text) {
-      if (text == null || text.isEmpty() || text.length() > 4000) return;
+      if (text == null || text.isEmpty() || text.length() > 30000) return; // #36 : une liste tient en 30 000 caractères
       final String subject = title == null ? "" : title.length() > 120 ? title.substring(0, 120) : title;
       runOnUiThread(() -> {
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")

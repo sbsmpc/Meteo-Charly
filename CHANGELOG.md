@@ -3,6 +3,11 @@
 ## 4.1 — Tes spots, partagés et illustrés (en préparation)
 - **Partager un spot** (#35) : bouton « 📤 Partager » sur la fiche et dans le menu ••• du spot. WhatsApp, Signal, SMS ou toute autre app : le message contient le nom, ta note (280 caractères au plus), les coordonnées, un lien Google Maps et un lien OpenStreetMap, lisibles sans l'app. Un lieu à éviter part avec son avertissement.
 - **Photos de spot** (#34) : jusqu'à 6 photos par spot, prises à l'appareil photo ou choisies dans la galerie, en bandeau sur la fiche dépliée ; visionneuse plein écran (glisser pour passer à la suivante, retour pour fermer, suppression confirmée). Les photos restent sur le téléphone, réduites à 1600 px et débarrassées de leurs métadonnées (position GPS comprise). Aucune nouvelle autorisation Android.
+- **Spots exploitables** (#36) :
+  - chaque spot prend l'icône et la couleur de son type, déduit de sa catégorie : 🚐 aire, ⛺ camping, 🅿️ parking, 🌲 nature, 🏛️ visite, 🔧 service, 🍷 terroir, 🏠 amis ; une autre catégorie garde sa propre couleur ;
+  - de près, la carte montre ces icônes, avec un badge **€** sur les spots payants et ★ sur les favoris ; de loin, des points de la couleur du type ;
+  - la fiche, la pastille météo et « Mes spots » affichent aussi le type et le « € » ; les catégories du filtre ont leur emoji ;
+  - **« 📤 Partager la liste »** dans « Mes spots » envoie la sélection affichée (une liste, une catégorie, les favoris…) en un seul message : emoji du type, nom, « € », coordonnées et lien Google Maps de chaque spot, 100 au plus. Au-delà de 20 spots, l'app demande confirmation.
 
 ## 4.0.4 — Android 16
 - **API cible 36 (Android 16)**, exigée par Google Play depuis août 2026 (#17). Compilation avec la plateforme 36 et les build-tools 36.0.0.
