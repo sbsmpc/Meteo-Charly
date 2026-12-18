@@ -63,11 +63,6 @@
     menu.close();
     openAbout();
   };
-  $('exploreNav').onclick = () => {
-    if (selected) closePlace();
-    else if (sheetMode === 'immersive') setSheetMode('compact');
-    else setSheetMode('immersive');
-  };
   // 3.3 : toute la barre de saisie du panneau est glissable (et plus seulement la poignée de 84 px) ;
   // un grand geste saute directement de immersif à détaillé et inversement.
   const handle = $('handle'),
@@ -102,23 +97,6 @@
     },
     true
   );
-  function navState() {
-    const id =
-      $('spotManager').open || $('spotEditor').open
-        ? 'manageSpots'
-        : $('compareDialog').open
-          ? 'compareOpen'
-          : menu.open || $('travelDialog').open || $('layerDialog').open || $('about').open
-            ? 'menuOpen'
-            : 'exploreNav';
-    for (const b of document.querySelectorAll('.bottom-nav button')) {
-      if (b.id === id) b.setAttribute('aria-current', 'page');
-      else b.removeAttribute('aria-current');
-    }
-  }
-  const observer = new MutationObserver(navState);
-  for (const d of document.querySelectorAll('dialog'))
-    observer.observe(d, { attributes: true, attributeFilter: ['open'] });
   Charly.spotContext = id => {
     const d = SPOTS.find(x => x.id === id);
     if (!d) return;

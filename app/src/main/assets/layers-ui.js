@@ -24,6 +24,8 @@
     energy: ['sun', 'solar']
   };
   const getGroup = m => Object.keys(groups).find(k => groups[k].includes(m)) || 'weather';
+  // 4.0 : on rouvre toujours sur une carte météo (ou soleil), jamais sur un ancien univers Découvrir/Services.
+  if (getGroup(mode) === 'discover' || getGroup(mode) === 'water') mode = 'weather';
   const defaults = {
     weather: store.get('charly-ux-weather', 'weather'),
     water: store.get('charly-ux-water', 'waterpoints'),
@@ -161,6 +163,7 @@
     dlg.close();
   }
   $('layerOpen').onclick = () => open();
+  $('layersFab').onclick = () => open();
   $('solarOpen').onclick = () => open(true);
   legend.onclick = () => open();
   $('layerClose').onclick = close;
@@ -177,6 +180,8 @@
   });
   // 3.5 : calques rangés sous les quatre univers des boutons du haut (un seul modèle : univers › calque).
   for (const [group, ids] of Object.entries(groups)) {
+    // 4.0 : Découvrir et Services quittent les calques (l'eau a son onglet) ; restent la météo et le soleil.
+    if (group === 'discover' || group === 'water') continue;
     choices.append(h('h3', 'layer-group', headings[group][0]));
     for (const id of ids) {
       const m = WeatherLayers.modes.find(x => x.id === id);

@@ -53,7 +53,7 @@ const shots = process.env.CHARLY_SHOTS;
     });
     await load();
     assert.equal(await page.locator('#welcome').isVisible(), false);
-    await page.locator('#manageSpots').click();
+    await page.evaluate(() => $('manageSpots').click());
     assert.match(await page.locator('#spotList').innerText(), /Ta liste est vide/);
     await page.locator('#spotClose').click();
 

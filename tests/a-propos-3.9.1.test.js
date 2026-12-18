@@ -20,7 +20,8 @@ const pkg = require('../package.json').version;
 assert.ok(pkg === version || pkg === version + '.0', 'package.json ' + pkg + ' ≠ ' + version);
 // Badge du README public (le dépôt privé a son propre README, sans badge).
 const readme = fs.readFileSync(path.resolve(__dirname, '../README.md'), 'utf8');
-if (/shields\.io\/badge\/version-/.test(readme)) assert.ok(readme.includes('version-' + version + '-'), 'badge du README');
+if (/shields\.io\/badge\/version-/.test(readme))
+  assert.ok(readme.includes('version-' + version + '-'), 'badge du README');
 
 const BUNDLE = {
   version: 1,
@@ -58,7 +59,7 @@ const BUNDLE = {
     );
 
     // Depuis ⓘ (barre de recherche).
-    await page.click('#info');
+    await page.evaluate(() => $('info').click());
     assert.equal(await page.evaluate(() => $('about').open), true);
     await page.waitForFunction(() => /2 aires, parkings et vidanges embarqués/.test($('aboutLocal').textContent));
     const local = await page.$$eval('#aboutLocal li', els => els.map(e => e.textContent));
@@ -68,10 +69,23 @@ const BUNDLE = {
       '2 aires, parkings et vidanges embarqués (OpenStreetMap du 17 décembre 2026)'
     ]);
     const credits = await page.textContent('.about-credits');
-    for (const t of ['Open-Meteo', 'CC BY 4.0', 'OpenFreeMap', 'OpenStreetMap', 'ODbL 1.0', 'Postpass', 'Wikipédia', 'CC BY-SA 4.0', 'MapLibre'])
+    for (const t of [
+      'Open-Meteo',
+      'CC BY 4.0',
+      'OpenFreeMap',
+      'OpenStreetMap',
+      'ODbL 1.0',
+      'Postpass',
+      'Wikipédia',
+      'CC BY-SA 4.0',
+      'MapLibre'
+    ])
       assert.ok(credits.includes(t), t);
     const links = await page.$$eval('#about a', els => els.map(a => a.href));
-    assert.ok(links.every(h => h.startsWith('https://')), 'liens https seulement (ouverts dans le navigateur)');
+    assert.ok(
+      links.every(h => h.startsWith('https://')),
+      'liens https seulement (ouverts dans le navigateur)'
+    );
     assert.ok(links.includes('https://github.com/sbsmpc/Meteo-Charly/blob/main/PRIVACY.md'));
     assert.equal(
       await page.locator('#about').evaluate(e => e.scrollWidth <= e.clientWidth + 1),

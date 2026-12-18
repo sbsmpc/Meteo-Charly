@@ -90,7 +90,7 @@ const OSM = {
     // Par défaut : aucune limitation, l'aire basse est proposée.
     assert.deepEqual(await page.evaluate(() => Vehicle.get()), { height: null, weight: null });
     await page.locator('#compareOpen').click();
-    await page.locator('#moveWant [data-want=water]').click();
+    await page.locator('#waterTab').click();
     await page.waitForFunction(() => document.querySelector('.move-card .move-name'), null, { timeout: 15000 });
     assert.equal(await page.locator('.move-card .move-name').first().innerText(), 'Aire du tunnel');
     await page.keyboard.press('Escape');
@@ -108,10 +108,14 @@ const OSM = {
     await page.evaluate(() => $('menuDialog').close());
 
     // Besoin d'eau : l'aire à 2,20 m est écartée.
-    await page.locator('#compareOpen').click();
-    await page.waitForFunction(() => document.querySelector('.move-card .move-name')?.textContent === 'Borne haute', null, {
-      timeout: 15000
-    });
+    await page.locator('#waterTab').click();
+    await page.waitForFunction(
+      () => document.querySelector('.move-card .move-name')?.textContent === 'Borne haute',
+      null,
+      {
+        timeout: 15000
+      }
+    );
     await page.keyboard.press('Escape');
 
     // Fiche de l'aire : avertissement clair.

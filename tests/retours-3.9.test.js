@@ -86,7 +86,14 @@ const BUNDLE = {
       SPOTS.splice(
         0,
         SPOTS.length,
-        { id: 'f', name: 'Fontaine du hameau', country: 'France', description: 'Robinet d’eau potable', lat: 43, lon: km(25) },
+        {
+          id: 'f',
+          name: 'Fontaine du hameau',
+          country: 'France',
+          description: 'Robinet d’eau potable',
+          lat: 43,
+          lon: km(25)
+        },
         { id: 'g', name: 'Belvédère sec', country: 'France', category: 'Nature', lat: 43, lon: km(2) },
         { id: 'h', name: 'Source cachée', country: 'France', description: 'eau', lat: 43, lon: km(8), avoid: true }
       );
@@ -94,14 +101,11 @@ const BUNDLE = {
 
     // Deux envies seulement ; l'ancien « calme » retombe sur « meilleur temps ».
     await page.locator('#compareOpen').click();
-    assert.deepEqual(
-      await page.$$eval('#moveWant button', els => els.map(e => e.dataset.want)),
-      ['sun', 'water']
-    );
+    assert.deepEqual(await page.$$eval('#moveWant button', els => els.map(e => e.dataset.want)), ['sun', 'water']);
     assert.equal(await page.getAttribute('#moveWant [data-want=sun]', 'aria-pressed'), 'true');
 
     // Besoin d'eau : borne à 12 km, ton spot à 25 km, aire payante à 40 km ; l'aire sans eau et le lieu à éviter exclus.
-    await page.locator('#moveWant [data-want=water]').click();
+    await page.locator('#waterTab').click();
     await page.waitForFunction(() => document.querySelectorAll('.move-card').length === 3, null, { timeout: 15000 });
     const names = await page.$$eval('.move-card .move-name', els => els.map(e => e.textContent));
     assert.deepEqual(names, ['Borne du port', 'Fontaine du hameau', 'Aire des Sources']);
@@ -155,7 +159,7 @@ const BUNDLE = {
         map.jumpTo({ center: [3, 43], zoom: 8 });
         SPOTS.splice(0, SPOTS.length, { id: 'x', name: 'Col venteux', country: 'France', lat: 43.1, lon: 3.1 });
       });
-      await p2.locator('#compareOpen').click();
+      await p2.locator('#waterTab').click(); // 4.0 : l'eau a son onglet
       await p2.waitForFunction(() => !$('moveVerdict').hidden, null, { timeout: 25000 });
       return p2;
     };
@@ -176,7 +180,11 @@ const BUNDLE = {
             {
               type: 'Feature',
               geometry: { type: 'Point', coordinates: [3.05, 43.02] },
-              properties: { osm_type: 'N', osm_id: 7, tags: { amenity: 'drinking_water', name: 'Fontaine de la place' } }
+              properties: {
+                osm_type: 'N',
+                osm_id: 7,
+                tags: { amenity: 'drinking_water', name: 'Fontaine de la place' }
+              }
             }
           ]
         }

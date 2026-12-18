@@ -28,8 +28,8 @@ const shots = process.env.CHARLY_SHOTS;
     await page.goto('http://127.0.0.1:' + server.address().port);
     await page.waitForFunction(() => window.map && map.getStyle());
 
-    // « Plus » au lieu de « Menu ».
-    assert.equal(await page.locator('#menuOpen').innerText(), 'Plus');
+    // 4.0 : le menu est le bouton ☰ en haut ; « Plus » a quitté la barre des onglets.
+    assert.match(await page.locator('#menuOpen').getAttribute('aria-label'), /^Menu/);
 
     // Bouger ? après 17 h : ouvre sur demain, mais « Aujourd'hui » reste choisi quand on le touche.
     await page.locator('#compareOpen').click();
@@ -47,39 +47,10 @@ const shots = process.env.CHARLY_SHOTS;
     assert.equal(await pressed(), 'Demain');
     await page.locator('#compareClose').click();
 
-    // Barre des univers : repliée en un bouton rond, dépliée le temps de choisir, repliée de nouveau.
-    const barWidth = () => page.locator('.map-modes').evaluate(e => e.getBoundingClientRect().width);
-    const wide = await barWidth();
-    await page.locator('#modesFold').click();
-    assert.ok((await barWidth()) < 70, 'repliée : un seul bouton');
-    assert.equal(await page.locator('.map-modes button:visible').count(), 1);
-    assert.equal(await page.evaluate(() => store.get('charly-modes-folded')), true);
-    if (shots) await page.screenshot({ path: shots + '/univers-replies.png' });
-    await page.locator('#weatherMode').click(); // le bouton rond déplie sans changer d'univers
-    assert.equal(await page.locator('body').getAttribute('data-universe'), 'weather');
-    assert.ok((await barWidth()) > wide - 2, 'dépliée le temps de choisir');
-    if (shots) await page.screenshot({ path: shots + '/univers-choix.png' });
-    await page.locator('#energyMode').click();
-    assert.equal(await page.locator('body').getAttribute('data-universe'), 'energy');
-    assert.ok((await barWidth()) < 70, 'repliée de nouveau après le choix');
-    assert.equal(await page.locator('#energyMode').isVisible(), true, 'le bouton rond montre l’univers actif');
-    // Retour Android referme la barre dépliée.
-    await page.locator('#energyMode').click();
-    assert.equal(await page.evaluate(() => window.charlyBack()), true);
-    assert.ok((await barWidth()) < 70);
-    // 📌 garde la barre dépliée, y compris au redémarrage.
-    await page.locator('#energyMode').click();
-    await page.locator('#modesFold').click();
-    assert.equal(await page.evaluate(() => store.get('charly-modes-folded')), false);
-    await page.reload();
-    await page.waitForFunction(() => window.map && map.getStyle());
-    assert.ok((await barWidth()) > wide - 2);
-    await page.locator('#modesFold').click();
-    await page.reload();
-    await page.waitForFunction(() => window.map && map.getStyle());
-    assert.ok((await barWidth()) < 70, 'état replié conservé');
+    // 4.0 : la barre des univers (repliable en 3.8.1) a disparu de l'écran.
+    assert.equal(await page.locator('.map-modes').isVisible(), false);
     assert.deepEqual(errors, []);
-    console.log('Retours 3.8.1 : sélecteur de jour respecté, univers repliables, « Plus » OK');
+    console.log('Retours 3.8.1 : sélecteur de jour respecté, menu ☰ OK');
   } catch (e) {
     failed = true;
     console.error(e);

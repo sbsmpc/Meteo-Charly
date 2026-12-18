@@ -1,0 +1,77 @@
+'use strict';
+/* 4.0 : une seule barre, quatre questions.
+   Météo · Dormir (« Où dort-on ce soir ? ») · Eau (le plus proche d'abord) · Bouger (meilleur temps).
+   Chaque onglet répond sans bouton « Rechercher » ; la barre reste visible et l'app rouvre sur le dernier onglet. */
+(() => {
+  const TABS = ['weather', 'night', 'water', 'move'];
+  const bar = document.querySelector('.bottom-nav'),
+    menu = $('menuDialog');
+  let tab = 'weather',
+    switching = false;
+
+  function current() {
+    if (Charly.night?.isOpen) return 'night';
+    if (Charly.move?.isOpen) return Charly.move.want === 'water' ? 'water' : 'move';
+    return 'weather';
+  }
+  function mark() {
+    tab = current();
+    document.body.dataset.tab = tab;
+    for (const b of bar.querySelectorAll('[data-tab]'))
+      if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    if (!switching) store.set('charly-tab', tab);
+  }
+  function show(next) {
+    switching = true;
+    try {
+      if (next !== 'night' && Charly.night?.isOpen) Charly.night.close();
+      if ((next === 'weather' || next === 'night') && Charly.move?.isOpen) Charly.move.close();
+      if (next === 'weather') {
+        // Un nouveau toucher sur Météo, déjà actif : agrandit la carte ou rouvre les prévisions.
+        if (tab === 'weather') {
+          if (selected) closePlace();
+          else setSheetMode(sheetMode === 'immersive' ? 'compact' : 'immersive');
+        } else if (activeUniverse()) Charly.chooseLayer?.('weather');
+      } else if (next === 'night') {
+        if (!Charly.night.isOpen) Charly.night.open();
+      } else if (next === 'water' || next === 'move') {
+        const want = next === 'water' ? 'water' : 'sun';
+        Charly.move.open(want); // toucher de nouveau l'onglet relance le calcul (la météo a pu changer)
+      }
+    } finally {
+      switching = false;
+      mark();
+    }
+  }
+  for (const b of bar.querySelectorAll('[data-tab]'))
+    b.onclick = e => {
+      e.preventDefault();
+      show(b.dataset.tab);
+    };
+  Charly.showTab = show;
+
+  // Fermer un panneau (✕, retour Android) ramène sur Météo : on suit l'état réel plutôt que les clics.
+  new MutationObserver(mark).observe($('nightPanel'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(mark).observe($('compareDialog'), { attributes: true, attributeFilter: ['open', 'data-want'] });
+  // Panneau non modal : Échap le ferme comme avant.
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && Charly.move?.isOpen && !document.querySelector('dialog[open]:modal')) Charly.move.close();
+  });
+
+  // ☰ : « Mes spots » vit maintenant dans le menu ; le menu se referme avant d'ouvrir le gestionnaire.
+  $('manageSpots').addEventListener('click', () => menu.open && menu.close(), true);
+
+  // Dernier onglet utilisé, rouvert une fois la carte prête.
+  const saved = store.get('charly-tab', 'weather');
+  mark();
+  if (saved !== 'weather' && TABS.includes(saved)) {
+    let tries = 0;
+    const later = setInterval(() => {
+      if ((typeof map !== 'undefined' && map?.loaded?.()) || ++tries > 40) {
+        clearInterval(later);
+        if (typeof map !== 'undefined' && map && current() === 'weather') show(saved);
+      }
+    }, 250);
+  }
+})();

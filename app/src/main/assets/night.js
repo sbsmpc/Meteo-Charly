@@ -497,34 +497,12 @@
   map?.on('style.load', () => {
     if (isOpen && results.length) setDots(results);
   });
-  // 3.7.1 : le bouton reste là tant qu'il a la place entre la barre du haut et le panneau (fiche ouverte,
-  // « Ma position », panneau détaillé…) ; il ne se cache que si le panneau monte trop haut.
-  const sheet = $('sheet');
-  function room() {
-    const top = sheet.hidden ? innerHeight : sheet.getBoundingClientRect().top,
-      bar = document.querySelector('.map-modes')?.getBoundingClientRect().bottom || 140;
-    document.body.classList.toggle('night-no-room', top - 12 - 46 < bar + 8);
-  }
-  let roomFrame = 0;
-  const roomSoon = () => {
-    if (!roomFrame)
-      roomFrame = requestAnimationFrame(() => {
-        roomFrame = 0;
-        room();
-      });
-  };
-  new ResizeObserver(roomSoon).observe(sheet);
-  new MutationObserver(roomSoon).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-sheet'] });
-  addEventListener('resize', roomSoon);
-  room();
-  // Le soir, le bouton s'illumine.
-  const glow = () =>
-    $('nightOpen').classList.toggle('evening', new Date().getHours() >= 16 || new Date().getHours() < 3);
-  glow();
-  setInterval(glow, 5 * 60e3);
   Charly.night = {
     open,
     close,
+    get isOpen() {
+      return isOpen;
+    },
     get results() {
       return results;
     }

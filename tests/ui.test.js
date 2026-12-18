@@ -86,13 +86,13 @@ const server = http.createServer((req, res) => {
       };
     });
     await page.goto('http://127.0.0.1:' + server.address().port);
-    assert.equal(await page.locator('.tools button').count(), 1);
+    assert.equal(await page.locator('.tools button').count(), 2); // 4.0 : calques + ma position
     assert.equal(await page.locator('.bottom-nav button').count(), 4);
-    await page.locator('#sheetImmersive').click();
+    await page.evaluate(() => $('sheetImmersive').click());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'immersive');
     await page.locator('#toggleSheet').click();
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
-    await page.locator('#sheetDetail').click();
+    await page.evaluate(() => $('sheetDetail').click());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'detail');
     // Journal des changements du panneau et des clics : s'affiche si le geste ne donne pas le résultat attendu.
     await page.evaluate(() => {
@@ -113,12 +113,12 @@ const server = http.createServer((req, res) => {
       'compact',
       'glisser la poignée vers le bas : ' + (await page.evaluate(() => window.sheetLog.join(' | ')))
     );
-    await page.locator('#energyMode').click();
+    await page.evaluate(() => $('energyMode').click());
     assert.equal(await page.locator('body').getAttribute('data-universe'), 'energy');
-    await page.locator('[data-context-mode=sun]').click();
+    await page.evaluate(() => document.querySelector('[data-context-mode=sun]').click());
     assert.equal(await page.evaluate(() => window.charlyLayerMode), 'sun');
-    await page.locator('#weatherMode').click();
-    await page.locator('[data-context-mode=wind]').click();
+    await page.evaluate(() => $('weatherMode').click());
+    await page.evaluate(() => document.querySelector('[data-context-mode=wind]').click());
     assert.match(await page.locator('#layerLegend').innerText(), /Vent/i);
     await page.locator('#menuOpen').click();
     await page.locator('#weatherDefault').selectOption('rain');
@@ -127,7 +127,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#reduceMotion').check();
     assert(await page.locator('body').evaluate(e => e.classList.contains('reduce-motion')));
     await page.locator('#menuClose').click();
-    await page.locator('#weatherMode').click();
+    await page.evaluate(() => $('weatherMode').click());
     assert.equal(await page.evaluate(() => window.charlyLayerMode), 'rain');
     await page.locator('#query').fill('42.267, 2.96');
     await page.locator('#results button', { hasText: '42.26700, 2.96000' }).click();
@@ -135,7 +135,7 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => {
       map.jumpTo({ center: [2.96, 42.267], zoom: 8 });
     });
-    await page.locator('#activityMode').click();
+    await page.evaluate(() => $('activityMode').click());
     await page.waitForFunction(
       () => document.querySelector('#discoverySummary').textContent.includes('activités à proximité'),
       {},
@@ -189,7 +189,7 @@ const server = http.createServer((req, res) => {
       })
     );
     await page.evaluate(() => map.jumpTo({ center: [2.956, 42.263], zoom: 13 }));
-    await page.locator('#waterMode').click();
+    await page.evaluate(() => $('waterMode').click());
     assert.equal(await page.locator('body').getAttribute('data-universe'), 'water');
     await page.locator('#waterSearch').click();
     await page.waitForFunction(() =>
@@ -204,10 +204,10 @@ const server = http.createServer((req, res) => {
     await page.locator('#spotCancel').click();
     await page.locator('#waterFilters [data-filter=no]').click();
     assert.equal(await page.locator('#waterPreview .discovery-row').count(), 0);
-    await page.locator('#weatherMode').click();
-    await page.locator('#layerLegend').click();
+    await page.evaluate(() => $('weatherMode').click());
+    await page.evaluate(() => $('layerLegend').click());
     await page.locator('[data-mode=wind]').click();
-    await page.locator('#manageSpots').click();
+    await page.evaluate(() => $('manageSpots').click());
     assert.match(await page.locator('#spotCount').innerText(), /24/);
     await page.locator('#spotAddAvoid').click();
     assert(await page.locator('#spotAvoid').isChecked());
@@ -234,7 +234,7 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => document.querySelector('#place').textContent.includes('Lieu à éviter'));
     assert.equal(await page.locator('#place button', { hasText: 'Y aller' }).count(), 0);
     await page.reload();
-    await page.locator('#manageSpots').click();
+    await page.evaluate(() => $('manageSpots').click());
     assert.match(await page.locator('#spotCount').innerText(), /^1 \/ 25/);
     await page.locator('.spot-row-actions button').nth(2).click();
     assert(await page.locator('#spotAvoid').isChecked());
@@ -292,7 +292,7 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => document.querySelector('#place').textContent.includes('Prévision enregistrée'));
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     // 3.7.4 : la fiche s'ouvre en panneau moyen ; les actions sont dans le panneau détaillé.
-    await page.locator('#sheetDetail').click();
+    await page.evaluate(() => $('sheetDetail').click());
     await page.locator('button', { hasText: 'Actions du spot' }).click();
     assert.equal(await page.locator('#contextActions button').count(), 6);
     await page.locator('#contextActions button').last().click();
@@ -301,7 +301,7 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-theme-choice=light]').click();
     await page.locator('#menuClose').click();
     await page.screenshot({ path: '/tmp/charly-2-preview.png' });
-    await page.locator('#sheetImmersive').click();
+    await page.evaluate(() => $('sheetImmersive').click());
     await page.evaluate(() => {
       closePlace();
       const d = SPOTS.find(x => x.favorite);

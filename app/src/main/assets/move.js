@@ -12,9 +12,7 @@
   const FRESH_MOVE = 60 * 60e3; // une prévision de moins d'une heure suffit pour décider
   // 3.9 : deux envies seulement (#8) ; un ancien choix « au sec », « calme » ou « douceur » revient à « meilleur temps ».
   const WANT_LABEL = { sun: 'meilleur temps', water: 'besoin d’eau' };
-  let want = ['sun', 'water'].includes(store.get('charly-move-want'))
-      ? store.get('charly-move-want')
-      : 'sun',
+  let want = ['sun', 'water'].includes(store.get('charly-move-want')) ? store.get('charly-move-want') : 'sun',
     when = 0,
     origin = null,
     runId = 0,
@@ -81,7 +79,15 @@
     progress.hidden = true;
     dlg.classList.remove('move-busy');
   }
-  function open() {
+  // 4.0 : deux onglets de la barre, « Eau » et « Bouger », ouvrent ce panneau avec l'envie fixée.
+  const TITLE = { sun: 'Je bouge ou je reste ?', water: 'Où trouver de l’eau ?' };
+  function open(next) {
+    if (next === 'sun' || next === 'water') {
+      want = next;
+      store.set('charly-move-want', want);
+    }
+    $('moveTitle').textContent = TITLE[want];
+    dlg.dataset.want = want;
     stop();
     gpsToken++;
     const now = new Date();
@@ -91,7 +97,8 @@
     setOrigin();
     verdictEl.hidden = true;
     cardsEl.replaceChildren();
-    dlg.showModal();
+    // Panneau posé au-dessus de la barre des onglets (non modal), qui reste utilisable.
+    if (!dlg.open) dlg.show();
     run(true);
   }
   function close() {
@@ -99,7 +106,17 @@
     gpsToken++;
     dlg.close();
   }
-  $('compareOpen').onclick = open;
+  $('compareOpen').onclick = () => open('sun');
+  Charly.move = {
+    open,
+    close,
+    get isOpen() {
+      return dlg.open;
+    },
+    get want() {
+      return want;
+    }
+  };
   $('compareClose').onclick = close;
   dlg.addEventListener('cancel', e => {
     e.preventDefault();
@@ -254,8 +271,7 @@
   }
 
   /* ---------- « Besoin d'eau » ---------- */
-  const WATER_WORDS =
-    /(^|[^\p{L}])(eau|water|agua|acqua|wasser|vidange|fontaine|robinet|borne)([^\p{L}]|$)/iu;
+  const WATER_WORDS = /(^|[^\p{L}])(eau|water|agua|acqua|wasser|vidange|fontaine|robinet|borne)([^\p{L}]|$)/iu;
   const near = (a, b, km) => Math.abs(a.lat - b.lat) < 0.01 && M.distance(a, b) < km;
   async function waterPlaces() {
     const A = Charly.aires;
@@ -265,10 +281,18 @@
       p => AiresData.has(p, 'water') && !(typeof Vehicle === 'object' && Vehicle.problems(p).length)
     );
     const mine = SPOTS.filter(
-      d => !d.avoid && (WATER_WORDS.test([d.name, d.description, d.category].join(' ')) || pub.some(p => near(p, d, 0.08)))
+      d =>
+        !d.avoid && (WATER_WORDS.test([d.name, d.description, d.category].join(' ')) || pub.some(p => near(p, d, 0.08)))
     );
     return [
-      ...mine.map(d => ({ lat: d.lat, lon: d.lon, name: d.name, country: d.country, spot: d, facts: ['ton spot', 'eau'] })),
+      ...mine.map(d => ({
+        lat: d.lat,
+        lon: d.lon,
+        name: d.name,
+        country: d.country,
+        spot: d,
+        facts: ['ton spot', 'eau']
+      })),
       ...pub
         .filter(p => !mine.some(d => near(p, d, 0.08)))
         .map(p => ({ lat: p.lat, lon: p.lon, name: p.name, place: p, facts: AiresData.facts(p) }))
@@ -518,5 +542,5 @@
       (offline ? ' · réseau coupé, prévisions enregistrées' : '') +
       '.';
   }
-  Charly.move = { open, run };
+  Charly.move.run = run;
 })();
