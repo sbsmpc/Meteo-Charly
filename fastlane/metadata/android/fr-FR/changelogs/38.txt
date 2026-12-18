@@ -1,0 +1,3 @@
+• Photos de spot : jusqu'à 6 par spot (appareil photo ou galerie), gardées sur le téléphone, sans métadonnées.
+• Partage d'un spot ou d'une liste par WhatsApp, Signal, SMS…
+• Icône et couleur par type de spot, badge € pour les spots payants, ★ pour les favoris.
