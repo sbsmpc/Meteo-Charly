@@ -3955,6 +3955,36 @@ body.reduce-motion .map-modes {
 #compareDialog[data-want='water'] #moveWhen {
   display: none;
 }
+/* 4.0.2 : puces de l'onglet Eau — Eau ou Vidange, et Gratuit. */
+.water-need {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#compareDialog[data-want='water'] .water-need {
+  display: flex;
+}
+#waterNeed button {
+  white-space: nowrap;
+}
+.water-free {
+  width: auto;
+  flex: none;
+  white-space: nowrap;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font-weight: 650;
+  font-size: 13px;
+}
+.water-free[aria-pressed='true'] {
+  background: #15803d;
+  border-color: #15803d;
+  color: #fff;
+}
 body[data-night] .bottom-nav.tabs {
   display: grid;
 }

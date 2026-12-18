@@ -88,6 +88,7 @@
     }
     $('moveTitle').textContent = TITLE[want];
     dlg.dataset.want = want;
+    if (want === 'water') syncNeed();
     stop();
     gpsToken++;
     const now = new Date();
@@ -274,17 +275,66 @@
 
   /* ---------- « Besoin d'eau » ---------- */
   const WATER_WORDS = /(^|[^\p{L}])(eau|water|agua|acqua|wasser|vidange|fontaine|robinet|borne)([^\p{L}]|$)/iu;
+  // 4.0.2 : puces de l'onglet Eau. On cherche de l'eau OU une vidange ; « Gratuit » écarte ce qui est payant
+  // ou au prix inconnu (comme dans « Où dort-on »). Tes spots restent, sauf si leur case « Payant » est cochée.
+  const DUMP_WORDS =
+    /(^|[^\p{L}])(vidange|dump|sanitary|vaciado|scarico|entsorgung|eaux grises|wc chimique)([^\p{L}]|$)/iu;
+  let need = store.get('charly-water-need') === 'dump' ? 'dump' : 'water',
+    freeOnly = store.get('charly-water-free') === true;
+  const NEED = {
+    water: {
+      label: 'de l’eau',
+      word: '💧 De l’eau',
+      none: 'Pas d’eau connue.',
+      noneFree: 'Pas d’eau gratuite connue.',
+      what: 'eau',
+      words: WATER_WORDS
+    },
+    dump: {
+      label: 'une vidange',
+      word: '♻️ Vidange',
+      none: 'Pas de vidange connue.',
+      noneFree: 'Pas de vidange gratuite connue.',
+      what: 'vidange',
+      words: DUMP_WORDS
+    }
+  };
+  function syncNeed() {
+    press('waterNeed', 'need', need);
+    if (dlg.dataset.want === 'water')
+      $('moveTitle').textContent = need === 'dump' ? 'Où faire la vidange ?' : TITLE.water;
+    $('waterFree').setAttribute('aria-pressed', String(freeOnly));
+  }
+  for (const b of $('waterNeed').querySelectorAll('button'))
+    b.onclick = () => {
+      need = b.dataset.need;
+      store.set('charly-water-need', need);
+      syncNeed();
+      run();
+    };
+  $('waterFree').onclick = () => {
+    freeOnly = !freeOnly;
+    store.set('charly-water-free', freeOnly);
+    syncNeed();
+    run();
+  };
+  syncNeed();
+  const placeOk = p =>
+    (need === 'dump' ? AiresData.has(p, 'dump') || p.kind === 'vidange' : AiresData.has(p, 'water')) &&
+    (!freeOnly || AiresData.has(p, 'free'));
   const near = (a, b, km) => Math.abs(a.lat - b.lat) < 0.01 && M.distance(a, b) < km;
   async function waterPlaces() {
     const A = Charly.aires;
     if (A) await A.load();
     // #12 : une aire trop basse ou interdite à ton poids n'est pas proposée.
     const pub = (A?.places || []).filter(
-      p => AiresData.has(p, 'water') && !(typeof Vehicle === 'object' && Vehicle.problems(p).length)
+      p => placeOk(p) && !(typeof Vehicle === 'object' && Vehicle.problems(p).length)
     );
     const mine = SPOTS.filter(
       d =>
-        !d.avoid && (WATER_WORDS.test([d.name, d.description, d.category].join(' ')) || pub.some(p => near(p, d, 0.08)))
+        !d.avoid &&
+        !(freeOnly && d.paid) &&
+        (NEED[need].words.test([d.name, d.description, d.category].join(' ')) || pub.some(p => near(p, d, 0.08)))
     );
     return [
       ...mine.map(d => ({
@@ -293,7 +343,7 @@
         name: d.name,
         country: d.country,
         spot: d,
-        facts: ['ton spot', 'eau']
+        facts: ['ton spot', NEED[need].what]
       })),
       ...pub
         .filter(p => !mine.some(d => near(p, d, 0.08)))
@@ -319,7 +369,7 @@
       );
       if (!r.ok) throw Error('HTTP ' + r.status);
       const places = WaterData.detailed(await r.json())
-        .filter(w => w.cat === 'potable' || w.cat === 'fill')
+        .filter(w => (w.cat === 'potable' || w.cat === 'fill') && !(freeOnly && w.tags?.fee === 'yes'))
         .map(w => ({
           lat: w.lat,
           lon: w.lon,
@@ -356,21 +406,28 @@
     if (!b) {
       verdictEl.dataset.verdict = 'stay';
       verdictEl.replaceChildren(
-        h('strong', 'move-word', 'Pas d’eau connue.'),
+        h('strong', 'move-word', freeOnly ? NEED[need].noneFree : NEED[need].none),
         h(
           'p',
           'move-sentence',
           (why.length
             ? 'Je n’ai pas pu tout regarder : ' + why.join(', ') + '. '
-            : 'Aucun point d’eau recensé à moins de ' + M.duration(3.5) + ' de route. ') +
-            'En attendant, note « eau » dans la description de tes spots qui en ont : Charly les retrouvera toujours, même sans réseau.'
+            : 'Rien de recensé à moins de ' +
+              M.duration(3.5) +
+              ' de route' +
+              (freeOnly ? ' parmi les lieux gratuits' : '') +
+              '. ') +
+            (freeOnly ? 'Essaie sans « Gratuit » : beaucoup de lieux n’indiquent pas leur prix. ' : '') +
+            'Note « ' +
+            NEED[need].what +
+            ' » dans la description de tes spots qui en ont : Charly les retrouvera toujours, même sans réseau.'
         )
       );
       return;
     }
     verdictEl.dataset.verdict = 'water';
     verdictEl.replaceChildren(
-      h('strong', 'move-word', '💧 De l’eau à ' + M.duration(b.drive) + '.'),
+      h('strong', 'move-word', NEED[need].word + ' à ' + M.duration(b.drive) + '.'),
       h('p', 'move-sentence', b.d.name + ' : ' + b.d.facts.join(' · ') + '.')
     );
     for (const o of p.options) {
@@ -378,7 +435,10 @@
       card.dataset.band = o.band.id;
       if (o === b) card.classList.add('best');
       const head = h('div', 'move-card-head');
-      head.append(h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)), h('span', 'move-sky', '💧'));
+      head.append(
+        h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)),
+        h('span', 'move-sky', need === 'dump' ? '♻️' : '💧')
+      );
       const facts = h('div', 'move-facts');
       for (const f of o.d.facts) facts.append(h('span', null, f));
       const actions = h('div', 'move-actions');
@@ -405,12 +465,13 @@
   }
   async function runWater() {
     const id = runId;
-    status.textContent = 'Charly cherche de l’eau autour de ' + origin.name + '…';
+    status.textContent = 'Charly cherche ' + NEED[need].label + ' autour de ' + origin.name + '…';
     const offlinePlaces = await waterPlaces();
     if (id !== runId) return;
     let p = M.water({ origin, places: offlinePlaces }),
       online = 'skipped';
-    if (p.options.length < 3 || p.options[0].drive > 0.5) {
+    // Les robinets en ligne ne servent que pour l'eau : les vidanges d'Europe sont déjà toutes embarquées.
+    if (need === 'water' && (p.options.length < 3 || p.options[0].drive > 0.5)) {
       status.textContent = 'Charly cherche aussi les robinets et bornes autour, en ligne…';
       controller = new AbortController();
       dlg.classList.add('move-busy');
@@ -447,11 +508,13 @@
     }
     renderWater(p, briefs, why);
     status.textContent =
-      'Envie : besoin d’eau · ' +
+      (freeOnly ? 'Gratuit · ' : '') +
       p.compared +
       ' lieu' +
       (p.compared > 1 ? 'x' : '') +
-      ' avec eau à portée' +
+      ' avec ' +
+      NEED[need].what +
+      ' à portée' +
       (p.options.length && why.length ? ' · ' + why.join(', ') : '') +
       (offline && !why.length ? ' · réseau coupé' : '') +
       '.';
