@@ -99,7 +99,7 @@ const BUNDLE = {
     await settle();
     assert.deepEqual(await names(), ['Borne du port']);
     assert.match(await page.locator('.move-word').innerText(), /^♻️ Vidange à/);
-    assert.equal(await page.textContent('#moveTitle'), 'Où faire la vidange ?');
+    assert.equal(await page.textContent('#moveTitle'), 'Où faire la vidange\u00a0?');
     assert.equal(await page.locator('.move-card .move-sky').first().innerText(), '♻️');
     assert.equal(postpass, before, 'pas de recherche de robinets pour une vidange');
 

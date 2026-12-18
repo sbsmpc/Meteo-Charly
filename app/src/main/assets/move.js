@@ -80,7 +80,7 @@
     dlg.classList.remove('move-busy');
   }
   // 4.0 : deux onglets de la barre, « Eau » et « Bouger », ouvrent ce panneau avec l'envie fixée.
-  const TITLE = { sun: 'Je bouge ou je reste ?', water: 'Où trouver de l’eau ?' };
+  const TITLE = { sun: 'Je bouge ou je reste\u00a0?', water: 'Où trouver de l’eau\u00a0?' };
   function open(next) {
     if (next === 'sun' || next === 'water') {
       want = next;
@@ -88,6 +88,8 @@
     }
     $('moveTitle').textContent = TITLE[want];
     dlg.dataset.want = want;
+    // 4.0.2 : la première fois, l'accueil illustré ; le calcul tourne déjà derrière.
+    showIntro(want === 'sun' && !store.get(INTRO_SEEN, false));
     if (want === 'water') syncNeed();
     stop();
     gpsToken++;
@@ -107,8 +109,38 @@
   function close() {
     stop();
     gpsToken++;
+    if (!$('moveIntro').hidden) dismissIntro();
     dlg.close();
   }
+  /* ---------- 4.0.2 : accueil de Bouger ---------- */
+  const INTRO_SEEN = 'charly-move-intro-seen',
+    SPOTS_LINE = $('moveIntroSpots').innerHTML;
+  function showIntro(on) {
+    $('moveIntro').hidden = !on;
+    dlg.classList.toggle('move-intro-on', on);
+    if (!on) return;
+    // Sans spot, Bouger n'a rien à comparer : on dit comment en ajouter.
+    if (SPOTS.some(d => !d.avoid)) $('moveIntroSpots').innerHTML = SPOTS_LINE;
+    else
+      $('moveIntroSpots').replaceChildren(
+        h('span', null, '◆'),
+        h('span', null, 'Ajoute d’abord tes spots : appui long sur la carte, ou menu ☰ › Mes spots.')
+      );
+    dlg.scrollTop = 0;
+  }
+  function dismissIntro() {
+    store.set(INTRO_SEEN, true);
+    showIntro(false);
+  }
+  $('moveIntroGo').onclick = dismissIntro;
+  $('moveHelp').onclick = () => showIntro(true);
+  // Échap / retour : on quitte l'accueil pour le verdict, sans fermer le panneau.
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && dlg.open && !$('moveIntro').hidden) {
+      e.stopImmediatePropagation();
+      dismissIntro();
+    }
+  });
   $('compareOpen').onclick = () => open('sun');
   Charly.move = {
     open,
@@ -118,6 +150,9 @@
     },
     get want() {
       return want;
+    },
+    get intro() {
+      return !$('moveIntro').hidden;
     }
   };
   $('compareClose').onclick = close;
@@ -127,6 +162,10 @@
   });
   onBack(60, () => {
     if (!dlg.open) return false;
+    if (!$('moveIntro').hidden) {
+      dismissIntro();
+      return true;
+    }
     close();
     return true;
   });
@@ -302,7 +341,7 @@
   function syncNeed() {
     press('waterNeed', 'need', need);
     if (dlg.dataset.want === 'water')
-      $('moveTitle').textContent = need === 'dump' ? 'Où faire la vidange ?' : TITLE.water;
+      $('moveTitle').textContent = need === 'dump' ? 'Où faire la vidange\u00a0?' : TITLE.water;
     $('waterFree').setAttribute('aria-pressed', String(freeOnly));
   }
   for (const b of $('waterNeed').querySelectorAll('button'))
