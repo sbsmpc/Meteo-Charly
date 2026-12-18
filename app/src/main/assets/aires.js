@@ -107,13 +107,16 @@
   }
   // #12 : ce qui coince pour le véhicule réglé dans Plus ([] si rien ou si on ne sait pas).
   const blocked = p => (typeof Vehicle === 'object' ? Vehicle.problems(p) : []);
+  // #16 : limite voisine plus basse que le véhicule — on prévient, on n'écarte pas.
+  const cautions = p => (typeof Vehicle === 'object' && Vehicle.warnings ? Vehicle.warnings(p) : []);
   function row(p) {
     const b = btn('discovery-row', null, () => detail(p)),
-      no = blocked(p).length;
+      no = blocked(p).length,
+      warn = !no && cautions(p).length;
     if (no) b.classList.add('aires-blocked');
     b.append(
-      h('strong', null, D.kind(p.kind).icon + ' ' + p.name + (adopted(p) ? ' ✓' : '') + (no ? ' ⚠️' : '')),
-      h('small', null, (no ? 'Pas pour ton gabarit · ' : '') + subtitle(p))
+      h('strong', null, D.kind(p.kind).icon + ' ' + p.name + (adopted(p) ? ' ✓' : '') + (no || warn ? ' ⚠️' : '')),
+      h('small', null, (no ? 'Pas pour ton gabarit · ' : warn ? 'Vérifie l’entrée · ' : '') + subtitle(p))
     );
     return b;
   }
@@ -298,6 +301,9 @@
     if (p.kind === 'parking') content.append(h('p', 'muted', 'Parking signalé comme autorisé aux camping-cars.'));
     const no = blocked(p);
     if (no.length) content.append(h('p', 'aires-warning', '⚠️ Pas pour ton gabarit : ' + no.join(', ') + '.'));
+    else
+      for (const w of cautions(p))
+        content.append(h('p', 'aires-caution', '⚠️ ' + w.charAt(0).toUpperCase() + w.slice(1) + '.'));
     if (mine) content.append(h('p', 'aires-adopted', '✓ Déjà dans tes spots : « ' + mine.name + ' »'));
     content.append(
       h(

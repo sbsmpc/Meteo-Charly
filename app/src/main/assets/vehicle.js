@@ -37,6 +37,8 @@ const Vehicle = (() => {
     get: () => value,
     onChange: f => listeners.push(f),
     // Ce qui coince pour ce lieu avec ce véhicule ([] si tout passe ou si l'on ne sait pas).
-    problems: p => CharlyLimits.problems(p, value)
+    problems: p => CharlyLimits.problems(p, value),
+    // #16 : ce qui mérite un coup d'œil (limite voisine), jamais bloquant.
+    warnings: p => CharlyLimits.warnings(p, value)
   };
 })();

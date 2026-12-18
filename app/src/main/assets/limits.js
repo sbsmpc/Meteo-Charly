@@ -14,7 +14,8 @@ const CharlyLimits = (() => {
     if (!s || NONE.test(s)) return null;
     let m;
     const ft = s.match(/^(\d+(?:[.,]\d+)?)\s*(?:'|ft|feet)\s*(?:(\d+(?:[.,]\d+)?)\s*(?:"|''|in|inch(?:es)?)?)?$/i);
-    if (ft) m = parseFloat(ft[1].replace(',', '.')) * 0.3048 + (ft[2] ? parseFloat(ft[2].replace(',', '.')) * 0.0254 : 0);
+    if (ft)
+      m = parseFloat(ft[1].replace(',', '.')) * 0.3048 + (ft[2] ? parseFloat(ft[2].replace(',', '.')) * 0.0254 : 0);
     else {
       const x = s.match(/^(\d+(?:[.,]\d+)?)\s*(m|cm)?$/i);
       if (!x) return null;
@@ -45,6 +46,31 @@ const CharlyLimits = (() => {
       maxweight: min([weight(t?.maxweight), weight(t?.maxweightrating)])
     };
   }
+  /* #16 : barrières et voies limitées à moins de 60 m (jointure Postpass), pour parkings et vidanges seulement.
+     near : [{ t: étiquettes OSM, d: distance en m }] (ou sa chaîne JSON). On garde la plus stricte, avec sa distance.
+     Jamais bloquant : le portique ferme souvent le parking voisin, pas le lieu. */
+  function nearFrom(near) {
+    let list = near;
+    if (typeof list === 'string')
+      try {
+        list = JSON.parse(list);
+      } catch {
+        list = null;
+      }
+    const out = { nearHeight: null, nearHeightAt: null, nearWeight: null, nearWeightAt: null };
+    for (const b of Array.isArray(list) ? list : []) {
+      const t = b?.t || {},
+        d = finite(b?.d) ? Math.round(b.d) : null;
+      if (d == null || d > 60) continue;
+      const hh = [height(t.maxheight), height(t['maxheight:physical'])].filter(finite),
+        ww = [weight(t.maxweight), weight(t.maxweightrating)].filter(finite);
+      if (hh.length && (out.nearHeight == null || Math.min(...hh) < out.nearHeight))
+        [out.nearHeight, out.nearHeightAt] = [Math.min(...hh), d];
+      if (ww.length && (out.nearWeight == null || Math.min(...ww) < out.nearWeight))
+        [out.nearWeight, out.nearWeightAt] = [Math.min(...ww), d];
+    }
+    return out;
+  }
   const fr = (v, d) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const meters = v => fr(v, 2) + ' m',
     tons = v => fr(v, v % 1 ? 1 : 0) + ' t';
@@ -57,11 +83,22 @@ const CharlyLimits = (() => {
       out.push('poids limité à ' + tons(p.maxweight) + ' (ton véhicule : ' + tons(v.weight) + ')');
     return out;
   }
-  // Libellés courts pour les fiches : « ↧ 2,10 m max », « ⚖ 3,5 t max ».
+  // #16 : avertissements non bloquants (limite voisine plus basse que le véhicule).
+  function warnings(p, v) {
+    const out = [];
+    if (finite(v?.height) && finite(p?.nearHeight) && v.height > p.nearHeight)
+      out.push('portique de ' + meters(p.nearHeight) + ' à ' + p.nearHeightAt + ' m : vérifie l’entrée');
+    if (finite(v?.weight) && finite(p?.nearWeight) && v.weight > p.nearWeight)
+      out.push('limite de ' + tons(p.nearWeight) + ' à ' + p.nearWeightAt + ' m : vérifie l’accès');
+    return out;
+  }
+  // Libellés courts pour les fiches : « ↧ 2,10 m max », « ⚖ 3,5 t max », « portique 2,15 m à 3 m ».
   function labels(p) {
     const out = [];
     if (finite(p?.maxheight)) out.push('↧ ' + meters(p.maxheight) + ' max');
     if (finite(p?.maxweight)) out.push('⚖ ' + tons(p.maxweight) + ' max');
+    if (finite(p?.nearHeight)) out.push('portique ' + meters(p.nearHeight) + ' à ' + p.nearHeightAt + ' m');
+    if (finite(p?.nearWeight)) out.push(tons(p.nearWeight) + ' max à ' + p.nearWeightAt + ' m');
     return out;
   }
   // Saisie de l'utilisateur : vide = sans limitation ; valeurs absurdes refusées (null).
@@ -73,6 +110,6 @@ const CharlyLimits = (() => {
       weight: finite(w) && w >= 0.5 && w <= 60 ? round(w, 1) : null
     };
   }
-  return { height, weight, fromTags, problems, labels, vehicle, meters, tons };
+  return { height, weight, fromTags, nearFrom, problems, warnings, labels, vehicle, meters, tons };
 })();
 if (typeof module !== 'undefined') module.exports = CharlyLimits;

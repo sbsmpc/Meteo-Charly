@@ -35,7 +35,7 @@ assert.deepEqual(L.problems(low, { height: 2.1 }), []);
 /* ---------- Format embarqué : colonnes 7 et 8 facultatives ---------- */
 const p = D.place({ tourism: 'caravan_site', maxheight: '2.2' }, 3, 43, 'n1');
 const rows = D.pack([p, D.place({ tourism: 'caravan_site' }, 3.1, 43, 'n2')]);
-assert.equal(rows[0].length, 9);
+assert.equal(rows[0].length, 8, 'hauteur seule : colonnes vides de fin omises (#16)');
 assert.equal(rows[1].length, 7, 'sans limite connue : rien en plus');
 assert.equal(D.unpack(rows)[0].maxheight, 2.2);
 assert.equal(D.unpack(rows)[1].maxheight, null);
