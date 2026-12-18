@@ -146,7 +146,8 @@ const server = http.createServer((req, res) => {
       { timeout: 20000 }
     );
     await page.locator('#discoveryListOpen').click();
-    assert((await page.locator('.discovery-row').count()) >= 3);
+    // La liste se remplit en différé (tri météo) : on l'attend, la CI est plus lente.
+    await page.waitForFunction(() => document.querySelectorAll('.discovery-row').length >= 3, null, { timeout: 10000 });
     assert(await page.locator('.discovery-row', { hasText: 'Théâtre-musée Dalí' }).count());
     await page.locator('#discoveryClose').click();
     await page.locator('.discovery-category', { hasText: 'Culture' }).click();
