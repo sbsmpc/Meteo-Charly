@@ -1,6 +1,6 @@
 # Historique des versions publiques
 
-## 4.1 — Tes spots, partagés et illustrés (en préparation)
+## 4.1.0 — Tes spots, partagés et illustrés
 - **Partager un spot** (#35) : bouton « 📤 Partager » sur la fiche et dans le menu ••• du spot. WhatsApp, Signal, SMS ou toute autre app : le message contient le nom, ta note (280 caractères au plus), les coordonnées, un lien Google Maps et un lien OpenStreetMap, lisibles sans l'app. Un lieu à éviter part avec son avertissement.
 - **Photos de spot** (#34) : jusqu'à 6 photos par spot, prises à l'appareil photo ou choisies dans la galerie, en bandeau sur la fiche dépliée ; visionneuse plein écran (glisser pour passer à la suivante, retour pour fermer, suppression confirmée). Les photos restent sur le téléphone, réduites à 1600 px et débarrassées de leurs métadonnées (position GPS comprise). Aucune nouvelle autorisation Android.
 - **Spots exploitables** (#36) :
