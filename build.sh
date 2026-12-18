@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-: "${SDK:?Définir ANDROID_HOME vers le SDK Android (plateforme 35 et build-tools 35.0.0)}"
-TOOLS="$SDK/build-tools/35.0.0"
-JAR="$SDK/platforms/android-35/android.jar"
+: "${SDK:?Définir ANDROID_HOME vers le SDK Android (plateforme 36 et build-tools 36.0.0)}"
+TOOLS="$SDK/build-tools/36.0.0"
+JAR="$SDK/platforms/android-36/android.jar"
 # Clean only generated files; never remove the signing key.
 rm -rf build/classes build/dex
 mkdir -p build/classes build/dex

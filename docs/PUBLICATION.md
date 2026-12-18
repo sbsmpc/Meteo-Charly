@@ -75,3 +75,12 @@ Les notes des deux workflows viennent de `tools/release-notes.js` (`node tools/r
 Dans GitHub : Releases → Draft a new release. Créer le tag de la version (par exemple `v3.8.2`) sur la branche principale, ajouter le titre et les notes de version, puis joindre l'APK signé et le fichier SHA-256. Publier la release. Ne pas placer l'APK dans le code source du dépôt.
 
 Vérification locale : `sha256sum -c Meteo-Charly-3.8.2.apk.sha256`.
+
+## Stores alternatifs : IzzyOnDroid et F-Droid
+Les métadonnées vivent dans `fastlane/metadata/android/<langue>/` (`fr-FR` et `en-US`) : `title.txt`, `short_description.txt` (80 caractères au plus), `full_description.txt` (HTML simple), `changelogs/<versionCode>.txt` (500 caractères au plus), `images/icon.png` (512 × 512), `images/featureGraphic.png` (1 024 × 500) et `images/phoneScreenshots/`. IzzyOnDroid et F-Droid les lisent directement dans le dépôt ; Google Play peut les reprendre.
+
+À chaque version : ajouter `changelogs/<versionCode>.txt` dans les deux langues.
+
+Captures : `node tools/store-screenshots.js` les régénère en 1 080 × 1 920 avec de vraies données réseau (OpenFreeMap, Open-Meteo, Postpass) et des **spots d'exemple fictifs**. Ne jamais faire de captures avec ses vrais spots.
+
+**IzzyOnDroid** reprend tel quel l'APK signé des GitHub Releases : les installations GitHub et IzzyOnDroid restent interchangeables. Inclusion : une demande sur https://codeberg.org/IzzyOnDroid/repo/issues (modèle « App inclusion »), avec le lien du dépôt.

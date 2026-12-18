@@ -1,0 +1,4 @@
+• Travel heading: Sleep suggests places in your direction first.
+• Water: Water / Dump station and Free chips.
+• Sleep: collapsible panel to see the map.
+• Move: "I must leave", and an illustrated welcome screen.

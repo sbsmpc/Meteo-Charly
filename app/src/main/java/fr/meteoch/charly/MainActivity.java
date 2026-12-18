@@ -9,7 +9,14 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.graphics.Insets;
+import android.os.Build;
+import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -37,6 +44,9 @@ public class MainActivity extends Activity {
   private static final int MAX_GPX = 10 * 1024 * 1024;
   private String pendingExport;
   private WebView web;
+  private FrameLayout root;
+  private View statusBar; // API 30+ : fond de la barre d'état, dessiné par l'app (affichage bord à bord)
+  private OnBackInvokedCallback backCallback;
   private GeolocationPermissions.Callback pending;
   private String pendingOrigin;
   private boolean paused;
@@ -44,11 +54,7 @@ public class MainActivity extends Activity {
   /** Pont JavaScript minimal : copier des coordonnées, ouvrir l'app de navigation. */
   public final class Bridge {
     @JavascriptInterface public void appearance(boolean dark) {
-      runOnUiThread(() -> {
-        getWindow().setStatusBarColor(dark?0xff102239:0xff1678bb);
-        getWindow().setNavigationBarColor(dark?0xff142b46:0xffffffff);
-        getWindow().getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-      });
+      runOnUiThread(() -> barColors(dark));
     }
     /** 3.5 : taille du texte choisie dans le menu (100, 115 ou 130 %). */
     @JavascriptInterface public void textZoom(int percent) {
@@ -113,19 +119,22 @@ public class MainActivity extends Activity {
 
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
-    getWindow().setStatusBarColor(BAR_COLOR);
-    getWindow().setNavigationBarColor(0xffffffff);
-    getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-
     web = new WebView(this);
     web.setBackgroundColor(0xffe2edf5);
-    FrameLayout root = new FrameLayout(this);
-    root.setFitsSystemWindows(true);
+    root = new FrameLayout(this);
+    statusBar = new View(this);
     root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+    root.addView(statusBar, new FrameLayout.LayoutParams(-1, 0, Gravity.TOP));
+    if (Build.VERSION.SDK_INT >= 30) edgeToEdge();
+    else root.setFitsSystemWindows(true); // Android 8 à 10 : barres colorées par la fenêtre, comme avant
+    barColors(false);
     setContentView(root);
+    if (Build.VERSION.SDK_INT >= 33) predictiveBack();
 
     WebSettings s = web.getSettings();
-    s.setUserAgentString(s.getUserAgentString() + " MeteoCharly/3.8.2");
+    String version = "";
+    try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
+    s.setUserAgentString(s.getUserAgentString() + " MeteoCharly/" + version);
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
     s.setCacheMode(WebSettings.LOAD_DEFAULT);
@@ -171,6 +180,60 @@ public class MainActivity extends Activity {
     });
 
     web.loadUrl(ORIGIN + "/index.html");
+  }
+
+  /** API 36 (#17) : l'affichage bord à bord est imposé (Android 15+). La page reste sous les barres système :
+   *  marges égales aux barres (et au clavier, adjustResize n'agissant plus), fond de barre d'état dessiné ici.
+   *  Appliqué dès Android 11 pour un rendu identique partout. */
+  private void edgeToEdge() {
+    getWindow().setDecorFitsSystemWindows(false);
+    if (Build.VERSION.SDK_INT < 35) {
+      getWindow().setStatusBarColor(0);
+      getWindow().setNavigationBarColor(0);
+    }
+    getWindow().setStatusBarContrastEnforced(false);
+    getWindow().setNavigationBarContrastEnforced(false);
+    root.setOnApplyWindowInsetsListener((v, insets) -> {
+      Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+      Insets ime = insets.getInsets(WindowInsets.Type.ime());
+      FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) web.getLayoutParams();
+      lp.setMargins(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+      web.setLayoutParams(lp);
+      FrameLayout.LayoutParams top = (FrameLayout.LayoutParams) statusBar.getLayoutParams();
+      top.height = bars.top;
+      statusBar.setLayoutParams(top);
+      return WindowInsets.CONSUMED;
+    });
+  }
+
+  /** Couleurs des barres : bleu Charly (ou nuit) en haut, blanc (ou nuit) en bas, icônes lisibles. */
+  private void barColors(boolean dark) {
+    int status = dark ? 0xff102239 : BAR_COLOR, nav = dark ? 0xff142b46 : 0xffffffff;
+    if (Build.VERSION.SDK_INT >= 30) {
+      statusBar.setBackgroundColor(status);
+      root.setBackgroundColor(nav); // visible sous la barre de navigation et sur les côtés
+      WindowInsetsController c = getWindow().getInsetsController();
+      if (c != null) c.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+        WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS | WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+    } else {
+      getWindow().setStatusBarColor(status);
+      getWindow().setNavigationBarColor(nav);
+      getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+    }
+  }
+
+  /** API 36 (#17) : retour prédictif. onBackPressed() n'est plus appelé ; la page décide toujours en premier
+   *  (fermer une fiche, réduire un panneau…), sinon l'app passe en arrière-plan comme le ferait Android. */
+  private void predictiveBack() {
+    backCallback = () -> {
+      if (web == null) { leave(); return; }
+      web.evaluateJavascript("(window.charlyBack&&window.charlyBack())===true", v -> { if (!"true".equals(v)) leave(); });
+    };
+    getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
+  }
+  private void leave() {
+    if (Build.VERSION.SDK_INT >= 31) moveTaskToBack(true); // activité racine : Android 12+ ne la ferme pas
+    else finish();
   }
 
   private void callback(String name, String value) {
@@ -230,7 +293,7 @@ public class MainActivity extends Activity {
     }
   }
 
-  /** Retour : ferme d'abord la fiche, la recherche ou la fenêtre « À propos », puis quitte. */
+  /** Retour (Android 8 à 12) : ferme d'abord la fiche, la recherche ou la fenêtre « À propos », puis quitte. */
   @Override public void onBackPressed() {
     if (web == null) { super.onBackPressed(); return; }
     web.evaluateJavascript("(window.charlyBack&&window.charlyBack())===true", v -> {
@@ -260,6 +323,8 @@ public class MainActivity extends Activity {
   }
 
   @Override protected void onDestroy() {
+    if (backCallback != null && Build.VERSION.SDK_INT >= 33)
+      getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
     if (web != null) { web.removeJavascriptInterface("CharlyBridge"); web.destroy(); web = null; }
     super.onDestroy();
   }
