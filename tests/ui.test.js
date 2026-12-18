@@ -46,6 +46,10 @@ const server = http.createServer((req, res) => {
           headers: { 'access-control-allow-origin': '*' },
           json: JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/figueras-wikipedia.json')))
         });
+      // Fond de carte minimal servi tout de suite (comme mockNetwork) : bloqué, l'app passait en carte simplifiée
+      // puis rechargeait le fond à un moment imprévisible, ce qui effaçait parfois les repères sur la CI.
+      if (u.hostname === 'tiles.openfreemap.org' && u.pathname.startsWith('/styles/'))
+        return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: require('./mock-network').STYLE });
       if (u.hostname !== 'api.open-meteo.com') return r.abort();
       const alert = u.searchParams.get('timeformat') === 'unixtime',
         now = Math.floor(Date.now() / 3600000) * 3600;

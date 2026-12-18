@@ -44,6 +44,10 @@ const server = http.createServer((req, res) => {
         return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: fx('figueras-wikipedia.json') });
       if (u.hostname === 'postpass.geofabrik.de')
         return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: fx('figueras-water.json') });
+      // Fond de carte minimal servi tout de suite (comme mockNetwork) : bloqué, l'app passait en carte simplifiée
+      // puis rechargeait le fond à un moment imprévisible, ce qui effaçait parfois les repères sur la CI.
+      if (u.hostname === 'tiles.openfreemap.org' && u.pathname.startsWith('/styles/'))
+        return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: require('./mock-network').STYLE });
       if (u.hostname !== 'api.open-meteo.com') return r.abort();
       // Lieu à UTC+0 (Portugal en hiver) : créneaux à l'heure UTC, sur 8 jours à partir d'hier.
       const start = new Date();

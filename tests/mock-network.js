@@ -162,4 +162,4 @@ async function drag(locator, dy, { x, steps = 6 } = {}) {
   }
   throw new Error("drag : impossible de saisir l'élément (" + last + ')');
 }
-module.exports = { mockNetwork, serve, launchArgs, fx, asset, drag, DEMO_SPOTS };
+module.exports = { mockNetwork, serve, launchArgs, fx, asset, drag, DEMO_SPOTS, STYLE };
