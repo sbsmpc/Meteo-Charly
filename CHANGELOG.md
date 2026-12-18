@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 3.9.1 — à venir
+- **À propos** refait : ce qui vit sur ton téléphone (spots, véhicule, aires embarquées et leur date), ta vie privée en trois lignes, tous les crédits avec leur licence (Open-Meteo, OpenFreeMap, OpenStreetMap, Postpass, Wikipédia, MapLibre), liens vers le code, les signalements et la confidentialité.
+
 ## 3.9 — Aires & vidange
 - 🚐 **Aires & vidange** dans l'univers Services : aires de camping-car, parkings autorisés aux camping-cars et aires de vidange de toute l'Europe (et du Maroc), près de 30 000 lieux intégrés à l'app et consultables sans réseau. Filtres (aires, parkings, vidange, eau sur place, gratuit), prix et services quand OpenStreetMap les connaît.
 - **Adopter** : un lieu public rejoint tes spots en un geste, nom et catégorie préremplis ; un lieu déjà dans tes spots est reconnu.

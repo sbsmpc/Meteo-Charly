@@ -61,7 +61,7 @@
   $('menuClose').onclick = () => menu.close();
   $('menuAbout').onclick = () => {
     menu.close();
-    $('about').showModal();
+    openAbout();
   };
   $('exploreNav').onclick = () => {
     if (selected) closePlace();
