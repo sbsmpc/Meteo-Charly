@@ -45,6 +45,14 @@
     document.body.dataset.night = 'on';
     setReduced(store.get(REDUCED, false), false);
     panel.hidden = false;
+    // #26 : si la position a déjà été autorisée, on la relit discrètement pour le cap du voyage (le soir,
+    // c'est souvent là qu'on dort). Jamais de question au premier lancement.
+    if (store.get('charly-geo-ok', false) && navigator.geolocation)
+      navigator.geolocation.getCurrentPosition(
+        p => CharlyHeading.record(p.coords.latitude, p.coords.longitude),
+        () => {},
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 30 * 60e3 }
+      );
     search();
   }
   function close() {
@@ -356,6 +364,8 @@
     await wait(700);
     list = await weather(list, token);
     if (!list || token !== run) return;
+    // #26 : cap du voyage — les lieux devant passent avant, sans toucher à la note de la nuit.
+    const heading = CharlyHeading.enabled() ? CharlyHeading.current() : null;
     const water = osm?.water || [],
       tonight = isoDay(evening),
       morning = isoDay(evening + 1);
@@ -366,8 +376,11 @@
       x.radius = radius;
       x.rank = N.score(x);
       if (x.rank) x.sunrise = sunTime(x, evening + 1);
+      const b = CharlyHeading.bias(heading, origin, x);
+      x.side = b.side;
+      x.order = x.rank ? x.rank.score + b.points : null;
     }
-    const ranked = list.filter(x => x.rank).sort((a, b) => b.rank.score - a.rank.score || a.dist - b.dist);
+    const ranked = list.filter(x => x.rank).sort((a, b) => b.order - a.order || a.dist - b.dist);
     setDots(list);
     panel.classList.remove('searching');
     if (!ranked.length)
@@ -468,6 +481,8 @@
           metaEl.append(h('span', 'night-price paid', '€' + (c.price ? ' ' + c.price : ' payant')), ' ');
         else if (c.free === true) metaEl.append(h('span', 'night-price free', 'Gratuit'), ' ');
         metaEl.append(meta.join(' · '));
+        if (c.side)
+          metaEl.append(' ', h('span', 'night-side ' + c.side, c.side === 'ahead' ? 'dans ton sens' : 'en arrière'));
         for (const w of cautions(c))
           metaEl.append(h('span', 'night-caution', '⚠️ ' + w.charAt(0).toUpperCase() + w.slice(1)));
         card.append(head, metaEl, sentence, actions);
@@ -524,7 +539,20 @@
     for (const b of $('nightRadius').querySelectorAll('button'))
       b.setAttribute('aria-pressed', String(+b.dataset.radius === radius));
     $('nightFree').setAttribute('aria-pressed', String(freeOnly));
+    // #26 : la puce du cap n'existe que si un cap se lit dans le trajet récent ; la toucher le coupe.
+    const cap = CharlyHeading.current(),
+      chip = $('nightHeading');
+    chip.hidden = !cap;
+    if (cap) {
+      chip.textContent = '🧭 Cap ' + cap.name + ' ' + cap.arrow;
+      chip.setAttribute('aria-pressed', String(CharlyHeading.enabled()));
+      chip.title = cap.km + ' km parcourus vers le ' + cap.name + ' cette semaine';
+    }
   }
+  $('nightHeading').onclick = () => {
+    store.set('charly-heading-use', !CharlyHeading.enabled());
+    search();
+  };
   $('nightFree').onclick = () => {
     freeOnly = !freeOnly;
     store.set('charly-night-free', freeOnly);

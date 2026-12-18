@@ -535,6 +535,30 @@ function openAbout() {
       : 'Véhicule non renseigné (menu ☰ › Mon véhicule)'
   ];
   list.replaceChildren(...items.map(t => h('li', null, t)));
+  // #26 : la trace qui donne le cap du voyage, effaçable.
+  const trail = CharlyHeading.trail(),
+    cap = CharlyHeading.current(),
+    route = h(
+      'li',
+      'about-trail',
+      trail.length
+        ? 'Trajet récent : ' +
+            trail.length +
+            ' position' +
+            (trail.length > 1 ? 's' : '') +
+            ' sur 14 jours au plus' +
+            (cap ? ', cap ' + cap.name + ' ' + cap.arrow : '') +
+            ' '
+        : 'Aucun trajet récent enregistré'
+    );
+  if (trail.length)
+    route.append(
+      btn('about-clear', 'Effacer', () => {
+        CharlyHeading.clear();
+        route.textContent = 'Trajet récent effacé';
+      })
+    );
+  list.append(route);
   const aires = h('li', null, 'Aires d’Europe embarquées…');
   list.append(aires);
   Promise.resolve(Charly.aires?.load()).then(() => {
@@ -1122,6 +1146,7 @@ function renderPlace(message) {
 }
 
 function navigateTo(p) {
+  CharlyHeading.record(p.lat, p.lon, 'goal'); // #26 : là où on va dit la direction du voyage
   if (window.CharlyBridge && window.CharlyBridge.navigate) window.CharlyBridge.navigate(p.lat, p.lon, p.name);
   else window.open('https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lon, '_blank', 'noopener');
 }
@@ -1563,6 +1588,9 @@ $('locate').onclick = () => {
       const lat = pos.coords.latitude,
         lon = pos.coords.longitude;
       showUser(lat, lon);
+      // #26 : un point de plus pour le cap du voyage ; la position pourra ensuite être relue sans question.
+      CharlyHeading.record(lat, lon);
+      store.set('charly-geo-ok', true);
       selectPlace({ name: 'Ma position', sub: 'Ici et maintenant', lat, lon, kind: 'me' });
     },
     err => {
