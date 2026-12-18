@@ -106,11 +106,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          awk -v v="$VERSION" '$0 ~ "^## "v" " {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
-          test -s notes.md || echo "Voir CHANGELOG.md." > notes.md
           if [ "$SIGNED" = 0 ]; then
-            printf '> ⚠️ **Brouillon : APK NON SIGNÉ.** Le signer avec la clé officielle, remplacer le fichier et ajouter son SHA-256 avant de publier.\n\n' | cat - notes.md > notes2.md && mv notes2.md notes.md
+            node tools/release-notes.js "$VERSION" --unsigned > notes.md
+          else
+            node tools/release-notes.js "$VERSION" > notes.md
           fi
-          printf '\n---\nVérifier le téléchargement : `sha256sum -c Meteo-Charly-%s.apk.sha256`\n' "$VERSION" >> notes.md
           gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
             --title "Météo Charly $VERSION" --notes-file notes.md

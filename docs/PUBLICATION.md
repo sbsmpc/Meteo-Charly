@@ -64,6 +64,13 @@ Supprimer l'APK non signé du brouillon, joindre l'APK signé et son `.sha256`, 
 
 Les secrets ne sont jamais transmis aux pull requests venues d'un fork ; la release ne tourne que sur un tag créé par un mainteneur.
 
+## Brouillon automatique (clé gardée hors de GitHub)
+`.github/workflows/brouillon-release.yml` se lance quand une nouvelle version (`android:versionName`) arrive sur `main`, après la fusion de sa pull request. Il prépare un **brouillon** de release `vX.Y.Z` : titre, notes tirées de la section `## X.Y.Z` du CHANGELOG et ligne de vérification SHA-256. Il ne crée ni tag ni APK, et ne fait rien si la release, un brouillon ou le tag existent déjà. On peut aussi le lancer à la main (Actions → Brouillon de release → Run workflow).
+
+Ensuite, dans le brouillon : joindre `Meteo-Charly-X.Y.Z.apk` (signé avec la clé officielle) et `Meteo-Charly-X.Y.Z.apk.sha256`, puis « Publish release ». La publication crée le tag sur le commit de `main` choisi par le brouillon ; `release.yml` voit alors que la release existe et ne refait rien.
+
+Les notes des deux workflows viennent de `tools/release-notes.js` (`node tools/release-notes.js X.Y.Z` pour les voir).
+
 ## Release à la main
 Dans GitHub : Releases → Draft a new release. Créer le tag de la version (par exemple `v3.8.2`) sur la branche principale, ajouter le titre et les notes de version, puis joindre l'APK signé et le fichier SHA-256. Publier la release. Ne pas placer l'APK dans le code source du dépôt.
 

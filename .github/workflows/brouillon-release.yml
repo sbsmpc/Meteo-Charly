@@ -1,0 +1,57 @@
+name: Brouillon de release
+# Dès qu'une nouvelle version (android:versionName) arrive sur main, prépare un BROUILLON de release vX.Y.Z :
+# titre, notes tirées du CHANGELOG, ligne de vérification SHA-256. Sans tag ni APK : la clé de signature reste hors
+# de GitHub. Il reste à joindre l'APK signé et son .sha256, puis à cliquer « Publish release », ce qui crée le tag
+# sur le commit choisi ici. Rien n'est fait si la release (brouillon compris) ou le tag existe déjà.
+on:
+  push:
+    branches: [main]
+    paths: [app/src/main/AndroidManifest.xml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: brouillon-release
+jobs:
+  brouillon:
+    name: Brouillon de release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Version de l'app
+        run: |
+          VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml)
+          test -n "$VERSION" || { echo "::error::versionName introuvable."; exit 1; }
+          grep -q "^## $VERSION" CHANGELOG.md || { echo "::error::Pas de section « ## $VERSION » dans CHANGELOG.md."; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Déjà publiée ou préparée ?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # La liste des releases inclut les brouillons (« gh release view » ne les voit pas par leur tag).
+          if gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name' | grep -qx "v$VERSION" ||
+             git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "v$VERSION existe déjà (release, brouillon ou tag) : rien à faire." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - name: Aucun spot personnel
+        if: env.SKIP != '1'
+        env:
+          CHARLY_PRIVATE_KEY: ${{ secrets.CHARLY_PRIVATE_KEY }}
+        run: node tools/check-private.js --public
+      - name: Brouillon
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node tools/release-notes.js "$VERSION" --attach > notes.md
+          URL=$(gh release create "v$VERSION" --draft --target "$GITHUB_SHA" \
+            --title "Météo Charly $VERSION" --notes-file notes.md)
+          {
+            echo "### Brouillon v$VERSION prêt"
+            echo "$URL"
+            echo
+            echo "Joindre \`Meteo-Charly-$VERSION.apk\` (signé) et \`Meteo-Charly-$VERSION.apk.sha256\`, puis « Publish release »."
+          } >> "$GITHUB_STEP_SUMMARY"
