@@ -23,7 +23,10 @@ fi
 "$TOOLS/aapt2" link -I "$JAR" --manifest "$MANIFEST" ${RENAME[@]+"${RENAME[@]}"} -A app/src/main/assets -o build/unsigned.apk build/res.zip
 javac -source 8 -target 8 -classpath "$JAR" -d build/classes $(find app/src/main/java -name '*.java')
 "$TOOLS/d8" --lib "$JAR" --min-api 26 --output build/dex $(find build/classes -name '*.class')
-(cd build/dex && zip -q ../unsigned.apk classes.dex)
+# Compilation reproductible (F-Droid, IzzyOnDroid) : date, droits et attributs fixes pour classes.dex.
+chmod 644 build/dex/classes.dex
+TZ=UTC touch -d '1980-01-01 00:00:00' build/dex/classes.dex
+(cd build/dex && TZ=UTC zip -q -X ../unsigned.apk classes.dex)
 "$TOOLS/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 # METEO_UNSIGNED=1 : APK aligné mais NON signé, à signer ailleurs avec la clé officielle (qui reste hors de GitHub).
 if [[ "${METEO_UNSIGNED:-}" == 1 ]]; then
