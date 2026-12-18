@@ -364,6 +364,20 @@
   }
 
   /* ---------- Cartes ---------- */
+  // #16 : la requête de nuit reste légère ; les barrières voisines viennent des aires intégrées
+  // (même lieu OSM à moins de 50 m). Parkings seulement : sur une aire dédiée, le portique ferme les voitures.
+  function cautions(c) {
+    if (c.kind !== 'parking' || typeof Vehicle !== 'object' || !Vehicle.warnings || !Charly.aires) return [];
+    const near = Charly.aires.places.find(
+      p =>
+        p.kind !== 'aire' &&
+        (p.nearHeight != null || p.nearWeight != null) &&
+        Math.abs(p.lat - c.lat) < 0.0005 &&
+        Math.abs(p.lon - c.lon) < 0.0007 &&
+        AiresData.distance(p, c) < 0.05
+    );
+    return near ? Vehicle.warnings(near) : [];
+  }
   function renderCards(top) {
     cardsEl.replaceChildren(
       ...top.map((c, i) => {
@@ -405,6 +419,8 @@
           metaEl.append(h('span', 'night-price paid', '€' + (c.price ? ' ' + c.price : ' payant')), ' ');
         else if (c.free === true) metaEl.append(h('span', 'night-price free', 'Gratuit'), ' ');
         metaEl.append(meta.join(' · '));
+        for (const w of cautions(c))
+          metaEl.append(h('span', 'night-caution', '⚠️ ' + w.charAt(0).toUpperCase() + w.slice(1)));
         card.append(head, metaEl, sentence, actions);
         card.onclick = e => {
           if (!e.target.closest('button')) showCard(i, false);

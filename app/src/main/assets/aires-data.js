@@ -29,10 +29,17 @@ const AiresData = (() => {
     if (!Array.isArray(b) || !b.every(finite) || b[0] >= b[2] || b[1] >= b[3]) throw Error('Zone invalide');
     const box = b.map(x => x.toFixed(4)).join(',');
     return (
-      'SELECT osm_type,osm_id,tags,ST_PointOnSurface(geom) AS geom FROM postpass_pointpolygon WHERE geom && ST_MakeEnvelope(' +
+      // #16 : pour les parkings et vidanges, barrières et voies limitées à moins de 60 m (jamais pour les aires dédiées :
+      // le CASE n'exécute pas la sous-requête, le portique voisin y ferme presque toujours le parking des voitures).
+      'SELECT s.osm_type,s.osm_id,s.tags,ST_PointOnSurface(s.geom) AS geom,' +
+      " CASE WHEN s.tags->>'tourism'='caravan_site' THEN NULL ELSE (SELECT json_agg(json_build_object('t',b.tags,'d'," +
+      'round(ST_Distance(s.geom::geography,b.geom::geography)))) FROM postpass_pointline b WHERE b.geom && ST_Expand(s.geom,0.0015)' +
+      " AND (b.tags ? 'maxheight' OR b.tags ? 'maxheight:physical' OR b.tags ? 'maxweight')" +
+      ' AND ST_DWithin(s.geom::geography,b.geom::geography,60)) END AS near' +
+      ' FROM postpass_pointpolygon s WHERE s.geom && ST_MakeEnvelope(' +
       box +
-      ",4326) AND (tags->>'tourism'='caravan_site' OR tags->>'amenity'='sanitary_dump_station'" +
-      " OR (tags->>'amenity'='parking' AND tags->>'motorhome' IN ('yes','designated')))"
+      ",4326) AND (s.tags->>'tourism'='caravan_site' OR s.tags->>'amenity'='sanitary_dump_station'" +
+      " OR (s.tags->>'amenity'='parking' AND s.tags->>'motorhome' IN ('yes','designated')))"
     );
   }
 
@@ -48,7 +55,7 @@ const AiresData = (() => {
 
   /* ---------- Lecture d'un lieu OSM ---------- */
   // tags → lieu, ou null s'il n'est pas utilisable en van (privé, désaffecté, interdit aux camping-cars…).
-  function place(tags, lon, lat, id) {
+  function place(tags, lon, lat, id, near) {
     const t = tags || {};
     if (!finite(lat) || !finite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
     if (['private', 'no'].includes(t.access) || t.disused === 'yes' || t.abandoned === 'yes') return null;
@@ -83,7 +90,8 @@ const AiresData = (() => {
       named: !!name,
       flags,
       price: free ? null : p ? p.text : null,
-      ...L.fromTags(t) // 3.9 (#12) : maxheight (m), maxweight (t), null si inconnus
+      ...L.fromTags(t), // 3.9 (#12) : maxheight (m), maxweight (t), null si inconnus
+      ...(k === 'aire' ? L.nearFrom(null) : L.nearFrom(near)) // #16 : limites voisines, informatives
     };
   }
   function parse(doc) {
@@ -92,7 +100,7 @@ const AiresData = (() => {
       const c = f?.geometry?.coordinates,
         pr = f?.properties || {};
       if (!Array.isArray(c)) continue;
-      const p = place(pr.tags, c[0], c[1], (pr.osm_type || 'N') + pr.osm_id);
+      const p = place(pr.tags, c[0], c[1], (pr.osm_type || 'N') + pr.osm_id, pr.near);
       if (p) out.push(p);
     }
     return out;
@@ -102,11 +110,14 @@ const AiresData = (() => {
   // Une ligne par lieu : [id, lat, lon, type, nom ('' = nom générique), services, prix ('' = inconnu)].
   const KIND_CODE = { aire: 0, parking: 1, vidange: 2 };
   function pack(list) {
-    // Colonnes 7 et 8 (3.9) : hauteur et poids maximum, omises quand on ne les connaît pas.
+    // Colonnes facultatives : 7-8 hauteur et poids maximum (3.9), 9-12 limites voisines et leur distance (#16).
+    // Les colonnes vides en fin de ligne sont omises.
+    const EXTRA = ['maxheight', 'maxweight', 'nearHeight', 'nearHeightAt', 'nearWeight', 'nearWeightAt'];
     return list.map(p => {
-      const r = [p.id, p.lat, p.lon, KIND_CODE[p.kind], p.named ? p.name : '', p.flags, p.price || ''];
-      if (finite(p.maxheight) || finite(p.maxweight)) r.push(p.maxheight ?? '', p.maxweight ?? '');
-      return r;
+      const r = [p.id, p.lat, p.lon, KIND_CODE[p.kind], p.named ? p.name : '', p.flags, p.price || ''],
+        extra = EXTRA.map(k => (finite(p[k]) ? p[k] : ''));
+      while (extra.length && extra[extra.length - 1] === '') extra.pop();
+      return r.concat(extra);
     });
   }
   function unpack(rows) {
@@ -125,7 +136,11 @@ const AiresData = (() => {
         flags: r[5] | 0,
         price: r[6] || null,
         maxheight: finite(r[7]) ? r[7] : null,
-        maxweight: finite(r[8]) ? r[8] : null
+        maxweight: finite(r[8]) ? r[8] : null,
+        nearHeight: finite(r[9]) ? r[9] : null,
+        nearHeightAt: finite(r[10]) ? r[10] : null,
+        nearWeight: finite(r[11]) ? r[11] : null,
+        nearWeightAt: finite(r[12]) ? r[12] : null
       });
     }
     return out;

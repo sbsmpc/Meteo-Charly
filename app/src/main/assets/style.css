@@ -3773,6 +3773,26 @@ body.reduce-motion .map-modes {
   background: #3b2412;
   color: #fdba74;
 }
+/* #16 : barrière voisine plus basse que le véhicule — simple mise en garde, plus douce que .aires-warning. */
+.aires-caution {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fef9c3;
+  color: #854d0e;
+}
+:root[data-theme='dark'] .aires-caution {
+  background: #3a3312;
+  color: #fde68a;
+}
+.night-caution {
+  display: block;
+  margin-top: 4px;
+  color: #b45309;
+  font-weight: 600;
+}
+:root[data-theme='dark'] .night-caution {
+  color: #fbbf24;
+}
 /* 3.9.1 : « À propos » — en-tête avec l'icône, blocs lisibles, crédits complets. */
 .about-dialog {
   max-height: min(88vh, 760px);
