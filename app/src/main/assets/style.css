@@ -3859,9 +3859,14 @@ body.reduce-motion .map-modes {
 }
 .top {
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* minmax(0, …) : sur un téléphone de 360 px, la recherche rétrécit au lieu de pousser ☰ hors de l'écran. */
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
+}
+.top .searchbar,
+.top .searchbar input {
+  min-width: 0;
 }
 .top .results {
   grid-column: 1 / -1;

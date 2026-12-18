@@ -1,0 +1,2 @@
+• Android 16 (API 36) : affichage bord à bord et retour prédictif.
+• Métadonnées pour IzzyOnDroid et F-Droid.

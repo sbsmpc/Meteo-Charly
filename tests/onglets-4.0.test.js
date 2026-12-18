@@ -129,6 +129,10 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.locator('#exploreNav').click();
     assert.equal(await page.evaluate(() => store.get('charly-tab')), 'weather');
 
+    // 4.0.4 : sur un téléphone de 360 px, ☰ reste entièrement à l'écran.
+    await page.setViewportSize({ width: 360, height: 640 });
+    const menuRight = await page.evaluate(() => $('menuOpen').getBoundingClientRect().right);
+    assert.ok(menuRight <= 360 - 4, '☰ dans l’écran à 360 px : ' + menuRight);
     assert.deepEqual(errors, []);
     console.log('Onglets 4.0 : barre unique, Dormir, Eau, Bouger, ☰, retour et dernier onglet OK');
   } catch (e) {

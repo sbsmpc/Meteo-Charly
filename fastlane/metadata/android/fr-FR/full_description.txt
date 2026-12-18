@@ -1,0 +1,20 @@
+<p><b>La météo qui suit ton van.</b> Application libre, sans compte ni publicité, pensée pour les vanlifers, camping-caristes et nomades. Une carte météo vivante, tes spots à toi, et des réponses franches aux questions du soir.</p>
+
+<p><b>Une seule barre, quatre questions</b></p>
+<ul>
+<li>☀️ <b>Météo</b> : prévisions heure par heure et sur 7 jours (température, pluie, vent, rafales, nuages, soleil), carte qui prend la lumière de l'heure, vent animé, calques d'ensoleillement et de potentiel solaire.</li>
+<li>🌙 <b>Dormir</b> : « Où dort-on ce soir ? » Charly cherche aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et propose un podium de trois. Il favorise les lieux dans la direction de ton voyage.</li>
+<li>💧 <b>Eau</b> : le point d'eau ou la vidange les plus proches, avec un filtre « Gratuit ». Les aires, parkings et vidanges de toute l'Europe sont intégrés à l'app et consultables sans réseau.</li>
+<li>🧭 <b>Bouger</b> : un verdict plutôt qu'un classement. La météo d'ici sert de référence, chaque spot doit « payer » sa route : « Bouge ! À 35 min, +6 h de soleil » ou « Reste. ». Et quand il faut partir quoi qu'il arrive : « Je dois partir ».</li>
+</ul>
+
+<p><b>Tes spots</b></p>
+<ul>
+<li>Ajout par appui long sur la carte, à ta position ou par coordonnées (tous formats, liens Google Maps compris) ; catégories, listes, favoris et lieux à éviter.</li>
+<li>Import et export GPX, alertes météo facultatives sur tes favoris, prévisions enregistrées pour le hors connexion.</li>
+<li>Hauteur et poids de ton véhicule : avertissement quand une barrière ou une limite gêne.</li>
+</ul>
+
+<p><b>Vie privée</b> : aucun compte, aucune publicité, aucun pisteur. Tes spots et réglages restent sur ton téléphone. Les données viennent de services ouverts : Open-Meteo, OpenStreetMap (via OpenFreeMap et Postpass), Photon, Wikipédia.</p>
+
+<p>Le ciel, lui, n'a signé aucun contrat : vérifie toujours sur place.</p>

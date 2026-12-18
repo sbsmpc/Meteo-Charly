@@ -1,11 +1,11 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.meteoch.charly" android:versionCode="36" android:versionName="4.0.3">
-<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.meteoch.charly" android:versionCode="37" android:versionName="4.0.4">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-<application android:label="Météo Charly" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/Theme.Charly" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:allowBackup="false">
+<application android:label="Météo Charly" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/Theme.Charly" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:allowBackup="false" android:enableOnBackInvokedCallback="true">
 <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
 <service android:name=".WeatherAlertJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
 </application></manifest>

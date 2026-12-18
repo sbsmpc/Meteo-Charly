@@ -52,7 +52,7 @@ jobs:
           java-version: '17'
       - name: Composants du SDK Android
         if: env.EXISTS != '1'
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - name: Compilation
         if: env.EXISTS != '1'
         env:
@@ -62,7 +62,7 @@ jobs:
           METEO_KEY_ALIAS: ${{ secrets.METEO_KEY_ALIAS }}
         run: |
           mkdir dist
-          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           if [ -z "$METEO_KEYSTORE_BASE64" ]; then
             METEO_UNSIGNED=1 bash build.sh
             test "$("$TOOLS/aapt2" dump packagename build/meteo-charly-non-signe.apk)" = fr.meteoch.charly
@@ -86,7 +86,7 @@ jobs:
         env:
           EXPECTED: ${{ vars.METEO_CERT_SHA256 }}
         run: |
-          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           test "$("$TOOLS/aapt2" dump packagename build/meteo-charly.apk)" = fr.meteoch.charly
           CERT=$("$TOOLS/apksigner" verify --print-certs build/meteo-charly.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
           SUBJECT=$("$TOOLS/apksigner" verify --print-certs build/meteo-charly.apk | sed -n 's/.*certificate DN: //p' | head -1)
