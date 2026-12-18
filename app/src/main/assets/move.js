@@ -62,6 +62,8 @@
       p => {
         if (token !== gpsToken || !dlg.open) return;
         origin = { lat: p.coords.latitude, lon: p.coords.longitude, name: 'ta position', kind: 'gps' };
+        CharlyHeading.record(origin.lat, origin.lon);
+        store.set('charly-geo-ok', true);
         $('moveFrom').textContent = 'Depuis ta position';
         $('moveGps').hidden = true;
         run();

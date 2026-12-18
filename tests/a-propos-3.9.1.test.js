@@ -66,6 +66,7 @@ const BUNDLE = {
     assert.deepEqual(local, [
       '2 spots et 1 lieu à éviter',
       'Véhicule : 2,90 m',
+      'Aucun trajet récent enregistré', // #26
       '2 aires, parkings et vidanges embarqués (OpenStreetMap du 17 décembre 2026)'
     ]);
     const credits = await page.textContent('.about-credits');

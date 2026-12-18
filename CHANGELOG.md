@@ -1,6 +1,9 @@
 # Historique des versions publiques
 
-## 4.0.2 — Eau, vidange, gratuit, et Bouger expliqué
+## 4.0.3 — Eau, cap du voyage, Dormir réductible, « Je dois partir »
+*(La 4.0.2 n'a pas été publiée : tout est ici.)*
+
+- **Cap du voyage** (#26) : Dormir propose en priorité les lieux devant toi. Le cap se déduit tout seul de ton trajet de la semaine (positions de « Me localiser », Dormir, Bouger, et destinations « Y aller »), par exemple « 🧭 Cap sud ↓ » après une descente depuis Lyon. Les lieux devant passent avant, ceux de derrière restent visibles, et la note de la nuit ne change pas. Pas de cap si tu tournes autour d'un lieu. La trace reste sur le téléphone (14 jours au plus) ; la puce coupe le cap, À propos efface la trace.
 - **Onglet Eau** : deux puces pour dire ce que tu cherches, 💧 **Eau** ou ♻️ **Vidange**, et une puce **Gratuit**. Gratuit écarte les lieux payants et ceux dont le prix est inconnu ; tes spots restent, sauf si leur case « Payant » est cochée. Les choix sont gardés d'une fois sur l'autre.
 - Pour une vidange, Charly s'appuie sur les près de 8 000 vidanges d'Europe intégrées à l'app : la recherche marche aussi sans réseau.
 - **Accueil de Bouger** : à la première ouverture, un écran illustré explique le principe (Charly compare ici et tes spots jusqu'à 3 h 30 de route, et ne te dit de bouger que si le soleil gagné vaut le trajet). Le calcul se fait déjà derrière ; « C'est parti ! », Échap ou retour mène au verdict. Le bouton **?** du panneau le rouvre.

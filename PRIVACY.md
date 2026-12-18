@@ -10,7 +10,9 @@ Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux
 L'import et l'export GPX passent par le sélecteur de fichiers Android : rien n'est envoyé ailleurs. Une désinstallation ou l'effacement des données de l'application efface ces informations ; un export GPX permet de les sauvegarder. La liste complète des spots n'est jamais synchronisée ni envoyée en bloc.
 
 ## Localisation
-La position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Eau », « Bouger », ajout d'un spot à ta position). Elle n'est ni enregistrée dans un historique ni utilisée en arrière-plan. Les coordonnées peuvent être envoyées aux services ci-dessous pour obtenir la météo ou les lieux proches.
+La position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Eau », « Bouger », ajout d'un spot à ta position). Elle n'est jamais utilisée en arrière-plan. Si tu l'as déjà autorisée, l'ouverture de « Où dort-on ce soir ? » la relit discrètement.
+
+**Trajet récent (cap du voyage).** Pour proposer en priorité les lieux dans la direction où tu voyages, l'app garde **sur le téléphone uniquement** les positions obtenues par ces fonctions et les destinations « Y aller » : quelques points arrondis à une dizaine de mètres, 14 jours au plus. Cette trace n'est jamais envoyée. Tu peux couper le cap (puce « 🧭 Cap » dans Dormir) et effacer la trace (À propos › Effacer). Les coordonnées peuvent être envoyées aux services ci-dessous pour obtenir la météo ou les lieux proches.
 
 ## Services externes
 | Service | Ce qu'il reçoit | Pourquoi |
