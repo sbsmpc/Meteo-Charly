@@ -152,13 +152,16 @@ const server = http.createServer((req, res) => {
     );
     // Quatre chiffres clés sur deux colonnes. La fiche peut être encore en cours d'affichage sur la CI (grille
     // « none ») : on attend qu'elle soit posée avant de compter ses colonnes.
-    await page.waitForFunction(
-      () => getComputedStyle(document.querySelector('.stats')).gridTemplateColumns !== 'none',
-      null,
-      {
-        timeout: 5000
-      }
-    );
+    await page
+      .waitForFunction(
+        () => {
+          const g = document.querySelector('.stats');
+          return g && getComputedStyle(g).gridTemplateColumns.split(' ').length === 2;
+        },
+        null,
+        { timeout: 10000 }
+      )
+      .catch(() => {}); // en cas d'échec, l'assertion ci-dessous donne le message utile
     assert.equal(
       await page.locator('.stats').evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length),
       2,
