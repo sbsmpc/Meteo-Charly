@@ -7,6 +7,8 @@ Météo Charly ne demande aucun compte et n'intègre ni publicité, ni module d'
 ## Données locales
 Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux à éviter), les préférences, la dernière vue de carte, le cache météo et les prévisions enregistrées pour une consultation hors connexion restent dans le stockage de l'application, sur le téléphone. La version publique démarre sans aucun spot intégré.
 
+**Photos des spots.** Les photos que tu associes à un spot (6 au plus) restent **sur le téléphone uniquement**, dans le stockage de l'application. Chacune est réduite et réencodée à l'ajout : les métadonnées de l'appareil (dont la position GPS, le modèle, la date) disparaissent. Elles ne sont jamais envoyées, ni incluses dans l'export GPX ou dans le partage d'un spot. L'appareil photo et la galerie s'ouvrent par Android, sans autorisation « Appareil photo » ni accès à tes autres photos : l'app ne reçoit que les images que tu prends ou choisis. Supprimer un spot garde ses photos 30 jours (au cas où tu le réimportes), puis les efface.
+
 L'import et l'export GPX passent par le sélecteur de fichiers Android : rien n'est envoyé ailleurs. Une désinstallation ou l'effacement des données de l'application efface ces informations ; un export GPX permet de les sauvegarder. La liste complète des spots n'est jamais synchronisée ni envoyée en bloc.
 
 ## Localisation

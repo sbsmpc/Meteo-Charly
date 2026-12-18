@@ -7,6 +7,12 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.net.Uri;
 import android.os.Bundle;
 import android.graphics.Insets;
@@ -32,6 +38,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
@@ -42,6 +50,8 @@ public class MainActivity extends Activity {
 
   private static final int REQ_IMPORT = 16, REQ_EXPORT = 17;
   private static final int MAX_GPX = 10 * 1024 * 1024;
+  private static final int REQ_CAMERA = 19, REQ_GALLERY = 20, PHOTO_SIDE = 1600, PHOTO_QUALITY = 82;
+  private int photoRoom;
   private String pendingExport;
   private WebView web;
   private FrameLayout root;
@@ -101,6 +111,33 @@ public class MainActivity extends Activity {
           .putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, subject);
         try { startActivity(Intent.createChooser(send, "Partager « " + subject + " »")); }
         catch (Exception e) { notice("Aucune application pour partager."); }
+      });
+    }
+    /** #34 : photo d'un spot, prise à l'appareil photo ou choisie dans la galerie (sans permission). */
+    @JavascriptInterface public void pickPhotos(String source, int max) {
+      final int room = Math.max(1, Math.min(6, max));
+      runOnUiThread(() -> {
+        photoRoom = room;
+        try {
+          if ("camera".equals(source)) {
+            Uri out = CameraProvider.uri(MainActivity.this);
+            CameraProvider.file(MainActivity.this).delete();
+            Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, out)
+              .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            i.setClipData(ClipData.newRawUri("", out));
+            startActivityForResult(i, REQ_CAMERA);
+          } else if (Build.VERSION.SDK_INT >= 33) {
+            Intent i = new Intent(MediaStore.ACTION_PICK_IMAGES); // sélecteur de photos d'Android 13+
+            if (room > 1) i.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, room);
+            startActivityForResult(i, REQ_GALLERY);
+          } else {
+            Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*")
+              .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, room > 1);
+            startActivityForResult(Intent.createChooser(i, "Choisir des photos"), REQ_GALLERY);
+          }
+        } catch (Exception e) {
+          photoNotice("camera".equals(source) ? "Aucune application d’appareil photo." : "Impossible d’ouvrir la galerie.");
+        }
       });
     }
     @JavascriptInterface public boolean copy(String value) {
@@ -255,6 +292,7 @@ public class MainActivity extends Activity {
   private void notice(String text) { callback("charlyGPXNotice", text); }
   @Override protected void onActivityResult(int request, int result, Intent data) {
     super.onActivityResult(request, result, data);
+    if (request == REQ_CAMERA || request == REQ_GALLERY) { photoResult(request, result, data); return; }
     if (request != REQ_IMPORT && request != REQ_EXPORT) return;
     final String xml = pendingExport;
     if (request == REQ_EXPORT) pendingExport = null;
@@ -283,6 +321,71 @@ public class MainActivity extends Activity {
         }
       } catch (Exception e) { notice("Erreur de lecture ou d’écriture du fichier GPX."); }
     }).start();
+  }
+
+  private void photoNotice(String text) { callback("charlyPhotoNotice", text); }
+  private void photoResult(int request, int result, Intent data) {
+    if (result != RESULT_OK) return;
+    final List<Uri> uris = new ArrayList<>();
+    if (request == REQ_CAMERA) uris.add(CameraProvider.uri(this));
+    else if (data != null) {
+      if (data.getClipData() != null)
+        for (int i = 0; i < data.getClipData().getItemCount(); i++) uris.add(data.getClipData().getItemAt(i).getUri());
+      else if (data.getData() != null) uris.add(data.getData());
+    }
+    final int room = photoRoom;
+    new Thread(() -> {
+      int sent = 0, failed = 0;
+      for (Uri u : uris) {
+        if (sent >= room) break;
+        try {
+          String json = shrink(u);
+          if (json == null) { failed++; continue; }
+          callback("charlyPhoto", json);
+          sent++;
+        } catch (Throwable e) { failed++; }
+      }
+      if (request == REQ_CAMERA) CameraProvider.file(this).delete();
+      if (failed > 0) photoNotice(failed == 1 ? "Une photo n’a pas pu être lue." : failed + " photos n’ont pas pu être lues.");
+      else if (uris.size() > room) photoNotice("6 photos au plus par spot.");
+    }).start();
+  }
+  /** Réduit l'image (1600 px au plus, orientation appliquée) et la réencode en JPEG : sans métadonnées EXIF. */
+  private String shrink(Uri u) throws Exception {
+    BitmapFactory.Options o = new BitmapFactory.Options();
+    o.inJustDecodeBounds = true;
+    try (InputStream in = getContentResolver().openInputStream(u)) { BitmapFactory.decodeStream(in, null, o); }
+    if (o.outWidth <= 0 || o.outHeight <= 0) return null;
+    int sample = 1;
+    while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= PHOTO_SIDE) sample *= 2;
+    BitmapFactory.Options d = new BitmapFactory.Options();
+    d.inSampleSize = sample;
+    Bitmap b;
+    try (InputStream in = getContentResolver().openInputStream(u)) { b = BitmapFactory.decodeStream(in, null, d); }
+    if (b == null) return null;
+    int rotate = 0;
+    try (InputStream in = getContentResolver().openInputStream(u)) {
+      int or = new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+      rotate = or == ExifInterface.ORIENTATION_ROTATE_90 ? 90 : or == ExifInterface.ORIENTATION_ROTATE_180 ? 180
+        : or == ExifInterface.ORIENTATION_ROTATE_270 ? 270 : 0;
+    } catch (Exception ignored) { }
+    float k = Math.min(1f, (float) PHOTO_SIDE / Math.max(b.getWidth(), b.getHeight()));
+    if (k < 1f || rotate != 0) {
+      Matrix m = new Matrix();
+      m.postScale(k, k);
+      m.postRotate(rotate);
+      Bitmap r = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+      if (r != b) b.recycle();
+      b = r;
+    }
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    b.compress(Bitmap.CompressFormat.JPEG, PHOTO_QUALITY, out);
+    JSONObject j = new JSONObject();
+    j.put("data", Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+    j.put("w", b.getWidth());
+    j.put("h", b.getHeight());
+    b.recycle();
+    return j.toString();
   }
 
   private static WebResourceResponse notFound() {

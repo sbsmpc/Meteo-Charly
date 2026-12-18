@@ -7,5 +7,6 @@
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 <application android:label="Météo Charly" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@style/Theme.Charly" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:allowBackup="false" android:enableOnBackInvokedCallback="true">
 <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<provider android:name=".CameraProvider" android:authorities="fr.meteoch.charly.camera" android:exported="false" android:grantUriPermissions="true"/>
 <service android:name=".WeatherAlertJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
 </application></manifest>

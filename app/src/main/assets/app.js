@@ -1046,6 +1046,7 @@ function renderPlace(message) {
   head.append(title, btn('icon-btn', '✕', closePlace, 'Fermer la fiche'));
   const parts = [head];
   if (p.avoid) parts.push(h('div', 'avoid-banner', '⛔ Lieu à éviter' + (p.description ? ' · ' + p.description : '')));
+  if (p.kind === 'spot' && Charly.photos) parts.push(Charly.photos.strip(p.spotId)); // #34
   if (rec) {
     const old = Date.now() - rec.at > FRESH;
     parts.push(
