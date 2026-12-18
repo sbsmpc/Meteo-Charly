@@ -89,6 +89,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await current(), 'weather');
     await page.locator('#nightOpen').click();
     await page.waitForFunction(() => !$('nightPanel').hidden);
+    // #27 : le retour réduit d'abord Dormir (on reste sur l'onglet), puis le ferme.
+    assert.equal(await page.evaluate(() => charlyBack()), true);
+    assert.equal(await current(), 'night');
     assert.equal(await page.evaluate(() => charlyBack()), true);
     assert.equal(await current(), 'weather');
     await page.locator('#waterTab').click();

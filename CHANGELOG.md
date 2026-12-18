@@ -4,6 +4,7 @@
 - **Onglet Eau** : deux puces pour dire ce que tu cherches, 💧 **Eau** ou ♻️ **Vidange**, et une puce **Gratuit**. Gratuit écarte les lieux payants et ceux dont le prix est inconnu ; tes spots restent, sauf si leur case « Payant » est cochée. Les choix sont gardés d'une fois sur l'autre.
 - Pour une vidange, Charly s'appuie sur les près de 8 000 vidanges d'Europe intégrées à l'app : la recherche marche aussi sans réseau.
 - **Accueil de Bouger** : à la première ouverture, un écran illustré explique le principe (Charly compare ici et tes spots jusqu'à 3 h 30 de route, et ne te dit de bouger que si le soleil gagné vaut le trajet). Le calcul se fait déjà derrière ; « C'est parti ! », Échap ou retour mène au verdict. Le bouton **?** du panneau le rouvre.
+- **Dormir réductible** (#27) : une poignée en haut du panneau le réduit à une bande (titre, phrase de Charly, cartes compactes) pour voir la carte, et la carte se recadre. On peut aussi glisser la poignée, toucher de nouveau l'onglet Dormir ou toucher un repère. Le retour Android réduit d'abord, puis ferme. La hauteur choisie est gardée.
 
 ## 4.0.1 — Retours de route
 - **Recherche de coordonnées dans tous les formats** : celles copiées de Google Maps en français (« 39,7494120, -0,1712880 »), à point (« 39.749, -0.171 »), en degrés-minutes-secondes (« 39°44'57.9"N 0°10'16.6"W »), ou un lien Google Maps, OpenStreetMap ou `geo:` collé tel quel.
