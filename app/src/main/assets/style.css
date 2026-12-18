@@ -4428,9 +4428,6 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 }
 .photo-bar .photo-del {
   margin-left: auto;
-  font-size: 14px;
-  padding: 0 14px;
-  white-space: nowrap;
 }
 .photo-count {
   font-variant-numeric: tabular-nums;

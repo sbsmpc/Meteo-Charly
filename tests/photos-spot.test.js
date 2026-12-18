@@ -131,6 +131,8 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // Suppression, après confirmation dans l'app.
     await thumbs.nth(1).click();
+    assert.equal(await viewer.locator('.photo-del').innerText(), '🗑️');
+    assert.equal(await viewer.locator('.photo-del').getAttribute('aria-label'), 'Supprimer la photo');
     await viewer.locator('.photo-del').click();
     await page.locator('#askYes').click();
     await page.waitForFunction(() => document.querySelectorAll('#place .photo-thumb').length === 5);

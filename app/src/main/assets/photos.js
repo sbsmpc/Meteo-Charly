@@ -213,11 +213,16 @@
       prev,
       h('span', 'photo-count', i + 1 + ' / ' + items.length),
       next,
-      btn('photo-del', '🗑 Supprimer', async () => {
-        if (!(await ask('Supprimer cette photo ?', 'Supprimer'))) return;
-        await remove(rec.id);
-        refresh(spot);
-      }),
+      btn(
+        'photo-del',
+        '🗑️',
+        async () => {
+          if (!(await ask('Supprimer cette photo ?', 'Supprimer'))) return;
+          await remove(rec.id);
+          refresh(spot);
+        },
+        'Supprimer la photo'
+      ),
       btn('photo-close', '✕', () => viewer.close(), 'Fermer la photo')
     );
     // Glisser à gauche ou à droite : photo suivante ou précédente.
