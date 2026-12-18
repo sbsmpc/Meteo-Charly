@@ -118,6 +118,7 @@
     });
     if (!d.avoid) action('↗', 'Naviguer vers ce spot', () => navigateTo(d));
     action('▣', 'Copier les coordonnées GPS', () => copyCoordsWithStatus(d.lat, d.lon));
+    action('📤', 'Partager ce spot', () => sharePlace(d)); // #35
     const watched = store.get('charly-watched-spots', []).includes(id);
     action('🔔', watched ? 'Retirer de la surveillance dédiée' : 'Surveiller la météo', () => {
       const enabled = Charly.watchSpot(id);
