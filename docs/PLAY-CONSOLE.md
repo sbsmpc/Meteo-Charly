@@ -120,3 +120,23 @@ Les alertes météo (facultatives) envoient en arrière-plan les coordonnées de
 | Politique de confidentialité | https://sbsmpc.github.io/Meteo-Charly/privacy.html (en ligne depuis la 4.2.0, #43) |
 | Catégorie de l'app | **Météo** (ou *Voyages et infos locales*), voir #44 |
 | Coordonnées | Une adresse e-mail de contact est **obligatoire** et publique sur la fiche : à choisir par le propriétaire (une adresse dédiée est conseillée) |
+
+## 6. Fiche du Store (#44)
+
+Les textes et les images viennent de `fastlane/metadata/android/` : les copier dans Play Console › Présence sur le Store › Fiche principale (français par défaut, puis « Gérer les traductions » › anglais).
+
+| Champ | Source | Limite | Actuel |
+|---|---|---|---|
+| Nom de l'app | `title.txt` | 30 caractères | « Météo Charly », 12 |
+| Description courte | `short_description.txt` | 80 | fr 72, en 79 |
+| Description complète | `full_description.txt` (HTML simple accepté) | 4000 | fr ≈ 2 350, en ≈ 1 500 |
+| Icône | `images/icon.png` | 512 × 512 | ✓ |
+| Image de présentation | `images/featureGraphic.png` | 1024 × 500 | ✓ |
+| Captures téléphone | `images/phoneScreenshots/1.png` à `6.png` | 2 à 8, rapport ≤ 2:1 | 6, en 1080 × 1920 |
+
+- **Captures** : `node tools/store-screenshots.js` les refait, avec de vraies données réseau et des spots fictifs (« Spot exemple »). L'app n'existe qu'en français : la fiche anglaise reprend les mêmes captures, et sa description le dit (« The app itself is in French »). Ordre : 1 météo d'un spot, 2 Dormir, 3 Bouger, 4 Eau sur la carte, 5 thème sombre, 6 « Je dois partir » sur la carte.
+- **Captures tablette** : facultatives ; sans elles, la fiche ne met pas l'app en avant sur tablette, rien de plus.
+- **Catégorie** : **Météo**. *Voyages et infos locales* est l'alternative, mais la concurrence y est plus forte et l'app y serait moins identifiable.
+- **Tags** (5 au plus, choisis dans la liste de Google) : ceux qui parlent de météo, de prévisions, de camping, de voyage et de cartes.
+- **Coordonnées** : e-mail de contact **public** (à choisir, une adresse dédiée est conseillée), site web facultatif : https://github.com/sbsmpc/Meteo-Charly.
+- **Politique de confidentialité** : https://sbsmpc.github.io/Meteo-Charly/privacy.html.

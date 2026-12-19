@@ -3,10 +3,10 @@
 <ul>
 <li>☀️ <b>Weather</b>: hourly and 7-day forecasts (temperature, rain, wind, gusts, clouds, sunshine) on a living map, with sunshine and solar-potential layers.</li>
 <li>🌙 <b>Sleep</b>: finds motorhome areas, campsites and allowed car parks around you, reads tonight's weather (gusts, rain, cold, morning sun) and suggests a podium of three, favouring places in the direction you travel.</li>
-<li>💧 <b>Water</b>: the nearest water point or dump station, with a "free only" filter. Motorhome areas and dump stations for all of Europe are built in and work offline.</li>
-<li>🧭 <b>Move</b>: a verdict, not a ranking. Your current weather is the baseline and each spot must be worth the drive. And when you have to leave anyway: "I must leave".</li>
+<li>💧 <b>Water</b>: the three nearest water points or dump stations, numbered on the map, with a "free only" filter. Motorhome areas and dump stations for all of Europe are built in and work offline.</li>
+<li>🧭 <b>Move</b>: a verdict, not a ranking. Your current weather is the baseline and each spot must be worth the drive. And when you have to leave anyway: "I must leave", with the suggestions on the map.</li>
 </ul>
 
-<p>Your own spots (long press on the map, GPS or any coordinate format), GPX import and export, optional weather alerts, vehicle height and weight warnings.</p>
+<p>Your own spots (long press on the map, GPS or any coordinate format) with an icon per type and a € badge for paid ones, up to 6 photos each kept on the phone, sharing via WhatsApp, Signal or SMS, GPX import and export, optional weather alerts, vehicle height and weight warnings.</p>
 
 <p><b>Privacy</b>: no account, no ads, no trackers. Your spots and settings stay on your phone. Data from open services: Open-Meteo, OpenStreetMap (OpenFreeMap, Postpass), Photon, Wikipedia.</p>

@@ -1,5 +1,10 @@
 # Historique des versions publiques
 
+## 4.3 (en préparation)
+- **Repères numérotés au-dessus du camping-car** : une suggestion d'Eau ou de « Je dois partir » tout près de toi n'est plus cachée sous ton médaillon.
+- **Bouger** : un gain qui s'arrondit à zéro ne donne plus « ne rapporte que 0 bonne heure », mais « Nulle part mieux à portée de volant ».
+- Fiche du Store : six captures à jour (types de spots, Eau et « Je dois partir » sur la carte), descriptions complétées (photos, partage, types).
+
 ## 4.2.0 — Carte allégée, Eau sur la carte, la carte s'ouvre sur toi
 - **Carte allégée** (#50) : la météo ne s'affiche plus sur toutes les villes, mais seulement **sur le lieu choisi**. Toucher le nom d'une ville donne sa météo, toucher ailleurs donne celle du point touché ; les spots restent touchables. L'ancien affichage reste disponible : menu ☰ › « Météo sur toutes les villes ».
 - **Eau sur la carte** (#53) : les trois suggestions apparaissent en même temps sur la carte, en gouttes 💧 (ou ♻️ pour une vidange) numérotées 1, 2, 3 comme leurs cartes. La carte se cadre pour les montrer au-dessus du panneau ; toucher une goutte réduit le panneau et met sa carte en avant.

@@ -408,7 +408,7 @@
         ? SPOTS.some(d => !d.avoid)
           ? 'Aucun de tes spots à moins de ' + M.duration(3.5) + ' de route.'
           : 'Tu n’as pas encore de spot : ajoute tes lieux favoris pour que Charly compare la météo.'
-        : r && r.gain > 0
+        : r && Math.round(r.gain * 2) / 2 > 0 // #44 : un gain arrondi à 0 ne fait pas « 0 bonne heure »
           ? 'Le mieux ailleurs, ' +
             r.d.name +
             ' (' +
