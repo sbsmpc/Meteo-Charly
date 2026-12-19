@@ -1,0 +1,27 @@
+name: Liens morts
+# #82 : les liens externes de l'app, de la fiche du Store et des documents publics répondent encore.
+# Chaque lundi, à la main, et sur une PR qui touche aux textes. Pas un contrôle obligatoire pour fusionner :
+# un site tiers en panne ne doit pas bloquer une PR, mais un lien mort doit se voir.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'app/src/main/assets/**'
+      - 'fastlane/metadata/**'
+      - '*.md'
+      - 'tools/check-links.js'
+permissions:
+  contents: read
+jobs:
+  liens:
+    name: Liens morts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Vérifier les liens
+        run: node tools/check-links.js
