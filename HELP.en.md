@@ -122,7 +122,7 @@ Tap **Eau** in the bottom bar. Charly shows **the three nearest water points**, 
 - Tap a drop on the map to highlight it.
 - **Voir la fiche** (see details) opens its card; there, **↗ Naviguer**, **📤 Partager** or **📋 Copier GPS**.
 
-Motorhome areas, car parks and dump stations for all of Europe are **built into the app**: they show even without a network.
+Motorhome areas, car parks and dump stations for all of Europe are **built into the app**: they show even without a network. Water taps and points found online are **kept for 60 days**: without a network, Charly finds them again and says how old they are (see [Water offline](#alertes)).
 
 > 💡 Always check the signs on site, and don't drink water of unknown quality.
 
@@ -150,7 +150,8 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 ☰ › **Alertes & hors connexion**:
 
 - **Weather alerts**: tick "Activer les alertes météo", set your thresholds (gusts, rain, frost, heat) and tap **Enregistrer les seuils**. Charly checks your favourites about every 3 hours and sends a notification when a threshold is crossed. Android will ask you to allow notifications.
-- **Offline forecasts**: before heading somewhere without signal, choose "Favoris" or "Tous mes spots" and tap **Télécharger** (download). The forecasts stay readable without Internet.
+- **Offline forecasts**: before heading somewhere without signal, choose "Favoris" or "Tous mes spots" and tap **Télécharger** (download). The forecasts stay readable without Internet. Charly also saves **the water around those spots**.
+- **💧 Water offline**: motorhome areas and dump stations across Europe are built in. Water taps and points are kept for 60 days once you have looked for them with a signal. Before a remote area, tap **💧 Enregistrer l'eau autour de moi** (save the water around me, about 100 km around you). **Effacer** (clear) empties that memory.
 
 > 💡 These alerts come from forecasts: they are not official weather warnings.
 
@@ -178,7 +179,7 @@ Tap **◎ My location**. If Charly explains that it needs your location, tap **�
 
 ### Does it work without a network? {#faq-hors-ligne}
 
-Partly. Your spots, the built-in motorhome areas, water points and dump stations, and downloaded forecasts (see [Weather alerts and offline use](#alertes)) stay available. The map and fresh forecasts need Internet.
+Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and downloaded forecasts (see [Weather alerts and offline use](#alertes)) stay available. The map and fresh forecasts need Internet.
 
 ### How do I keep my spots when I change phone? {#faq-sauvegarde}
 

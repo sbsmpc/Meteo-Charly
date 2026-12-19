@@ -120,7 +120,7 @@ Touche **Eau** dans la barre du bas. Charly montre **les trois points d'eau les 
 - Touche une goutte sur la carte pour la mettre en avant.
 - **Voir la fiche** donne le détail ; sur la fiche, **↗ Naviguer**, **📤 Partager** ou **📋 Copier GPS**.
 
-Les aires, parkings et vidanges de toute l'Europe sont **intégrés à l'app** : ils s'affichent même sans réseau.
+Les aires, parkings et vidanges de toute l'Europe sont **intégrés à l'app** : ils s'affichent même sans réseau. Les robinets et bornes trouvés en ligne sont **gardés 60 jours** : sans réseau, Charly les retrouve et dit de quand ils datent (voir [Eau hors connexion](#alertes)).
 
 > 💡 Vérifie toujours la signalisation sur place, et ne bois pas une eau dont la potabilité est inconnue.
 
@@ -148,7 +148,8 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 ☰ › **Alertes & hors connexion** :
 
 - **Alertes météo** : coche « Activer les alertes météo », règle tes seuils (rafales, pluie, gel, chaleur) et **Enregistrer les seuils**. Charly surveille tes favoris environ toutes les 3 heures et t'envoie une notification si un seuil est dépassé. Android te demandera d'autoriser les notifications.
-- **Prévisions hors connexion** : avant de partir dans un coin sans réseau, choisis « Favoris » ou « Tous mes spots » et touche **Télécharger**. Les prévisions restent consultables sans Internet.
+- **Prévisions hors connexion** : avant de partir dans un coin sans réseau, choisis « Favoris » ou « Tous mes spots » et touche **Télécharger**. Les prévisions restent consultables sans Internet. Charly enregistre aussi **l'eau autour de ces spots**.
+- **💧 Eau hors connexion** : les aires et vidanges d'Europe sont déjà dans l'app. Les robinets et bornes d'eau sont gardés 60 jours dès que tu les cherches avec du réseau. Avant un coin perdu, touche **💧 Enregistrer l'eau autour de moi** (environ 100 km autour de toi). **Effacer** vide cette mémoire.
 
 > 💡 Ces alertes viennent des prévisions : ce ne sont pas des vigilances officielles.
 
@@ -176,7 +177,7 @@ Touche **◎ Ma position**. Si Charly t'explique qu'il a besoin de ta position, 
 
 ### Ça marche sans réseau ? {#faq-hors-ligne}
 
-En partie. Tes spots, les aires, points d'eau et vidanges intégrés et les prévisions téléchargées (voir [Alertes et hors connexion](#alertes)) restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
+En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date) et les prévisions téléchargées (voir [Alertes et hors connexion](#alertes)) restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
 
 ### Comment garder mes spots si je change de téléphone ? {#faq-sauvegarde}
 

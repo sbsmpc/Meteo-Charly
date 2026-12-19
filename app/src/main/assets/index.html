@@ -803,6 +803,18 @@
       </div>
       <p id="offlineStatus" role="status"></p>
       <div id="offlineList" class="spot-list"></div>
+      <hr />
+      <h3>💧 Eau hors connexion</h3>
+      <p class="compare-intro">
+        Les aires et vidanges d’Europe sont déjà dans l’appli. Les robinets et bornes d’eau d’OpenStreetMap sont gardés
+        60 jours dès que tu les cherches avec du réseau ; enregistre aussi une zone avant de partir dans un coin sans
+        réseau. « Télécharger » ci-dessus prend aussi l’eau autour des spots choisis.
+      </p>
+      <div class="spot-actions">
+        <button id="waterOfflineGet" type="button" class="primary">💧 Enregistrer l’eau autour de moi</button
+        ><button id="waterOfflineClear" type="button">Effacer</button>
+      </div>
+      <p id="waterOfflineStatus" role="status"></p>
     </dialog>
     <dialog id="askDialog" class="spot-dialog ask-dialog">
       <p id="askText"></p>
@@ -908,6 +920,8 @@
     <script src="./spot-data.js"></script>
     <script src="./spot-types.js"></script>
     <script src="./limits.js"></script>
+    <script src="./water-data.js"></script>
+    <script src="./water-offline.js"></script>
     <script src="./weather-layers.js"></script>
     <script src="./forecast-time.js"></script>
     <script src="./geo-search.js"></script>
@@ -923,7 +937,6 @@
     <script src="./photos.js"></script>
     <script src="./discovery-data.js"></script>
     <script src="./discovery.js"></script>
-    <script src="./water-data.js"></script>
     <script src="./water.js"></script>
     <script src="./aires-data.js"></script>
     <script src="./aires.js"></script>

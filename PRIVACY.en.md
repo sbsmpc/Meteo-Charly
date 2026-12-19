@@ -1,11 +1,11 @@
 # Privacy
 
-_Last updated: version 4.2.0. The French version ([PRIVACY.md](PRIVACY.md)) is the reference._
+_Last updated: version 4.5.0. The French version ([PRIVACY.md](PRIVACY.md)) is the reference._
 
 Météo Charly requires no account and contains no advertising, no audience analytics and no tracker. There is no Météo Charly server: the app talks directly to the public services listed below, only to show what you ask for.
 
 ## Data kept on the phone
-Spots (names, descriptions, coordinates, categories, lists, favourites, places to avoid), preferences, the last map view, the weather cache and forecasts saved for offline use stay in the app's storage, on the phone. The public version starts with no built-in spots.
+Spots (names, descriptions, coordinates, categories, lists, favourites, places to avoid), preferences, the last map view, the weather cache, and the forecasts and water points saved for offline use stay in the app's storage, on the phone. The public version starts with no built-in spots.
 
 **Spot photos.** Photos you attach to a spot (6 at most) stay **on the phone only**, in the app's storage. Each one is resized and re-encoded when added: device metadata (including GPS position, model and date) is removed. They are never sent, nor included in the GPX export or when sharing a spot. The camera and the gallery are opened through Android, without the "Camera" permission or access to your other photos: the app only receives the pictures you take or choose. Deleting a spot keeps its photos for 30 days (in case you import it again), then erases them.
 
@@ -23,7 +23,7 @@ On first launch, a screen explains what the location is used for before Android 
 | [Open-Meteo](https://open-meteo.com/) (forecasts) | Coordinates of the places viewed, of your spots compared or downloaded for offline use, of your position when you use it | Weather forecasts |
 | [Open-Meteo](https://open-meteo.com/) (geocoding) | Text of town searches | Place search |
 | [Photon (komoot)](https://photon.komoot.io/) (OpenStreetMap data) | Text of searches, and the map centre rounded to about 100 m to rank nearby results first | Address and place search |
-| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (OpenStreetMap data) | Rectangle of the area searched | Water points (Water tab), motorhome areas and campsites of "Where do we sleep tonight?", "Update this area" button of the areas (the European areas built into the app are shown without any request) |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (OpenStreetMap data) | Rectangle of the area searched | Water points (Water tab, and "Save the water" or "Download" in the Alerts & offline menu: squares of about 50 km around you or your spots), motorhome areas and campsites of "Where do we sleep tonight?", "Update this area" button of the areas (the European areas built into the app are shown without any request) |
 | [Wikipedia](https://www.wikipedia.org/) | Coordinates of the centre of the area explored | Places to discover (Discover universe) |
 | Chosen navigation app, or [Google Maps](https://maps.google.com/) in the browser otherwise | Chosen destination | "Go there" button |
 

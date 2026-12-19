@@ -8,7 +8,6 @@
   let active = false,
     filter = 'all',
     points = [],
-    cache = store.get('charly-water-cache-v25', []),
     pending = null,
     lastRequest = 0,
     notice = '',
@@ -17,9 +16,22 @@
     listOpen = false,
     lastZone = '';
   const ttl = 24 * 3600000;
-  cache = Array.isArray(cache)
-    ? cache.filter(x => Array.isArray(x.points) && Array.isArray(x.box) && Date.now() - x.at < 7 * ttl).slice(-12)
-    : [];
+  // 4.5 (#91) : les recherches détaillées vont dans WaterOffline (IndexedDB, 60 jours, partagé avec le panneau Eau).
+  // L'ancien cache (localStorage, 12 zones, 7 jours) y est versé une fois, puis effacé.
+  const W = WaterOffline,
+    LEGACY = 'charly-water-cache-v25';
+  W.ready.then(async () => {
+    const old = store.get(LEGACY, null);
+    if (!Array.isArray(old)) return;
+    if (W.available())
+      for (const x of old)
+        if (Array.isArray(x?.box) && Array.isArray(x.points) && Date.now() - x.at < W.KEEP)
+          await W.save(x.box, x.points, x.at);
+    localStorage.removeItem(LEGACY);
+  });
+  W.onChange(() => {
+    if (active) refresh(true);
+  });
   // 3.5 : repères réutilisés (pinPool) ; tuiles relues seulement si la vue change ou si de nouvelles tuiles arrivent.
   const pinSet = pinPool();
   let tilesDirty = true,
@@ -45,7 +57,6 @@
     ];
   }
   const within = (p, b) => p.lon >= b[0] && p.lon <= b[2] && p.lat >= b[1] && p.lat <= b[3];
-  const covers = (a, b) => a[0] <= b[0] && a[1] <= b[1] && a[2] >= b[2] && a[3] >= b[3];
   function available() {
     const o = origin();
     return points
@@ -152,16 +163,12 @@
         try {
           features.push(...map.querySourceFeatures(id, { sourceLayer: 'poi' }));
         } catch {}
-    const hits = cache
-      .filter(
-        x => Date.now() - x.at < 7 * ttl && x.box[0] < b[2] && x.box[2] > b[0] && x.box[1] < b[3] && x.box[3] > b[1]
-      )
-      .reverse();
-    const detailed = hits.flatMap(x => x.points).filter(p => within(p, b));
+    const hits = W.around(b);
+    const detailed = W.points(b);
     const tiles = D.tiles(features).filter(p => within(p, b) && !hits.some(x => within(p, x.box)));
     points = D.merge(detailed, tiles);
     if (hits.length && hits.every(x => Date.now() - x.at >= ttl) && !notice)
-      notice = 'Données enregistrées il y a plus de 24 h';
+      notice = 'Eau enregistrée ' + ago(W.since(b));
     render();
   }
   async function load() {
@@ -178,13 +185,15 @@
       render();
       return;
     }
-    if (cache.some(x => Date.now() - x.at < ttl && covers(x.box, b))) {
+    if (W.covered(b, ttl)) {
       notice = 'Résultats enregistrés récemment';
       refresh(true);
       return;
     }
     if (navigator.onLine === false) {
-      notice = 'Hors connexion · données enregistrées uniquement';
+      notice = W.around(b).length
+        ? 'Hors connexion · eau enregistrée ' + ago(W.since(b))
+        : 'Hors connexion · aucune eau enregistrée ici';
       render();
       return;
     }
@@ -200,20 +209,10 @@
     render();
     const t = setTimeout(() => c.abort(), 20000);
     try {
-      const url = 'https://postpass.geofabrik.de/api/interpreter?' + new URLSearchParams({ data: D.sql(b) });
-      const r = await fetch(url, { signal: c.signal });
-      if (!r.ok) throw Error('HTTP ' + r.status);
-      const doc = await r.json();
-      const result = D.detailed(doc);
+      const result = await W.download(b, c.signal);
       if (pending !== c) return;
-      cache = cache.filter(x => !covers(b, x.box));
-      cache.push({ box: b, points: result, at: Date.now() });
-      cache = cache.slice(-12);
-      try {
-        store.set('charly-water-cache-v25', cache);
-      } catch {}
       notice =
-        doc.features.length >= 500
+        result.length >= 500
           ? 'Résultats limités · zoome davantage'
           : result.length
             ? 'Recherche détaillée terminée'

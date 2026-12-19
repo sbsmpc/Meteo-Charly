@@ -177,7 +177,8 @@
     $('offlineGet').disabled = true;
     $('offlineStop').hidden = false;
     let done = 0,
-      failed = 0;
+      failed = 0,
+      water = '';
     try {
       for (let i = 0; i < list.length && !controller.signal.aborted; i += 20) {
         const batch = list.slice(i, i + 20);
@@ -196,6 +197,16 @@
         }
         $('offlineStatus').textContent = done + ' enregistrés · ' + failed + ' échecs / ' + list.length;
       }
+      // #91 : puis l'eau autour de ces spots (cases de la grille, celles de moins de 7 jours sont sautées).
+      if (!controller.signal.aborted && W.available() && navigator.onLine !== false) {
+        const w = await getWater(W.cells(list), controller.signal, (i, n) =>
+          waterSummary('💧 Eau autour des spots : zone ' + i + ' / ' + n + '…')
+        );
+        water =
+          (w.ok ? w.ok + ' zone' + (w.ok > 1 ? 's' : '') + ' d’eau enregistrée' + (w.ok > 1 ? 's' : '') : '') +
+          (w.ko ? (w.ok ? ', ' : '') + w.ko + ' injoignable' + (w.ko > 1 ? 's' : '') : '') +
+          (w.capped ? ' (' + MAX_CELLS + ' zones au plus par téléchargement)' : '');
+      }
     } finally {
       running = false;
       controller = null;
@@ -203,9 +214,120 @@
       $('offlineStop').hidden = true;
       renderOffline();
       $('offlineStatus').textContent += ' · ' + done + ' téléchargés, ' + failed + ' échecs.';
+      waterSummary(water ? '💧 ' + water + '.' : '');
     }
   };
   $('offlineStop').onclick = () => controller?.abort();
+
+  /* ---------- 4.5 (#91) : l'eau hors connexion ---------- */
+  const W = WaterOffline,
+    MAX_CELLS = 25,
+    PAUSE = 800; // une requête à la fois, avec une pause : Postpass est un service gratuit de Geofabrik
+  const wait = (ms, signal) =>
+    new Promise(ok => {
+      const t = setTimeout(ok, ms);
+      signal?.addEventListener('abort', () => (clearTimeout(t), ok()), { once: true });
+    });
+  function waterSummary(extra = '') {
+    const s = W.summary(),
+      A = Charly.aires,
+      aires =
+        'Aires et vidanges d’Europe intégrées' +
+        (A?.generated ? ' (données du ' + new Date(A.generated).toLocaleDateString('fr-FR') + ')' : '') +
+        '. ';
+    $('waterOfflineStatus').textContent =
+      (extra ? extra + ' ' : '') +
+      aires +
+      (!W.available()
+        ? 'Stockage local indisponible : l’eau n’est pas gardée.'
+        : s.zones
+          ? s.points +
+            ' point' +
+            (s.points > 1 ? 's' : '') +
+            ' d’eau dans ' +
+            s.zones +
+            ' zone' +
+            (s.zones > 1 ? 's' : '') +
+            ' · la plus ancienne ' +
+            ago(s.oldest) +
+            '.'
+          : 'Aucune eau enregistrée pour l’instant.');
+    $('waterOfflineClear').disabled = !s.zones;
+  }
+  W.onChange(() => {
+    if (dialog.open && !running) waterSummary();
+  });
+  // Zones manquantes ou vieilles de plus de 7 jours, au plus MAX_CELLS, une à la fois.
+  async function getWater(boxes, signal, say) {
+    const missing = boxes.filter(b => !W.covered(b, W.FRESH)).slice(0, MAX_CELLS);
+    let ok = 0,
+      ko = 0;
+    for (const [i, b] of missing.entries()) {
+      if (signal.aborted) break;
+      if (i) await wait(PAUSE, signal);
+      if (signal.aborted) break;
+      say?.(i + 1, missing.length);
+      try {
+        await W.download(b, signal);
+        ok++;
+      } catch {
+        if (signal.aborted) break;
+        ko++;
+      }
+    }
+    return { ok, ko, skipped: boxes.length - missing.length, capped: boxes.length > MAX_CELLS };
+  }
+  $('waterOfflineGet').onclick = async () => {
+    if (running) return;
+    await W.ready;
+    if (!W.available()) return waterSummary();
+    if (navigator.onLine === false) return waterSummary('Pas de réseau pour l’instant.');
+    const v = userMarker?.getLngLat() || map?.getCenter();
+    if (!v) return waterSummary('Position inconnue : ouvre la carte ou active le GPS.');
+    // ≈ 100 km × 100 km en 4 cadres, pour rester sous la limite de 500 points par requête.
+    const big = W.boxAround({ lat: v.lat, lon: v.lng }, 100),
+      mx = (big[0] + big[2]) / 2,
+      my = (big[1] + big[3]) / 2,
+      boxes = [
+        [big[0], big[1], mx, my],
+        [mx, big[1], big[2], my],
+        [big[0], my, mx, big[3]],
+        [mx, my, big[2], big[3]]
+      ];
+    running = true;
+    controller = new AbortController();
+    $('waterOfflineGet').disabled = $('offlineGet').disabled = true;
+    $('offlineStop').hidden = false;
+    try {
+      const r = await getWater(boxes, controller.signal, (i, n) => waterSummary('💧 Zone ' + i + ' / ' + n + '…'));
+      running = false;
+      waterSummary(
+        controller.signal.aborted
+          ? 'Arrêté.'
+          : r.ko
+            ? 'Eau enregistrée en partie (' +
+              r.ko +
+              ' zone' +
+              (r.ko > 1 ? 's' : '') +
+              ' injoignable' +
+              (r.ko > 1 ? 's' : '') +
+              ').'
+            : r.ok
+              ? '💧 Eau enregistrée autour de toi.'
+              : '💧 Déjà à jour autour de toi.'
+      );
+    } finally {
+      running = false;
+      controller = null;
+      $('waterOfflineGet').disabled = $('offlineGet').disabled = false;
+      $('offlineStop').hidden = true;
+    }
+  };
+  $('waterOfflineClear').onclick = async () => {
+    await W.clear();
+    waterSummary('Eau enregistrée effacée.');
+  };
+  Charly.offlineWater = { getWater, MAX_CELLS };
   function scan(data, p) {
     const H = data?.hourly;
     if (!H?.time) return [];
@@ -275,6 +397,7 @@
     if ($('menuDialog').open) $('menuDialog').close();
     init();
     renderOffline();
+    waterSummary();
     dialog.showModal();
   };
   $('travelClose').onclick = () => dialog.close();

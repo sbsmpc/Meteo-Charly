@@ -632,23 +632,16 @@
   }
   // Secours en ligne (3.9) : peu ou pas d'eau connue à moins d'une demi-heure → robinets et bornes OSM autour,
   // via Postpass comme « Points d'eau ». Ne bloque jamais : 20 s au plus, et la cause d'un échec est dite.
+  // 4.5 (#91) : la zone est gardée (WaterOffline) ; moins de 7 jours → pas de requête ; sans réseau → on la relit.
   async function waterOnline(signal) {
-    if (navigator.onLine === false) return { state: 'offline', places: [] };
     if (typeof WaterData !== 'object') return { state: 'skipped', places: [] };
-    const dlat = 0.35,
+    const W = typeof WaterOffline === 'object' ? WaterOffline : null,
+      dlat = 0.35,
       dlon = dlat / Math.cos((origin.lat * Math.PI) / 180),
       box = [origin.lon - dlon, origin.lat - dlat, origin.lon + dlon, origin.lat + dlat];
-    const c = new AbortController(),
-      stopIt = () => c.abort();
-    signal.addEventListener('abort', stopIt);
-    const t = setTimeout(stopIt, 20000);
-    try {
-      const r = await fetch(
-        'https://postpass.geofabrik.de/api/interpreter?' + new URLSearchParams({ data: WaterData.sql(box) }),
-        { signal: c.signal }
-      );
-      if (!r.ok) throw Error('HTTP ' + r.status);
-      const places = WaterData.detailed(await r.json())
+    if (W) await W.ready;
+    const keep = list =>
+      list
         .filter(w => (w.cat === 'potable' || w.cat === 'fill') && !(freeOnly && w.tags?.fee === 'yes'))
         .map(w => ({
           lat: w.lat,
@@ -657,9 +650,25 @@
           water: w,
           facts: [w.cat === 'fill' ? 'remplissage réservoir' : 'eau potable']
         }));
-      return { state: 'ok', places };
+    const stored = state =>
+      W && W.around(box).length ? { state, places: keep(W.points(box)), at: W.since(box) } : null;
+    if (W && W.covered(box, W.FRESH)) return stored('stored');
+    if (navigator.onLine === false) return stored('stored-offline') || { state: 'offline', places: [] };
+    const c = new AbortController(),
+      stopIt = () => c.abort();
+    signal.addEventListener('abort', stopIt);
+    const t = setTimeout(stopIt, 20000);
+    try {
+      if (W) return { state: 'ok', places: keep(await W.download(box, c.signal)) };
+      const r = await fetch(
+        'https://postpass.geofabrik.de/api/interpreter?' + new URLSearchParams({ data: WaterData.sql(box) }),
+        { signal: c.signal }
+      );
+      if (!r.ok) throw Error('HTTP ' + r.status);
+      return { state: 'ok', places: keep(WaterData.detailed(await r.json())) };
     } catch {
-      return { state: signal.aborted ? 'aborted' : 'down', places: [] };
+      if (signal.aborted) return { state: 'aborted', places: [] };
+      return stored('stored-down') || { state: 'down', places: [] };
     } finally {
       clearTimeout(t);
       signal.removeEventListener('abort', stopIt);
@@ -683,7 +692,8 @@
     const out = [];
     if (noBundle) out.push('les aires embarquées sont absentes de cette version');
     if (online === 'down') out.push('le serveur OpenStreetMap ne répond pas');
-    if (online === 'offline') out.push('pas de réseau pour chercher les robinets autour');
+    if (online === 'offline')
+      out.push('pas de réseau, et pas de robinets enregistrés ici (☰ › Alertes & hors connexion › 💧 Eau)');
     return out;
   }
   function renderWater(p, briefs, why) {
@@ -758,10 +768,14 @@
     const offlinePlaces = await waterPlaces();
     if (id !== runId) return;
     let p = M.water({ origin, places: offlinePlaces }),
-      online = 'skipped';
+      online = 'skipped',
+      storedAt = null;
     // Les robinets en ligne ne servent que pour l'eau : les vidanges d'Europe sont déjà toutes embarquées.
     if (need === 'water' && (p.options.length < 3 || p.options[0].drive > 0.5)) {
-      status.textContent = 'Charly cherche aussi les robinets et bornes autour, en ligne…';
+      status.textContent =
+        navigator.onLine === false
+          ? 'Pas de réseau : Charly relit les robinets enregistrés…'
+          : 'Charly cherche aussi les robinets et bornes autour, en ligne…';
       controller = new AbortController();
       dlg.classList.add('move-busy');
       const r = await waterOnline(controller.signal);
@@ -769,6 +783,7 @@
       dlg.classList.remove('move-busy');
       controller = null;
       online = r.state;
+      storedAt = r.at || null;
       if (r.places.length) p = M.water({ origin, places: [...offlinePlaces, ...r.places] });
     }
     const why = waterWhy(online, !!Charly.aires?.failed);
@@ -806,6 +821,8 @@
       ' à portée' +
       (p.options.length && why.length ? ' · ' + why.join(', ') : '') +
       (offline && !why.length ? ' · réseau coupé' : '') +
+      // #91 : robinets relus sans réseau (ou serveur muet) : on dit de quand ils datent.
+      (storedAt && online !== 'stored' ? ' · robinets enregistrés ' + ago(storedAt) : '') +
       '.';
   }
 
