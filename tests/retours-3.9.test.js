@@ -120,7 +120,8 @@ const BUNDLE = {
     await page.locator('.move-card.best button', { hasText: 'Voir la fiche' }).click();
     await page.waitForFunction(() => $('airesDialog').open);
     assert.equal(await page.locator('#airesTitle').innerText(), 'Borne du port');
-    assert.equal(await page.evaluate(() => $('compareDialog').open), false);
+    // #54 : le panneau Eau reste ouvert, réduit, avec ses repères : on y revient en fermant la fiche.
+    assert.deepEqual(await page.evaluate(() => [$('compareDialog').open, Charly.move.reduced]), [true, true]);
 
     // #9 : case « Payant » — décochée par défaut, enregistrée, gardée à l'export / import GPX, cochée en adoptant une aire payante.
     await page.keyboard.press('Escape');

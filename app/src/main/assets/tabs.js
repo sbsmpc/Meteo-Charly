@@ -39,7 +39,9 @@
         else Charly.night.toggleSize();
       } else if (next === 'water' || next === 'move') {
         const want = next === 'water' ? 'water' : 'sun';
-        Charly.move.open(want); // toucher de nouveau l'onglet relance le calcul (la météo a pu changer)
+        // Toucher de nouveau l'onglet relance le calcul (la météo a pu changer) et, #55, déplie le panneau réduit.
+        if (tab === next && Charly.move.isOpen && Charly.move.reduced) Charly.move.setReduced(false, false);
+        Charly.move.open(want);
       }
     } finally {
       switching = false;

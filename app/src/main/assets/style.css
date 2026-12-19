@@ -4452,3 +4452,138 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   font-weight: 800;
   vertical-align: 1px;
 }
+
+/* ---------- #53 : les trois suggestions d'eau sur la carte ---------- */
+.water-pin-wrap {
+  padding-bottom: 6px;
+  cursor: pointer;
+}
+.water-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: radial-gradient(circle at 35% 30%, #bfe6fb, #3aa6d8 60%, #0a5c8a);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  animation: night-drop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.water-pin.rank-2 {
+  animation-delay: 0.16s;
+}
+.water-pin.rank-3 {
+  animation-delay: 0.32s;
+}
+.reduce-motion .water-pin {
+  animation: none;
+}
+.water-pin-ico {
+  transform: rotate(45deg);
+  font-size: 18px;
+  line-height: 1;
+}
+.water-pin-n {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  transform: rotate(45deg);
+  background: #13294b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.water-pin.focused {
+  outline: 3px solid #ffce54;
+  outline-offset: 2px;
+  z-index: 2;
+}
+.water-pin-wrap:has(.focused) {
+  z-index: 2;
+}
+.move-card.focused {
+  border-color: #3aa6d8;
+  box-shadow: 0 0 0 3px #3aa6d855;
+}
+.move-rank {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0a5c8a;
+}
+
+/* ---------- #55 : panneau Eau / Bouger réductible ---------- */
+#compareDialog[open] {
+  padding-top: 0;
+  transition: max-height 0.3s ease;
+}
+.reduce-motion #compareDialog[open] {
+  transition: none;
+}
+#compareDialog.reduced[open] {
+  max-height: 40dvh;
+}
+#compareDialog.reduced
+  :is(
+    .move-options,
+    .compare-method,
+    .move-sentence,
+    .move-here,
+    .move-verdict-actions,
+    .move-help,
+    .move-facts,
+    .move-stats,
+    .move-meta,
+    #moveFrom
+  ) {
+  display: none;
+}
+#compareDialog.reduced .spot-head {
+  padding-bottom: 4px;
+}
+#compareDialog.reduced .spot-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+#compareDialog.reduced .move-verdict {
+  margin: 4px 0 8px;
+  padding: 10px 14px;
+}
+#compareDialog.reduced .move-word {
+  font-size: 18px;
+}
+#compareDialog.reduced .move-status {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+}
+#compareDialog.reduced .move-cards {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+#compareDialog.reduced .move-card {
+  flex: 0 0 min(80%, 320px);
+  scroll-snap-align: center;
+  padding: 9px 12px;
+}
+#compareDialog.reduced .move-actions {
+  margin-top: 4px;
+}
+#compareDialog.reduced .move-actions button {
+  padding: 7px;
+}
+/* #54 : fiche ouverte depuis Eau, la carte reste nette derrière (la goutte y est mise en évidence). */
+#airesDialog.from-water::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
