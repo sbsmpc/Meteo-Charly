@@ -91,7 +91,9 @@ const html = `<body style="margin:0;background:#f4f1ec;font-family:system-ui;col
     return Array.from(x.getImageData(0, 0, 512, 512).data);
   }, logo);
   const png = pngRGBA(512, 512, Uint8Array.from(store));
-  for (const lang of ['fr-FR', 'en-US'])
-    fs.writeFileSync(path.join(dir, '..', '..', 'fastlane', 'metadata', 'android', lang, 'images', 'icon.png'), png);
+  for (const lang of ['fr-FR', 'en-US']) {
+    const images = path.join(dir, '..', '..', 'fastlane', 'metadata', 'android', lang, 'images');
+    if (fs.existsSync(images)) fs.writeFileSync(path.join(images, 'icon.png'), png); // absent de la version privée
+  }
   await b.close();
 })();
