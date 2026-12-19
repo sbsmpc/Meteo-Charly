@@ -174,9 +174,11 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.evaluate(() => selected?.name), 'Plage proche');
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
 
-    // Retour Android : ferme la fenêtre.
+    // Retour Android : réduit d'abord le panneau (#55), puis le ferme.
     await page.locator('#compareOpen').click();
     await page.waitForFunction(() => !document.querySelector('#moveVerdict').hidden);
+    assert.equal(await page.evaluate(() => window.charlyBack()), true);
+    assert.deepEqual(await page.evaluate(() => [$('compareDialog').open, Charly.move.reduced]), [true, true]);
     assert.equal(await page.evaluate(() => window.charlyBack()), true);
     assert.equal(await page.locator('#compareDialog').isVisible(), false);
     assert.deepEqual(errors, []);

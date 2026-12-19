@@ -48,7 +48,8 @@
       origin = { lat: p.lat, lon: p.lng, name: 'ta position', kind: 'gps' };
     } else if (selected && selected.kind !== 'me') {
       origin = { lat: selected.lat, lon: selected.lon, name: selected.name, kind: 'place' };
-    } else {
+    } else if (!(origin?.kind === 'map' && ownMove)) {
+      // #53 : si la carte n'a bougé que pour montrer les suggestions, le point de départ ne change pas.
       const c = map?.getCenter();
       origin = c ? { lat: c.lat, lon: c.lng, name: 'le centre de la carte', kind: 'map' } : null;
     }
@@ -77,6 +78,7 @@
 
   function stop() {
     runId++;
+    clearWaterPins();
     controller?.abort();
     controller = null;
     progress.hidden = true;
@@ -106,6 +108,8 @@
     forced = false;
     verdictEl.hidden = true;
     cardsEl.replaceChildren();
+    clearWaterPins();
+    setReduced(store.get(REDUCED, false), false);
     // Panneau posé au-dessus de la barre des onglets (non modal), qui reste utilisable.
     if (!dlg.open) dlg.show();
     run(true);
@@ -114,7 +118,136 @@
     stop();
     gpsToken++;
     if (!$('moveIntro').hidden) dismissIntro();
+    clearWaterPins();
     dlg.close();
+  }
+
+  /* ---------- #55 : panneau réductible, comme Dormir ---------- */
+  const REDUCED = 'charly-move-reduced',
+    grip = $('moveGrip');
+  let reduced = false;
+  function setReduced(on, refit = true) {
+    reduced = !!on;
+    dlg.classList.toggle('reduced', reduced);
+    grip.setAttribute('aria-expanded', String(!reduced));
+    grip.setAttribute('aria-label', reduced ? 'Agrandir le panneau' : 'Réduire le panneau');
+    store.set(REDUCED, reduced);
+    if (!refit || !dlg.open || !waterPins.length) return;
+    requestAnimationFrame(() => (focusedPin >= 0 ? flyToOption(focusedPin) : fitWater()));
+  }
+  let dragY = null,
+    draggedAt = 0;
+  grip.onclick = () => {
+    if (Date.now() - draggedAt > 400) setReduced(!reduced);
+  };
+  for (const el of [grip, dlg.querySelector('.spot-head')]) {
+    el.addEventListener('pointerdown', e => {
+      if (e.target.closest('button:not(#moveGrip)')) return;
+      dragY = e.clientY;
+      el.setPointerCapture?.(e.pointerId);
+    });
+    el.addEventListener('pointerup', e => {
+      if (dragY == null) return;
+      const dy = e.clientY - dragY;
+      dragY = null;
+      if (Math.abs(dy) < 30) return;
+      draggedAt = Date.now();
+      if (dy > 0 !== reduced) setReduced(dy > 0);
+    });
+    el.addEventListener('pointercancel', () => (dragY = null));
+  }
+
+  /* ---------- #53 : les trois suggestions d'eau sur la carte (💧 ou ♻️, numérotées) ---------- */
+  let waterPins = [],
+    focusedPin = -1,
+    ownMove = false; // carte déplacée par l'app (cadrage des suggestions), pas par l'utilisateur
+  const watchMoves = () => {
+    if (watchMoves.done || !map) return;
+    watchMoves.done = true;
+    map.on('movestart', e => {
+      if (e.originalEvent) ownMove = false; // geste de l'utilisateur
+    });
+  };
+  const motion = () => !document.body.classList.contains('reduce-motion');
+  function clearWaterPins() {
+    for (const p of waterPins) p.marker.remove();
+    waterPins = [];
+    focusedPin = -1;
+  }
+  function addWaterPins(options) {
+    clearWaterPins();
+    if (!map) return;
+    waterPins = options.map((o, i) => {
+      const wrap = h('div', 'water-pin-wrap'),
+        pin = h('button', 'water-pin rank-' + (i + 1));
+      pin.type = 'button';
+      pin.append(h('span', 'water-pin-ico', need === 'dump' ? '♻️' : '💧'), h('b', 'water-pin-n', String(i + 1)));
+      pin.setAttribute('aria-label', 'N° ' + (i + 1) + ' · ' + o.d.name);
+      wrap.append(pin);
+      wrap.onclick = e => {
+        e.stopPropagation();
+        if (!reduced) setReduced(true, false); // toucher un repère réduit le panneau pour voir la carte
+        focusOption(i);
+      };
+      return {
+        o,
+        pin,
+        marker: new maplibregl.Marker({ element: wrap, anchor: 'bottom' }).setLngLat([o.d.lon, o.d.lat]).addTo(map)
+      };
+    });
+  }
+  // Partie de la carte visible au-dessus du panneau (ou d'une fiche ouverte par-dessus).
+  function visibleBand(cover) {
+    const r = map.getContainer().getBoundingClientRect(),
+      top = document.querySelector('.top').getBoundingClientRect().bottom + 10,
+      bottom = Math.min(r.bottom, (cover || dlg).getBoundingClientRect().top) - 10;
+    return { r, top, bottom: Math.max(bottom, top + 80) };
+  }
+  function fitWater() {
+    if (!map || !waterPins.length) return;
+    const pts = waterPins.map(p => [p.o.d.lon, p.o.d.lat]);
+    if (origin) pts.push([origin.lon, origin.lat]);
+    watchMoves();
+    ownMove = true;
+    const lons = pts.map(p => p[0]),
+      lats = pts.map(p => p[1]),
+      b = visibleBand();
+    map.fitBounds(
+      [
+        [Math.min(...lons), Math.min(...lats)],
+        [Math.max(...lons), Math.max(...lats)]
+      ],
+      {
+        // En haut, la hauteur d'une goutte (ancrée par sa pointe) en plus de la marge.
+        padding: { top: b.top - b.r.top + 64, bottom: b.r.bottom - b.bottom + 24, left: 40, right: 40 },
+        maxZoom: 15,
+        duration: motion() ? 700 : 0
+      }
+    );
+  }
+  function flyToOption(i, cover) {
+    const p = waterPins[i];
+    if (!map || !p) return;
+    const b = visibleBand(cover);
+    watchMoves();
+    ownMove = true;
+    map.flyTo({
+      center: [p.o.d.lon, p.o.d.lat],
+      zoom: Math.max(map.getZoom(), 15),
+      offset: [0, (b.top + b.bottom) / 2 + 24 - (b.r.top + b.r.height / 2)], // la goutte s'élève au-dessus du point
+      duration: motion() ? 700 : 0
+    });
+  }
+  function focusOption(i, cover) {
+    focusedPin = i;
+    waterPins.forEach((p, j) => p.pin.classList.toggle('focused', j === i));
+    Array.from(cardsEl.children).forEach((c, j) => c.classList.toggle('focused', j === i));
+    cardsEl.children[i]?.scrollIntoView?.({
+      block: 'nearest',
+      inline: 'center',
+      behavior: motion() ? 'smooth' : 'auto'
+    });
+    flyToOption(i, cover);
   }
   /* ---------- 4.0.2 : accueil de Bouger ---------- */
   const INTRO_SEEN = 'charly-move-intro-seen',
@@ -157,7 +290,12 @@
     },
     get intro() {
       return !$('moveIntro').hidden;
-    }
+    },
+    get reduced() {
+      return reduced;
+    },
+    setReduced,
+    toggleSize: () => setReduced(!reduced)
   };
   $('compareClose').onclick = close;
   dlg.addEventListener('cancel', e => {
@@ -170,7 +308,9 @@
       dismissIntro();
       return true;
     }
-    close();
+    // #55 : le retour réduit d'abord le panneau, puis le ferme.
+    if (!reduced) setReduced(true);
+    else close();
     return true;
   });
 
@@ -499,11 +639,18 @@
       signal.removeEventListener('abort', stopIt);
     }
   }
-  function showPlace(o) {
+  // #54 : « Voir la fiche » garde le panneau (réduit) et ses repères, zoome sur la goutte et la met en évidence,
+  // au-dessus de la fiche ; en fermant la fiche, on retrouve les trois suggestions.
+  function showPlace(o, i) {
     if (o.spot) return openSpot(o.spot);
-    close();
-    map?.flyTo({ center: [o.lon, o.lat], zoom: Math.max(map.getZoom(), o.place ? 13 : 15), duration: 0 });
-    if (o.place) Charly.aires?.detail(o.place);
+    if (!reduced) setReduced(true, false);
+    if (o.place && Charly.aires?.detail) {
+      const sheet = $('airesDialog');
+      sheet.classList.add('from-water'); // fond transparent : la goutte reste nette au-dessus de la fiche
+      sheet.addEventListener('close', () => sheet.classList.remove('from-water'), { once: true });
+      Charly.aires.detail(o.place);
+      requestAnimationFrame(() => focusOption(i, sheet.open ? sheet : null));
+    } else focusOption(i);
   }
   // Pourquoi on n'a rien (ou peu) : dit en clair plutôt qu'un « rien » muet.
   function waterWhy(online, noBundle) {
@@ -540,18 +687,20 @@
       return;
     }
     verdictEl.dataset.verdict = 'water';
+    addWaterPins(p.options);
+    requestAnimationFrame(fitWater);
     verdictEl.replaceChildren(
       h('strong', 'move-word', NEED[need].word + ' à ' + M.duration(b.drive) + '.'),
       h('p', 'move-sentence', b.d.name + ' : ' + b.d.facts.join(' · ') + '.')
     );
-    for (const o of p.options) {
+    p.options.forEach((o, i) => {
       const card = h('article', 'move-card');
       card.dataset.band = o.band.id;
       if (o === b) card.classList.add('best');
       const head = h('div', 'move-card-head');
       head.append(
         h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)),
-        h('span', 'move-sky', need === 'dump' ? '♻️' : '💧')
+        h('span', 'move-sky move-rank', (need === 'dump' ? '♻️' : '💧') + ' ' + (i + 1)) // même numéro que sur la carte
       );
       const facts = h('div', 'move-facts');
       for (const f of o.d.facts) facts.append(h('span', null, f));
@@ -561,7 +710,7 @@
         btn(
           '',
           o.d.spot ? 'Voir la météo' : o.d.place ? 'Voir la fiche' : 'Voir sur la carte',
-          () => showPlace(o.d),
+          () => showPlace(o.d, i),
           'Voir ' + o.d.name
         )
       );
@@ -575,7 +724,7 @@
       if (s) card.append(h('small', 'move-stats', 'Sur place ' + (when ? 'demain' : 'aujourd’hui') + ' : ' + brief(s)));
       card.append(actions);
       cardsEl.append(card);
-    }
+    });
   }
   async function runWater() {
     const id = runId;

@@ -100,7 +100,7 @@ const BUNDLE = {
     assert.deepEqual(await names(), ['Borne du port']);
     assert.match(await page.locator('.move-word').innerText(), /^♻️ Vidange à/);
     assert.equal(await page.textContent('#moveTitle'), 'Où faire la vidange\u00a0?');
-    assert.equal(await page.locator('.move-card .move-sky').first().innerText(), '♻️');
+    assert.equal(await page.locator('.move-card .move-sky').first().innerText(), '♻️ 1'); // #53 : numéro de la carte
     assert.equal(postpass, before, 'pas de recherche de robinets pour une vidange');
 
     // Vidange, tous prix : la plus proche est payante, puis la borne, puis ton spot « vidange ».
