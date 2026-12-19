@@ -67,6 +67,18 @@ jobs:
         run: |
           bash build.sh
           test "$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump packagename build/meteo-charly.apk)" = fr.meteoch.charly
+      # #41 : bundle Google Play (.aab), non signé : on vérifie qu'il se construit et qu'il est valide.
+      - name: Bundle Google Play
+        env:
+          BUNDLETOOL_VERSION: 1.18.3
+          BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/bundletool.jar" \
+            "https://github.com/google/bundletool/releases/download/$BUNDLETOOL_VERSION/bundletool-all-$BUNDLETOOL_VERSION.jar"
+          echo "$BUNDLETOOL_SHA256  $RUNNER_TEMP/bundletool.jar" | sha256sum -c -
+          METEO_BUNDLE=1 METEO_BUNDLETOOL="$RUNNER_TEMP/bundletool.jar" bash build.sh
+          java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle=build/meteo-charly-non-signe.aab > /dev/null
+          test "$(java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle=build/meteo-charly-non-signe.aab --xpath /manifest/@package)" = fr.meteoch.charly
       # APK d'essai « Charly test » : autre identifiant, il s'installe à côté de l'app officielle sans la toucher.
       # Signé avec la clé éphémère : à installer pour essayer, jamais à publier.
       - name: Compilation de la variante d'essai
