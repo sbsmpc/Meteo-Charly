@@ -112,7 +112,7 @@ Captures : `node tools/store-screenshots.js` les régénère en 1 080 × 1 920 a
 **IzzyOnDroid** reprend tel quel l'APK signé des GitHub Releases : les installations GitHub et IzzyOnDroid restent interchangeables. Inclusion : une demande sur https://codeberg.org/IzzyOnDroid/repodata/issues (le dépôt GitLab historique est archivé), avec le lien du dépôt.
 
 ## Politique de confidentialité en ligne (Google Play)
-Google Play demande une URL publique. `docs/privacy.html` (français) et `docs/privacy-en.html` (anglais) sont générées depuis `PRIVACY.md` et `PRIVACY.en.md` par `node tools/privacy-pages.js` ; le test `privacy-pages` échoue si on modifie l'un sans régénérer. Une fois GitHub Pages activé (Settings › Pages › Deploy from a branch › `main`, dossier `/docs`), les adresses sont :
+Google Play demande une URL publique (GitHub Pages est activé). `docs/privacy.html` (français) et `docs/privacy-en.html` (anglais) sont générées depuis `PRIVACY.md` et `PRIVACY.en.md` par `node tools/privacy-pages.js` ; le test `privacy-pages` échoue si on modifie l'un sans régénérer. Une fois GitHub Pages activé (Settings › Pages › Deploy from a branch › `main`, dossier `/docs`), les adresses sont :
 
 - https://sbsmpc.github.io/Meteo-Charly/privacy.html
 - https://sbsmpc.github.io/Meteo-Charly/privacy-en.html
