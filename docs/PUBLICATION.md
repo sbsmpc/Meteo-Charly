@@ -33,6 +33,8 @@ bash build.sh
 unset METEO_KEYSTORE_PASSWORD METEO_KEY_PASSWORD
 ```
 
+Google Play (signature d'apps, clé d'envoi) : voir [PLAY-CONSOLE.md](PLAY-CONSOLE.md).
+
 Utiliser la même clé pour toutes les mises à jour officielles. Sauvegarder la clé en lieu sûr. Sans la clé, il n'est pas possible de produire une mise à jour signée de la même manière.
 
 ## Release automatique (recommandé)
