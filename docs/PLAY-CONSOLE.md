@@ -130,7 +130,7 @@ Les textes et les images viennent de `fastlane/metadata/android/` : les copier d
 | Nom de l'app | `title.txt` | 30 caractères | « Météo Charly », 12 |
 | Description courte | `short_description.txt` | 80 | fr 72, en 79 |
 | Description complète | `full_description.txt` (HTML simple accepté) | 4000 | fr ≈ 2 350, en ≈ 1 500 |
-| Icône | `images/icon.png` | 512 × 512 | ✓ |
+| Icône | `images/icon.png` | 512 × 512, PNG 32 bits sRGB, carré plein (#77, généré par `design/icones/render-a.js`) | ✓ |
 | Image de présentation | `images/featureGraphic.png` | 1024 × 500 | ✓ |
 | Captures téléphone | `images/phoneScreenshots/1.png` à `6.png` | 2 à 8, rapport ≤ 2:1 | 6, en 1080 × 1920 |
 
