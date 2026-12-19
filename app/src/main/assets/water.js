@@ -286,11 +286,7 @@
           'Source : ' + url + ' · ' + c.label + ' · © OpenStreetMap'
         );
       }),
-      btn('', '🌤️ Météo', () => {
-        dlg.close();
-        $('weatherMode').click();
-        selectPlace({ ...p, kind: 'city', sub: c.label });
-      })
+      btn('', '📤 Partager', () => sharePlace({ ...p, description: c.label })) // retours 4.3 : à la place de Météo
     );
     content.append(actions);
     if (!dlg.open) dlg.showModal();

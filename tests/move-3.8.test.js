@@ -169,8 +169,13 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.locator('#moveVerdict button', { hasText: 'Revenir au verdict' }).click();
     await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Reste.');
     assert.equal(await page.locator('.water-pin').count(), 0, 'repères retirés hors « Je dois partir »');
+    // Retours 4.3 : panneau réduit, « Je dois partir » reste là.
+    await page.locator('#moveGrip').click();
+    assert.equal(await page.evaluate(() => Charly.move.reduced), true);
     await page.locator('.move-force').click();
     await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'forced');
+    assert.equal(await page.locator('#moveVerdict button', { hasText: 'Revenir au verdict' }).isVisible(), true);
+    await page.locator('#moveGrip').click();
     await page.evaluate(() => {
       for (const s of SPOTS) weather(s, 'sun');
     });

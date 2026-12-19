@@ -4534,11 +4534,9 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 }
 #compareDialog.reduced
   :is(
-    .move-options,
     .compare-method,
     .move-sentence,
     .move-here,
-    .move-verdict-actions,
     .move-help,
     .move-facts,
     .move-stats,
@@ -4549,6 +4547,42 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 }
 #compareDialog.reduced .spot-head {
   padding-bottom: 4px;
+}
+/* Retours 4.3 : même réduit, on bascule Eau / Vidange et on force « Je dois partir ». */
+#compareDialog.reduced :is(#moveWhen, #moveGps),
+#compareDialog.reduced:not([data-want='water']) .move-options {
+  display: none;
+}
+#compareDialog.reduced .move-options {
+  margin: 0 0 6px;
+}
+#compareDialog.reduced .water-need {
+  gap: 6px;
+}
+#compareDialog.reduced :is(#waterNeed button, .water-free) {
+  padding: 5px 11px;
+  font-size: 12.5px;
+}
+#compareDialog.reduced .move-verdict-actions {
+  margin-top: 6px;
+  gap: 6px;
+}
+#compareDialog.reduced .move-verdict-actions button {
+  width: auto;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+/* Retours 4.3 : sur téléphone, l'en-tête glisse sans que la page ne vole le geste ; poignée plus haute. */
+#compareDialog .spot-head {
+  touch-action: none;
+}
+#compareDialog .night-grip,
+.night-panel .night-grip {
+  height: 30px;
+}
+#compareDialog .night-grip::before,
+.night-panel .night-grip::before {
+  margin-top: 11px;
 }
 #compareDialog.reduced .spot-head h2 {
   margin: 0;

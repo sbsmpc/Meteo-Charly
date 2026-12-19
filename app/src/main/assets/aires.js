@@ -339,11 +339,7 @@
             );
           }),
       btn('', '↗ Naviguer', () => navigateTo(p)),
-      btn('', '🌤️ Météo', () => {
-        dlg.close();
-        $('weatherMode').click();
-        selectPlace({ ...p, kind: 'city', sub: k.label });
-      }),
+      btn('', '📤 Partager', () => sharePlace({ ...p, description: k.label })), // retours 4.3 : à la place de Météo
       btn('', '📋 Copier GPS', () => copyCoordsWithStatus(p.lat, p.lon))
     );
     content.append(actions);

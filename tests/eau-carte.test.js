@@ -126,7 +126,15 @@ const BUNDLE = {
     assert.equal(await page.locator('#moveGrip').getAttribute('aria-expanded'), 'false');
     const small = await page.locator('#compareDialog').evaluate(e => e.getBoundingClientRect().height);
     assert.ok(small < full, 'panneau réduit : ' + small + ' < ' + full);
-    assert.equal(await page.locator('.move-options').isVisible(), false);
+    // Retours 4.3 : même réduit, Eau / Vidange reste à portée de pouce (Aujourd'hui / Demain non).
+    assert.equal(await page.locator('#waterNeed').isVisible(), true);
+    assert.equal(await page.locator('#moveWhen').isVisible(), false);
+    await page.locator('#waterNeed [data-need=dump]').click();
+    await settle();
+    assert.deepEqual(await pins(), ['♻️1', '♻️2', '♻️3']);
+    assert.equal(await page.evaluate(() => Charly.move.reduced), true, 'reste réduit');
+    await page.locator('#waterNeed [data-need=water]').click();
+    await settle();
     assert.equal(await page.evaluate(() => localStorage.getItem('charly-move-reduced')), 'true');
     await page.locator('#moveGrip').click();
     assert.equal(await page.evaluate(() => Charly.move.reduced), false);
@@ -137,6 +145,24 @@ const BUNDLE = {
     await page.mouse.move(head.x + 20, head.y + 90, { steps: 4 });
     await page.mouse.up();
     assert.equal(await page.evaluate(() => Charly.move.reduced), true);
+    // Retours 4.3 : toucher l'en-tête d'un panneau réduit l'agrandit ; le geste compte même si le téléphone
+    // l'annule avant le lâcher (pointercancel).
+    await page.locator('#compareDialog .spot-head h2').click();
+    assert.equal(await page.evaluate(() => Charly.move.reduced), false, 'toucher l’en-tête : agrandit');
+    await page.locator('#moveGrip').click();
+    await page.evaluate(() => {
+      const el = $('moveGrip'),
+        r = el.getBoundingClientRect(),
+        ev = (type, y) =>
+          el.dispatchEvent(
+            new PointerEvent(type, { bubbles: true, pointerId: 7, button: 0, clientX: r.x + 20, clientY: y })
+          );
+      ev('pointerdown', r.y + 10);
+      ev('pointermove', r.y - 50);
+      ev('pointercancel', r.y - 50);
+    });
+    assert.equal(await page.evaluate(() => Charly.move.reduced), false, 'glissé annulé par le téléphone : agrandit');
+    await page.locator('#moveGrip').click();
     // Toucher de nouveau l'onglet Eau déplie le panneau (et relance la recherche).
     await page.locator('#waterTab').click();
     await settle();
@@ -163,6 +189,9 @@ const BUNDLE = {
     const c = await page.evaluate(() => map.getCenter());
     assert.ok(Math.abs(c.lat - 43) < 0.01, 'carte centrée sur la goutte : ' + c.lat);
     assert.ok(await inBand(await pinAt(0), 'airesDialog'), 'goutte visible au-dessus de la fiche');
+    // Retours 4.3 : la fiche propose Partager, plus Météo.
+    assert.equal(await page.locator('#airesDialog button', { hasText: 'Partager' }).count(), 1);
+    assert.equal(await page.locator('#airesDialog button', { hasText: 'Météo' }).count(), 0);
     assert.equal(await page.locator('.water-pin').first().getAttribute('class'), 'water-pin rank-1 focused');
     assert.deepEqual(await page.evaluate(() => [$('compareDialog').open, Charly.move.reduced]), [true, true]);
     // Retour : la fiche se ferme, on retrouve les suggestions ; puis le panneau se ferme et les repères partent.
