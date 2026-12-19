@@ -1,6 +1,6 @@
 # Historique des versions publiques
 
-## 4.5 (en préparation)
+## 4.5.0 — Eau hors connexion et départ de nuit
 - **Partir de nuit** (#93) : délogé à 3 h du matin ? Bouger affiche **🌙 Délogé ? Partir maintenant** de 21 h à 6 h. Un geste, et Charly propose le lieu de nuit le plus proche à plus de 3 km (tes spots de nuit, puis les aires et parkings intégrés), sans attendre le réseau, sur un écran sombre avec un gros **🧭 Y aller**. La météo de la nuit fait passer derrière un lieu trop venté ou trop arrosé.
 - **Eau hors connexion** (#91) : les robinets et bornes trouvés en ligne sont gardés 60 jours, par zone. Sans réseau, le panneau Eau et le calque Points d'eau les retrouvent et disent de quand ils datent. Moins de 7 jours : rien n'est redemandé. ☰ › Alertes & hors connexion : **💧 Enregistrer l'eau autour de moi** (≈ 100 km), et « Télécharger » prend aussi l'eau autour des spots choisis.
 
