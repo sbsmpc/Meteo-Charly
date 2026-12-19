@@ -1,6 +1,6 @@
 # Confidentialité
 
-_Dernière mise à jour : version 3.9._
+_Dernière mise à jour : version 4.2.0._
 
 Météo Charly ne demande aucun compte et n'intègre ni publicité, ni module d'analyse d'audience, ni traceur. Il n'existe aucun serveur Météo Charly : l'application parle directement aux services publics listés ci-dessous, uniquement pour afficher ce que tu demandes.
 
@@ -38,4 +38,4 @@ Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et l
 - **Démarrage du téléphone** : reprogrammer les alertes après un redémarrage, si elles sont actives.
 
 ## Contact
-Questions ou demandes : ouvre une issue sur le dépôt du projet.
+Questions ou demandes : ouvre une issue sur [le dépôt du projet](https://github.com/sbsmpc/Meteo-Charly/issues).
