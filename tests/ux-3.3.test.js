@@ -101,8 +101,10 @@ const server = http.createServer((req, res) => {
 
     // Repères : même élément DOM d'une heure à l'autre, seul le contenu change.
     const reuse = await page.evaluate(async () => {
-      visible = [{ name: 'Testville', lat: 42.9, lon: 2.85, kind: 'city', rank: 0 }];
-      await fetchMany(visible);
+      // Liste posée après l'attente : un rafraîchissement de la carte pendant fetchMany ne la remplace plus.
+      const town = { name: 'Testville', lat: 42.9, lon: 2.85, kind: 'city', rank: 0 };
+      await fetchMany([town]);
+      visible = [town];
       hour = 3;
       draw();
       const a = document.querySelector('.wx'),
