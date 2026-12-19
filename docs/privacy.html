@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité · Météo Charly</title>
+<link rel="alternate" hreflang="en" href="privacy-en.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--ink:#163e65;--muted:#50718b;--bg:#f4f9fd;--card:#fff;--line:#d6e6f2;--link:#105282}
+@media (prefers-color-scheme:dark){:root{--ink:#eef8ff;--muted:#b2cee3;--bg:#0c1f33;--card:#142b46;--line:#284a6b;--link:#76c9f0}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+header img{border-radius:12px}
+header .lang{margin-left:auto}
+h1{font-size:30px;margin:8px 0}h2{font-size:21px;margin:28px 0 8px}
+p,li{color:var(--ink)}em{color:var(--muted)}a{color:var(--link)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.svg" alt="" width="44" height="44"><strong>Météo Charly</strong><a class="lang" href="privacy-en.html" hreflang="en">English</a></header>
+<h1>Confidentialité</h1>
+<p><em>Dernière mise à jour : version 4.2.0.</em></p>
+<p>Météo Charly ne demande aucun compte et n'intègre ni publicité, ni module d'analyse d'audience, ni traceur. Il n'existe aucun serveur Météo Charly : l'application parle directement aux services publics listés ci-dessous, uniquement pour afficher ce que tu demandes.</p>
+<h2>Données locales</h2>
+<p>Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux à éviter), les préférences, la dernière vue de carte, le cache météo et les prévisions enregistrées pour une consultation hors connexion restent dans le stockage de l'application, sur le téléphone. La version publique démarre sans aucun spot intégré.</p>
+<p><strong>Photos des spots.</strong> Les photos que tu associes à un spot (6 au plus) restent <strong>sur le téléphone uniquement</strong>, dans le stockage de l'application. Chacune est réduite et réencodée à l'ajout : les métadonnées de l'appareil (dont la position GPS, le modèle, la date) disparaissent. Elles ne sont jamais envoyées, ni incluses dans l'export GPX ou dans le partage d'un spot. L'appareil photo et la galerie s'ouvrent par Android, sans autorisation « Appareil photo » ni accès à tes autres photos : l'app ne reçoit que les images que tu prends ou choisis. Supprimer un spot garde ses photos 30 jours (au cas où tu le réimportes), puis les efface.</p>
+<p>L'import et l'export GPX passent par le sélecteur de fichiers Android : rien n'est envoyé ailleurs. Une désinstallation ou l'effacement des données de l'application efface ces informations ; un export GPX permet de les sauvegarder. La liste complète des spots n'est jamais synchronisée ni envoyée en bloc.</p>
+<h2>Localisation</h2>
+<p>Au premier lancement, un écran explique à quoi sert la position avant qu'Android ne pose la question ; tu peux répondre « Plus tard ». Ensuite, la position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Eau », « Bouger », ajout d'un spot à ta position). Elle n'est jamais utilisée en arrière-plan. Si tu l'as déjà autorisée, l'ouverture de l'app (pour centrer la carte sur toi) et celle de « Où dort-on ce soir ? » la relisent discrètement, sans rien enregistrer en ligne.</p>
+<p><strong>Trajet récent (cap du voyage).</strong> Pour proposer en priorité les lieux dans la direction où tu voyages, l'app garde <strong>sur le téléphone uniquement</strong> les positions obtenues par ces fonctions et les destinations « Y aller » : quelques points arrondis à une dizaine de mètres, 14 jours au plus. Cette trace n'est jamais envoyée. Tu peux couper le cap (puce « 🧭 Cap » dans Dormir) et effacer la trace (À propos › Effacer). Les coordonnées peuvent être envoyées aux services ci-dessous pour obtenir la météo ou les lieux proches.</p>
+<h2>Services externes</h2>
+<table>
+<thead><tr><th>Service</th><th>Ce qu'il reçoit</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a></td><td>Zones de carte affichées</td><td>Fond de carte</td></tr>
+<tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (prévisions)</td><td>Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises</td><td>Prévisions météo</td></tr>
+<tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (géocodage)</td><td>Texte des recherches de villes</td><td>Recherche de lieux</td></tr>
+<tr><td><a href="https://photon.komoot.io/" rel="noopener">Photon (komoot)</a> (données OpenStreetMap)</td><td>Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches</td><td>Recherche d'adresses et de lieux</td></tr>
+<tr><td><a href="https://postpass.geofabrik.de/" rel="noopener">Postpass / Geofabrik</a> (données OpenStreetMap)</td><td>Rectangle de la zone recherchée</td><td>Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête)</td></tr>
+<tr><td><a href="https://www.wikipedia.org/" rel="noopener">Wikipédia</a></td><td>Coordonnées du centre de la zone explorée</td><td>Lieux à découvrir (univers Découvrir)</td></tr>
+<tr><td>Application de navigation choisie, ou <a href="https://maps.google.com/" rel="noopener">Google Maps</a> dans le navigateur à défaut</td><td>Destination choisie</td><td>Bouton « Y aller »</td></tr>
+</tbody>
+</table>
+<p><strong>Alertes météo (facultatives).</strong> Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Cette vérification n'utilise pas ta position GPS. Désactiver les alertes dans le menu ☰ l'arrête.</p>
+<p>Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et les métadonnées techniques habituelles. Leurs conditions s'appliquent : <a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a>, <a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a>, <a href="https://www.geofabrik.de/about/privacy.html" rel="noopener">Geofabrik</a>, <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">Wikimédia</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google</a>.</p>
+<h2>Autorisations Android</h2>
+<ul>
+<li><strong>Internet</strong> : cartes, prévisions, recherches.</li>
+<li><strong>Localisation (précise ou approximative)</strong> : fonctions listées plus haut, à ta demande.</li>
+<li><strong>Notifications</strong> : alertes météo, si tu les actives.</li>
+<li><strong>Démarrage du téléphone</strong> : reprogrammer les alertes après un redémarrage, si elles sont actives.</li>
+</ul>
+<h2>Contact</h2>
+<p>Questions ou demandes : ouvre une issue sur <a href="https://github.com/sbsmpc/Meteo-Charly/issues" rel="noopener">le dépôt du projet</a>.</p>
+</main>
+</body>
+</html>
