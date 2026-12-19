@@ -1,0 +1,3 @@
+• Carte allégée : la météo s'affiche sur le lieu touché (ville, spot ou point).
+• Au premier lancement, pourquoi Charly a besoin de ta position ; la carte s'ouvre ensuite sur toi.
+• Eau et « Je dois partir » : les 3 propositions numérotées sur la carte, panneau réductible.

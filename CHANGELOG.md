@@ -1,6 +1,6 @@
 # Historique des versions publiques
 
-## 4.2 — Carte allégée, Eau sur la carte, la carte s'ouvre sur toi (en préparation)
+## 4.2.0 — Carte allégée, Eau sur la carte, la carte s'ouvre sur toi
 - **Carte allégée** (#50) : la météo ne s'affiche plus sur toutes les villes, mais seulement **sur le lieu choisi**. Toucher le nom d'une ville donne sa météo, toucher ailleurs donne celle du point touché ; les spots restent touchables. L'ancien affichage reste disponible : menu ☰ › « Météo sur toutes les villes ».
 - **Eau sur la carte** (#53) : les trois suggestions apparaissent en même temps sur la carte, en gouttes 💧 (ou ♻️ pour une vidange) numérotées 1, 2, 3 comme leurs cartes. La carte se cadre pour les montrer au-dessus du panneau ; toucher une goutte réduit le panneau et met sa carte en avant.
 - **« Voir la fiche » zoome sur la goutte** (#54) : la fiche s'ouvre, la carte zoome sur le point, mis en évidence et net au-dessus de la fiche. En la fermant, on retrouve les trois suggestions.
