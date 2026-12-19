@@ -136,10 +136,22 @@ const OSM = {
     assert.ok(names.includes('Aire du plateau'));
     assert.ok(!names.includes('Aire sous le pont'));
 
+    // 4.4 : une saisie gardée même sans « change » (menu fermé clavier ouvert, app quittée juste après).
+    await page.evaluate(() => $('menuDialog').showModal());
+    await page.locator('#vehicleWeight').pressSequentially('3,5');
+    assert.deepEqual(await page.evaluate(() => store.get('charly-vehicle')), { height: 2.9, weight: 3.5 });
+    // Une saisie en cours (« 2, ») n'affiche pas d'erreur et n'efface rien.
+    await page.locator('#vehicleHeight').fill('');
+    await page.locator('#vehicleHeight').pressSequentially('3,');
+    assert.doesNotMatch(await page.textContent('#vehicleNote'), /À corriger/);
+    await page.locator('#vehicleHeight').pressSequentially('1');
+    await page.evaluate(() => $('menuDialog').close());
+
     // Persistance : relue au démarrage.
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
-    assert.equal(await page.inputValue('#vehicleHeight'), '2,9');
+    assert.equal(await page.inputValue('#vehicleHeight'), '3,1');
+    assert.equal(await page.inputValue('#vehicleWeight'), '3,5');
 
     assert.deepEqual(errors, []);
     console.log('Gabarit du véhicule : limites OSM, réglage, fiche, eau et nuit OK');

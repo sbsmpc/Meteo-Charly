@@ -198,16 +198,6 @@ input:focus-visible {
   display: grid;
   place-items: center;
 }
-.tools #favorites span {
-  color: var(--teal-2);
-}
-.tools #favorites[aria-pressed='false'] {
-  background: #eef5fa;
-  box-shadow: 0 2px 8px rgba(22, 62, 101, 0.12);
-}
-.tools #favorites[aria-pressed='false'] span {
-  opacity: 0.35;
-}
 .tools #locate.busy span {
   display: inline-block;
   animation: spin 1s linear infinite;

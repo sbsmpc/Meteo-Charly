@@ -2,6 +2,8 @@
 
 ## 4.4 (en préparation)
 - **Mode d'emploi illustré** (#80) : chaque fonction expliquée pas à pas, avec une capture, en français et en anglais. Dans l'app (menu ☰ › ❓ Aide, consultable sans réseau), avec des raccourcis depuis Bouger, l'écran de localisation et *À propos*, et en ligne : https://sbsmpc.github.io/Meteo-Charly/aide.html
+- **Mon véhicule** (#86) : hauteur et poids enregistrés dès la saisie, plus seulement à la sortie du champ. Ils ne disparaissent plus quand le menu est fermé clavier ouvert ou l'app quittée juste après.
+- **Menu ☰ allégé** (#87) : « Afficher les spots » (déjà sur la carte) et « Mes raccourcis » retirés. Chaque univers rouvre simplement le dernier calque choisi.
 
 ## 4.3.1 — Retours de terrain
 - **Panneaux Eau et Bouger en taille moyenne** (#71) : les puces 💧 Eau / ♻️ Vidange et « 🚐 Je dois partir » restent à portée de pouce, sans agrandir le panneau.

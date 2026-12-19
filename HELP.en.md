@@ -164,8 +164,8 @@ The ☰ menu also holds:
 - **Taille du texte** (text size): normal, large or very large.
 - **Ciel vivant** (animated sun, wind and rain) and **Réduire les animations** (reduce motion) if the screen moves too much.
 - **Météo sur toutes les villes**: weather on every town, instead of only the place you touched.
-- **Mon véhicule**: height and weight, to leave out low or restricted places.
-- **Mes raccourcis**: the layer opened by default.
+- **Mon véhicule**: height and weight, to leave out low or restricted places. Saved as you type.
+- **Layers**: each universe reopens the last layer you chose.
 - **À propos** (about): version, data sources and licence.
 
 ## ❓ Frequently asked questions {#faq}
