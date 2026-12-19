@@ -1,9 +1,11 @@
 # Historique des versions publiques
 
-## 4.3 (en préparation)
+## 4.3.0 — En route pour le Play Store
 - **Repères numérotés au-dessus du camping-car** : une suggestion d'Eau ou de « Je dois partir » tout près de toi n'est plus cachée sous ton médaillon.
 - **Bouger** : un gain qui s'arrondit à zéro ne donne plus « ne rapporte que 0 bonne heure », mais « Nulle part mieux à portée de volant ».
 - Fiche du Store : six captures à jour (types de spots, Eau et « Je dois partir » sur la carte), descriptions complétées (photos, partage, types).
+- Politique de confidentialité en ligne, en français et en anglais : https://sbsmpc.github.io/Meteo-Charly/privacy.html
+- Publication : l'app est aussi construite en bundle Google Play (.aab), en vue de sa publication sur le Play Store.
 
 ## 4.2.0 — Carte allégée, Eau sur la carte, la carte s'ouvre sur toi
 - **Carte allégée** (#50) : la météo ne s'affiche plus sur toutes les villes, mais seulement **sur le lieu choisi**. Toucher le nom d'une ville donne sa météo, toucher ailleurs donne celle du point touché ; les spots restent touchables. L'ancien affichage reste disponible : menu ☰ › « Météo sur toutes les villes ».
