@@ -1,5 +1,12 @@
 # Historique des versions publiques
 
+## 4.3.1 — Retours de terrain
+- **Panneaux Eau et Bouger en taille moyenne** (#71) : les puces 💧 Eau / ♻️ Vidange et « 🚐 Je dois partir » restent à portée de pouce, sans agrandir le panneau.
+- **Fiches de point d'eau et de vidange** (#72) : 📤 Partager remplace 🌤️ Météo.
+- **Agrandir un panneau sur téléphone** (#73) : le glissé n'est plus perdu en route, toucher l'en-tête d'un panneau réduit l'agrandit, et la poignée est plus haute.
+- **◎ Me localiser** (#74) : si l'autorisation a été retirée dans les réglages d'Android, l'écran d'explication revient avant la question d'Android.
+- Publication : script `tools/sign.sh` pour signer l'APK et le bundle en tapant seulement le mot de passe (#69).
+
 ## 4.3.0 — En route pour le Play Store
 - **Repères numérotés au-dessus du camping-car** : une suggestion d'Eau ou de « Je dois partir » tout près de toi n'est plus cachée sous ton médaillon.
 - **Bouger** : un gain qui s'arrondit à zéro ne donne plus « ne rapporte que 0 bonne heure », mais « Nulle part mieux à portée de volant ».
