@@ -27,5 +27,9 @@
     done();
     return true;
   });
-  dlg.showModal();
+  // 4.2 (#51) : au premier lancement, l'écran de localisation passe d'abord ; il rappelle l'accueil une fois fermé.
+  Charly.showWelcome = () => {
+    if (!dlg.open && !store.get('charly-welcome-done')) dlg.showModal();
+  };
+  if (!Charly.locIntroPending) Charly.showWelcome();
 })();

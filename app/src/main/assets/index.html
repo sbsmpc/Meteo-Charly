@@ -589,6 +589,107 @@
       </div>
       <small class="welcome-tip">Astuce : un appui long sur la carte pose un spot à cet endroit.</small>
     </dialog>
+    <dialog id="locIntro" class="loc-dialog" aria-labelledby="locTitle">
+      <section id="locAsk">
+        <div class="loc-pic">
+          <svg aria-hidden="true" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice">
+            <circle cx="320" cy="48" r="22" fill="#fde047" />
+            <circle cx="320" cy="48" r="34" fill="#fde047" opacity=".3" />
+            <path d="M0 120 C60 95 110 105 160 112 S260 92 400 108 V170 H0Z" fill="#7cc58a" />
+            <path d="M0 138 C80 122 170 132 240 136 S340 126 400 132 V170 H0Z" fill="#4f9e62" />
+            <path
+              d="M40 170 C120 150 170 146 200 132 S260 110 300 104"
+              stroke="#f8fafc"
+              stroke-width="7"
+              fill="none"
+              stroke-linecap="round"
+              stroke-dasharray="1 14"
+              opacity=".9"
+            />
+            <g transform="translate(200 98)">
+              <circle r="46" fill="#1678bb" opacity=".12" />
+              <circle r="30" fill="#1678bb" opacity=".18" />
+              <circle r="9" fill="#1678bb" stroke="#fff" stroke-width="4" />
+            </g>
+            <g transform="translate(200 40)">
+              <path
+                d="M0 46 C-22 22 -24 8 -24 0 a24 24 0 0 1 48 0 c0 8 -2 22 -24 46z"
+                fill="#c92d42"
+                stroke="#fff"
+                stroke-width="3"
+              />
+              <circle cy="0" r="9" fill="#fff" />
+            </g>
+            <g transform="translate(96 104)">
+              <rect x="-26" y="-20" width="52" height="24" rx="7" fill="#f8fafc" />
+              <rect x="-22" y="-16" width="14" height="10" rx="2" fill="#93c5fd" />
+              <rect x="-4" y="-16" width="22" height="10" rx="2" fill="#93c5fd" />
+              <circle cx="-14" cy="5" r="6" fill="#13294b" />
+              <circle cx="14" cy="5" r="6" fill="#13294b" />
+            </g>
+          </svg>
+        </div>
+        <div class="loc-body">
+          <small class="loc-kicker">AVANT DE PRENDRE LA ROUTE</small>
+          <h2 id="locTitle">Charly a besoin de savoir où tu es</h2>
+          <p>Pour te donner la météo <b>là où tu es</b>, et pas à Paris par défaut.</p>
+          <ul class="loc-uses">
+            <li>
+              <span>🗺️</span><span><b>La carte s’ouvre sur toi</b>, avec la météo de ton coin.</span>
+            </li>
+            <li>
+              <span>🌙</span><span><b>Dormir</b> : les meilleurs lieux de nuit autour de toi.</span>
+            </li>
+            <li>
+              <span>💧</span><span><b>Eau</b> : le robinet ou la vidange le plus proche.</span>
+            </li>
+            <li>
+              <span>🧭</span><span><b>Bouger</b> : le soleil gagné vaut-il la route&nbsp;?</span>
+            </li>
+          </ul>
+          <div class="loc-private">
+            <span>🔒</span
+            ><span
+              >Ta position n’est ni stockée en ligne ni partagée : elle sert seulement à demander la météo et les lieux
+              autour de toi. <b>Jamais de suivi en arrière-plan.</b></span
+            >
+          </div>
+          <div class="loc-actions">
+            <button id="locAllow" type="button" class="primary">📍 Autoriser la localisation</button
+            ><button id="locLater" type="button" class="later">Plus tard</button>
+          </div>
+          <small class="loc-note"
+            >Android va te demander : choisis « Pendant l’utilisation de l’appli ».<br />Tu pourras changer d’avis dans
+            les réglages.</small
+          >
+        </div>
+      </section>
+      <section id="locDenied" class="loc-body loc-plain" hidden>
+        <small class="loc-kicker">PAS DE SOUCI</small>
+        <h2>Charly fera sans, pour l’instant</h2>
+        <p>
+          La carte démarre sur la France. Touche une ville ou un spot pour sa météo ; Dormir, Eau et Bouger partiront du
+          centre de la carte.
+        </p>
+        <div class="loc-private loc-tip">
+          <span>📍</span
+          ><span
+            >Pour l’activer plus tard : le bouton <b>◎</b> sur la carte, ou les réglages Android › Applications › Météo
+            Charly › Autorisations.</span
+          >
+        </div>
+        <div class="loc-actions"><button id="locOk" type="button" class="primary">C’est noté</button></div>
+      </section>
+      <section id="locBlocked" class="loc-body loc-plain" hidden>
+        <small class="loc-kicker">LOCALISATION BLOQUÉE</small>
+        <h2>Android ne me laisse plus demander</h2>
+        <p>Tu as refusé deux fois : toi seul peux la réactiver, dans les réglages de l’app.</p>
+        <div class="loc-actions">
+          <button id="locSettings" type="button" class="primary">⚙️ Ouvrir les réglages</button
+          ><button id="locWithout" type="button" class="later">Continuer sans</button>
+        </div>
+      </section>
+    </dialog>
     <dialog id="spotManager" class="spot-dialog">
       <div class="spot-head">
         <div>
@@ -829,6 +930,7 @@
     <script src="./aires-data.js"></script>
     <script src="./aires.js"></script>
     <script src="./ux.js"></script>
+    <script src="./location.js"></script>
     <script src="./welcome.js"></script>
     <script src="./sky.js"></script>
     <script src="./night-score.js"></script>

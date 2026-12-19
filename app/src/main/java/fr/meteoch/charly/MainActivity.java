@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
   private static final String HOST = "meteo-charly.local";
   private static final String ORIGIN = "https://" + HOST;
   private static final int REQ_LOCATION = 15;
+  private static final String PREF_LOCATION_ASKED = "location-asked";
   private static final int BAR_COLOR = 0xff1678bb;
 
   private static final int REQ_IMPORT = 16, REQ_EXPORT = 17;
@@ -147,6 +148,24 @@ public class MainActivity extends Activity {
         if (cb != null) cb.setPrimaryClip(ClipData.newPlainText("Coordonnées GPS", value));
       });
       return true;
+    }
+
+    /** 4.2 (#51) : granted, prompt (jamais demandée), denied (Android peut redemander) ou blocked (refusée deux
+     *  fois : seuls les réglages de l'app peuvent la rendre). */
+    @JavascriptInterface public String locationState() {
+      if (hasLocation()) return "granted";
+      if (!getPreferences(MODE_PRIVATE).getBoolean(PREF_LOCATION_ASKED, false)) return "prompt";
+      return shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION) ? "denied" : "blocked";
+    }
+
+    /** 4.2 (#51) : ouvre la page « Infos sur l'appli » d'Android, où se trouvent les autorisations. */
+    @JavascriptInterface public void openAppSettings() {
+      runOnUiThread(() -> {
+        try {
+          startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", getPackageName(), null)));
+        } catch (ActivityNotFoundException ignored) { }
+      });
     }
 
     @JavascriptInterface public void navigate(double lat, double lon, String label) {
@@ -399,6 +418,8 @@ public class MainActivity extends Activity {
 
   @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
     super.onRequestPermissionsResult(request, permissions, results);
+    if (request == REQ_LOCATION && results.length > 0)
+      getPreferences(MODE_PRIVATE).edit().putBoolean(PREF_LOCATION_ASKED, true).apply();
     if (request == REQ_LOCATION && pending != null) {
       boolean allowed = false;
       for (int r : results) if (r == PackageManager.PERMISSION_GRANTED) allowed = true;
