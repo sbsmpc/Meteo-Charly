@@ -1747,22 +1747,14 @@ $('locate').onclick = () => {
     pos => {
       $('locate').classList.remove('busy');
       status('');
-      const lat = pos.coords.latitude,
-        lon = pos.coords.longitude;
-      showUser(lat, lon);
       // #26 : un point de plus pour le cap du voyage ; la position pourra ensuite être relue sans question.
-      CharlyHeading.record(lat, lon);
-      store.set('charly-geo-ok', true);
-      selectPlace({ name: 'Ma position', sub: 'Ici et maintenant', lat, lon, kind: 'me' });
+      Charly.location.found(pos);
     },
     err => {
       $('locate').classList.remove('busy');
-      status(
-        err.code === 1
-          ? 'Position refusée · autorise-la dans les réglages Android'
-          : 'Position introuvable pour l’instant',
-        5000
-      );
+      if (err.code === 1)
+        Charly.location.refused(); // #51 : bloquée pour de bon → écran des réglages
+      else status('Position introuvable pour l’instant', 5000);
     },
     { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
   );
@@ -1866,6 +1858,9 @@ try {
     } else if (last && typeof last.lat === 'number' && typeof last.lon === 'number')
       selectPlace(last, { fly: false, reveal: false });
     schedule();
+    // #52 : la carte va sur toi si la position est autorisée (location.js peut se charger après ce moment).
+    Charly.mapIsReady = true;
+    Charly.location?.centerAtStart();
   }
   map.on('load', mapReady);
   map.on('style.load', mapReady);
