@@ -145,6 +145,19 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.locator('.move-card.best .move-name').innerText(), 'Plage proche');
     assert.match(await page.locator('.move-card.best .move-vs').innerText(), /Comme ici/);
     assert.match(await page.locator('#moveStatus').innerText(), /^Je dois partir · 2 spots ailleurs/);
+    // #59 : les propositions apparaissent sur la carte, numérotées comme leurs cartes, avec le ciel à l'arrivée.
+    await page.waitForFunction(() => document.querySelectorAll('.water-pin').length === 2);
+    const pins = await page.evaluate(() =>
+      [...document.querySelectorAll('.water-pin')].map(p => p.textContent + '|' + p.getAttribute('aria-label'))
+    );
+    assert.deepEqual(pins, ['☀️1|N° 1 · Plage proche', pins[1]]);
+    assert.match(pins[1], /^.+2\|N° 2 · /);
+    assert.equal(await page.locator('.move-card.best .move-rank').innerText(), '☀️ 1');
+    if (process.env.CHARLY_SHOTS) await page.screenshot({ path: process.env.CHARLY_SHOTS + '/partir-carte.png' });
+    await page.locator('.water-pin').nth(1).click();
+    assert.equal(await page.locator('.move-card').nth(1).getAttribute('class'), 'move-card focused');
+    assert.equal(await page.evaluate(() => Charly.move.reduced), true, 'toucher un repère réduit le panneau');
+    await page.evaluate(() => Charly.move.setReduced(false, false));
     // Pluie partout ailleurs : « Le moins pire », sans faux avantages.
     await page.evaluate(() => {
       for (const s of SPOTS) weather(s, 'rain');
@@ -155,6 +168,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Retour au verdict normal, et une nouvelle ouverture repart du verdict normal.
     await page.locator('#moveVerdict button', { hasText: 'Revenir au verdict' }).click();
     await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Reste.');
+    assert.equal(await page.locator('.water-pin').count(), 0, 'repères retirés hors « Je dois partir »');
     await page.locator('.move-force').click();
     await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'forced');
     await page.evaluate(() => {

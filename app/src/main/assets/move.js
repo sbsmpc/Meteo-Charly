@@ -174,6 +174,9 @@
     waterPins = [];
     focusedPin = -1;
   }
+  // #59 : les mêmes repères servent à « Je dois partir » (icône = ciel à l'arrivée).
+  const pinIcon = o =>
+    dlg.dataset.want === 'water' ? (need === 'dump' ? '♻️' : '💧') : o.stats ? skyOf(o.stats) : '🧭';
   function addWaterPins(options) {
     clearWaterPins();
     if (!map) return;
@@ -181,7 +184,7 @@
       const wrap = h('div', 'water-pin-wrap'),
         pin = h('button', 'water-pin rank-' + (i + 1));
       pin.type = 'button';
-      pin.append(h('span', 'water-pin-ico', need === 'dump' ? '♻️' : '💧'), h('b', 'water-pin-n', String(i + 1)));
+      pin.append(h('span', 'water-pin-ico', pinIcon(o)), h('b', 'water-pin-n', String(i + 1)));
       pin.setAttribute('aria-label', 'N° ' + (i + 1) + ' · ' + o.d.name);
       wrap.append(pin);
       wrap.onclick = e => {
@@ -481,18 +484,24 @@
     }
     verdictEl.replaceChildren(h('strong', 'move-word', word), h('p', 'move-sentence', sentence), verdictButtons(back));
     renderCards(f);
+    // #59 : les propositions sur la carte, numérotées comme leurs cartes (comme l'onglet Eau).
+    if (!f.options.length) return;
+    addWaterPins(f.options);
+    requestAnimationFrame(fitWater);
   }
 
   function renderCards(p) {
     cardsEl.replaceChildren();
-    for (const o of p.options) {
+    p.options.forEach((o, i) => {
       const card = h('article', 'move-card');
       card.dataset.band = o.band.id;
       if (o === p.best) card.classList.add('best');
       const head = h('div', 'move-card-head');
       head.append(
         h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)),
-        h('span', 'move-sky', o.stats ? skyOf(o.stats) : '❔')
+        p.verdict === 'forced'
+          ? h('span', 'move-sky move-rank', pinIcon(o) + ' ' + (i + 1)) // #59 : même numéro que sur la carte
+          : h('span', 'move-sky', o.stats ? skyOf(o.stats) : '❔')
       );
       const facts = h('div', 'move-facts');
       for (const f of o.facts) facts.append(h('span', null, f));
@@ -503,6 +512,7 @@
         );
       const go = btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name);
       const see = btn('', 'Voir la météo', () => openSpot(o.d), 'Voir la météo de ' + o.d.name);
+      if (p.verdict === 'forced') card.onclick = e => !e.target.closest('button') && focusOption(i);
       const onSite = o.stats
         ? 'Sur place' + (o.nextDay ? ' demain' : '') + ' : ' + brief(o.stats)
         : 'Pas de prévision à l’arrivée';
@@ -524,7 +534,7 @@
         actions
       );
       cardsEl.append(card);
-    }
+    });
   }
 
   /* ---------- « Besoin d'eau » ---------- */
