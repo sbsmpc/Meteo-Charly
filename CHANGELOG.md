@@ -2,6 +2,9 @@
 
 ## 4.2 — Carte allégée, Eau sur la carte (en préparation)
 - **Carte allégée** (#50) : la météo ne s'affiche plus sur toutes les villes, mais seulement **sur le lieu choisi**. Toucher le nom d'une ville donne sa météo, toucher ailleurs donne celle du point touché ; les spots restent touchables. L'ancien affichage reste disponible : menu ☰ › « Météo sur toutes les villes ».
+- **Eau sur la carte** (#53) : les trois suggestions apparaissent en même temps sur la carte, en gouttes 💧 (ou ♻️ pour une vidange) numérotées 1, 2, 3 comme leurs cartes. La carte se cadre pour les montrer au-dessus du panneau ; toucher une goutte réduit le panneau et met sa carte en avant.
+- **« Voir la fiche » zoome sur la goutte** (#54) : la fiche s'ouvre, la carte zoome sur le point, mis en évidence et net au-dessus de la fiche. En la fermant, on retrouve les trois suggestions.
+- **Panneau Eau (et Bouger) réductible** (#55), comme Dormir : poignée à toucher ou à glisser, retour Android qui réduit avant de fermer ; réduit, il ne garde que le verdict et une bande de cartes. Toucher de nouveau l'onglet le déplie et relance la recherche.
 
 ## 4.1.0 — Tes spots, partagés et illustrés
 - **Partager un spot** (#35) : bouton « 📤 Partager » sur la fiche et dans le menu ••• du spot. WhatsApp, Signal, SMS ou toute autre app : le message contient le nom, ta note (280 caractères au plus), les coordonnées, un lien Google Maps et un lien OpenStreetMap, lisibles sans l'app. Un lieu à éviter part avec son avertissement.
