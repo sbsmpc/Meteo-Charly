@@ -1739,8 +1739,9 @@ function showUser(lat, lon) {
   }
   userMarker.setLngLat([lon, lat]).addTo(map);
 }
-$('locate').onclick = () => {
+$('locate').onclick = async () => {
   if (!navigator.geolocation) return status('Géolocalisation indisponible', 4000);
+  if (await Charly.location?.askAgain()) return; // retours 4.3 : l'explication d'abord, si l'autorisation manque
   $('locate').classList.add('busy');
   status('Je cherche où tu es garé…');
   navigator.geolocation.getCurrentPosition(

@@ -117,11 +117,33 @@ const HERE = { latitude: 44.2, longitude: 4.1 };
     await page.locator('#locSettings').click();
     assert.deepEqual(await page.evaluate(() => [$('locIntro').open, window.settingsOpened]), [false, 1]);
 
-    // 5. Plus tard, le bouton ◎ avec une position bloquée ramène à l'écran des réglages.
+    // 5. Plus tard, le bouton ◎ sans autorisation remontre l'explication ; si Android se tait, l'écran des réglages.
     await page.evaluate(() => $('welcome').open && $('welcomeExplore').click());
     await page.locator('#locate').click();
+    await page.waitForFunction(() => $('locIntro').open && !document.querySelector('#locAsk').hidden);
+    await page.locator('#locAllow').click();
     await page.waitForFunction(() => $('locIntro').open && !document.querySelector('#locBlocked').hidden);
     await page.locator('#locWithout').click();
+    assert.equal(await page.evaluate(() => $('locIntro').open), false);
+    await ctx.close();
+
+    // 5 bis. Retours 4.3 : autorisation retirée dans les réglages d'Android après usage (l'app la croit bloquée,
+    // Android redemande) : ◎ remontre l'explication, puis « Autoriser » retrouve la position.
+    ({ ctx, page } = await open({
+      bridge: 'blocked',
+      fake: { lat: 44.2, lon: 4.1, state: 'granted' },
+      init: { 'charly-loc-intro-done': 'true', 'charly-geo-ok': 'true', 'charly-welcome-done': 'true' }
+    }));
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => $('locIntro').open), false, 'pas d’écran au démarrage');
+    await page.locator('#locate').click();
+    await page.waitForFunction(() => $('locIntro').open && !document.querySelector('#locAsk').hidden);
+    assert.equal(await page.evaluate(() => window.geoAsked || 0), 0, 'Android pas encore sollicité');
+    await page.locator('#locAllow').click();
+    await page.waitForFunction(() => !$('locIntro').open && selected?.kind === 'me');
+    // Autorisée : ◎ ne montre plus d'écran.
+    await page.locator('#locate').click();
+    await page.waitForFunction(() => window.geoAsked === 2);
     assert.equal(await page.evaluate(() => $('locIntro').open), false);
     await ctx.close();
 

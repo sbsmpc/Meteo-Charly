@@ -144,17 +144,33 @@
     el.addEventListener('pointerdown', e => {
       if (e.target.closest('button:not(#moveGrip)')) return;
       dragY = e.clientY;
-      el.setPointerCapture?.(e.pointerId);
+      try {
+        el.setPointerCapture?.(e.pointerId);
+      } catch {
+        /* pointeur déjà relâché */
+      }
     });
-    el.addEventListener('pointerup', e => {
+    // Retours 4.3 : le geste compte dès 30 px parcourus, sans attendre le lâcher (que le téléphone
+    // annule parfois) ; un toucher sur l'en-tête d'un panneau réduit l'agrandit.
+    const end = e => {
       if (dragY == null) return;
       const dy = e.clientY - dragY;
+      if (Math.abs(dy) < 30) return false;
       dragY = null;
-      if (Math.abs(dy) < 30) return;
       draggedAt = Date.now();
       if (dy > 0 !== reduced) setReduced(dy > 0);
+      return true;
+    };
+    el.addEventListener('pointermove', end);
+    el.addEventListener('pointerup', e => {
+      if (dragY == null) return;
+      if (end(e) === false && el !== grip && reduced) setReduced(false);
+      dragY = null;
     });
-    el.addEventListener('pointercancel', () => (dragY = null));
+    el.addEventListener('pointercancel', e => {
+      end(e);
+      dragY = null;
+    });
   }
 
   /* ---------- #53 : les trois suggestions d'eau sur la carte (💧 ou ♻️, numérotées) ---------- */

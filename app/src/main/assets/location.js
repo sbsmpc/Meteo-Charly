@@ -100,6 +100,17 @@
     else status('Position refusée · touche ◎ pour qu’Android te la redemande', 5000);
   }
 
+  /** Retours 4.3 : le bouton ◎ sans autorisation (jamais donnée, refusée, ou retirée dans les réglages d'Android)
+   *  remontre l'écran d'explication avant la question d'Android. Une autorisation retirée à la main ressemble à un
+   *  refus définitif pour l'app : on passe donc toujours par « Autoriser », qui mène aux réglages si Android se tait.
+   *  Renvoie true si l'écran a pris la main. */
+  async function askAgain() {
+    const state = await permission();
+    if (state === 'granted' || state === 'unknown') return false;
+    show(state === 'blocked' && !bridge()?.locationState ? 'locBlocked' : 'locAsk');
+    return true;
+  }
+
   /** #52 : au démarrage, la carte va sur toi si la position est déjà autorisée (sans jamais poser de question),
    *  sauf si tu as déjà bougé la carte ou ouvert autre chose entre-temps. */
   let centered = false;
@@ -120,7 +131,7 @@
     if (e.originalEvent) userMoved = true;
   });
 
-  Charly.location = { permission, refused, centerAtStart, found, show };
+  Charly.location = { permission, refused, askAgain, centerAtStart, found, show };
   if (Charly.mapIsReady) centerAtStart();
 
   // Premier lancement : l'accueil des spots (welcome.js) attend la fin de cet écran.
