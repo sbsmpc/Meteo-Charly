@@ -31,6 +31,38 @@ chmod 644 build/dex/classes.dex
 TZ=UTC touch -d '1980-01-01 00:00:00' build/dex/classes.dex
 (cd build/dex && TZ=UTC zip -q -X ../unsigned.apk classes.dex)
 "$TOOLS/zipalign" -f 4 build/unsigned.apk build/aligned.apk
+# METEO_BUNDLE=1 : Android App Bundle (.aab) pour Google Play (#41), à la place de l'APK. Il faut bundletool
+# (METEO_BUNDLETOOL=chemin du « bundletool-all-X.Y.Z.jar »). Signé par jarsigner si METEO_KEYSTORE est donné
+# (clé d'envoi Play), sinon non signé (CI : on vérifie seulement qu'il se construit).
+if [[ "${METEO_BUNDLE:-}" == 1 ]]; then
+  [[ "${METEO_VARIANT:-}" != test ]] || { echo "Pas de bundle pour la variante d'essai." >&2; exit 1; }
+  BT="${METEO_BUNDLETOOL:?Définir METEO_BUNDLETOOL vers bundletool-all-X.Y.Z.jar}"
+  [[ -f "$BT" ]] || { echo "bundletool introuvable : $BT" >&2; exit 1; }
+  rm -rf build/base build/base.zip build/meteo-charly.aab build/meteo-charly-non-signe.aab
+  # Mêmes ressources et assets que l'APK, mais au format protobuf qu'attend un bundle.
+  "$TOOLS/aapt2" link --proto-format -I "$JAR" --manifest "$MANIFEST" -A app/src/main/assets -o build/proto.apk build/res.zip
+  mkdir -p build/base/manifest build/base/dex
+  (cd build/base && unzip -q ../proto.apk)
+  mv build/base/AndroidManifest.xml build/base/manifest/
+  cp build/dex/classes.dex build/base/dex/
+  # Module reproductible : dates et droits fixes, ordre de tri stable.
+  find build/base -type f -exec chmod 644 {} + -exec env TZ=UTC touch -d '1980-01-01 00:00:00' {} +
+  (cd build/base && find . -type f | LC_ALL=C sort | sed 's#^\./##' | TZ=UTC zip -q -X -@ ../base.zip)
+  java -jar "$BT" build-bundle --modules=build/base.zip --output=build/meteo-charly-non-signe.aab
+  if [[ -z "${METEO_KEYSTORE:-}" ]]; then
+    echo "Bundle non signé : build/meteo-charly-non-signe.aab"
+    exit 0
+  fi
+  [[ -f "$METEO_KEYSTORE" ]] || { echo "Clé de signature introuvable." >&2; exit 1; }
+  : "${METEO_KEYSTORE_PASSWORD:?Définir le mot de passe de la clé privée}"
+  export METEO_KEYSTORE_PASSWORD
+  export METEO_KEY_PASSWORD="${METEO_KEY_PASSWORD:-$METEO_KEYSTORE_PASSWORD}"
+  cp build/meteo-charly-non-signe.aab build/meteo-charly.aab
+  jarsigner -keystore "$METEO_KEYSTORE" -storepass:env METEO_KEYSTORE_PASSWORD -keypass:env METEO_KEY_PASSWORD \
+    -sigalg SHA256withRSA -digestalg SHA-256 build/meteo-charly.aab "${METEO_KEY_ALIAS:-meteo}" > /dev/null
+  jarsigner -verify -strict build/meteo-charly.aab > /dev/null && echo "Bundle signé : build/meteo-charly.aab"
+  exit 0
+fi
 # METEO_UNSIGNED=1 : APK aligné mais NON signé, à signer ailleurs avec la clé officielle (qui reste hors de GitHub).
 if [[ "${METEO_UNSIGNED:-}" == 1 ]]; then
   cp build/aligned.apk build/meteo-charly-non-signe.apk

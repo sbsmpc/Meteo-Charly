@@ -18,3 +18,4 @@ local.properties
 /tests/visual/out/
 # Jamais dans le dépôt public : clé du garde-fou, spots personnels, outils privés.
 /private/
+*.aab

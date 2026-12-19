@@ -4,7 +4,7 @@
 Chaque envoi sur `main`, chaque tag `v*` et chaque pull request lancent `.github/workflows/build.yml` :
 1. **Garde-fou** (`tools/check-private.js --public`) : `destinations.js` doit être la liste vide, et aucun fichier ne doit contenir un nom, une description ou une position des spots personnels de l'auteur. Le dépôt ne contient que leurs empreintes HMAC (`tools/private-fingerprints.json`), illisibles sans la clé ; la clé est le secret GitHub `CHARLY_PRIVATE_KEY` (Settings → Secrets and variables → Actions). Sans ce secret, la vérification échoue. Exception : une pull request venue d'un fork ne reçoit pas les secrets ; seule la liste vide y est vérifiée (`--fork`), et la vérification complète se refait sur `main` après la fusion.
 2. **Tests** : `npm test` dans Chromium.
-3. **Compilation** : `bash build.sh` avec une clé de développement éphémère, puis la variante d'essai.
+3. **Compilation** : `bash build.sh` avec une clé de développement éphémère, le bundle Google Play non signé (validé par bundletool), puis la variante d'essai.
 
 ## Essayer sans toucher à l'app installée
 `METEO_VARIANT=test bash build.sh` produit « Charly test » (identifiant `fr.meteoch.charly.test`) : il s'installe **à côté** de Météo Charly, avec ses propres données, et démarre donc vide. La CI le fournit dans les artefacts de chaque exécution (`charly-test-apk`, 14 jours).
@@ -70,6 +70,30 @@ Les secrets ne sont jamais transmis aux pull requests venues d'un fork ; la rele
 Ensuite, dans le brouillon : joindre `Meteo-Charly-X.Y.Z.apk` (signé avec la clé officielle) et `Meteo-Charly-X.Y.Z.apk.sha256`, puis « Publish release ». La publication crée le tag sur le commit de `main` choisi par le brouillon ; `release.yml` voit alors que la release existe et ne refait rien.
 
 Les notes des deux workflows viennent de `tools/release-notes.js` (`node tools/release-notes.js X.Y.Z` pour les voir).
+
+## Bundle Google Play (.aab)
+Google Play n'accepte pas d'APK pour une nouvelle app : il veut un **Android App Bundle**. Le build étant fait sans Gradle, `build.sh` le fabrique avec [bundletool](https://github.com/google/bundletool) (version 1.18.3, `bundletool-all-1.18.3.jar`, SHA-256 `a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29`) :
+
+```bash
+export METEO_BUNDLETOOL="/chemin/bundletool-all-1.18.3.jar"
+METEO_BUNDLE=1 bash build.sh          # avec METEO_KEYSTORE… : build/meteo-charly.aab, signé par jarsigner
+                                      # sans clé : build/meteo-charly-non-signe.aab (c'est ce que fait la CI)
+```
+
+Le bundle reprend exactement le manifeste, les ressources, les assets et le `classes.dex` de l'APK (ressources liées au format protobuf par `aapt2 link --proto-format`). Le bundle non signé est reproductible : deux compilations du même commit donnent le même fichier.
+
+Vérifier un bundle avant envoi :
+
+```bash
+java -jar "$METEO_BUNDLETOOL" validate --bundle=build/meteo-charly.aab
+java -jar "$METEO_BUNDLETOOL" build-apks --bundle=build/meteo-charly.aab --mode=universal --output=/tmp/charly.apks \
+  --ks="$METEO_KEYSTORE" --ks-key-alias="$METEO_KEY_ALIAS" --ks-pass=pass:"$METEO_KEYSTORE_PASSWORD"
+keytool -printcert -jarfile build/meteo-charly.aab   # empreinte du certificat de la clé d'envoi
+```
+
+L'APK universel tiré du bundle a les mêmes assets, le même `classes.dex` et les mêmes ressources que l'APK de la release. bundletool y ajoute seulement deux métadonnées de découpage (`com.android.vending.splits`, `com.android.dynamic.apk.fused.modules`) et le fichier `res/xml/splits0.xml`.
+
+La clé qui signe le bundle est la **clé d'envoi** Google Play. Avec la signature d'apps par Google Play, Google re-signe les APK livrés aux téléphones avec la clé de l'app : voir #42 pour le choix de ces clés, qui conditionne les mises à jour par-dessus les APK GitHub.
 
 ## Release à la main
 Dans GitHub : Releases → Draft a new release. Créer le tag de la version (par exemple `v3.8.2`) sur la branche principale, ajouter le titre et les notes de version, puis joindre l'APK signé et le fichier SHA-256. Publier la release. Ne pas placer l'APK dans le code source du dépôt.
