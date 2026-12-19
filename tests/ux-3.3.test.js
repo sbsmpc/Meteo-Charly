@@ -37,6 +37,8 @@ const server = http.createServer((req, res) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 800 } }),
       errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    // #50 : ce test vérifie la réutilisation des pastilles de toutes les villes (option du menu).
+    await page.addInitScript(() => localStorage.setItem('charly-all-pills', 'true'));
     let geoRequests = 0;
     await page.route('**/*', r => {
       const u = new URL(r.request().url());

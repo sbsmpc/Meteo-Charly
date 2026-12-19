@@ -844,6 +844,45 @@ function schedule() {
 }
 
 /* ---------- Marqueurs ---------- */
+let allPills = store.get('charly-all-pills', false) === true; // #50 : météo sur toutes les villes (option)
+$('allPills').checked = allPills;
+$('allPills').onchange = () => {
+  allPills = $('allPills').checked;
+  store.set('charly-all-pills', allPills);
+  draw();
+};
+// #50 : toucher la carte (onglet Météo) choisit la ville dont le nom est sous le doigt, sinon le point touché.
+function pickWeatherAt(e) {
+  if (activeUniverse() || (document.body.dataset.tab || 'weather') !== 'weather') return;
+  if (Charly.spotMapClickBlocked && Charly.spotMapClickBlocked()) return;
+  const p = e.point,
+    near = (r, layers) =>
+      map.queryRenderedFeatures(
+        [
+          [p.x - r, p.y - r],
+          [p.x + r, p.y + r]
+        ],
+        layers ? { layers } : undefined
+      );
+  if (showSpots && spotLayers().length && near(16, spotLayers()).length) return; // un spot : géré plus haut
+  const labels = near(28).filter(
+    f => f.layer.type === 'symbol' && f.sourceLayer === 'place' && f.geometry.type === 'Point'
+  );
+  labels.sort((a, b) => map.project(a.geometry.coordinates).dist(p) - map.project(b.geometry.coordinates).dist(p));
+  const f = labels[0],
+    name = f && (f.properties['name:fr'] || f.properties.name || f.properties['name:latin']);
+  if (name) {
+    let [lon, lat] = f.geometry.coordinates;
+    lon = ((((lon + 180) % 360) + 360) % 360) - 180;
+    selectPlace({ name, lat, lon, kind: 'city' }, { fly: false });
+    return;
+  }
+  const { lat, lng } = e.lngLat;
+  selectPlace(
+    { name: 'Point sur la carte', lat: +lat.toFixed(5), lon: +lng.toFixed(5), kind: 'point' },
+    { fly: false }
+  );
+}
 // 3.3 : les repères météo sont réutilisés d'un rendu à l'autre. Le curseur horaire ne détruit et ne recrée
 // plus ~35 éléments DOM et marqueurs MapLibre à chaque image : seuls leurs textes et couleurs changent.
 const markerPool = new Map(); // clé du lieu → { marker, el, ico, temp, name, c }
@@ -952,7 +991,10 @@ function draw() {
   const sk = selected ? key(selected) : null,
     shown = new Set();
   let n = 0;
-  for (const c of visible) {
+  // #50 : carte allégée. Par défaut, une seule pastille météo, sur le lieu choisi ; l'ancien affichage
+  // (toutes les villes) reste une option du menu.
+  const places = allPills ? visible : selected && selected.kind !== 'me' ? [selected] : [];
+  for (const c of places) {
     const k = key(c),
       rec = cached.get(k);
     if (!rec || Date.now() - rec.at > KEEP) continue;
@@ -981,7 +1023,13 @@ function draw() {
       m.marker.remove();
       markerPool.delete(k);
     }
-  $('count').textContent = n ? n + (n > 1 ? ' lieux' : ' lieu') + ' sur la carte' : 'Déplace la carte pour explorer';
+  $('count').textContent = !allPills
+    ? selected
+      ? 'Touche la carte pour un autre lieu'
+      : 'Touche une ville, un spot ou un point pour sa météo'
+    : n
+      ? n + (n > 1 ? ' lieux' : ' lieu') + ' sur la carte'
+      : 'Déplace la carte pour explorer';
 }
 
 /* ---------- Fiche détaillée d’un lieu ---------- */
@@ -1442,6 +1490,7 @@ function addSpots() {
     fs.sort((a, b) => map.project(a.geometry.coordinates).dist(p) - map.project(b.geometry.coordinates).dist(p));
     selectSpot(fs[0].properties.index);
   });
+  map.on('click', pickWeatherAt);
   for (const id of ['charly-dots', 'charly-icons']) {
     map.on('mouseenter', id, () => {
       map.getCanvas().style.cursor = 'pointer';
