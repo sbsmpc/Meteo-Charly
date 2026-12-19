@@ -1,0 +1,193 @@
+# Météo Charly user guide
+
+Météo Charly answers the questions of van life: what will the weather be, where to sleep tonight, where to find water, should you move. This guide explains every feature, step by step. No need to read it all: tap the topic you need.
+
+> 💡 The app itself is in French for now. The button names below are given in French, with their meaning.
+
+## 🚀 Getting started {#premiers-pas}
+
+![The map and the bottom bar](aide/carte.jpg)
+
+On first launch, Charly asks for your location. Tap **« Autoriser la localisation »** (allow location), then **"While using the app"** when Android asks. Without your location the app still works, but it can't tell you what is around you.
+
+The screen reads from top to bottom:
+
+- **The search bar**, at the top: type a town, an address, the name of one of your spots or GPS coordinates.
+- **The ☰ button**, top right: the menu (your spots, alerts, settings).
+- **The map**, in the middle: move it with one finger, zoom by spreading two fingers.
+- **The round buttons** on the right of the map: layers, show or hide your spots, and **◎ My location**.
+- **The white panel** at the bottom: the forecast or Charly's answers.
+- **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Eau** (water) and **Bouger** (move). Each tab answers one question.
+
+> 💡 Charly always reopens on the tab you used last.
+
+## ☀️ The weather of a place {#meteo}
+
+![The weather card of a spot](aide/fiche.jpg)
+
+1. Tap a point on the map, a town name or one of your spots.
+2. The bottom panel shows its weather: temperature, sky, feels-like.
+3. Slide the panel up to see the hour-by-hour detail and the next days.
+
+Depending on the place, the card offers **＋ Spot** to save it, **⛔ À éviter** (avoid), **📤 Partager** (share) and **🧭 Y aller** (go there) to start navigation in Google Maps or your GPS app.
+
+![The detailed forecast](aide/previsions.jpg)
+
+In the detailed forecast:
+
+- **The days**, at the top: tap a day to see its weather.
+- **The Heure (hour) slider**: drag it to see the map and the card at another time.
+- **Maintenant** (now) brings you back to the current time.
+
+> 💡 Tap **Météo** again in the bottom bar to close the card and see the whole map.
+
+## 🗺️ Map layers {#calques}
+
+![Choosing a layer](aide/calques.jpg)
+
+The round button with two diamonds, on the right of the map, chooses what the map shows on towns:
+
+- 🌤️ **Météo**: sky pictogram and temperature.
+- 🌡️ **Températures**, 💧 **Pluie** (chance of rain in %), ↑ **Vent** (the arrow shows where the wind blows), 💨 **Rafales** (gusts), ☁️ **Nuages** (clouds).
+- ☀️ **Ensoleillement** (sunshine) and ⚡ **Production solaire** (for your solar panels: enter their power in "Mon installation solaire").
+- 🧭 **Découverte**: activities, heritage and leisure around the map.
+- 🚰 **Points d'eau** (water points) and 🚐 **Aires & vidange** (motorhome areas and dump stations).
+
+The label above the forecast always tells you which layer is shown; tap it to change.
+
+## 📏 Expand or shrink a panel {#panneau}
+
+Each panel (forecast, Dormir, Eau, Bouger) has three sizes: **small** to see the map, **medium**, and **large** to read everything.
+
+- **Slide** the small grey bar at the top of the panel up to expand it, down to shrink it.
+- Or **tap the title** of a small panel to expand it.
+- Or tap its tab in the bottom bar again.
+
+> 💡 Even small, the panel keeps the essentials: in Eau you switch between water and dump station; in Bouger, "Je dois partir" (I must leave) stays there.
+
+## 📍 My spots {#spots}
+
+Your spots are your own places: motorhome areas, coves, car parks, friends' houses. They stay **on your phone** and are sent nowhere.
+
+### Add a spot {#ajouter-spot}
+
+![Adding a spot](aide/ajouter-spot.jpg)
+
+- Easiest: **long-press the map** where you want it.
+- Or open ☰ › **Mes spots** › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map). You can also paste coordinates, even a Google Maps link.
+
+Give it a name, a category (nature, area, campsite…), tick **Favori ★** (favourite) or **Payant €** (paid) if needed, then **Enregistrer** (save). Each category has its own icon and colour on the map.
+
+> 💡 A place to avoid (noise, ban, bad experience)? Tick **⛔ Lieu à éviter**: Charly will never suggest it.
+
+### Spot actions {#actions-spot}
+
+![The actions of a spot](aide/actions-spot.jpg)
+
+**Long-press one of your spots** (or tap "••• Actions du spot" on its card) to: see its weather, add it to favourites, navigate to it, copy its GPS coordinates, **share** it (WhatsApp, Signal, SMS…), watch its weather, or edit it.
+
+On a spot's card, **📷** takes a photo and **🖼️** adds one from the gallery: up to 6 photos per spot, kept on the phone.
+
+### Your list of spots {#mes-spots}
+
+![The Mes spots list](aide/mes-spots.jpg)
+
+☰ › **Mes spots** shows your whole list. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick **"Appliquer ces filtres à la carte"** to show only them on the map.
+
+The buttons at the top also **import** or **export a GPX file** and **share the filtered list**.
+
+> 💡 **Back up!** Your spots live only on this phone. Export them as GPX from time to time (Charly reminds you) and keep the file elsewhere: email, computer, USB stick.
+
+## 🌙 Dormir: where do we sleep tonight? {#dormir}
+
+![Dormir: tonight's podium](aide/dormir.jpg)
+
+Tap **Dormir** in the bottom bar. Charly looks for motorhome areas, campsites and allowed car parks around you, reads tonight's weather (gusts, rain, cold, morning sun) and suggests **a podium of three**.
+
+- Choose **Ce soir** (tonight) or **Demain soir** (tomorrow night), and the distance: **30**, **60** or **120 km**.
+- **Gratuit seulement** keeps free places only.
+- Charly favours places in the direction you are travelling.
+- Tap a card to see the place on the map, **Y aller** to navigate.
+
+> 💡 Enter your vehicle's height and weight in ☰ › **Mon véhicule**: Charly leaves out places you can't get into.
+
+## 💧 Water and dump stations {#eau}
+
+![Eau: the nearest points](aide/eau.jpg)
+
+Tap **Eau** in the bottom bar. Charly shows **the three nearest water points**, numbered 💧1, 💧2, 💧3 on the map and in the panel.
+
+- **💧 Eau** (water) or **♻️ Vidange** (dump station): choose what you need.
+- **Gratuit** shows free points only.
+- Tap a drop on the map to highlight it.
+- **Voir la fiche** (see details) opens its card; there, **↗ Naviguer**, **📤 Partager** or **📋 Copier GPS**.
+
+Motorhome areas, car parks and dump stations for all of Europe are **built into the app**: they show even without a network.
+
+> 💡 Always check the signs on site, and don't drink water of unknown quality.
+
+## 🧭 Bouger: move or stay? {#bouger}
+
+![Bouger: the verdict](aide/bouger.jpg)
+
+Tap **Bouger**. Charly compares the weather here with your spots up to 3 h 30 away, and gives **a verdict**:
+
+- **"Bouge !"** (move!): one of your spots is worth the drive, and Charly tells you how many good-weather hours you gain.
+- **"Reste."** (stay): the road would bring you nothing, enjoy.
+
+Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explains it again.
+
+![Je dois partir: the suggestions on the map](aide/partir.jpg)
+
+Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggests the best spots elsewhere, numbered on the map, and says frankly whether the weather there will be better, the same or worse than here. **← Revenir au verdict** goes back.
+
+> 💡 Bouger compares **your spots**: the richer your list, the smarter Charly gets.
+
+## 🔔 Weather alerts and offline use {#alertes}
+
+![Alerts and offline](aide/alertes.jpg)
+
+☰ › **Alertes & hors connexion**:
+
+- **Weather alerts**: tick "Activer les alertes météo", set your thresholds (gusts, rain, frost, heat) and tap **Enregistrer les seuils**. Charly checks your favourites about every 3 hours and sends a notification when a threshold is crossed. Android will ask you to allow notifications.
+- **Offline forecasts**: before heading somewhere without signal, choose "Favoris" or "Tous mes spots" and tap **Télécharger** (download). The forecasts stay readable without Internet.
+
+> 💡 These alerts come from forecasts: they are not official weather warnings.
+
+## ⚙️ Settings {#reglages}
+
+![The menu and settings](aide/menu.jpg)
+
+The ☰ menu also holds:
+
+- **Apparence** (appearance): ☀ Jour (day), ☾ Nuit (night) or ◐ Auto (follows your phone).
+- **Taille du texte** (text size): normal, large or very large.
+- **Ciel vivant** (animated sun, wind and rain) and **Réduire les animations** (reduce motion) if the screen moves too much.
+- **Météo sur toutes les villes**: weather on every town, instead of only the place you touched.
+- **Mon véhicule**: height and weight, to leave out low or restricted places.
+- **Mes raccourcis**: the layer opened by default.
+- **À propos** (about): version, data sources and licence.
+
+## ❓ Frequently asked questions {#faq}
+
+### The map can't find me {#faq-position}
+
+![The location screen](aide/localisation.jpg)
+
+Tap **◎ My location**. If Charly explains that it needs your location, tap **« Autoriser la localisation »**. If Android no longer asks, tap **« Ouvrir les réglages »** (open settings): in **Permissions › Location**, choose **"Allow only while using the app"**. Also check that the phone's location is switched on (in Android's top panel).
+
+### Does it work without a network? {#faq-hors-ligne}
+
+Partly. Your spots, the built-in motorhome areas, water points and dump stations, and downloaded forecasts (see [Weather alerts and offline use](#alertes)) stay available. The map and fresh forecasts need Internet.
+
+### How do I keep my spots when I change phone? {#faq-sauvegarde}
+
+On the old phone: ☰ › **Mes spots** › **Exporter GPX**, then send yourself the file (email, messenger, USB stick). On the new one: ☰ › **Mes spots** › **Importer GPX** and pick that file.
+
+### Is my data sent anywhere? {#faq-vie-privee}
+
+No: no account, no ads, no trackers. Your spots and settings stay on your phone. To show the weather and the map, the app asks open services (Open-Meteo, OpenStreetMap) for the data of the area you look at. Details are in the [privacy policy](https://sbsmpc.github.io/Meteo-Charly/privacy-en.html).
+
+### A problem, an idea? {#faq-contact}
+
+Tell us on [the project page](https://github.com/sbsmpc/Meteo-Charly/issues): every piece of feedback moves Charly forward.

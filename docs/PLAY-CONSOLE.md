@@ -159,7 +159,7 @@ Google Play refuse les apps qui se contentent d'afficher un site web (règles *F
 La description du Store met déjà ces fonctions en avant : hors connexion, GPX, alertes, photos, partage.
 
 ### Liens morts et textes de remplissage
-- `node tools/check-links.js` vérifie les liens externes de l'app, de la fiche et des documents publics. Le workflow **Liens morts** le lance chaque lundi, à la main, et sur les PR qui touchent aux textes. Un 404, un 410 ou un domaine introuvable le fait échouer ; un refus de robot (403, 429) ou un délai dépassé ne donne qu'un avertissement. Ce workflow n'est pas un contrôle obligatoire pour fusionner : un site tiers en panne ne bloque pas une PR. Hors de GitHub (bac à sable, réseau filtré), les domaines bloqués apparaissent comme « introuvables ».
+- `node tools/check-links.js` vérifie les liens externes de l'app, de la fiche et des documents publics. Nos propres pages (`https://sbsmpc.github.io/Meteo-Charly/…`) se vérifient dans `docs/`, car elles ne sont publiées qu'à la fusion sur main. Le workflow **Liens morts** le lance chaque lundi, à la main, et sur les PR qui touchent aux textes. Un 404, un 410 ou un domaine introuvable le fait échouer ; un refus de robot (403, 429) ou un délai dépassé ne donne qu'un avertissement. Ce workflow n'est pas un contrôle obligatoire pour fusionner : un site tiers en panne ne bloque pas une PR. Hors de GitHub (bac à sable, réseau filtré), les domaines bloqués apparaissent comme « introuvables ».
 - `tests/finitions.test.js` refuse « TODO », « lorem », « bientôt disponible », « à venir »… dans l'interface et la fiche du Store, ainsi que tout lien non HTTPS.
 
 ### Pays de distribution

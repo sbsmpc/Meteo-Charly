@@ -32,6 +32,10 @@ Application Android libre, sans compte ni publicité, pensée pour les vanlifers
 
 **La version publique démarre avec une liste de spots vide** : un accueil propose d'ajouter ton premier spot ou d'importer un GPX. Tout reste sur ton téléphone.
 
+## Mode d'emploi
+
+Un guide illustré, fonction par fonction, pour bien démarrer : [en français](https://sbsmpc.github.io/Meteo-Charly/aide.html) et [in English](https://sbsmpc.github.io/Meteo-Charly/aide-en.html). Il est aussi dans l'app, hors connexion : menu ☰ › **❓ Aide**. Source : [HELP.md](HELP.md) et [HELP.en.md](HELP.en.md).
+
 ## Installation
 
 1. Ouvre l'onglet **Releases** de ce dépôt sur GitHub.

@@ -105,7 +105,9 @@ function serve(root) {
             ? 'image/svg+xml'
             : p.endsWith('.png')
               ? 'image/png'
-              : 'text/html'
+              : p.endsWith('.jpg')
+                ? 'image/jpeg'
+                : 'text/html'
     );
     fs.createReadStream(p).pipe(res);
   });

@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.4 (en préparation)
+- **Mode d'emploi illustré** (#80) : chaque fonction expliquée pas à pas, avec une capture, en français et en anglais. Dans l'app (menu ☰ › ❓ Aide, consultable sans réseau), avec des raccourcis depuis Bouger, l'écran de localisation et *À propos*, et en ligne : https://sbsmpc.github.io/Meteo-Charly/aide.html
+
 ## 4.3.1 — Retours de terrain
 - **Panneaux Eau et Bouger en taille moyenne** (#71) : les puces 💧 Eau / ♻️ Vidange et « 🚐 Je dois partir » restent à portée de pouce, sans agrandir le panneau.
 - **Fiches de point d'eau et de vidange** (#72) : 📤 Partager remplace 🌤️ Météo.
