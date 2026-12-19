@@ -1,0 +1,4 @@
+• Water and Move panels at medium size keep the Water / Dump switch and "I must leave".
+• Water and dump cards: Share instead of Weather.
+• Panels are easier to expand on a phone.
+• Locate again explains why Charly needs your position if the permission was removed.
