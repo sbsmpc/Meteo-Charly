@@ -29,10 +29,19 @@ for (const lang of ['fr-FR', 'en-US']) {
   assert.deepEqual(size(path.join(d, 'images/icon.png')), [512, 512]);
   assert.deepEqual(size(path.join(d, 'images/featureGraphic.png')), [1024, 500]);
 }
-const shots = path.join(meta, 'fr-FR/images/phoneScreenshots');
-if (fs.existsSync(shots))
-  for (const f of fs.readdirSync(shots).filter(f => f.endsWith('.png'))) {
-    const [w, h] = size(path.join(shots, f));
+// #44 : de 2 à 8 captures par langue (Google Play) ; la fiche anglaise reprend les captures françaises.
+const pngs = lang =>
+  fs
+    .readdirSync(path.join(meta, lang, 'images/phoneScreenshots'))
+    .filter(f => f.endsWith('.png'))
+    .sort();
+for (const lang of ['fr-FR', 'en-US']) {
+  const list = pngs(lang);
+  assert.ok(list.length >= 2 && list.length <= 8, lang + ' : ' + list.length + ' captures (2 à 8)');
+  for (const f of list) {
+    const [w, h] = size(path.join(meta, lang, 'images/phoneScreenshots', f));
     assert.ok(w >= 320 && h >= 320 && h / w >= 1.7 && h / w <= 2.4, f + ' : capture téléphone ' + w + ' × ' + h);
   }
+}
+assert.deepEqual(pngs('en-US'), pngs('fr-FR'), 'mêmes captures en anglais');
 console.log('Métadonnées Fastlane : OK');

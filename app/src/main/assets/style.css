@@ -4457,6 +4457,7 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 .water-pin-wrap {
   padding-bottom: 6px;
   cursor: pointer;
+  z-index: 6; /* #44 : au-dessus du camping-car (z-index 5) quand une suggestion est tout près de toi */
 }
 .water-pin {
   position: relative;
@@ -4508,7 +4509,7 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   z-index: 2;
 }
 .water-pin-wrap:has(.focused) {
-  z-index: 2;
+  z-index: 7;
 }
 .move-card.focused {
   border-color: #3aa6d8;
