@@ -53,7 +53,18 @@ function collect(files = sources()) {
 }
 const pages = found => [...found].filter(([u]) => !NOT_A_PAGE.some(r => r.test(u)));
 
+/* Nos pages GitHub Pages sont publiées depuis docs/ à la fusion sur main : dans une PR, une nouvelle page n'est pas
+   encore en ligne. On vérifie donc le fichier du dépôt, qui sera publié tel quel. */
+const PAGES_URL = 'https://sbsmpc.github.io/Meteo-Charly/';
+function ownPage(url) {
+  const rel = decodeURI(new URL(url).pathname.slice('/Meteo-Charly/'.length)) || 'index.html';
+  return fs.existsSync(path.join(ROOT, 'docs', rel))
+    ? { ok: true, why: 'docs/' + rel }
+    : { dead: true, why: 'docs/' + rel + ' absent du dépôt' };
+}
+
 async function check(url) {
+  if (url.startsWith(PAGES_URL)) return ownPage(url);
   const ctl = new AbortController(),
     timer = setTimeout(() => ctl.abort(), 20000);
   try {
@@ -93,5 +104,5 @@ async function main() {
   process.exitCode = dead ? 1 : 0;
 }
 
-module.exports = { collect, pages, sources, NOT_A_PAGE };
+module.exports = { collect, pages, sources, NOT_A_PAGE, check };
 if (require.main === module) main();
