@@ -140,3 +140,44 @@ Les textes et les images viennent de `fastlane/metadata/android/` : les copier d
 - **Tags** (5 au plus, choisis dans la liste de Google) : ceux qui parlent de météo, de prévisions, de camping, de voyage et de cartes.
 - **Coordonnées** : e-mail de contact **public** (à choisir, une adresse dédiée est conseillée), site web facultatif : https://github.com/sbsmpc/Meteo-Charly.
 - **Politique de confidentialité** : https://sbsmpc.github.io/Meteo-Charly/privacy.html.
+
+## 7. Derniers points de conformité (#82)
+
+### Une app, pas une « enveloppe web »
+Google Play refuse les apps qui se contentent d'afficher un site web (règles *Fonctionnalités minimales* et *WebView*). Charly utilise une WebView, mais ce n'est pas un site emballé. Le texte ci-dessous est à coller dans Play Console › Publication › **Notes pour l'examen** (ou à envoyer en réponse à un refus) :
+
+> Météo Charly is not a website wrapper. The whole interface (HTML, CSS, JavaScript, MapLibre) is bundled inside the APK; the app never loads a remote web page. It works offline with built-in data (about 1.8 MB of motorhome areas, dump stations and water points for Europe), and uses native Android features:
+> - Android location permission and settings shortcut;
+> - scheduled weather alerts on the user's favourite spots (JobScheduler, rescheduled after reboot, notification channel, themed notification icon);
+> - GPX import/export through the system file picker;
+> - photos from the camera or gallery (own content provider), kept on the device;
+> - Android share sheet for spots and lists; clipboard for GPS coordinates;
+> - navigation to a place in the user's maps app;
+> - predictive back gesture, edge-to-edge layout, adaptive and themed launcher icon.
+> No account is needed and all features are available to reviewers without restriction.
+
+La description du Store met déjà ces fonctions en avant : hors connexion, GPX, alertes, photos, partage.
+
+### Liens morts et textes de remplissage
+- `node tools/check-links.js` vérifie les liens externes de l'app, de la fiche et des documents publics. Le workflow **Liens morts** le lance chaque lundi, à la main, et sur les PR qui touchent aux textes. Un 404, un 410 ou un domaine introuvable le fait échouer ; un refus de robot (403, 429) ou un délai dépassé ne donne qu'un avertissement. Ce workflow n'est pas un contrôle obligatoire pour fusionner : un site tiers en panne ne bloque pas une PR. Hors de GitHub (bac à sable, réseau filtré), les domaines bloqués apparaissent comme « introuvables ».
+- `tests/finitions.test.js` refuse « TODO », « lorem », « bientôt disponible », « à venir »… dans l'interface et la fiche du Store, ainsi que tout lien non HTTPS.
+
+### Pays de distribution
+Play Console › Production (et chaque piste de test) › **Pays et régions**. Proposition : **tous les pays**.
+- Les prévisions Open-Meteo et la carte OpenStreetMap sont mondiales ; les aires et points d'eau intégrés couvrent l'Europe.
+- L'app n'existe qu'en français pour l'instant (#81) : la fiche anglaise le dit.
+- Aucune restriction légale connue (pas de paiement, pas de contenu réglementé).
+
+Alternative prudente pour le test fermé (#47) : France, Belgique, Suisse, Luxembourg, Canada, puis tous les pays en production.
+
+### Coordonnées
+- **E-mail de contact** : obligatoire et **public** sur la fiche. À choisir par le propriétaire ; une adresse dédiée est conseillée. Elle n'est écrite **ni dans le dépôt ni dans les issues**.
+- **Site web** (facultatif) : https://github.com/sbsmpc/Meteo-Charly
+- **Politique de confidentialité** : https://sbsmpc.github.io/Meteo-Charly/privacy.html
+
+### Décisions de configuration
+- **Minification : non.** Le code Java pèse 39 Ko de DEX et n'utilise aucune bibliothèque ; le code web est libre (MIT) et lisible exprès. La minification (R8, ProGuard) est une recommandation de Google, pas une obligation, et n'apporterait que quelques kilo-octets. Le fichier de désobscurcissement demandé par la Console est donc sans objet.
+- **Débogage : désactivé.** APK non `debuggable` (vérifié sur la 4.3.1), débogage de la WebView jamais activé, aucun journal (`console.log`, `Log.d`).
+- **Réseau : HTTPS seulement** (`usesCleartextTraffic="false"`) ; sauvegarde automatique Android désactivée (`allowBackup="false"`).
+- **Mentions légales, CLUF : pas de CLUF propre.** L'app est un logiciel libre sous licence MIT (texte dans *À propos* et dans `LICENSE`) ; la politique de confidentialité couvre les données ; Google Play applique ses conditions par défaut à défaut de CLUF.
+- **Sans objet** : compte et suppression de compte, compte de démo, achats intégrés et abonnements, tout ce qui concerne iOS.

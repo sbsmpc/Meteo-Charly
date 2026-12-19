@@ -29,7 +29,7 @@ On first launch, a screen explains what the location is used for before Android 
 
 **Weather alerts (optional).** If you turn them on, Android runs a check about every three hours that sends Open-Meteo the coordinates of the watched places (your favourites and those you chose to watch), then shows a local notification if a threshold is exceeded. This check does not use your GPS position. Turning alerts off in the ☰ menu stops it.
 
-As with any network request, these providers receive the IP address and the usual technical metadata. Their terms apply: [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/about/privacy.html), [Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
+As with any network request, these providers receive the IP address and the usual technical metadata. Their terms apply: [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/geofabrik/imprint.html), [Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
 
 ## Android permissions
 - **Internet**: maps, forecasts, searches.
