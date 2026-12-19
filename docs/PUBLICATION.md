@@ -143,3 +143,10 @@ Google Play demande une URL publique (GitHub Pages est activé). `docs/privacy.h
 - https://sbsmpc.github.io/Meteo-Charly/privacy-en.html
 
 `docs/.nojekyll` fait servir les fichiers tels quels.
+
+## Mode d'emploi (#80)
+- Source : `HELP.md` (fr) et `HELP.en.md` (en). Une rubrique par `## Titre {#ancre}`, une capture par `![texte](aide/nom.jpg)`, un encadré par `> 💡 …`.
+- `node tools/help-screenshots.js` refait les captures (spots fictifs, vraies données réseau) dans `app/src/main/assets/aide/` et `docs/aide/` ; `node tools/help-screenshots.js eau` n'en refait qu'une.
+- `node tools/help-pages.js` écrit `aide.html` et `aide-en.html`, identiques dans l'app (hors connexion, menu ☰ › Aide) et dans `docs/` (GitHub Pages : https://sbsmpc.github.io/Meteo-Charly/aide.html).
+- Après un changement visible de l'interface, refaire les captures concernées ; `tests/aide.test.js` vérifie que les pages suivent le Markdown et que chaque capture existe aux deux endroits.
+- Version privée : y copier `app/src/main/assets/aide.html`, `aide-en.html`, `aide/` et `help.js` (pas `HELP*.md`, ni `docs/`, ni les outils).

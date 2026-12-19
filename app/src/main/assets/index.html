@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="frame-src 'none'; object-src 'none'; script-src 'self' blob:;"
+      content="frame-src 'self'; object-src 'none'; script-src 'self' blob:;"
     />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#1678BB" />
@@ -301,6 +301,7 @@
           <select id="energyDefault"></select
         ></label>
       </div>
+      <button id="helpOpen" type="button" class="menu-about menu-help">❓ Aide : le mode d’emploi illustré</button>
       <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.3.1</button>
     </dialog>
     <dialog id="contextDialog" class="spot-dialog context-dialog">
@@ -510,6 +511,7 @@
             <div class="stay"><strong>Reste.</strong>La route n’apporterait rien</div>
           </div>
           <button id="moveIntroGo" type="button" class="primary">C’est parti !</button>
+          <button type="button" class="help-link" data-help="bouger">📖 Tout savoir sur Bouger</button>
         </div>
       </section>
       <!-- #55 : poignée, toucher ou glisser pour réduire / agrandir le panneau et voir la carte. -->
@@ -688,6 +690,7 @@
           <button id="locSettings" type="button" class="primary">⚙️ Ouvrir les réglages</button
           ><button id="locWithout" type="button" class="later">Continuer sans</button>
         </div>
+        <button type="button" class="help-link" data-help="faq-position">📖 Comment faire, pas à pas ?</button>
       </section>
     </dialog>
     <dialog id="spotManager" class="spot-dialog">
@@ -878,6 +881,7 @@
         </ul>
       </section>
       <nav class="about-links" aria-label="Liens">
+        <button type="button" class="about-help" data-help="haut">📖 Mode d’emploi</button>
         <a href="https://github.com/sbsmpc/Meteo-Charly">Code source</a>
         <a href="https://github.com/sbsmpc/Meteo-Charly/issues">Signaler un problème</a>
         <a href="https://github.com/sbsmpc/Meteo-Charly/blob/main/PRIVACY.md">Confidentialité</a>
@@ -885,6 +889,14 @@
       <button id="close" type="button" class="primary">Fermer</button>
     </dialog>
 
+    <!-- #80 : mode d'emploi illustré (aide.html, le même que sur GitHub Pages), consultable hors connexion. -->
+    <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+      <div class="help-bar">
+        <h2 id="helpTitle">❓ Aide</h2>
+        <button id="helpClose" type="button" aria-label="Fermer l’aide">✕</button>
+      </div>
+      <iframe id="helpFrame" title="Mode d’emploi de Météo Charly"></iframe>
+    </dialog>
     <dialog id="airesDialog" class="spot-dialog">
       <div class="spot-head">
         <div>
@@ -936,5 +948,6 @@
     <script src="./night-score.js"></script>
     <script src="./night.js"></script>
     <script src="./tabs.js"></script>
+    <script src="./help.js"></script>
   </body>
 </html>

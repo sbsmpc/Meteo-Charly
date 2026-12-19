@@ -33,96 +33,101 @@ const SAMPLE = [
   favorite: i === 0
 }));
 
-(async () => {
-  fs.mkdirSync(out, { recursive: true });
-  fs.mkdirSync(outEn, { recursive: true });
-  const server = await serve(root),
-    browser = await chromium.launch({
-      executablePath: process.env.CHROMIUM || chromium.executablePath(),
-      args: launchArgs
-    });
-  const url = 'http://127.0.0.1:' + server.address().port;
-  async function shoot(n, { dark = false, steps, ready, reduce = false }) {
-    const page = await browser.newPage({
-      viewport: { width: 360, height: 640 },
-      deviceScaleFactor: 3,
-      timezoneId: 'Europe/Paris',
-      locale: 'fr-FR',
-      geolocation: { latitude: 43.4, longitude: 3.65 },
-      permissions: ['geolocation']
-    });
-    await page.addInitScript(
-      ({ spots, dark }) => {
-        localStorage.setItem('charly-spots-v1', JSON.stringify(spots));
-        localStorage.setItem('charly-view', JSON.stringify({ c: [3.6, 43.5], z: 9 }));
-        localStorage.setItem('charly-welcome-done', 'true');
-        localStorage.setItem('charly-loc-intro-done', 'true');
-        localStorage.setItem('charly-move-reduced', 'false');
-        localStorage.setItem('charly-move-intro-seen', 'true');
-        localStorage.setItem('charly-tab', JSON.stringify('weather'));
-        if (dark) localStorage.setItem('charly-theme', JSON.stringify('dark'));
-      },
-      { spots: SAMPLE, dark }
-    );
-    await page.goto(url);
-    await page.waitForFunction(() => window.map && map.loaded() && map.areTilesLoaded(), null, { timeout: 60000 });
-    if (steps) await steps(page);
-    if (ready) await page.waitForFunction(ready, null, { timeout: 90000 });
-    // Repères numérotés : panneau réduit (il recadre la carte), pour les voir au-dessus.
-    if (reduce) await page.evaluate(() => Charly.move.setReduced(true));
-    // La mention des sources de carte reste repliée (le « i »), comme dans l'app après quelques secondes.
-    await page.evaluate(() =>
-      document.querySelectorAll('.maplibregl-compact-show').forEach(e => e.classList.remove('maplibregl-compact-show'))
-    );
-    await page.waitForTimeout(3500); // animations et tuiles
-    await page.screenshot({ path: path.join(out, n + '.png') });
-    fs.copyFileSync(path.join(out, n + '.png'), path.join(outEn, n + '.png'));
-    console.log('✓ ' + n + '.png');
-    await page.close();
-  }
-  try {
-    // 1. Météo : la fiche d'un spot, carte vivante.
-    await shoot(1, {
-      steps: p => p.evaluate(() => selectSpot(0)),
-      ready: () => !document.querySelector('#place')?.hidden && /°/.test(document.querySelector('#place').textContent)
-    });
-    // 2. Dormir : le podium de la nuit.
-    await shoot(2, {
-      steps: p => p.click('#locate').then(() => p.click('#nightOpen')),
-      ready: () =>
-        document.querySelectorAll('.night-card').length >= 2 && document.querySelectorAll('.night-pin').length >= 2
-    });
-    // 3. Bouger : le verdict.
-    await shoot(3, {
-      steps: p => p.click('#compareOpen'),
-      ready: () => !document.querySelector('#moveVerdict').hidden
-    });
-    // 4. Eau : les trois plus proches, numérotés sur la carte (#53).
-    await shoot(4, {
-      reduce: true,
-      steps: p => p.click('#waterTab'),
-      ready: () => !document.querySelector('#moveVerdict').hidden && document.querySelectorAll('.water-pin').length >= 2
-    });
-    // 6. « Je dois partir » : les propositions sur la carte (#59).
-    await shoot(6, {
-      reduce: true,
-      steps: async p => {
-        await p.click('#compareOpen');
-        await p.waitForSelector('.move-force', { timeout: 90000 });
-        await p.click('.move-force');
-      },
-      ready: () =>
-        document.querySelector('#moveVerdict').dataset.verdict === 'forced' &&
-        document.querySelectorAll('.water-pin').length >= 2
-    });
-    // 5. Thème sombre.
-    await shoot(5, {
-      dark: true,
-      steps: p => p.evaluate(() => selectSpot(3)),
-      ready: () => !document.querySelector('#place')?.hidden && /°/.test(document.querySelector('#place').textContent)
-    });
-  } finally {
-    await browser.close();
-    server.close();
-  }
-})();
+module.exports = { SAMPLE };
+if (require.main === module)
+  (async () => {
+    fs.mkdirSync(out, { recursive: true });
+    fs.mkdirSync(outEn, { recursive: true });
+    const server = await serve(root),
+      browser = await chromium.launch({
+        executablePath: process.env.CHROMIUM || chromium.executablePath(),
+        args: launchArgs
+      });
+    const url = 'http://127.0.0.1:' + server.address().port;
+    async function shoot(n, { dark = false, steps, ready, reduce = false }) {
+      const page = await browser.newPage({
+        viewport: { width: 360, height: 640 },
+        deviceScaleFactor: 3,
+        timezoneId: 'Europe/Paris',
+        locale: 'fr-FR',
+        geolocation: { latitude: 43.4, longitude: 3.65 },
+        permissions: ['geolocation']
+      });
+      await page.addInitScript(
+        ({ spots, dark }) => {
+          localStorage.setItem('charly-spots-v1', JSON.stringify(spots));
+          localStorage.setItem('charly-view', JSON.stringify({ c: [3.6, 43.5], z: 9 }));
+          localStorage.setItem('charly-welcome-done', 'true');
+          localStorage.setItem('charly-loc-intro-done', 'true');
+          localStorage.setItem('charly-move-reduced', 'false');
+          localStorage.setItem('charly-move-intro-seen', 'true');
+          localStorage.setItem('charly-tab', JSON.stringify('weather'));
+          if (dark) localStorage.setItem('charly-theme', JSON.stringify('dark'));
+        },
+        { spots: SAMPLE, dark }
+      );
+      await page.goto(url);
+      await page.waitForFunction(() => window.map && map.loaded() && map.areTilesLoaded(), null, { timeout: 60000 });
+      if (steps) await steps(page);
+      if (ready) await page.waitForFunction(ready, null, { timeout: 90000 });
+      // Repères numérotés : panneau réduit (il recadre la carte), pour les voir au-dessus.
+      if (reduce) await page.evaluate(() => Charly.move.setReduced(true));
+      // La mention des sources de carte reste repliée (le « i »), comme dans l'app après quelques secondes.
+      await page.evaluate(() =>
+        document
+          .querySelectorAll('.maplibregl-compact-show')
+          .forEach(e => e.classList.remove('maplibregl-compact-show'))
+      );
+      await page.waitForTimeout(3500); // animations et tuiles
+      await page.screenshot({ path: path.join(out, n + '.png') });
+      fs.copyFileSync(path.join(out, n + '.png'), path.join(outEn, n + '.png'));
+      console.log('✓ ' + n + '.png');
+      await page.close();
+    }
+    try {
+      // 1. Météo : la fiche d'un spot, carte vivante.
+      await shoot(1, {
+        steps: p => p.evaluate(() => selectSpot(0)),
+        ready: () => !document.querySelector('#place')?.hidden && /°/.test(document.querySelector('#place').textContent)
+      });
+      // 2. Dormir : le podium de la nuit.
+      await shoot(2, {
+        steps: p => p.click('#locate').then(() => p.click('#nightOpen')),
+        ready: () =>
+          document.querySelectorAll('.night-card').length >= 2 && document.querySelectorAll('.night-pin').length >= 2
+      });
+      // 3. Bouger : le verdict.
+      await shoot(3, {
+        steps: p => p.click('#compareOpen'),
+        ready: () => !document.querySelector('#moveVerdict').hidden
+      });
+      // 4. Eau : les trois plus proches, numérotés sur la carte (#53).
+      await shoot(4, {
+        reduce: true,
+        steps: p => p.click('#waterTab'),
+        ready: () =>
+          !document.querySelector('#moveVerdict').hidden && document.querySelectorAll('.water-pin').length >= 2
+      });
+      // 6. « Je dois partir » : les propositions sur la carte (#59).
+      await shoot(6, {
+        reduce: true,
+        steps: async p => {
+          await p.click('#compareOpen');
+          await p.waitForSelector('.move-force', { timeout: 90000 });
+          await p.click('.move-force');
+        },
+        ready: () =>
+          document.querySelector('#moveVerdict').dataset.verdict === 'forced' &&
+          document.querySelectorAll('.water-pin').length >= 2
+      });
+      // 5. Thème sombre.
+      await shoot(5, {
+        dark: true,
+        steps: p => p.evaluate(() => selectSpot(3)),
+        ready: () => !document.querySelector('#place')?.hidden && /°/.test(document.querySelector('#place').textContent)
+      });
+    } finally {
+      await browser.close();
+      server.close();
+    }
+  })();

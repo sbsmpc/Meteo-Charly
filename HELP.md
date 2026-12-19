@@ -1,0 +1,191 @@
+# Mode d'emploi de Météo Charly
+
+Météo Charly répond aux questions du voyage en van : quel temps va-t-il faire, où dormir ce soir, où trouver de l'eau, faut-il bouger. Ce guide explique chaque fonction, pas à pas. Pas besoin de tout lire : touche le sujet qui t'intéresse.
+
+## 🚀 Premiers pas {#premiers-pas}
+
+![La carte et la barre du bas](aide/carte.jpg)
+
+Au premier lancement, Charly te demande ta position. Touche **« Autoriser la localisation »**, puis **« Lorsque vous utilisez l'appli »** quand Android te pose la question. Sans ta position, l'app marche quand même, mais elle ne peut pas te dire ce qu'il y a autour de toi.
+
+L'écran se lit de haut en bas :
+
+- **La barre de recherche**, en haut : tape une ville, une adresse, le nom d'un de tes spots ou des coordonnées GPS.
+- **Le bouton ☰**, en haut à droite : le menu (tes spots, les alertes, les réglages).
+- **La carte**, au milieu : déplace-la avec un doigt, zoome en écartant deux doigts.
+- **Les boutons ronds** à droite de la carte : les calques, afficher ou masquer tes spots, et **◎ Ma position**.
+- **Le panneau** blanc, en bas : les prévisions ou les réponses de Charly.
+- **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Eau** et **Bouger**. Chaque onglet répond à une question.
+
+> 💡 Charly rouvre toujours sur l'onglet que tu utilisais la dernière fois.
+
+## ☀️ La météo d'un lieu {#meteo}
+
+![La fiche météo d'un spot](aide/fiche.jpg)
+
+1. Touche un endroit de la carte, le nom d'une ville ou un de tes spots.
+2. Le panneau du bas affiche sa météo : température, ciel, ressenti.
+3. Glisse le panneau vers le haut pour voir le détail heure par heure et les jours suivants.
+
+Sur la fiche, des boutons te proposent selon le lieu : **＋ Spot** pour l'enregistrer, **⛔ À éviter**, **📤 Partager**, et **🧭 Y aller** pour lancer la navigation (Google Maps ou ton GPS).
+
+![Les prévisions détaillées](aide/previsions.jpg)
+
+Dans les prévisions détaillées :
+
+- **Les jours**, en haut : touche un jour pour voir sa météo.
+- **Le curseur Heure** : fais-le glisser pour voir la carte et la fiche à une autre heure.
+- **Maintenant** ramène à l'heure actuelle.
+
+> 💡 Touche de nouveau **Météo** dans la barre du bas pour fermer la fiche et revoir toute la carte.
+
+## 🗺️ Les calques de la carte {#calques}
+
+![Le choix des calques](aide/calques.jpg)
+
+Le bouton rond aux deux losanges, à droite de la carte, choisit ce que la carte affiche sur les villes :
+
+- 🌤️ **Météo** : le pictogramme du ciel et la température.
+- 🌡️ **Températures**, 💧 **Pluie** (probabilité en %), ↑ **Vent** (la flèche montre où il souffle), 💨 **Rafales**, ☁️ **Nuages**.
+- ☀️ **Ensoleillement** et ⚡ **Production solaire** (pour tes panneaux : renseigne leur puissance dans « Mon installation solaire »).
+- 🧭 **Découverte** : activités, patrimoine et loisirs autour de la carte.
+- 🚰 **Points d'eau** et 🚐 **Aires & vidange**.
+
+La pastille au-dessus des prévisions rappelle toujours le calque affiché ; touche-la pour en changer.
+
+## 📏 Agrandir ou réduire un panneau {#panneau}
+
+Chaque panneau (prévisions, Dormir, Eau, Bouger) a trois tailles : **réduit** pour voir la carte, **moyen**, et **grand** pour tout lire.
+
+- **Glisse** la petite barre grise, en haut du panneau, vers le haut pour l'agrandir, vers le bas pour le réduire.
+- Ou **touche le titre** d'un panneau réduit pour l'agrandir.
+- Ou touche de nouveau l'onglet de la barre du bas.
+
+> 💡 Même réduit, le panneau garde l'essentiel : dans Eau, tu bascules entre Eau et Vidange ; dans Bouger, « Je dois partir » reste là.
+
+## 📍 Mes spots {#spots}
+
+Tes spots sont tes lieux à toi : aires, criques, parkings, maisons d'amis. Ils restent **sur ton téléphone**, ils ne sont envoyés nulle part.
+
+### Ajouter un spot {#ajouter-spot}
+
+![Ajouter un spot](aide/ajouter-spot.jpg)
+
+- Le plus simple : **appuie longuement sur la carte** à l'endroit voulu.
+- Ou ouvre ☰ › **Mes spots** › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte**. Tu peux aussi coller des coordonnées, même un lien Google Maps.
+
+Donne-lui un nom, une catégorie (nature, aire, camping…), coche **Favori ★** ou **Payant €** si besoin, puis **Enregistrer**. Chaque catégorie a son icône et sa couleur sur la carte.
+
+> 💡 Un lieu à fuir (bruit, interdiction, mauvaise rencontre) ? Coche **⛔ Lieu à éviter** : Charly ne te le proposera jamais.
+
+### Les actions d'un spot {#actions-spot}
+
+![Les actions d'un spot](aide/actions-spot.jpg)
+
+**Appuie longuement sur un de tes spots** (ou touche « ••• Actions du spot » sur sa fiche) pour : voir sa météo, l'ajouter aux favoris, naviguer jusqu'à lui, copier ses coordonnées GPS, le **partager** (WhatsApp, Signal, SMS…), surveiller sa météo, ou le modifier.
+
+Sur la fiche d'un spot, **📷** prend une photo et **🖼️** en ajoute depuis la galerie : jusqu'à 6 photos par spot, gardées sur le téléphone.
+
+### La liste de tes spots {#mes-spots}
+
+![La liste Mes spots](aide/mes-spots.jpg)
+
+☰ › **Mes spots** montre toute ta liste. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche **« Appliquer ces filtres à la carte »** pour ne voir qu'eux sur la carte.
+
+Les boutons du haut permettent aussi d'**importer** ou d'**exporter un fichier GPX** et de **partager la liste** filtrée.
+
+> 💡 **Sauvegarde !** Tes spots ne vivent que sur ce téléphone. Exporte-les en GPX de temps en temps (Charly te le rappelle) et garde le fichier ailleurs : e-mail, ordinateur, clé USB.
+
+## 🌙 Dormir : où dort-on ce soir ? {#dormir}
+
+![Dormir : le podium de la nuit](aide/dormir.jpg)
+
+Touche **Dormir** dans la barre du bas. Charly cherche les aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et te propose **un podium de trois**.
+
+- Choisis **Ce soir** ou **Demain soir**, et la distance : **30**, **60** ou **120 km**.
+- **Gratuit seulement** écarte les lieux payants.
+- Charly favorise les lieux dans la direction de ton voyage.
+- Touche une carte pour voir le lieu sur la carte, **Y aller** pour la navigation.
+
+> 💡 Renseigne la hauteur et le poids de ton véhicule dans ☰ › **Mon véhicule** : Charly écarte les lieux où tu ne passes pas.
+
+## 💧 Eau et vidange {#eau}
+
+![Eau : les points les plus proches](aide/eau.jpg)
+
+Touche **Eau** dans la barre du bas. Charly montre **les trois points d'eau les plus proches**, numérotés 💧1, 💧2, 💧3 sur la carte et dans le panneau.
+
+- **💧 Eau** ou **♻️ Vidange** : choisis ce que tu cherches.
+- **Gratuit** n'affiche que les points gratuits.
+- Touche une goutte sur la carte pour la mettre en avant.
+- **Voir la fiche** donne le détail ; sur la fiche, **↗ Naviguer**, **📤 Partager** ou **📋 Copier GPS**.
+
+Les aires, parkings et vidanges de toute l'Europe sont **intégrés à l'app** : ils s'affichent même sans réseau.
+
+> 💡 Vérifie toujours la signalisation sur place, et ne bois pas une eau dont la potabilité est inconnue.
+
+## 🧭 Bouger : je bouge ou je reste ? {#bouger}
+
+![Bouger : le verdict](aide/bouger.jpg)
+
+Touche **Bouger**. Charly compare la météo d'ici avec celle de tes spots, jusqu'à 3 h 30 de route, et donne **un verdict** :
+
+- **« Bouge ! »** : un de tes spots vaut la route, et Charly dit combien d'heures de beau temps tu y gagnes.
+- **« Reste. »** : la route ne t'apporterait rien, profite.
+
+Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
+
+![Je dois partir : les propositions sur la carte](aide/partir.jpg)
+
+Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te propose les meilleurs spots ailleurs, numérotés sur la carte, et dit franchement s'il y fera meilleur, pareil ou moins beau qu'ici. **← Revenir au verdict** pour revenir.
+
+> 💡 Bouger compare **tes spots** : plus ta liste est riche, plus Charly est malin.
+
+## 🔔 Alertes météo et hors connexion {#alertes}
+
+![Alertes et hors connexion](aide/alertes.jpg)
+
+☰ › **Alertes & hors connexion** :
+
+- **Alertes météo** : coche « Activer les alertes météo », règle tes seuils (rafales, pluie, gel, chaleur) et **Enregistrer les seuils**. Charly surveille tes favoris environ toutes les 3 heures et t'envoie une notification si un seuil est dépassé. Android te demandera d'autoriser les notifications.
+- **Prévisions hors connexion** : avant de partir dans un coin sans réseau, choisis « Favoris » ou « Tous mes spots » et touche **Télécharger**. Les prévisions restent consultables sans Internet.
+
+> 💡 Ces alertes viennent des prévisions : ce ne sont pas des vigilances officielles.
+
+## ⚙️ Réglages {#reglages}
+
+![Le menu et les réglages](aide/menu.jpg)
+
+Dans ☰, tu trouves aussi :
+
+- **Apparence** : ☀ Jour, ☾ Nuit, ou ◐ Auto (suit ton téléphone).
+- **Taille du texte** : Normal, Grand ou Très grand.
+- **Ciel vivant** (soleil, vent et pluie animés) et **Réduire les animations** si l'écran bouge trop.
+- **Météo sur toutes les villes** : la carte affiche la météo partout, au lieu du seul lieu touché.
+- **Mon véhicule** : hauteur et poids, pour écarter les passages trop bas ou interdits.
+- **Mes raccourcis** : le calque ouvert par défaut.
+- **À propos** : la version, les sources des données et la licence.
+
+## ❓ Questions fréquentes {#faq}
+
+### La carte ne me trouve pas {#faq-position}
+
+![L'écran de localisation](aide/localisation.jpg)
+
+Touche **◎ Ma position**. Si Charly t'explique qu'il a besoin de ta position, touche **« Autoriser la localisation »**. Si Android ne demande plus rien, touche **« Ouvrir les réglages »** : dans **Autorisations › Position**, choisis **« Autoriser seulement si l'appli est en cours d'utilisation »**. Vérifie aussi que la localisation du téléphone est activée (dans le volet du haut d'Android).
+
+### Ça marche sans réseau ? {#faq-hors-ligne}
+
+En partie. Tes spots, les aires, points d'eau et vidanges intégrés et les prévisions téléchargées (voir [Alertes et hors connexion](#alertes)) restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
+
+### Comment garder mes spots si je change de téléphone ? {#faq-sauvegarde}
+
+Sur l'ancien téléphone : ☰ › **Mes spots** › **Exporter GPX**, puis envoie-toi le fichier (e-mail, messagerie, clé USB). Sur le nouveau : ☰ › **Mes spots** › **Importer GPX** et choisis ce fichier.
+
+### Mes données sont-elles envoyées quelque part ? {#faq-vie-privee}
+
+Non : ni compte, ni publicité, ni pisteur. Tes spots et réglages restent sur ton téléphone. Pour afficher la météo et la carte, l'app demande aux services ouverts (Open-Meteo, OpenStreetMap) les données de la zone regardée. Le détail est dans la [politique de confidentialité](https://sbsmpc.github.io/Meteo-Charly/privacy.html).
+
+### Un problème, une idée ? {#faq-contact}
+
+Dis-le sur [la page du projet](https://github.com/sbsmpc/Meteo-Charly/issues) : chaque retour fait avancer Charly.
