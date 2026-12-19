@@ -79,6 +79,29 @@ jobs:
           METEO_BUNDLE=1 METEO_BUNDLETOOL="$RUNNER_TEMP/bundletool.jar" bash build.sh
           java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle=build/meteo-charly-non-signe.aab > /dev/null
           test "$(java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle=build/meteo-charly-non-signe.aab --xpath /manifest/@package)" = fr.meteoch.charly
+      # #69 : tools/sign.sh signe l'APK et le bundle non signés ; essayé ici avec deux clés jetables.
+      - name: Script de signature (clés jetables)
+        env:
+          METEO_SIGN_PASSWORD: jetable-ci
+        run: |
+          METEO_UNSIGNED=1 bash build.sh
+          K="$RUNNER_TEMP/k" && mkdir -p "$K"
+          for a in app envoi; do
+            keytool -genkeypair -storetype PKCS12 -keystore "$K/$a.jks" -storepass "$METEO_SIGN_PASSWORD" -alias "$a" \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=CI $a" 2> /dev/null
+          done
+          fp() { keytool -J-Duser.language=en -list -v -keystore "$K/$1.jks" -storepass "$METEO_SIGN_PASSWORD" | grep "SHA256:" | sed 's/.*SHA256: //; s/://g' | tr A-F a-f; }
+          export APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          export METEO_APP_KEYSTORE="$K/app.jks" METEO_APP_ALIAS=app METEO_APP_SHA256="$(fp app)"
+          export METEO_UPLOAD_KEYSTORE="$K/envoi.jks" METEO_UPLOAD_ALIAS=envoi METEO_UPLOAD_SHA256="$(fp envoi)"
+          bash tools/sign.sh -f build/meteo-charly-non-signe.apk
+          "$APKSIGNER" verify build/meteo-charly.apk
+          (cd build && sha256sum -c meteo-charly.apk.sha256)
+          bash tools/sign.sh -f build/meteo-charly-non-signe.aab
+          (cd build && sha256sum -c meteo-charly.aab.sha256)
+          # Une clé inattendue est refusée, et le fichier signé supprimé.
+          if METEO_APP_SHA256=0000 bash tools/sign.sh -f build/meteo-charly-non-signe.apk; then exit 1; fi
+          test ! -e build/meteo-charly.apk
       # APK d'essai « Charly test » : autre identifiant, il s'installe à côté de l'app officielle sans la toucher.
       # Signé avec la clé éphémère : à installer pour essayer, jamais à publier.
       - name: Compilation de la variante d'essai
