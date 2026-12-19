@@ -1,0 +1,2 @@
+• Water offline: taps and water points kept for 60 days, and "save the water around me" before an area without signal.
+• Moved on at night? "Leave now" suggests the nearest place to sleep in one tap, even offline, on a dark screen.
