@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.5 (en préparation)
+- **Eau hors connexion** (#91) : les robinets et bornes trouvés en ligne sont gardés 60 jours, par zone. Sans réseau, le panneau Eau et le calque Points d'eau les retrouvent et disent de quand ils datent. Moins de 7 jours : rien n'est redemandé. ☰ › Alertes & hors connexion : **💧 Enregistrer l'eau autour de moi** (≈ 100 km), et « Télécharger » prend aussi l'eau autour des spots choisis.
+
 ## 4.4.0 — Mode d’emploi illustré
 - **Mode d'emploi illustré** (#80) : chaque fonction expliquée pas à pas, avec une capture, en français et en anglais. Dans l'app (menu ☰ › ❓ Aide, consultable sans réseau), avec des raccourcis depuis Bouger, l'écran de localisation et *À propos*, et en ligne : https://sbsmpc.github.io/Meteo-Charly/aide.html
 - **Mon véhicule** (#86) : hauteur et poids enregistrés dès la saisie, plus seulement à la sortie du champ. Ils ne disparaissent plus quand le menu est fermé clavier ouvert ou l'app quittée juste après.

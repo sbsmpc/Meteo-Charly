@@ -1,11 +1,11 @@
 # Confidentialité
 
-_Dernière mise à jour : version 4.2.0._
+_Dernière mise à jour : version 4.5.0._
 
 Météo Charly ne demande aucun compte et n'intègre ni publicité, ni module d'analyse d'audience, ni traceur. Il n'existe aucun serveur Météo Charly : l'application parle directement aux services publics listés ci-dessous, uniquement pour afficher ce que tu demandes.
 
 ## Données locales
-Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux à éviter), les préférences, la dernière vue de carte, le cache météo et les prévisions enregistrées pour une consultation hors connexion restent dans le stockage de l'application, sur le téléphone. La version publique démarre sans aucun spot intégré.
+Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux à éviter), les préférences, la dernière vue de carte, le cache météo les prévisions et les points d'eau enregistrés pour une consultation hors connexion restent dans le stockage de l'application, sur le téléphone. La version publique démarre sans aucun spot intégré.
 
 **Photos des spots.** Les photos que tu associes à un spot (6 au plus) restent **sur le téléphone uniquement**, dans le stockage de l'application. Chacune est réduite et réencodée à l'ajout : les métadonnées de l'appareil (dont la position GPS, le modèle, la date) disparaissent. Elles ne sont jamais envoyées, ni incluses dans l'export GPX ou dans le partage d'un spot. L'appareil photo et la galerie s'ouvrent par Android, sans autorisation « Appareil photo » ni accès à tes autres photos : l'app ne reçoit que les images que tu prends ou choisis. Supprimer un spot garde ses photos 30 jours (au cas où tu le réimportes), puis les efface.
 
@@ -23,7 +23,7 @@ Au premier lancement, un écran explique à quoi sert la position avant qu'Andro
 | [Open-Meteo](https://open-meteo.com/) (prévisions) | Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises | Prévisions météo |
 | [Open-Meteo](https://open-meteo.com/) (géocodage) | Texte des recherches de villes | Recherche de lieux |
 | [Photon (komoot)](https://photon.komoot.io/) (données OpenStreetMap) | Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches | Recherche d'adresses et de lieux |
-| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (onglet Eau, et « Enregistrer l'eau » ou « Télécharger » du menu Alertes & hors connexion : cases d'environ 50 km autour de toi ou de tes spots), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
 | [Wikipédia](https://www.wikipedia.org/) | Coordonnées du centre de la zone explorée | Lieux à découvrir (univers Découvrir) |
 | Application de navigation choisie, ou [Google Maps](https://maps.google.com/) dans le navigateur à défaut | Destination choisie | Bouton « Y aller » |
 
