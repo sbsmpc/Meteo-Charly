@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Météo Charly · La météo qui suit ton van</title>
+<meta name="description" content="Appli Android libre pour la vie en van : météo, où dormir ce soir, eau et vidange, bouger ou rester. Sans compte ni publicité.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--ink:#163e65;--muted:#50718b;--bg:#f4f9fd;--card:#fff;--line:#d6e6f2;--link:#105282;--btn:#26286b}
+@media (prefers-color-scheme:dark){:root{--ink:#eef8ff;--muted:#b2cee3;--bg:#0c1f33;--card:#142b46;--line:#284a6b;--link:#76c9f0;--btn:#3a3d99}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(165deg,#1b1d55 0%,#26286b 35%,#7a3a83 70%,#b9467e 88%,#ff8f5a 100%);color:#fff;padding:34px 18px 40px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{width:76px;height:76px;border-radius:20px;box-shadow:0 8px 22px #0006}
+.brand h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.5px}
+.brand p{margin:4px 0 0;opacity:.9}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-top:26px}
+.hero ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:19px}
+.hero li b{font-weight:800}
+.shot{width:220px;height:auto;border-radius:26px;border:6px solid #0d0f2e;box-shadow:0 20px 40px #0007;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.actions a{display:inline-block;padding:13px 20px;border-radius:16px;font-weight:750;text-decoration:none;background:#fff;color:#1b1d55}
+.actions a.alt{background:transparent;color:#fff;border:2px solid #ffffffb0}
+main{max-width:860px;margin:0 auto;padding:10px 18px 50px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin:22px 0}
+h2{margin:0 0 8px;font-size:23px}
+a{color:var(--link)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.links a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700}
+.links small{display:block;font-weight:400;color:var(--muted)}
+footer{color:var(--muted);font-size:15px;text-align:center}
+@media (max-width:600px){.hero-grid{grid-template-columns:1fr}.shot{margin:0 auto;width:200px}.brand h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="brand"><img src="icon.svg" alt=""><div><h1>Météo Charly</h1><p>La météo qui suit ton van 🚐</p></div></div>
+<div class="hero-grid">
+<ul>
+<li>☀️ <b>Météo</b> heure par heure, sur ta carte</li>
+<li>🌙 <b>Dormir</b> : où se poser ce soir</li>
+<li>💧 <b>Eau</b> et vidange au plus près, même sans réseau</li>
+<li>🧭 <b>Bouger</b> : rouler ou rester ?</li>
+<li>📍 <b>Tes spots</b>, tes favoris, tes photos</li>
+<li>✅ Libre, gratuit, sans compte ni publicité</li>
+</ul>
+<img class="shot" src="aide/fiche.jpg" alt="Météo Charly : la météo d'un spot sur la carte" width="450" height="925">
+</div>
+<div class="actions">
+<a href="https://github.com/sbsmpc/Meteo-Charly/releases/latest">⬇️ Télécharger pour Android</a>
+<a class="alt" href="aide.html">📖 Mode d'emploi</a>
+</div>
+</div>
+</header>
+<main>
+<section>
+<h2>Pour qui&nbsp;?</h2>
+<p>Les vanlifers, camping-caristes et nomades qui veulent des réponses franches aux questions du soir. L'appli garde tes spots sur ton téléphone et te dit où le ciel sera le plus clément. Elle est en français ; elle sera bientôt sur le Google Play Store.</p>
+</section>
+<section>
+<h2>Liens</h2>
+<div class="links">
+<a href="aide.html">📖 Mode d'emploi<small>Chaque fonction, pas à pas</small></a>
+<a href="https://github.com/sbsmpc/Meteo-Charly/releases/latest">⬇️ Dernière version<small>APK pour Android 8 et plus</small></a>
+<a href="privacy.html">🔒 Confidentialité<small>Aucun compte, aucun pisteur</small></a>
+<a href="https://github.com/sbsmpc/Meteo-Charly">💻 Code source<small>Logiciel libre (MIT)</small></a>
+<a href="https://github.com/sbsmpc/Meteo-Charly/issues">💬 Une idée, un problème&nbsp;?<small>Écris-nous sur GitHub</small></a>
+</div>
+</section>
+<section lang="en">
+<h2>In English</h2>
+<p>Météo Charly is a free and open-source Android app for van life: weather on the map, where to sleep tonight, nearest water and dump stations, move or stay. No account, no ads. The app is in French for now.</p>
+<div class="links">
+<a href="aide-en.html">📖 User guide<small>Every feature, step by step</small></a>
+<a href="privacy-en.html">🔒 Privacy policy<small>No account, no tracker</small></a>
+</div>
+</section>
+<footer>Météo Charly · météo <a href="https://open-meteo.com/">Open-Meteo</a> · carte © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a></footer>
+</main>
+</body>
+</html>

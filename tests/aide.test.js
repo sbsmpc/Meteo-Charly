@@ -49,6 +49,14 @@ const ROOT = path.resolve(__dirname, '..'),
     for (const r of [fr, en])
       for (const [, a] of r.body.matchAll(/href="#([^"]+)"/g)) assert.ok(ids(r).includes(a), 'ancre absente : #' + a);
 
+    // Page d'accueil du site (https://sbsmpc.github.io/Meteo-Charly/) : elle mène à l'aide, à la confidentialité
+    // et au téléchargement, et chaque page locale qu'elle cite existe.
+    const home = fs.readFileSync(path.join(ROOT, 'docs/index.html'), 'utf8');
+    for (const target of ['aide.html', 'aide-en.html', 'privacy.html', 'privacy-en.html', 'releases/latest'])
+      assert.ok(home.includes(target), 'accueil : lien vers ' + target);
+    for (const [, local] of home.matchAll(/(?:href|src)="([^":#]+)"/g))
+      assert.ok(fs.existsSync(path.join(ROOT, 'docs', local)), 'accueil : ' + local + ' absent de docs/');
+
     // 3. Dans l'app : menu ☰ › Aide, liens contextuels, retour Android. Tout le réseau est simulé.
     server = await serve(assets);
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: launchArgs });

@@ -34,7 +34,7 @@ Application Android libre, sans compte ni publicité, pensée pour les vanlifers
 
 ## Mode d'emploi
 
-Un guide illustré, fonction par fonction, pour bien démarrer : [en français](https://sbsmpc.github.io/Meteo-Charly/aide.html) et [in English](https://sbsmpc.github.io/Meteo-Charly/aide-en.html). Il est aussi dans l'app, hors connexion : menu ☰ › **❓ Aide**. Source : [HELP.md](HELP.md) et [HELP.en.md](HELP.en.md).
+Site : https://sbsmpc.github.io/Meteo-Charly/ · un guide illustré, fonction par fonction, pour bien démarrer : [en français](https://sbsmpc.github.io/Meteo-Charly/aide.html) et [in English](https://sbsmpc.github.io/Meteo-Charly/aide-en.html). Il est aussi dans l'app, hors connexion : menu ☰ › **❓ Aide**. Source : [HELP.md](HELP.md) et [HELP.en.md](HELP.en.md).
 
 ## Installation
 
