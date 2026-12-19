@@ -192,7 +192,15 @@
   }
   // #59 : les mêmes repères servent à « Je dois partir » (icône = ciel à l'arrivée).
   const pinIcon = o =>
-    dlg.dataset.want === 'water' ? (need === 'dump' ? '♻️' : '💧') : o.stats ? skyOf(o.stats) : '🧭';
+    dlg.classList.contains('move-night')
+      ? '🌙'
+      : dlg.dataset.want === 'water'
+        ? need === 'dump'
+          ? '♻️'
+          : '💧'
+        : o.stats
+          ? skyOf(o.stats)
+          : '🧭';
   function addWaterPins(options) {
     clearWaterPins();
     if (!map) return;
@@ -502,6 +510,170 @@
     renderCards(f);
     // #59 : les propositions sur la carte, numérotées comme leurs cartes (comme l'onglet Eau).
     if (!f.options.length) return;
+    addWaterPins(f.options);
+    requestAnimationFrame(fitWater);
+  }
+
+  /* ---------- 4.5 (#88) : partir de nuit ---------- */
+  // Délogé à 3 h du matin : pas de pari sur le soleil de demain, le lieu de nuit le plus proche, tout de suite.
+  // Rien n'attend le réseau : tes spots de nuit, les aires intégrées et les prévisions déjà enregistrées.
+  // Écran sombre, gros boutons ; « 🧭 Y aller » directement dans le verdict.
+  const isNight = (d = new Date()) => d.getHours() >= 21 || d.getHours() < 6;
+  const NIGHT_KIND = { spot: 'ton spot', aire: 'aire camping-car', parking: 'parking autorisé' };
+  function syncNight() {
+    const on = forced && want === 'sun' && isNight();
+    dlg.classList.toggle('move-night', on);
+    // Le titre de nuit remplace celui de Bouger, puis lui rend la place (l'Eau garde le sien, « vidange » compris).
+    if (on) $('moveTitle').textContent = '🌙 Partir de nuit';
+    else if ($('moveTitle').textContent === '🌙 Partir de nuit') $('moveTitle').textContent = TITLE[want];
+    $('moveNightGo').hidden = !(want === 'sun' && isNight() && !forced);
+  }
+  $('moveNightGo').onclick = () => {
+    forced = true;
+    run();
+  };
+  function nightOf(c) {
+    const h = new Date().getHours(),
+      data = cached.get(key(c))?.data;
+    return data
+      ? CharlyNight.nightStats(data, isoDay(h < 6 ? -1 : 0), isoDay(h < 6 ? 0 : 1), ForecastTime.hourIndex)
+      : null;
+  }
+  function nightCandidates() {
+    const N = CharlyNight,
+      spots = SPOTS.filter(d => N.sleepSpot(d)).map(d => ({
+        lat: d.lat,
+        lon: d.lon,
+        name: d.name,
+        country: d.country,
+        kind: 'spot',
+        favorite: !!d.favorite,
+        spot: d
+      }));
+    const aires = (Charly.aires?.places || [])
+      .filter(
+        p => (p.kind === 'aire' || p.kind === 'parking') && !(typeof Vehicle === 'object' && Vehicle.problems(p).length)
+      )
+      .filter(p => !spots.some(d => Math.abs(d.lat - p.lat) < 0.002 && M.distance(d, p) < 0.1))
+      .map(p => ({ lat: p.lat, lon: p.lon, name: p.name, kind: p.kind, place: p }));
+    return [...spots, ...aires].map(c => ({ ...c, night: nightOf(c) }));
+  }
+  const nightLine = n => {
+    if (!n) return '';
+    const g = Math.round(n.gust ?? n.wind ?? 0),
+      wet = n.rain >= 0.2 || (n.prob ?? 0) >= 35;
+    return (
+      (g > 50 ? '🌬️ rafales ' + g + ' km/h' : g > 30 ? '💨 rafales ' + g + ' km/h' : '🍃 calme') +
+      ' · ' +
+      (wet ? '🌧️ ' + String(n.rain).replace('.', ',') + ' mm' : '☂️ au sec') +
+      ' · 🌡️ ' +
+      Math.round(n.tmin) +
+      '°'
+    );
+  };
+  async function runNight() {
+    const id = runId;
+    status.textContent = 'Charly cherche un lieu de nuit tout près…';
+    if (Charly.aires) await Charly.aires.load();
+    if (id !== runId) return;
+    let f = M.nightEscape({ origin, candidates: nightCandidates() });
+    renderNight(f);
+    const say = extra =>
+      (status.textContent =
+        '🌙 Partir de nuit · ' +
+        f.compared +
+        ' lieu' +
+        (f.compared > 1 ? 'x' : '') +
+        ' de nuit à portée' +
+        extra +
+        (extra.endsWith('…') ? '' : '.'));
+    say(navigator.onLine === false ? ' · sans réseau, prévisions enregistrées' : '');
+    // Avec du réseau : la nuit des lieux proposés est mise à jour, sans rien faire attendre.
+    const pending = f.options.map(o => o.d).filter(c => stale(c, FRESH_MOVE));
+    if (!pending.length || navigator.onLine === false) return;
+    say(' · mise à jour de la météo de la nuit…');
+    controller = new AbortController();
+    try {
+      await fetchMany(pending, controller.signal);
+    } catch {
+      if (id === runId) say(' · réseau faible, prévisions enregistrées');
+      return;
+    }
+    if (id !== runId) return;
+    controller = null;
+    f = M.nightEscape({ origin, candidates: nightCandidates() });
+    renderNight(f);
+    say('');
+  }
+  function renderNight(f) {
+    verdictEl.hidden = false;
+    verdictEl.dataset.verdict = 'night';
+    const back = btn('move-force', '← Revenir au verdict', () => {
+      forced = false;
+      run();
+    });
+    const b = f.best;
+    if (!b) {
+      verdictEl.replaceChildren(
+        h('strong', 'move-word', 'Pas de lieu de nuit connu à portée.'),
+        h(
+          'p',
+          'move-sentence',
+          'Aucun de tes spots de nuit ni aire intégrée entre 3 km et ' +
+            M.duration(3.5) +
+            ' de route. Vise un grand parking éclairé, et repose-toi dès que possible.'
+        ),
+        verdictButtons(back)
+      );
+      cardsEl.replaceChildren();
+      clearWaterPins();
+      return;
+    }
+    const go = btn('primary move-night-go', '🧭 Y aller', () => navigateTo(b.d), 'Y aller : ' + b.d.name);
+    verdictEl.replaceChildren(
+      h('strong', 'move-word', '🌙 ' + b.d.name),
+      h(
+        'p',
+        'move-sentence',
+        'À ' +
+          M.duration(b.drive) +
+          ' · ' +
+          NIGHT_KIND[b.d.kind] +
+          (b.d.favorite ? ' ★' : '') +
+          (b.rough ? ' · nuit agitée prévue là-bas' : '') +
+          (f.far ? ' · rien à moins d’une heure' : '') +
+          '.'
+      ),
+      verdictButtons(go, back)
+    );
+    cardsEl.replaceChildren();
+    f.options.forEach((o, i) => {
+      const card = h('article', 'move-card move-night-card');
+      if (o === b) card.classList.add('best');
+      const head = h('div', 'move-card-head');
+      head.append(
+        h('span', 'move-band', M.duration(o.drive) + ' de route'),
+        h('span', 'move-sky move-rank', '🌙 ' + (i + 1))
+      );
+      const actions = h('div', 'move-actions');
+      actions.append(
+        btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name),
+        btn('', 'Voir sur la carte', () => focusOption(i), 'Voir ' + o.d.name + ' sur la carte')
+      );
+      card.onclick = e => !e.target.closest('button') && focusOption(i);
+      card.append(
+        head,
+        h('strong', 'move-name', o.d.name),
+        h(
+          'small',
+          'move-meta',
+          NIGHT_KIND[o.d.kind] + (o.d.favorite ? ' ★' : '') + ' · ' + Math.round(o.km) + ' km à vol d’oiseau'
+        ),
+        h('small', 'move-stats', nightLine(o.d.night) || 'Pas de prévision enregistrée pour cette nuit')
+      );
+      card.append(actions);
+      cardsEl.append(card);
+    });
     addWaterPins(f.options);
     requestAnimationFrame(fitWater);
   }
@@ -832,7 +1004,9 @@
       status.textContent = 'Position inconnue : ouvre la carte ou active le GPS.';
       return;
     }
+    syncNight();
     if (want === 'water') return runWater();
+    if (forced && isNight()) return runNight();
     const id = runId;
     controller = new AbortController();
     const signal = controller.signal;

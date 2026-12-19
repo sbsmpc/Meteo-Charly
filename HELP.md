@@ -139,6 +139,8 @@ Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 
 Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te propose les meilleurs spots ailleurs, numérotés sur la carte, et dit franchement s'il y fera meilleur, pareil ou moins beau qu'ici. **← Revenir au verdict** pour revenir.
 
+**De nuit** (de 21 h à 6 h), délogé ou réveillé par un voisin bruyant : touche **🌙 Délogé ? Partir maintenant**. Charly ne cherche plus le soleil de demain mais **le lieu de nuit le plus proche**, à plus de 3 km : tes spots de nuit (bivouac, aire, parking, ou en favori), puis les aires et parkings intégrés à l'app. L'écran passe en sombre, avec un gros **🧭 Y aller**. Tout marche **sans réseau** ; avec du réseau, la météo de la nuit des lieux proposés se met à jour (rafales, pluie, température). Une nuit agitée prévue là-bas fait passer un lieu derrière les autres.
+
 > 💡 Bouger compare **tes spots** : plus ta liste est riche, plus Charly est malin.
 
 ## 🔔 Alertes météo et hors connexion {#alertes}

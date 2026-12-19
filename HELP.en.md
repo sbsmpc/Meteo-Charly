@@ -141,6 +141,8 @@ Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explai
 
 Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggests the best spots elsewhere, numbered on the map, and says frankly whether the weather there will be better, the same or worse than here. **← Revenir au verdict** goes back.
 
+**At night** (9 pm to 6 am), moved on or woken by noisy neighbours: tap **🌙 Délogé ? Partir maintenant** (moved on? leave now). Charly no longer looks for tomorrow's sun but for **the nearest place to sleep**, more than 3 km away: your night spots (bivouac, aire, car park, or a favourite), then the motorhome areas and car parks built into the app. The screen turns dark, with a big **🧭 Y aller** (go there). It all works **without a network**; with one, the night weather of the suggested places is updated (gusts, rain, temperature). A rough night forecast there moves a place behind the others.
+
 > 💡 Bouger compares **your spots**: the richer your list, the smarter Charly gets.
 
 ## 🔔 Weather alerts and offline use {#alertes}

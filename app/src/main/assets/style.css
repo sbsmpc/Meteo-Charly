@@ -4823,3 +4823,106 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* ---------- 4.5 (#88) : partir de nuit — sombre, gros boutons, à une main ---------- */
+.move-night-entry {
+  display: block;
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 17px;
+  color: #fde68a;
+  background: linear-gradient(135deg, #0b1220, #1e2a4a);
+  border: 1.5px solid #3b4a75;
+}
+.move-night-entry[hidden] {
+  display: none;
+}
+#compareDialog.move-night {
+  color: #e5e7eb;
+  background: #070b16;
+}
+#compareDialog.move-night .spot-head h2,
+#compareDialog.move-night .spot-head small,
+#compareDialog.move-night .move-status {
+  color: #cbd5e1;
+}
+#compareDialog.move-night .move-options,
+#compareDialog.move-night .compare-method {
+  display: none;
+}
+.move-verdict[data-verdict='night'] {
+  color: #f8fafc;
+  background: linear-gradient(135deg, #0b1220, #1e2a4a);
+  border: 1px solid #3b4a75;
+}
+.move-verdict[data-verdict='night'] .move-word {
+  font-size: 28px;
+  color: #fde68a;
+}
+.move-verdict[data-verdict='night'] .move-sentence {
+  font-size: 17px;
+}
+.move-verdict .move-night-go {
+  flex: 1 1 100%;
+  min-height: 64px;
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0b1220;
+  background: #fde68a;
+  border: 0;
+}
+#compareDialog.move-night .move-card {
+  color: #e5e7eb;
+  background: #0f172a;
+  border-color: #243050;
+}
+#compareDialog.move-night .move-card.best {
+  border-color: #fde68a;
+  box-shadow: none;
+}
+#compareDialog.move-night .move-name {
+  font-size: 19px;
+}
+#compareDialog.move-night .move-meta,
+#compareDialog.move-night .move-stats,
+#compareDialog.move-night .move-band {
+  color: #cbd5e1;
+}
+#compareDialog.move-night .move-actions button {
+  min-height: 52px;
+  font-size: 16px;
+}
+#compareDialog.move-night .move-actions button.primary {
+  color: #0b1220;
+  background: #fde68a;
+}
+/* Panneau réduit (carte visible) : « Y aller » reste gros. */
+#compareDialog.reduced .move-verdict-actions .move-night-go {
+  width: 100%;
+  min-height: 52px;
+  font-size: 19px;
+}
+#compareDialog.reduced .move-night-entry {
+  padding: 10px 14px;
+  font-size: 15px;
+}
+#compareDialog.move-night .spot-head {
+  background: #070b16;
+}
+#compareDialog.move-night .spot-head h2 {
+  color: #fde68a;
+}
+#compareDialog.move-night :is(#compareClose, .move-help) {
+  color: #e5e7eb;
+  background: #1e2a4a;
+  border-color: #3b4a75;
+}
+#compareDialog.move-night .move-grip {
+  background: #070b16;
+}
+#compareDialog.move-night .move-rank {
+  color: #fde68a;
+}

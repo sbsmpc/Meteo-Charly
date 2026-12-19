@@ -209,5 +209,52 @@ const CharlyMove = (() => {
     return { options, compared: rows.length };
   }
 
-  return { plan, escape, water, stats, hourScore, facts, distance, drive, duration, BANDS, WANTS, MAX_KM, END };
+  /* 4.5 (#88) : « Je dois partir » de nuit (délogé à 3 h du matin). Pas de pari météo pour demain : le lieu de nuit
+     le plus proche à plus de 3 km, en un coup d'œil. Coût en minutes de route, plus des pénalités :
+     aire publique +8, parking +12 (souvent moins calme), nuit agitée (rafales > 50 km/h ou > 4 mm de pluie) +15 ;
+     favori −5. Au plus `limit` lieux, à plus de 300 m les uns des autres. Une heure de route au plus, puis
+     jusqu'à MAX_KM seulement si rien de plus près. candidates : [{ lat, lon, name, kind, favorite, night }]. */
+  const NIGHT_PENALTY = { spot: 0, aire: 8, parking: 12 };
+  const roughNight = n => !!n && ((n.gust ?? 0) > 50 || (n.rain ?? 0) > 4);
+  function nightEscape({ origin, candidates, limit = 3 }) {
+    const rows = [];
+    for (const c of candidates || []) {
+      if (!Number.isFinite(c?.lat) || !Number.isFinite(c?.lon)) continue;
+      const km = distance(origin, c);
+      if (km < 3 || km > MAX_KM) continue;
+      const hours = drive(km),
+        rough = roughNight(c.night);
+      const cost = hours * 60 + (NIGHT_PENALTY[c.kind] ?? 10) + (rough ? 15 : 0) - (c.favorite ? 5 : 0);
+      rows.push({ d: c, km, drive: hours, cost, rough, band: BANDS.find(b => hours <= b.max) });
+    }
+    rows.sort((a, b) => a.cost - b.cost || a.km - b.km);
+    const pick = list => {
+      const out = [];
+      for (const r of list) {
+        if (out.length >= limit) break;
+        if (!out.some(o => distance(o.d, r.d) < 0.3)) out.push(r);
+      }
+      return out;
+    };
+    const close = rows.filter(r => r.drive <= 1);
+    const options = pick(close.length ? close : rows);
+    return { options, best: options[0] || null, compared: rows.length, verdict: 'night', far: !close.length };
+  }
+
+  return {
+    plan,
+    escape,
+    nightEscape,
+    water,
+    stats,
+    hourScore,
+    facts,
+    distance,
+    drive,
+    duration,
+    BANDS,
+    WANTS,
+    MAX_KM,
+    END
+  };
 })();
