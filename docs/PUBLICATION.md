@@ -73,6 +73,31 @@ Ensuite, dans le brouillon : joindre `Meteo-Charly-X.Y.Z.apk` (signé avec la cl
 
 Les notes des deux workflows viennent de `tools/release-notes.js` (`node tools/release-notes.js X.Y.Z` pour les voir).
 
+## Signer sur sa machine : `tools/sign.sh` (#69)
+Depuis que la clé a un vrai mot de passe (#67), c'est le propriétaire qui signe. Les fichiers non signés viennent de `METEO_UNSIGNED=1 bash build.sh` (APK) et de `METEO_BUNDLE=1 bash build.sh` sans clé (bundle), ou de Claude, avec `SHA256SUMS-non-signes.txt`.
+
+À installer une seule fois :
+
+```bash
+# apksigner (outils de compilation Android officiels, 64 Mo) ; jarsigner vient de Java (paquet java-latest-openjdk-devel sous Fedora)
+mkdir -p ~/Android && cd ~/Android && curl -LO https://dl.google.com/android/repository/build-tools_r36_linux.zip
+echo "5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b  build-tools_r36_linux.zip" | sha256sum -c
+unzip -q build-tools_r36_linux.zip
+# le script lui-même
+curl -o ~/Android/sign.sh https://raw.githubusercontent.com/sbsmpc/Meteo-Charly/main/tools/sign.sh
+```
+
+Ensuite, dans le dossier des fichiers reçus :
+
+```bash
+bash ~/Android/sign.sh Meteo-Charly-X.Y.Z-non-signe.apk   # clé de l'app → Meteo-Charly-X.Y.Z.apk + .sha256 (release GitHub)
+bash ~/Android/sign.sh Meteo-Charly-X.Y.Z-non-signe.aab   # clé d'envoi → Meteo-Charly-X.Y.Z.aab + .sha256 (Play Console)
+```
+
+Le script vérifie la somme du fichier reçu (si `SHA256SUMS-non-signes.txt` est à côté), demande le mot de passe sans l'afficher (jamais en argument, donc absent de l'historique), signe, puis **contrôle l'empreinte du certificat** : `31e45305…0803d5` pour la clé de l'app, `ecbb925c…51e741` pour la clé d'envoi. Avec une autre clé, il supprime le fichier signé et s'arrête. Il ne remplace pas un fichier signé existant sans `-f`.
+
+Par défaut, les clés sont `~/Cles/Meteo-Charly-signature-1.2.jks` (alias `meteo`) et `~/Cles/meteo-charly-envoi.jks` (alias `envoi`) ; ailleurs : `METEO_APP_KEYSTORE`, `METEO_UPLOAD_KEYSTORE`. `apksigner` est cherché dans `~/Android/android-16`, puis `ANDROID_HOME`, puis le `PATH` (ou `APKSIGNER=`). La CI l'essaie à chaque PR avec deux clés jetables.
+
 ## Bundle Google Play (.aab)
 Google Play n'accepte pas d'APK pour une nouvelle app : il veut un **Android App Bundle**. Le build étant fait sans Gradle, `build.sh` le fabrique avec [bundletool](https://github.com/google/bundletool) (version 1.18.3, `bundletool-all-1.18.3.jar`, SHA-256 `a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29`) :
 
