@@ -117,6 +117,6 @@ Les alertes météo (facultatives) envoient en arrière-plan les coordonnées de
 | Santé | **Aucune** |
 | Localisation en arrière-plan | **Non** : seules `ACCESS_FINE_LOCATION` et `ACCESS_COARSE_LOCATION` sont demandées, au premier plan ; pas de déclaration particulière |
 | Autres permissions sensibles | `POST_NOTIFICATIONS` (alertes météo facultatives) et `RECEIVE_BOOT_COMPLETED` (les reprogrammer après un redémarrage) : aucune ne demande de formulaire |
-| Politique de confidentialité | https://sbsmpc.github.io/Meteo-Charly/privacy.html (une fois GitHub Pages activé, #43) |
+| Politique de confidentialité | https://sbsmpc.github.io/Meteo-Charly/privacy.html (en ligne depuis la 4.2.0, #43) |
 | Catégorie de l'app | **Météo** (ou *Voyages et infos locales*), voir #44 |
 | Coordonnées | Une adresse e-mail de contact est **obligatoire** et publique sur la fiche : à choisir par le propriétaire (une adresse dédiée est conseillée) |

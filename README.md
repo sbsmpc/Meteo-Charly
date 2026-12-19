@@ -43,7 +43,7 @@ En cas de mise à jour, conserve l'installation existante si les deux APK porten
 ## Connexion et confidentialité
 
 Internet est nécessaire pour charger les cartes, rechercher des villes, actualiser les prévisions et chercher les lieux proches. Les prévisions de tes spots peuvent être enregistrées pour une consultation hors connexion ; le fond de carte, lui, n'est pas disponible hors ligne. Tes spots, leurs descriptions et tes préférences restent sur le téléphone.
-Voir [Confidentialité](PRIVACY.md).
+Voir [Confidentialité](PRIVACY.md), aussi en ligne : [en français](https://sbsmpc.github.io/Meteo-Charly/privacy.html) et [in English](https://sbsmpc.github.io/Meteo-Charly/privacy-en.html).
 
 ## Architecture
 
