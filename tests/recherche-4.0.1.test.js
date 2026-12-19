@@ -130,7 +130,7 @@ assert.equal(u.searchParams.get('lang'), 'fr');
     await fab.click();
     assert.equal(await fab.getAttribute('aria-pressed'), 'false');
     assert.equal(await fab.getAttribute('aria-label'), 'Afficher mes spots');
-    assert.equal(await page.getAttribute('#favorites', 'aria-pressed'), 'false');
+    assert.equal(await page.locator('#favorites').count(), 0, 'plus de doublon dans le menu (4.4)');
     assert.equal(await page.evaluate(() => map.getLayoutProperty('charly-dots', 'visibility')), 'none');
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());

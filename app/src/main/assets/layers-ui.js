@@ -82,7 +82,9 @@
     } else mode = next;
     store.set('charly-layer', mode);
     // 3.9 : Services rouvre le dernier calque choisi (points d'eau ou aires).
-    if (getGroup(mode) === 'water') store.set('charly-ux-water', (defaults.water = mode));
+    // 4.4 : Météo et Énergie aussi (remplace le réglage « Mes raccourcis » du menu, jugé inutile).
+    const g = getGroup(mode);
+    if (g in defaults) store.set('charly-ux-' + g, (defaults[g] = mode));
     update();
     if (dlg.open) close();
     draw();
@@ -137,19 +139,6 @@
     return true;
   });
   syncFold();
-  for (const k of ['weather', 'energy']) {
-    const select = $(k + 'Default');
-    for (const id of groups[k]) {
-      const opt = h('option', null, WeatherLayers.modes.find(x => x.id === id).name);
-      opt.value = id;
-      select.append(opt);
-    }
-    select.value = defaults[k];
-    select.onchange = () => {
-      defaults[k] = select.value;
-      store.set('charly-ux-' + k, select.value);
-    };
-  }
   function open(solar = false) {
     if ($('menuDialog').open) $('menuDialog').close();
     $('solarWp').value = settings.wp;

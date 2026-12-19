@@ -126,8 +126,12 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => $('weatherMode').click());
     await page.evaluate(() => document.querySelector('[data-context-mode=wind]').click());
     assert.match(await page.locator('#layerLegend').innerText(), /Vent/i);
+    await page.evaluate(() => document.querySelector('[data-context-mode=rain]').click());
+    await page.evaluate(() => $('energyMode').click());
+    assert.equal(await page.evaluate(() => window.charlyLayerMode), 'sun', 'Énergie rouvre son dernier calque');
     await page.locator('#menuOpen').click();
-    await page.locator('#weatherDefault').selectOption('rain');
+    // 4.4 : plus de réglage « Mes raccourcis » : chaque univers rouvre son dernier calque.
+    assert.equal(await page.locator('#weatherDefault, #energyDefault').count(), 0);
     await page.locator('[data-theme-choice=dark]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     await page.locator('#reduceMotion').check();

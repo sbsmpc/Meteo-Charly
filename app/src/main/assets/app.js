@@ -1517,21 +1517,18 @@ function highlightSpot() {
   map.setFilter('charly-halo', ['==', ['get', 'index'], selected && selected.kind === 'spot' ? selected.index : -1]);
 }
 function applySpotsVisibility() {
-  $('favorites').setAttribute('aria-pressed', String(showSpots));
   // 4.0.1 : même interrupteur sur la carte, à portée de pouce.
   $('spotsFab').setAttribute('aria-pressed', String(showSpots));
   $('spotsFab').setAttribute('aria-label', showSpots ? 'Masquer mes spots' : 'Afficher mes spots');
   $('spotsFab').title = showSpots ? 'Masquer mes spots' : 'Afficher mes spots';
-  $('spotsVisibility').textContent = showSpots ? 'Repères visibles' : 'Repères masqués';
   if (!map || !map.getStyle()) return;
   for (const id of ['charly-dots', 'charly-icons', 'charly-halo', 'charly-labels'])
     if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showSpots ? 'visible' : 'none');
 }
-$('favorites').onclick = $('spotsFab').onclick = () => {
+$('spotsFab').onclick = () => {
   showSpots = !showSpots;
   store.set('charly-show-spots', showSpots);
   applySpotsVisibility();
-  $('spotsVisibility').textContent = showSpots ? 'Repères visibles' : 'Repères masqués';
   status(showSpots ? '◆ Spots affichés' : 'Spots masqués', 1500);
 };
 

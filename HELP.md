@@ -162,8 +162,8 @@ Dans ☰, tu trouves aussi :
 - **Taille du texte** : Normal, Grand ou Très grand.
 - **Ciel vivant** (soleil, vent et pluie animés) et **Réduire les animations** si l'écran bouge trop.
 - **Météo sur toutes les villes** : la carte affiche la météo partout, au lieu du seul lieu touché.
-- **Mon véhicule** : hauteur et poids, pour écarter les passages trop bas ou interdits.
-- **Mes raccourcis** : le calque ouvert par défaut.
+- **Mon véhicule** : hauteur et poids, pour écarter les passages trop bas ou interdits. Enregistré dès la saisie.
+- **Calques** : chaque univers rouvre le dernier calque que tu as choisi.
 - **À propos** : la version, les sources des données et la licence.
 
 ## ❓ Questions fréquentes {#faq}
