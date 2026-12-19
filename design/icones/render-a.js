@@ -3,6 +3,35 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
+
+/* #77 : PNG 32 bits (RVBA, 8 bits par canal) marqué sRGB, comme le demande Google Play pour l'icône du Store.
+   Encodage direct depuis les pixels du canevas : sortie stable d'une génération à l'autre. */
+function pngRGBA(w, h, rgba) {
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4),
+      crc = Buffer.alloc(4),
+      body = Buffer.concat([Buffer.from(type, 'latin1'), data]);
+    len.writeUInt32BE(data.length);
+    crc.writeUInt32BE(zlib.crc32(body));
+    return Buffer.concat([len, body, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0);
+  ihdr.writeUInt32BE(h, 4);
+  ihdr.set([8, 6, 0, 0, 0], 8); // 8 bits, RVBA, compression et filtre standard, non entrelacé
+  const raw = Buffer.alloc(h * (w * 4 + 1));
+  for (let y = 0; y < h; y++)
+    Buffer.from(rgba.buffer, rgba.byteOffset + y * w * 4, w * 4).copy(raw, y * (w * 4 + 1) + 1);
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('sRGB', Buffer.from([0])), // intention de rendu perceptuelle
+    chunk('gAMA', Buffer.from([0, 0, 0xb1, 0x8f])), // 1/2,2 (45455), accompagne sRGB
+    chunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
+    chunk('IEND', Buffer.alloc(0))
+  ]);
+}
 
 const dir = __dirname;
 const assets = path.join(dir, '..', '..', 'app', 'src', 'main', 'assets');
@@ -22,7 +51,8 @@ const html = `<body style="margin:0;background:#f4f1ec;font-family:system-ui;col
 <div style="padding:26px 32px 6px"><div style="font:800 24px system-ui">Météo Charly · La girouette, version finale</div>
 <div style="color:#5b6875;margin-top:4px">Flèche, mât et empennage épaissis · vitres et moyeux ajourés · même source pour toutes les déclinaisons</div></div>
 <div style="display:flex;gap:30px;align-items:end;padding:22px 32px">
- ${cell(adaptive(170, '50%'), 'Cercle (Pixel)')}${cell(adaptive(170, '30%'), 'Squircle (Samsung)')}
+ ${cell(adaptive(170, '50%'), 'Cercle (Pixel)')}${cell(adaptive(170, '30%'), 'Squircle (Samsung)')}${cell(adaptive(170, '16%'), 'Carré arrondi')}
+ ${cell(`<div style="position:relative">${adaptive(170, '0')}<div style="position:absolute;inset:${(170 * (1 - 66 / 72)) / 2}px;border:2px dashed #fff;border-radius:50%"></div></div>`, 'Zone sûre 66 dp')}
  ${cell(themed(170, '#D6E3F7', '#21436B'), 'Thématique clair')}${cell(themed(170, '#1F2A38', '#B9D2F0'), 'Thématique sombre')}
 </div>
 <div style="display:flex;gap:34px;align-items:center;padding:16px 32px 28px;border-top:1px solid #e2dcd2">
@@ -38,7 +68,7 @@ const html = `<body style="margin:0;background:#f4f1ec;font-family:system-ui;col
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 560 }, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: { width: 1480, height: 560 }, deviceScaleFactor: 2 });
   await p.setContent(html);
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(dir, 'planche-A-finale.png'), fullPage: true });
@@ -47,6 +77,23 @@ const html = `<body style="margin:0;background:#f4f1ec;font-family:system-ui;col
     await q.setContent(`<body style="margin:0"><img src="${logo}" style="width:${s}px;height:${s}px;display:block">`);
     await q.waitForTimeout(100);
     await q.screenshot({ path: path.join(assets, `icon-${s}.png`), omitBackground: true });
+  }
+  // #77 : icône du Store, carré plein 512 × 512 (Google Play arrondit et ombre lui-même), PNG 32 bits sRGB.
+  const q = await b.newPage();
+  const store = await q.evaluate(async src => {
+    const i = new Image();
+    i.src = src;
+    await i.decode();
+    const c = document.createElement('canvas');
+    c.width = c.height = 512;
+    const x = c.getContext('2d', { colorSpace: 'srgb' });
+    x.drawImage(i, 0, 0, 512, 512);
+    return Array.from(x.getImageData(0, 0, 512, 512).data);
+  }, logo);
+  const png = pngRGBA(512, 512, Uint8Array.from(store));
+  for (const lang of ['fr-FR', 'en-US']) {
+    const images = path.join(dir, '..', '..', 'fastlane', 'metadata', 'android', lang, 'images');
+    if (fs.existsSync(images)) fs.writeFileSync(path.join(images, 'icon.png'), png); // absent de la version privée
   }
   await b.close();
 })();

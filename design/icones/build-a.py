@@ -51,7 +51,7 @@ SILHOUETTE = [(MAST, False), (BALL, False), (SHAFT, False), (HEAD, False), (TAIL
               (VAN, True), (WHEELS, True)]
 
 # Calque avant : on recentre et on réduit pour tenir dans la zone sûre (cercle de 66 dp).
-SCALE, LIFT = 0.74, -30
+SCALE, LIFT = 0.72, -30  # #77 : tout le calque avant dans le cercle sûr de 66 dp (rayon ≤ 33 dp, marge comprise)
 SVG_GROUP = f'translate(512 {512 + LIFT}) scale({SCALE}) translate(-512 -512)'
 
 SKY = rrect(0, 0, 1024, 1024, 0)
