@@ -150,7 +150,7 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 
 Plus › **Alertes & hors connexion**:
 
-- **Weather alerts**: tick "Activer les alertes météo", set your thresholds (gusts, rain, frost, heat) and tap **Enregistrer les seuils**. Charly checks your favourites about every 3 hours and sends a notification when a threshold is crossed. Android will ask you to allow notifications.
+- **Weather alerts**: tick "Activer les alertes météo", set your thresholds (gusts, rain, frost, heat) and tap **Enregistrer les seuils**. Charly checks your favourites about every 3 hours and sends a precise notification when a threshold is crossed ("rafales 85 km/h dès 14 h": gusts 85 km/h from 2 pm); tapping it opens that spot. Between 10 pm and 7 am it arrives **silently**, unless a storm or strong gusts are due within 6 hours. Below the buttons, Charly shows when the last check and the last alert happened; **🔔 Tester une notification** checks that alerts get through. If Android blocks notifications, a button opens its settings directly.
 - **Offline forecasts**: before heading somewhere without signal, choose "Favoris" or "Tous mes spots" and tap **Télécharger** (download). The forecasts stay readable without Internet. Charly also saves **the water around those spots**.
 - **💧 Water offline**: motorhome areas and dump stations across Europe are built in. Water taps and points are kept for 60 days once you have looked for them with a signal. Before a remote area, tap **💧 Enregistrer l'eau autour de moi** (save the water around me, about 100 km around you). **Effacer** (clear) empties that memory.
 

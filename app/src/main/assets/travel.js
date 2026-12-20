@@ -32,10 +32,87 @@
     if (selected && !a.some(x => key(x) === key(selected))) a.unshift(selected);
     return a;
   }
+  // 4.7 (#99) : état réel des alertes côté Android, au lieu d'un « Alertes activées » qui ignore un refus.
+  function bridgeState() {
+    try {
+      return JSON.parse(window.CharlyBridge?.alertState?.() || 'null');
+    } catch {
+      return null;
+    }
+  }
+  function renderAlertState() {
+    const s = bridgeState(),
+      box = $('alertState');
+    $('alertSettings').hidden = !(s && !s.notifications);
+    // Hors de l'app Android (navigateur, page d'aide), pas de notification : rien à dire ni à tester.
+    $('alertTest').hidden = box.hidden = !s;
+    if (!s) return;
+    if (!s.notifications) {
+      box.textContent = '⚠️ Android bloque les notifications de Météo Charly : aucune alerte ne peut s’afficher.';
+      return;
+    }
+    if (!prefs.enabled) {
+      box.textContent = 'Notifications permises. Active les alertes puis enregistre les seuils.';
+      return;
+    }
+    box.textContent =
+      (s.lastCheck
+        ? 'Dernière vérification ' + ago(s.lastCheck * 1000)
+        : 'Pas encore de vérification : Android la lance quand il peut, avec du réseau') +
+      ' · ' +
+      (s.lastSent
+        ? 'dernière alerte ' + ago(s.lastSent * 1000) + (s.lastText ? ' (' + s.lastText + ')' : '')
+        : 'aucune alerte envoyée') +
+      '.';
+  }
+  $('alertTest').onclick = () => {
+    const ok = window.CharlyBridge?.testAlert?.();
+    $('travelStatus').textContent = ok
+      ? 'Notification de test envoyée : regarde en haut de l’écran.'
+      : 'Autorise les notifications pour recevoir les alertes.';
+    renderAlertState();
+  };
+  $('alertSettings').onclick = () => window.CharlyBridge?.openNotificationSettings?.();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && dialog.open) renderAlertState();
+  });
+  // 4.7 (#99) : la notification touchée ouvre le spot concerné (par id, sinon le lieu à moins de 100 m, sinon un repère).
+  function openAlertPlace() {
+    let p = null;
+    try {
+      p = JSON.parse(window.CharlyBridge?.takeAlertSpot?.() || 'null');
+    } catch {}
+    if (!p || !Number.isFinite(+p.lat) || !Number.isFinite(+p.lon)) return false;
+    const lat = +p.lat,
+      lon = +p.lon,
+      near = s => Math.abs(s.lat - lat) < 0.001 && Math.abs(s.lon - lon) < 0.0014;
+    let i = p.id != null ? SPOTS.findIndex(s => s.id === p.id) : -1;
+    if (i < 0) i = SPOTS.findIndex(near);
+    for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    if (Charly.move?.isOpen) Charly.move.close();
+    if (i >= 0) selectSpot(i);
+    else
+      selectPlace({
+        name: String(p.name || 'Lieu surveillé').slice(0, 80),
+        lat,
+        lon,
+        kind: 'search',
+        sub: 'Alerte météo'
+      });
+    return true;
+  }
+  Charly.openAlertPlace = openAlertPlace;
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) openAlertPlace();
+  });
+  openAlertPlace();
   function syncNative(request = false) {
     try {
       window.CharlyBridge?.configureAlerts(
-        JSON.stringify({ ...prefs, places: targets().map(({ name, lat, lon }) => ({ name, lat, lon })) }),
+        JSON.stringify({
+          ...prefs,
+          places: targets().map(x => ({ id: x.id ?? x.spotId, name: x.name, lat: x.lat, lon: x.lon }))
+        }),
         request
       );
     } catch {}
@@ -54,9 +131,8 @@
     store.set('charly-alerts', prefs);
     init();
     syncNative(prefs.enabled);
-    $('travelStatus').textContent = prefs.enabled
-      ? 'Alertes activées (autorise les notifications Android).'
-      : 'Alertes désactivées.';
+    $('travelStatus').textContent = prefs.enabled ? 'Alertes activées.' : 'Alertes désactivées.';
+    renderAlertState();
     summary();
   };
   function dbOpen() {
@@ -328,23 +404,40 @@
     waterSummary('Eau enregistrée effacée.');
   };
   Charly.offlineWater = { getWater, MAX_CELLS };
+  // 4.7 (#99) : même détail que la notification Android : quoi, combien (pic sur 24 h), à partir de quand.
+  function when(t, now) {
+    if (t <= now + 1800) return 'maintenant';
+    const d = new Date(t * 1000),
+      today = d.toDateString() === new Date(now * 1000).toDateString();
+    return 'dès ' + (today ? '' : 'demain ') + d.getHours() + ' h';
+  }
   function scan(data, p) {
     const H = data?.hourly;
     if (!H?.time) return [];
-    const start = Date.now() / 1000,
-      out = new Set();
+    const now = Date.now() / 1000,
+      hits = new Map(),
+      hit = (type, t, v, low) => {
+        const x = hits.get(type);
+        if (!x) hits.set(type, { t, v });
+        else if (low ? v < x.v : v > x.v) x.v = v;
+      };
     for (let i = 0; i < H.time.length; i++) {
       const t = H.time[i];
-      if (!Number.isFinite(t) || t < start || t > start + 86400) continue;
-      const n = k => H[k]?.[i];
-      if (Number.isFinite(n('wind_gusts_10m')) && n('wind_gusts_10m') >= p.wind) out.add('Rafales');
+      if (!Number.isFinite(t) || t + 3600 <= now || t > now + 86400) continue;
+      const n = k => H[k]?.[i],
+        temp = n('temperature_2m');
+      if (Number.isFinite(n('wind_gusts_10m')) && n('wind_gusts_10m') >= p.wind) hit('wind', t, n('wind_gusts_10m'));
       if (Number.isFinite(n('precipitation_probability')) && n('precipitation_probability') >= p.rain)
-        out.add('Pluie probable');
-      if (Number.isFinite(n('temperature_2m')) && n('temperature_2m') <= p.cold) out.add('Froid');
-      if (Number.isFinite(n('temperature_2m')) && n('temperature_2m') >= p.heat) out.add('Chaleur');
-      if (n('weather_code') >= 95) out.add('Orages');
+        hit('rain', t, n('precipitation_probability'));
+      if (Number.isFinite(temp) && temp <= p.cold) hit('cold', t, temp, true);
+      if (Number.isFinite(temp) && temp >= p.heat) hit('heat', t, temp);
+      if (n('weather_code') >= 95) hit('storm', t, 0);
     }
-    return [...out];
+    const label = { wind: 'Rafales', rain: 'Pluie', cold: 'Froid', heat: 'Chaleur', storm: 'Orages' },
+      unit = { wind: ' km/h', rain: ' %', cold: ' °C', heat: ' °C' };
+    return [...hits].map(
+      ([k, x]) => label[k] + (k in unit ? ' ' + Math.round(x.v) + unit[k] : '') + ' ' + when(x.t, now)
+    );
   }
   $('alertCheck').onclick = async () => {
     const places = targets(),
@@ -396,6 +489,7 @@
   $('travelOpen').onclick = () => {
     if ($('menuDialog').open) $('menuDialog').close();
     init();
+    renderAlertState();
     renderOffline();
     waterSummary();
     dialog.showModal();

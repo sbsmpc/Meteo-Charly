@@ -1246,6 +1246,11 @@ body.sheet-hidden .maplibregl-ctrl-bottom-right {
 #travelDialog > button {
   margin: 5px 0;
 }
+.alert-state {
+  margin: 6px 0;
+  font-size: 0.9em;
+  color: var(--muted);
+}
 .alert-row {
   border-left: 4px solid #dc8b26;
   padding: 8px;

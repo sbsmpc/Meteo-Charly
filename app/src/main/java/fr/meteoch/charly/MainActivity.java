@@ -84,6 +84,30 @@ public class MainActivity extends Activity {
           requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 18);
       });
     }
+    /** 4.7 (#99) : état réel des alertes (notifications permises, dernière vérification, dernière alerte). */
+    @JavascriptInterface public String alertState() { return WeatherAlertJob.state(MainActivity.this); }
+    /** Envoie une notification d'essai ; sans autorisation (Android 13+), la demande d'abord. */
+    @JavascriptInterface public boolean testAlert() {
+      if (WeatherAlertJob.test(MainActivity.this)) return true;
+      runOnUiThread(() -> {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+          requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 18);
+      });
+      return false;
+    }
+    /** Ouvre les réglages de notification de l'app (seul recours quand Android ne redemande plus). */
+    @JavascriptInterface public void openNotificationSettings() {
+      runOnUiThread(() -> {
+        try {
+          startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
+        } catch (ActivityNotFoundException ignored) { }
+      });
+    }
+    /** Lieu confié par une notification touchée (JSON), rendu une seule fois. */
+    @JavascriptInterface public String takeAlertSpot() {
+      synchronized (MainActivity.this) { String p = alertPlace; alertPlace = null; return p == null ? "" : p; }
+    }
     @JavascriptInterface public void importGPX() {
       runOnUiThread(() -> {
         try {
@@ -184,8 +208,21 @@ public class MainActivity extends Activity {
     }
   }
 
+  private String alertPlace;
+  private void readAlertPlace(Intent i) {
+    String p = i == null ? null : i.getStringExtra(WeatherAlertJob.EXTRA_PLACE);
+    if (p != null && p.length() < 2000) synchronized (this) { alertPlace = p; }
+  }
+  /** 4.7 (#99) : notification touchée alors que l'app tourne déjà ; charlyResume (onResume) la lit ensuite. */
+  @Override protected void onNewIntent(Intent i) {
+    super.onNewIntent(i);
+    setIntent(i);
+    readAlertPlace(i);
+  }
+
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
+    readAlertPlace(getIntent());
     web = new WebView(this);
     web.setBackgroundColor(0xffe2edf5);
     root = new FrameLayout(this);
