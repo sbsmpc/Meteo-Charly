@@ -10,6 +10,22 @@ const ROOT = path.resolve(__dirname, '..'),
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'charly-po-'));
 const run = (cwd, cmd) => execFileSync('node', ['tools/i18n-po.js', cmd], { cwd, encoding: 'utf8' });
 try {
+  // Une clé par sens : le même texte français sous deux clés obligerait à le traduire deux fois. Un même mot
+  // de sens différent (accord, contexte) peut garder deux clés : l'ajouter à SAME avec la raison.
+  const SAME = {},
+    fr = {};
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'app/src/main/assets/locales/fr.js'), 'utf8'), {
+    CharlyI18n: { add: (l, d) => Object.assign(fr, d) }
+  });
+  const seen = new Map(),
+    twice = [];
+  for (const [k, v] of Object.entries(fr)) {
+    const s = JSON.stringify(v);
+    if (seen.has(s) && !SAME[k]) twice.push(seen.get(s) + ' = ' + k);
+    else seen.set(s, k);
+  }
+  assert.deepEqual(twice, [], 'même texte français sous deux clés : réutiliser la première');
+
   // Le dépôt est à jour : réexporter et réimporter ne change rien.
   const before = [
     'po/en.po',

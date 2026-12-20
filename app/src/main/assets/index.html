@@ -42,8 +42,8 @@
         type="button"
         aria-label="Calques de la carte"
         title="Calques de la carte"
-        data-i18n-aria="ui.layersFab.aria"
-        data-i18n-title="ui.layersFab.title"
+        data-i18n-aria="common.mapLayers"
+        data-i18n-title="common.mapLayers"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>
       </button>
@@ -53,8 +53,8 @@
         aria-pressed="true"
         aria-label="Masquer mes spots"
         title="Masquer mes spots"
-        data-i18n-aria="ui.spotsFab.aria"
-        data-i18n-title="ui.spotsFab.title"
+        data-i18n-aria="ui.spotsFab"
+        data-i18n-title="ui.spotsFab"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z" />
@@ -67,8 +67,8 @@
         type="button"
         aria-label="Ma position"
         title="Ma position"
-        data-i18n-aria="ui.locate.aria"
-        data-i18n-title="ui.locate.title"
+        data-i18n-aria="ui.locate"
+        data-i18n-title="ui.locate"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="7" />
@@ -82,7 +82,7 @@
       class="night-panel"
       aria-label="Où dort-on ce soir ?"
       hidden
-      data-i18n-aria="ui.nightPanel.aria"
+      data-i18n-aria="ui.nightTitle"
     >
       <!-- #27 : poignée, toucher ou glisser pour réduire / agrandir le panneau et voir la carte. -->
       <button
@@ -92,14 +92,14 @@
         aria-controls="nightPanel"
         aria-expanded="true"
         aria-label="Réduire le panneau"
-        data-i18n-aria="ui.nightGrip.aria"
+        data-i18n-aria="common.collapsePanel"
       ></button>
       <div class="night-head">
         <div>
           <small class="kicker" data-i18n="ui.nightPanel.1">CHARLY CHERCHE POUR TOI</small>
           <h2 id="nightTitle" data-i18n="ui.nightTitle">Où dort-on ce soir ?</h2>
         </div>
-        <button id="nightClose" type="button" aria-label="Fermer" data-i18n-aria="ui.nightClose.aria">✕</button>
+        <button id="nightClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <div class="night-options">
         <div
@@ -139,7 +139,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" /></svg
-        ><span data-i18n="ui.weatherMode.1">Météo</span></button
+        ><span data-i18n="nav.weather">Météo</span></button
       ><button id="activityMode" type="button" data-universe="discover">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
@@ -246,8 +246,8 @@
             type="button"
             aria-label="Carte immersive"
             title="Carte immersive"
-            data-i18n-aria="ui.sheetImmersive.aria"
-            data-i18n-title="ui.sheetImmersive.title"
+            data-i18n-aria="ui.sheetImmersive"
+            data-i18n-title="ui.sheetImmersive"
           >
             ▁</button
           ><button
@@ -255,8 +255,8 @@
             type="button"
             aria-label="Prévisions compactes"
             title="Prévisions compactes"
-            data-i18n-aria="ui.sheetCompact.aria"
-            data-i18n-title="ui.sheetCompact.title"
+            data-i18n-aria="ui.sheetCompact"
+            data-i18n-title="ui.sheetCompact"
           >
             ▅</button
           ><button
@@ -264,8 +264,8 @@
             type="button"
             aria-label="Prévisions détaillées"
             title="Prévisions détaillées"
-            data-i18n-aria="ui.sheetDetail.aria"
-            data-i18n-title="ui.sheetDetail.title"
+            data-i18n-aria="ui.sheetDetail"
+            data-i18n-title="ui.sheetDetail"
           >
             ▉
           </button>
@@ -278,7 +278,7 @@
         aria-label="Afficher les prévisions"
         data-i18n-aria="ui.toggleSheet.aria"
       >
-        <span>▴</span> <span id="miniDate" data-i18n="ui.miniDate">Aujourd’hui</span>
+        <span>▴</span> <span id="miniDate" data-i18n="date.today">Aujourd’hui</span>
       </button>
       <div class="context-bar">
         <div id="contextHeading">
@@ -316,7 +316,7 @@
         <section id="waterPanel" hidden>
           <div class="discovery-head">
             <h2 data-i18n="ui.waterPanel.1">🚰 Points d’eau</h2>
-            <button id="waterListOpen" type="button" data-i18n="ui.waterListOpen">Liste ›</button>
+            <button id="waterListOpen" type="button" data-i18n="common.listMore">Liste ›</button>
           </div>
           <div class="water-filters" id="waterFilters"></div>
           <p id="waterSummary" role="status"></p>
@@ -329,7 +329,7 @@
         <section id="airesPanel" hidden>
           <div class="discovery-head">
             <h2 data-i18n="ui.airesPanel.1">🚐 Aires &amp; vidange</h2>
-            <button id="airesListOpen" type="button" data-i18n="ui.airesListOpen">Liste ›</button>
+            <button id="airesListOpen" type="button" data-i18n="common.listMore">Liste ›</button>
           </div>
           <div class="water-filters" id="airesFilters"></div>
           <p id="airesSummary" role="status"></p>
@@ -343,7 +343,7 @@
         <div class="topline">
           <div>
             <small class="kicker" data-i18n="ui.explore.1">PRÉVISIONS · HEURE LOCALE</small>
-            <h2 id="dateLabel" data-i18n="ui.dateLabel">Aujourd’hui</h2>
+            <h2 id="dateLabel" data-i18n="date.today">Aujourd’hui</h2>
           </div>
           <button id="now" type="button" class="chip" data-i18n="ui.now">Maintenant</button>
         </div>
@@ -458,7 +458,7 @@
           <small data-i18n="ui.contextDialog.1">MON SPOT</small>
           <h2 id="contextName"></h2>
         </div>
-        <button id="contextClose" type="button" aria-label="Fermer" data-i18n-aria="ui.contextClose.aria">✕</button>
+        <button id="contextClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <div id="contextActions" class="context-actions"></div>
     </dialog>
@@ -468,7 +468,7 @@
           <small data-i18n="ui.discoveryDialog.1">OPENSTREETMAP</small>
           <h2 data-i18n="ui.discoveryDialog.2">Activités &amp; découvertes</h2>
         </div>
-        <button id="discoveryClose" type="button" aria-label="Fermer" data-i18n-aria="ui.discoveryClose.aria">✕</button>
+        <button id="discoveryClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <p class="compare-intro" data-i18n="ui.discoveryDialog.3">
         Lieux et itinéraires cartographiés, pas un agenda. Les horaires, prix et accès ne sont pas garantis.
@@ -490,7 +490,7 @@
           <small id="activityType"></small>
           <h2 id="activityName"></h2>
         </div>
-        <button id="activityClose" type="button" aria-label="Fermer" data-i18n-aria="ui.activityClose.aria">✕</button>
+        <button id="activityClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <div id="activityDetails"></div>
       <div id="activityActions" class="spot-actions"></div>
@@ -499,9 +499,9 @@
       <div class="spot-head">
         <div>
           <small data-i18n="ui.layerDialog.1">EXPLORER LA CARTE</small>
-          <h2 data-i18n="ui.layerDialog.2">Calques de la carte</h2>
+          <h2 data-i18n="common.mapLayers">Calques de la carte</h2>
         </div>
-        <button id="layerClose" type="button" aria-label="Fermer" data-i18n-aria="ui.layerClose.aria">✕</button>
+        <button id="layerClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <p class="compare-intro" data-i18n="ui.layerDialog.3">
         Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure
@@ -522,7 +522,7 @@
           ><input id="solarEfficiency" type="number" min="10" max="100" step="1" inputmode="numeric"
         /></label>
         <p id="solarSettingsNote" class="compare-intro"></p>
-        <button id="solarSave" class="primary" type="button" data-i18n="ui.solarSave">Enregistrer</button>
+        <button id="solarSave" class="primary" type="button" data-i18n="common.save">Enregistrer</button>
         <p class="compare-intro" data-i18n="ui.solarSettings.5">
           Estimation = énergie solaire horizontale × puissance nominale × rendement global. Ombrage, inclinaison,
           température, batterie pleine et matériel peuvent réduire la production réelle.
@@ -669,22 +669,22 @@
         aria-controls="compareDialog"
         aria-expanded="true"
         aria-label="Réduire le panneau"
-        data-i18n-aria="ui.moveGrip.aria"
+        data-i18n-aria="common.collapsePanel"
       ></button>
       <div class="spot-head">
         <div>
           <h2 id="moveTitle" data-i18n="ui.moveTitle">Je bouge ou je reste&nbsp;?</h2>
           <small id="moveFrom" data-i18n="ui.moveFrom">Depuis ta position</small>
         </div>
-        <button id="compareClose" type="button" aria-label="Fermer" data-i18n-aria="ui.compareClose.aria">✕</button>
+        <button id="compareClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
         <button
           id="moveHelp"
           type="button"
           class="move-help"
           aria-label="Comment marche Bouger ?"
           title="Comment marche Bouger ?"
-          data-i18n-aria="ui.moveHelp.aria"
-          data-i18n-title="ui.moveHelp.title"
+          data-i18n-aria="ui.moveHelp"
+          data-i18n-title="ui.moveHelp"
         >
           ?
         </button>
@@ -706,8 +706,8 @@
       </div>
       <div class="move-options">
         <div id="moveWhen" class="night-chips" role="group" aria-label="Quand ?" data-i18n-aria="ui.moveWhen.aria">
-          <button type="button" data-when="0" aria-pressed="true" data-i18n="ui.moveWhen.1">Aujourd’hui</button>
-          <button type="button" data-when="1" aria-pressed="false" data-i18n="ui.moveWhen.2">Demain</button>
+          <button type="button" data-when="0" aria-pressed="true" data-i18n="date.today">Aujourd’hui</button>
+          <button type="button" data-when="1" aria-pressed="false" data-i18n="date.tomorrow">Demain</button>
         </div>
         <div class="water-need">
           <div
@@ -886,10 +886,10 @@
     <dialog id="spotManager" class="spot-dialog">
       <div class="spot-head">
         <div>
-          <h2 data-i18n="ui.spotManager.2">Mes spots</h2>
+          <h2 data-i18n="menu.spots">Mes spots</h2>
           <small id="spotCount"></small>
         </div>
-        <button id="spotClose" type="button" aria-label="Fermer" data-i18n-aria="ui.spotClose.aria">✕</button>
+        <button id="spotClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <div class="spot-filters">
         <input
@@ -904,13 +904,13 @@
         </select>
       </div>
       <div class="spot-filters">
-        <select id="spotCategoryFilter" aria-label="Catégorie" data-i18n-aria="ui.spotCategoryFilter.aria"></select
+        <select id="spotCategoryFilter" aria-label="Catégorie" data-i18n-aria="common.category"></select
         ><select id="spotListFilter" aria-label="Liste" data-i18n-aria="ui.spotListFilter.aria"></select>
       </div>
       <div class="spot-kind-tabs" role="group" aria-label="Type de lieu" data-i18n-aria="ui.spotManager.1.aria">
         <button id="spotKindAll" type="button" aria-pressed="true" data-i18n="ui.spotKindAll">Tous</button
-        ><button id="spotKindGood" type="button" aria-pressed="false" data-i18n="ui.spotKindGood">Mes spots</button
-        ><button id="spotKindAvoid" type="button" aria-pressed="false" data-i18n="ui.spotKindAvoid">⛔ À éviter</button>
+        ><button id="spotKindGood" type="button" aria-pressed="false" data-i18n="menu.spots">Mes spots</button
+        ><button id="spotKindAvoid" type="button" aria-pressed="false" data-i18n="app.avoid">⛔ À éviter</button>
       </div>
       <label class="compare-check"
         ><input type="checkbox" id="spotFavoriteFilter" />
@@ -938,7 +938,7 @@
     <dialog id="spotEditor" class="spot-dialog">
       <div class="spot-head">
         <h2 id="spotEditorTitle" data-i18n="ui.spotEditorTitle">Ajouter un spot</h2>
-        <button id="spotCancel" type="button" aria-label="Fermer" data-i18n-aria="ui.spotCancel.aria">✕</button>
+        <button id="spotCancel" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <form id="spotForm">
         <div class="spot-actions">
@@ -964,7 +964,7 @@
           /></label>
         </div>
         <label
-          ><span data-i18n="ui.spotForm.5">Catégorie</span
+          ><span data-i18n="common.category">Catégorie</span
           ><input
             id="spotCategory"
             maxlength="80"
@@ -981,7 +981,7 @@
             data-i18n-placeholder="ui.spotLists.placeholder"
         /></label>
         <label class="avoid-toggle"
-          ><input id="spotAvoid" type="checkbox" /> <span data-i18n="ui.spotForm.7">⛔ Lieu à éviter</span></label
+          ><input id="spotAvoid" type="checkbox" /> <span data-i18n="app.avoidPlace">⛔ Lieu à éviter</span></label
         ><label class="compare-check"
           ><input id="spotFavorite" type="checkbox" /> <span data-i18n="ui.spotForm.8">Favori ★</span></label
         ><label class="compare-check"
@@ -992,7 +992,7 @@
           ><textarea id="spotDescription" rows="3" maxlength="4000"></textarea>
         </label>
         <p id="spotError" role="alert"></p>
-        <button class="primary" type="submit" data-i18n="ui.spotForm.10">Enregistrer</button>
+        <button class="primary" type="submit" data-i18n="common.save">Enregistrer</button>
       </form>
     </dialog>
     <dialog id="travelDialog" class="spot-dialog">
@@ -1001,7 +1001,7 @@
           <small data-i18n="ui.travelDialog.1">PRÉPARER LA ROUTE</small>
           <h2 data-i18n="ui.travelDialog.2">🔔 Alertes et hors connexion</h2>
         </div>
-        <button id="travelClose" type="button" aria-label="Fermer" data-i18n-aria="ui.travelClose.aria">✕</button>
+        <button id="travelClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <p class="compare-intro" data-i18n="ui.travelDialog.3">
         Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots
@@ -1072,7 +1072,7 @@
       <div class="spot-actions">
         <button id="waterOfflineGet" type="button" class="primary" data-i18n="ui.waterOfflineGet">
           💧 Enregistrer l’eau autour de moi</button
-        ><button id="waterOfflineClear" type="button" data-i18n="ui.waterOfflineClear">Effacer</button>
+        ><button id="waterOfflineClear" type="button" data-i18n="common.clear">Effacer</button>
       </div>
       <p id="waterOfflineStatus" role="status"></p>
     </dialog>
@@ -1122,7 +1122,7 @@
           <li>
             <strong data-i18n="ui.about.10">Carte</strong> ·
             <a href="https://openfreemap.org/" data-i18n="ui.about.11">OpenFreeMap</a>, ©
-            <a href="https://www.openstreetmap.org/copyright" data-i18n="ui.about.12">contributeurs OpenStreetMap</a>
+            <a href="https://www.openstreetmap.org/copyright" data-i18n="common.osmContributors">contributeurs OpenStreetMap</a>
           </li>
           <li data-i18n-html="ui.about.13">
             <strong>Aires, eau, lieux</strong> · ©
@@ -1133,7 +1133,7 @@
           <li>
             <strong data-i18n="ui.about.14">Recherche d’adresses</strong> ·
             <a href="https://photon.komoot.io/" data-i18n="ui.about.15">Photon (komoot)</a>, ©
-            <a href="https://www.openstreetmap.org/copyright" data-i18n="ui.about.16">contributeurs OpenStreetMap</a>
+            <a href="https://www.openstreetmap.org/copyright" data-i18n="common.osmContributors">contributeurs OpenStreetMap</a>
           </li>
           <li data-i18n-html="ui.about.17">
             <strong>Découvrir</strong> · <a href="https://fr.wikipedia.org/">Wikipédia</a>, textes
@@ -1153,7 +1153,7 @@
           >Confidentialité</a
         >
       </nav>
-      <button id="close" type="button" class="primary" data-i18n="ui.close">Fermer</button>
+      <button id="close" type="button" class="primary" data-i18n="common.close">Fermer</button>
     </dialog>
 
     <!-- #80 : mode d'emploi illustré (aide.html, le même que sur GitHub Pages), consultable hors connexion. -->
@@ -1168,9 +1168,9 @@
       <div class="spot-head">
         <div>
           <small id="airesKicker" data-i18n="ui.airesKicker">AIRES &amp; VIDANGE</small>
-          <h2 id="airesTitle" data-i18n="ui.airesTitle">À proximité</h2>
+          <h2 id="airesTitle" data-i18n="common.nearby">À proximité</h2>
         </div>
-        <button id="airesClose" type="button" aria-label="Fermer" data-i18n-aria="ui.airesClose.aria">✕</button>
+        <button id="airesClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <div id="airesContent"></div>
     </dialog>
@@ -1178,9 +1178,9 @@
       <div class="spot-head">
         <div>
           <small data-i18n="ui.waterDialog.1">POINTS D’EAU</small>
-          <h2 id="waterTitle" data-i18n="ui.waterTitle">À proximité</h2>
+          <h2 id="waterTitle" data-i18n="common.nearby">À proximité</h2>
         </div>
-        <button id="waterClose" type="button" aria-label="Fermer" data-i18n-aria="ui.waterClose.aria">✕</button>
+        <button id="waterClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <div id="waterContent"></div>
     </dialog>

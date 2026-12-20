@@ -19,6 +19,27 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.deepEqual(lines, [], f + ' : locale « fr-FR » codée en dur');
   }
 
+  const load = l => {
+    const d = {};
+    require('node:vm').runInNewContext(fs.readFileSync(path.join(root, 'locales', l + '.js'), 'utf8'), {
+      CharlyI18n: { add: (x, o) => Object.assign(d, o) }
+    });
+    return d;
+  };
+  const fr = load('fr'),
+    fullEn =
+      "CharlyI18n.add('en', " +
+      JSON.stringify({
+        ...Object.fromEntries(
+          Object.entries(fr).map(([k, v]) => [
+            k,
+            typeof v === 'string' ? 'EN ' + v : { one: 'EN ' + v.one, other: 'EN ' + v.other }
+          ])
+        ),
+        ...load('en')
+      }) +
+      ');';
+
   const server = await serve(root),
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: launchArgs });
   let failed = false;
@@ -28,6 +49,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
         errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await mockNetwork(page, { lang: null });
+      // Le mécanisme est testé avec un anglais complet, quel que soit l'avancement de po/en.po : les textes
+      // anglais encore à traduire sont servis préfixés « EN ».
+      await page.route('**/locales/en.js', r => r.fulfill({ contentType: 'text/javascript', body: fullEn }));
       await page.goto('http://127.0.0.1:' + server.address().port);
       await page.waitForFunction(() => typeof map?.getStyle === 'function' && map.getStyle());
       return { page, errors };
