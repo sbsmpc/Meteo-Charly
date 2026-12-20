@@ -53,7 +53,13 @@ function forecast(u, offset, now) {
     n = u.searchParams.get('latitude').split(',').length;
   return n === 1 ? one : Array.from({ length: n }, () => one);
 }
-async function mockNetwork(page, { offset = 3600, now, intro = false, loc = false } = {}) {
+async function mockNetwork(page, { offset = 3600, now, intro = false, loc = false, lang = 'fr' } = {}) {
+  // #81 : les tests vérifient les textes français, quelle que soit la langue du navigateur de test.
+  // lang: null laisse l'app choisir (test des traductions).
+  if (lang)
+    await page.addInitScript(l => {
+      if (!localStorage.getItem('charly-lang')) localStorage.setItem('charly-lang', JSON.stringify(l));
+    }, lang);
   // 4.0.2 : l'accueil illustré de Bouger est réputé déjà vu, sauf dans le test qui le vérifie.
   if (!intro) await page.addInitScript(() => localStorage.setItem('charly-move-intro-seen', 'true'));
   // 4.2 (#51) : de même pour l'écran de localisation du premier lancement.

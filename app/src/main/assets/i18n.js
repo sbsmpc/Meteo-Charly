@@ -1,6 +1,6 @@
 'use strict';
 /* #81 : traductions. Le français reste la langue source : il est écrit dans index.html et dans locales/fr.js, et
-   sert de secours pour toute clé absente d'une autre langue. Langue affichée : le choix fait dans Plus › Apparence,
+   sert de dernier secours (après l'anglais) pour toute clé absente d'une autre langue. Langue affichée : le choix fait dans Plus › Apparence,
    sinon la première langue préférée d'Android (navigator.languages) dont on a le dictionnaire, sinon l'anglais,
    sinon le français. Tant qu'un seul dictionnaire existe, tout reste en français.
    Usage : tr('cle'), tr('cle', { n: 3, nom: 'Col' }) ; un texte à pluriels est un objet { one, other, … } choisi
@@ -60,8 +60,9 @@ const CharlyI18n = (() => {
     const rule = Number.isFinite(n) ? new Intl.PluralRules(locale()).select(n) : 'other';
     return v[rule] ?? v.other;
   }
+  // Secours d'un texte pas encore traduit : l'anglais (plus compris hors de France), puis le français.
   function raw(key, l = current()) {
-    return dicts[l]?.[key] ?? dicts.fr?.[key];
+    return dicts[l]?.[key] ?? (l === 'fr' ? undefined : dicts.en?.[key]) ?? dicts.fr?.[key];
   }
   function t(key, vars = {}) {
     let v = plural(raw(key), vars.n);

@@ -27,19 +27,20 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       const page = await browser.newPage({ viewport: { width: 390, height: 820 }, locale }),
         errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await mockNetwork(page);
+      await mockNetwork(page, { lang: null });
       await page.goto('http://127.0.0.1:' + server.address().port);
       await page.waitForFunction(() => typeof map?.getStyle === 'function' && map.getStyle());
       return { page, errors };
     };
 
-    // 1. Téléphone en allemand, seul le français existe : tout reste en français, pas de réglage « Langue ».
-    const { page, errors } = await open('de-DE');
-    assert.equal(
-      await page.evaluate(() => [CharlyI18n.lang, CharlyI18n.locale, document.documentElement.lang] + ''),
-      'fr,fr-FR,fr'
-    );
-    assert.equal(await page.evaluate(() => $('langSetting').hidden), true);
+    // 1. Téléphone en français : français. Téléphone en allemand (pas encore traduit) : anglais.
+    const { page, errors } = await open('fr-FR');
+    const state = p => p.evaluate(() => [CharlyI18n.lang, CharlyI18n.locale, document.documentElement.lang] + '');
+    assert.equal(await state(page), 'fr,fr-FR,fr');
+    assert.equal(await page.evaluate(() => $('langSetting').hidden), false, 'réglage « Langue » dès deux langues');
+    const de = await open('de-DE');
+    assert.equal(await state(de.page), 'en,en-GB,en');
+    assert.equal(await de.page.locator('#exploreNav span').innerText(), 'Weather');
 
     // 2. Rendu identique : chaque texte balisé de index.html est exactement celui de locales/fr.js.
     // Espaces de mise en forme du HTML ignorés : le navigateur les fond à l'affichage.
@@ -78,25 +79,25 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await pick(['es-ES'], ['fr', 'en', 'es'], 'de'), 'es', 'choix forcé indisponible : téléphone');
     assert.equal(await pick(['fr-CA', 'en'], ['fr', 'en'], null), 'fr');
 
-    // 4. Anglais traduit à 10 % : pas encore imposé, mais proposé (avec son taux) dans Plus › Apparence.
-    const en = await open('en-US');
+    // 4. Néerlandais traduit à 10 % : pas encore imposé (anglais en attendant), mais proposé avec son taux.
+    const en = await open('nl-NL');
     const partial = await en.page.evaluate(() => {
       const fr = Object.keys(CharlyI18n.dump('fr')),
-        few = Object.fromEntries(fr.slice(-Math.ceil(fr.length / 10)).map(k => [k, 'EN ' + k]));
-      CharlyI18n.add('en', few);
+        few = Object.fromEntries(fr.slice(-Math.ceil(fr.length / 10)).map(k => [k, 'NL ' + k]));
+      CharlyI18n.add('nl', few);
       CharlyI18n.start();
       return [CharlyI18n.lang, $('langSetting').hidden, [...$('langSelect').options].map(o => o.textContent).at(-1)];
     });
-    assert.deepEqual(partial, ['fr', false, 'English · 10 %']);
-    // Traduit à 80 % et plus : la langue du téléphone (anglais) l'emporte ; variables, pluriels, secours.
+    assert.deepEqual(partial, ['en', false, 'Nederlands · 10 %']);
+    // Traduit à 80 % et plus : la langue du téléphone l'emporte ; variables, pluriels ; secours en anglais.
     const r = await en.page.evaluate(() => {
       const fr = CharlyI18n.dump('fr');
-      // Les textes du début (barre, « Automatique ») restent en français : le secours se voit.
+      // Les textes du début (barre, « Automatique ») restent non traduits : le secours se voit.
       const keys = Object.keys(fr).slice(-Math.ceil(Object.keys(fr).length * 0.8));
-      CharlyI18n.add('en', Object.fromEntries(keys.map(k => [k, 'EN'])));
-      CharlyI18n.add('en', {
-        'test.spots': { one: '{n} spot near {name}', other: '{n} spots near {name}' },
-        'settings.language': 'Language'
+      CharlyI18n.add('nl', Object.fromEntries(keys.map(k => [k, 'NL'])));
+      CharlyI18n.add('nl', {
+        'test.spots': { one: '{n} spot bij {name}', other: '{n} spots bij {name}' },
+        'settings.language': 'Taal'
       });
       CharlyI18n.start();
       return {
@@ -112,15 +113,15 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       };
     });
     assert.deepEqual(r, {
-      lang: 'en',
-      locale: 'en-GB',
-      html: 'en',
-      one: '1 spot near Col',
-      many: '1,234 spots near Col',
-      fallback: 'Eau',
+      lang: 'nl',
+      locale: 'nl-NL',
+      html: 'nl',
+      one: '1 spot bij Col',
+      many: '1.234 spots bij Col',
+      fallback: 'Water',
       missing: 'nope.key',
-      title: 'Language',
-      options: [':Automatique (langue du téléphone)', 'fr:Français', 'en:English']
+      title: 'Taal',
+      options: [':Auto (phone language)', 'fr:Français', 'en:English', 'nl:Nederlands']
     });
     await en.page.locator('#menuOpen').click();
     assert.equal(await en.page.locator('#langSetting').isVisible(), true);
@@ -159,7 +160,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
     assert.deepEqual(gaps, []);
 
-    assert.deepEqual([...errors, ...en.errors], []);
+    assert.deepEqual([...errors, ...de.errors, ...en.errors], []);
     console.log('OK — traductions (fondation) : rendu identique, choix de la langue, pluriels, formats');
   } catch (e) {
     failed = true;
