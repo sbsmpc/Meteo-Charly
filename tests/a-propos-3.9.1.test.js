@@ -96,15 +96,14 @@ const BUNDLE = {
     await page.click('#close');
     assert.equal(await page.evaluate(() => $('about').open), false);
 
-    // #123 / #125 : Plus, quatre cartes couleur (Aide comprise) avec un sous-titre qui dit où on en est.
-    await page.evaluate(() => (SPOTS[0].favorite = true));
+    // #123 / #125 / #129 : Plus, quatre cartes couleur (Mon véhicule, Aide…) avec un sous-titre qui dit où on en est.
     await page.click('#menuOpen');
     assert.deepEqual(
       await page.$$eval('.menu-grid .menu-tile', els =>
         els.map(e => [e.id, e.querySelector('strong').textContent, e.querySelector('small').textContent])
       ),
       [
-        ['manageSpots', 'Mes spots', '2 spots · 1 favori'],
+        ['vehicleOpen', 'Mon véhicule', '2,90 m'],
         ['travelOpen', 'Alertes & hors connexion', 'Alertes désactivées · 0 spot enregistré'],
         ['solarOpen', 'Mon solaire', 'Configurer mes panneaux'],
         ['helpOpen', 'Aide', 'Le mode d’emploi illustré']

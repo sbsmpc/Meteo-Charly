@@ -30,7 +30,7 @@
           data-i18n-placeholder="ui.query.placeholder"
         />
         <!-- #124 : Mes spots en un geste, depuis l'écran principal. -->
-        <button id="spotsQuick" type="button" class="spots-quick" aria-label="Mes spots" data-i18n-aria="menu.spots">
+        <button id="manageSpots" type="button" class="spots-quick" aria-label="Mes spots" data-i18n-aria="menu.spots">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m12 3.2 2.7 5.5 6 .9-4.35 4.25 1 6L12 17l-5.4 2.85 1-6L3.3 9.6l6-.9z" />
           </svg>
@@ -238,7 +238,7 @@
         class="nav-more"
         aria-haspopup="dialog"
         aria-expanded="false"
-        aria-label="Plus : mes spots, alertes, véhicule, réglages, aide"
+        aria-label="Plus : véhicule, alertes, solaire, aide, réglages"
         data-i18n-aria="nav.more.aria"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg
@@ -394,11 +394,11 @@
       </div>
       <h3 class="menu-section" data-i18n="menu.sections">Rubriques</h3>
       <div class="menu-grid">
-        <button id="manageSpots" type="button" class="menu-tile tile-spots">
-          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg
-          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg
-          ><strong data-i18n="menu.spots">Mes spots</strong
-          ><small data-i18n="menu.spots.sub">Ajouter, trier, importer</small>
+        <button id="vehicleOpen" type="button" class="menu-tile tile-vehicle">
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5V8.5a2 2 0 0 1 2-2h10l3.5 4h1.5a2 2 0 0 1 2 2v4z" /><path d="M14.5 6.5v4h3.5M2.5 11h8" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5V8.5a2 2 0 0 1 2-2h10l3.5 4h1.5a2 2 0 0 1 2 2v4z" /><path d="M14.5 6.5v4h3.5M2.5 11h8" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg
+          ><strong data-i18n="ui.menuDialog.1">Mon véhicule</strong
+          ><small id="vehicleSummary" data-i18n="menu.vehicle.none">Non renseigné</small>
         </button>
         <button id="travelOpen" type="button" class="menu-tile tile-alerts">
           <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2.2H4.4z" /><path d="M10 21a2.1 2.1 0 0 0 4 0" /></svg
@@ -451,8 +451,18 @@
           ><button data-text-zoom="130" type="button" data-i18n="textSize.xlarge">A Très grand</button>
         </div>
       </div>
+      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.8.2</button>
+    </dialog>
+    <!-- #129 : Mon véhicule a sa carte dans Plus et sa propre fenêtre. -->
+    <dialog id="vehicleDialog" class="spot-dialog vehicle-dialog">
+      <div class="spot-head">
+        <div>
+          <small data-i18n="app.nameCaps">MÉTÉO CHARLY</small>
+          <h2 data-i18n="ui.menuDialog.1">Mon véhicule</h2>
+        </div>
+        <button id="vehicleClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
+      </div>
       <div class="shortcut-settings vehicle-settings">
-        <h3 data-i18n="ui.menuDialog.1">Mon véhicule</h3>
         <p class="muted" data-i18n="ui.menuDialog.2">
           Pour écarter les aires et parkings trop bas ou interdits à ton poids. Vide : aucune limitation.
         </p>
@@ -477,7 +487,6 @@
         /></label>
         <p id="vehicleNote" class="muted" role="status"></p>
       </div>
-      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.8.2</button>
     </dialog>
     <dialog id="contextDialog" class="spot-dialog context-dialog">
       <div class="spot-head">

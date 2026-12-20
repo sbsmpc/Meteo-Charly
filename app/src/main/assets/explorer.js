@@ -57,17 +57,7 @@
     $('textSizeSetting').hidden = false;
     applyZoom();
   }
-  // #123 : les tuiles de Plus disent où on en est (spots, favoris) au lieu d'un texte fixe.
-  $('menuOpen').onclick = () => {
-    const mine = SPOTS.filter(d => !d.avoid),
-      favs = mine.filter(d => d.favorite).length;
-    $('manageSpots').querySelector('small').textContent = mine.length
-      ? [tr('common.spots', { n: mine.length }), favs ? tr('menu.spots.favs', { n: favs }) : null]
-          .filter(Boolean)
-          .join(' · ')
-      : tr('menu.spots.sub');
-    menu.showModal();
-  };
+  $('menuOpen').onclick = () => menu.showModal();
   $('menuClose').onclick = () => menu.close();
   $('menuAbout').onclick = () => {
     menu.close();

@@ -175,8 +175,8 @@ assert.equal(u.searchParams.get('lang'), 'fr');
     await page.locator('#results .r-all').click();
     assert.equal(await page.evaluate(() => $('spotManager').open && $('results').hidden), true);
     await page.evaluate(() => $('spotManager').close());
-    assert.equal(await page.getAttribute('#spotsQuick', 'aria-label'), 'Mes spots');
-    await page.locator('#spotsQuick').click();
+    assert.equal(await page.getAttribute('#manageSpots', 'aria-label'), 'Mes spots');
+    await page.locator('#manageSpots').click();
     assert.equal(await page.evaluate(() => $('spotManager').open), true);
     await page.evaluate(() => $('spotManager').close());
     // Une lettre tapée : la liste rapide s'efface (les villes demandent 2 lettres).

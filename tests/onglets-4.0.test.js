@@ -157,11 +157,13 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.locator('#exploreNav').click();
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
 
-    // ☰ : Mes spots ferme le menu et ouvre le gestionnaire ; au retour, la feuille reste visible.
+    // ☰ : plus de Mes spots dans le menu (#129) ; la ★ de la recherche ouvre le gestionnaire,
+    // et au retour la feuille reste visible.
     await page.locator('#menuOpen').click();
     assert.equal(await page.locator('#layerOpen').count(), 0, 'calques : seulement le bouton de la carte');
+    assert.equal(await page.locator('#menuDialog #manageSpots').count(), 0);
+    await page.locator('#menuClose').click();
     await page.locator('#manageSpots').click();
-    assert.equal(await page.evaluate(() => $('menuDialog').open), false);
     assert.equal(await page.evaluate(() => $('spotManager').open), true);
     await page.evaluate(() => charlyBack());
     await page.locator('#menuOpen').click();

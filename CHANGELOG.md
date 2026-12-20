@@ -1,5 +1,9 @@
 # Historique des versions publiques
 
+## 4.8.3 (en préparation)
+- **Plus › Mon véhicule** (#129) : Mes spots avait deux portes (la ★ de la recherche et une carte de Plus), ce qui semait le doute. La carte de Plus devient **Mon véhicule** (bleu, petit van) : elle affiche ta hauteur et ton poids (« 2,90 m · 3,5 t ») et ouvre une fenêtre à part. Les réglages s'allègent d'autant. Mes spots s'ouvre par la ★, et l'aide en ligne le dit.
+- **Barre du bas** : elle ne disparaît plus quand on touche la ★ (elle ne se cache que pendant la saisie d'une recherche).
+
 ## 4.8.2 — Mes spots à portée de pouce
 - **La boussole tourne au toucher** (#122) : un appui sur Bouger lance l'aiguille comme une boussole qu'on fait tourner à la main : deux tours qui ralentissent, un léger dépassement, puis elle se pose sur son cap. Le téléphone vibre par petits crans qui s'espacent. Rien si les animations sont réduites.
 - **Plus, quatre cartes couleur** (#123, #125) : Mes spots en vert, Alertes en rose-orangé, Mon solaire en jaune et une nouvelle carte **Aide** en bleu nuit. Elles ont des icônes dessinées à la place des emojis, et chaque carte dit où on en est (« 179 spots · 12 favoris », « Aujourd'hui ≈ 1,2 kWh »). L'aide n'est plus cachée en bas du menu. Les réglages suivent, sous leur propre titre.

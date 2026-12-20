@@ -39,7 +39,7 @@ const SHOTS = {
     ready: () => $('contextDialog').open
   },
   'mes-spots': {
-    steps: p => openMenu(p).then(() => p.click('#manageSpots')),
+    steps: p => p.click('#manageSpots'), // #129 : la ★ de la barre de recherche
     ready: () => $('spotManager').open && document.querySelectorAll('#spotList > *').length >= 3
   },
   dormir: {

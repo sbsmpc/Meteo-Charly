@@ -136,10 +136,10 @@ const OSM = {
 
     // Véhicule bas : plus rien à signaler.
     await page.keyboard.press('Escape');
-    await page.evaluate(() => $('menuDialog').showModal());
+    await page.evaluate(() => $('vehicleDialog').showModal());
     await page.fill('#vehicleHeight', '2,00');
     await page.locator('#vehicleHeight').dispatchEvent('change');
-    await page.evaluate(() => $('menuDialog').close());
+    await page.evaluate(() => $('vehicleDialog').close());
     await page.evaluate(() => Charly.aires.detail(Charly.aires.places.find(p => p.name === 'Parking du port')));
     assert.equal(await page.locator('#airesContent .aires-caution').count(), 0);
     assert.match(await page.textContent('#airesContent'), /portique 2,15 m à 3 m/, 'l’info reste dans les faits');
