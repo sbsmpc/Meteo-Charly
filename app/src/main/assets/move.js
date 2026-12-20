@@ -416,6 +416,9 @@
         ),
         here
       );
+      renderCards(p);
+      heroize(p, here);
+      return;
     } else {
       const r = p.runnerUp;
       const why = !p.compared
@@ -435,6 +438,54 @@
       );
     }
     renderCards(p);
+  }
+
+  /* ---------- Refonte : la meilleure destination dans le bloc « Bouge ! » ---------- */
+  // La carte du meilleur spot rejoint le verdict (même élément, mêmes boutons), avec la comparaison ici / là-bas
+  // et une petite boussole dont l'aiguille cherche puis pointe vers lui. Les autres suivent, sous un titre.
+  function heroize(p, here) {
+    const card = cardsEl.querySelector('.move-card.best'),
+      b = p.best;
+    if (!card || !b?.stats) return;
+    const H = p.here,
+      T = b.stats,
+      sunMax = Math.max(1, H.sunHours, T.sunHours),
+      gustMax = Math.max(40, H.gustMax, T.gustMax);
+    const bars = h('div', 'move-bars');
+    bars.append(h('span'), h('span', 'move-bars-head', tr('move.here')), h('span', 'move-bars-head', tr('move.there')));
+    const bar = (v, max, text) => {
+      const el = h('span', 'move-bar');
+      const fill = h('i');
+      fill.style.width = Math.round(Math.max(0, Math.min(1, v / max)) * 100) + '%';
+      el.append(fill, h('small', null, text));
+      return el;
+    };
+    for (const [label, a, z, max, fmt] of [
+      ['☀️ ' + tr('app.sun'), H.sunHours, T.sunHours, sunMax, v => tr('time.h', { h: Math.round(v) })],
+      ['💧 ' + tr('wx.rain'), H.probMax, T.probMax, 100, v => tr('move.pct', { n: Math.round(v) })],
+      ['💨 ' + tr('alert.gusts'), H.gustMax, T.gustMax, gustMax, v => Math.round(v) + ' km/h']
+    ])
+      bars.append(h('span', 'move-bars-label', label), bar(a, max, fmt(a)), bar(z, max, fmt(z)));
+    card.querySelector('.move-actions').before(bars);
+    card.classList.add('move-hero-card');
+    verdictEl.insertBefore(card, here);
+    if (origin && typeof CharlyHeading === 'object') {
+      const deg = Math.round(CharlyHeading.bearing(origin, b.d)),
+        dir = tr('heading.' + (Math.round(deg / 45) % 8)),
+        label = tr('move.compass', { dir, name: b.d.name });
+      const c = h('span', 'move-compass');
+      c.setAttribute('role', 'img');
+      c.setAttribute('aria-label', label);
+      c.title = label;
+      c.style.setProperty('--b', deg + 'deg');
+      c.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/>' +
+        '<path d="M12 2.4v1.8M12 19.8v1.8M2.4 12h1.8M19.8 12h1.8" stroke="#b9467e" stroke-width="1.3" stroke-linecap="round"/>' +
+        '<g class="needle"><path d="M12 4 15.4 12H8.6z" fill="#e0342f"/><path d="M12 20 8.6 12h6.8z" fill="#26286b"/>' +
+        '<circle cx="12" cy="12" r="1.3" fill="#fff"/></g></svg>';
+      verdictEl.prepend(c);
+    }
+    if (cardsEl.querySelector('.move-card')) cardsEl.prepend(h('div', 'section-title move-others', tr('move.others')));
   }
 
   /* ---------- #28 : « Je dois partir » ---------- */

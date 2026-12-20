@@ -391,6 +391,13 @@ CharlyI18n.add('fr', {
   'move.gpsFail.gps': 'GPS indisponible : je reste sur ta position.',
   'move.gpsFail.map': 'GPS indisponible : je reste sur le centre de la carte.',
   'move.gpsFail.place': 'GPS indisponible : je reste sur {name}.',
+  // Refonte du panneau Bouger : accroche, comparaison ici / là-bas, autres destinations, boussole.
+  'move.kicker': 'CHARLY TE DIT',
+  'move.here': 'Ici',
+  'move.there': 'Là-bas',
+  'move.pct': '{n} %',
+  'move.others': 'AUTRES BONS PLANS',
+  'move.compass': 'Cap {dir} vers {name}',
   'move.title.sun': 'Je bouge ou je reste ?',
   'move.title.water': 'Où trouver de l’eau ?',
   'move.title.dump': 'Où faire la vidange ?',

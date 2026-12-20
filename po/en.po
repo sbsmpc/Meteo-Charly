@@ -1549,6 +1549,32 @@ msgctxt "move.gpsFail.place"
 msgid "GPS indisponible : je reste sur {name}."
 msgstr "GPS unavailable: I'll use {name}."
 
+msgctxt "move.kicker"
+msgid "CHARLY TE DIT"
+msgstr "CHARLY SAYS"
+
+msgctxt "move.here"
+msgid "Ici"
+msgstr "Here"
+
+msgctxt "move.there"
+msgid "Là-bas"
+msgstr "There"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.pct"
+msgid "{n} %"
+msgstr "{n}%"
+
+msgctxt "move.others"
+msgid "AUTRES BONS PLANS"
+msgstr "OTHER GOOD SPOTS"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.compass"
+msgid "Cap {dir} vers {name}"
+msgstr "Heading {dir} to {name}"
+
 msgctxt "move.title.sun"
 msgid "Je bouge ou je reste ?"
 msgstr "Move on or stay put?"
