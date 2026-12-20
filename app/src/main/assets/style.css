@@ -4977,6 +4977,31 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 .nav-compass .glow {
   filter: drop-shadow(0 0 1.2px #f6e39a);
 }
+/* #122 : au toucher, l'aiguille fait deux tours lancés à la main, ralentit, se balance et se pose. */
+.nav-compass.spin .needle {
+  animation: compass-spin 1.5s linear;
+}
+@keyframes compass-spin {
+  0% {
+    transform: rotate(0);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.35, 1);
+  }
+  62% {
+    transform: rotate(745deg);
+    animation-timing-function: ease-in-out;
+  }
+  76% {
+    transform: rotate(708deg);
+    animation-timing-function: ease-in-out;
+  }
+  88% {
+    transform: rotate(726deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(720deg);
+  }
+}
 .nav-compass.wobble .needle {
   animation: compass-wobble 1.6s cubic-bezier(0.3, 0.6, 0.4, 1);
 }
