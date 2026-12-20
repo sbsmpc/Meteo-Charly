@@ -356,7 +356,7 @@
       rain: Math.round(s.probMax),
       gust: Math.round(s.gustMax)
     });
-  const hourLabel = h => tr(h % 1 ? 'time.hHalf' : 'time.h', { h: Math.floor(h) });
+  const hourLabel = h => tr(h % 1 ? 'time.clockHalf' : 'time.clock', { h: Math.floor(h) });
   const bandLabel = b => tr('move.band.' + b.id);
 
   function openSpot(d) {
@@ -381,7 +381,10 @@
     const here = h(
       'p',
       'move-here',
-      tr(when ? 'move.hereTomorrow' : 'move.hereToday', { h: hourLabel(Math.ceil(p.depart)) }) + ' : ' + brief(p.here)
+      tr('common.colon', {
+        name: tr(when ? 'move.hereTomorrow' : 'move.hereToday', { h: hourLabel(Math.ceil(p.depart)) }),
+        text: brief(p.here)
+      })
     );
     if (p.ending) {
       const left = p.here.hours;
@@ -674,7 +677,7 @@
       const see = btn('', tr('move.seeWeather'), () => openSpot(o.d), tr('move.seeWeather.aria', { name: o.d.name }));
       if (p.verdict === 'forced') card.onclick = e => !e.target.closest('button') && focusOption(i);
       const onSite = o.stats
-        ? tr(o.nextDay ? 'move.onSiteTomorrow' : 'move.onSite') + ' : ' + brief(o.stats)
+        ? tr('common.colon', { name: tr(o.nextDay ? 'move.onSiteTomorrow' : 'move.onSite'), text: brief(o.stats) })
         : tr('move.noForecastThere');
       const actions = h('div', 'move-actions');
       actions.append(go, see);
@@ -850,7 +853,7 @@
     requestAnimationFrame(fitWater);
     verdictEl.replaceChildren(
       h('strong', 'move-word', tr('move.' + need + '.found', { drive: M.duration(b.drive) })),
-      h('p', 'move-sentence', b.d.name + ' : ' + b.d.facts.join(' · ') + '.')
+      h('p', 'move-sentence', tr('common.colon', { name: b.d.name, text: b.d.facts.join(' · ') }) + '.')
     );
     p.options.forEach((o, i) => {
       const card = h('article', 'move-card');
@@ -885,7 +888,13 @@
       );
       const s = briefs.get(o);
       if (s)
-        card.append(h('small', 'move-stats', tr(when ? 'move.onSiteTomorrow' : 'move.onSiteToday') + ' : ' + brief(s)));
+        card.append(
+          h(
+            'small',
+            'move-stats',
+            tr('common.colon', { name: tr(when ? 'move.onSiteTomorrow' : 'move.onSiteToday'), text: brief(s) })
+          )
+        );
       card.append(actions);
       cardsEl.append(card);
     });

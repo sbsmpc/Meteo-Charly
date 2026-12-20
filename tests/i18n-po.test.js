@@ -13,7 +13,9 @@ try {
   // Une clé par sens : le même texte français sous deux clés obligerait à le traduire deux fois. Un même mot
   // de sens différent (accord, contexte) peut garder deux clés : l'ajouter à SAME avec la raison.
   const SAME = {
-      'spots.undo': 'Annuler une suppression (Undo), pas une question (Cancel)'
+      'spots.undo': 'Annuler une suppression (Undo), pas une question (Cancel)',
+      'time.clock': 'Heure de la journée (14 h → 14:00), pas une durée (3 h → 3 hr)',
+      'time.hm': 'Durée (1 h 05 → 1 hr 05), pas l’heure de la journée (time.clockHM : 8 h 05 → 8:05)'
     },
     fr = {};
   require('node:vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'app/src/main/assets/locales/fr.js'), 'utf8'), {

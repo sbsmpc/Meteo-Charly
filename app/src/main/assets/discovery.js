@@ -424,9 +424,10 @@
           h(
             'p',
             null,
-            label +
-              ' : ' +
-              (k === 'fee' ? { yes: tr('aires.paid'), no: tr('ui.waterFree') }[p.tags[k]] || p.tags[k] : p.tags[k])
+            tr('common.colon', {
+              name: label,
+              text: k === 'fee' ? { yes: tr('aires.paid'), no: tr('ui.waterFree') }[p.tags[k]] || p.tags[k] : p.tags[k]
+            })
           )
         );
     if (!p.tags.fee) box.append(h('p', 'muted', tr('discovery.noFee')));

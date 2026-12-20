@@ -1565,8 +1565,23 @@ msgid "{h} h"
 msgstr ""
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
-msgctxt "time.hHalf"
+msgctxt "time.clock"
+msgid "{h} h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.clockHalf"
 msgid "{h} h 30"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.clockHM"
+msgid "{h} h {m}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "common.colon"
+msgid "{name} : {text}"
 msgstr ""
 
 msgctxt "move.band.near"
@@ -4062,8 +4077,3 @@ msgid "+{n} lieu"
 msgid_plural "+{n} lieux"
 msgstr[0] ""
 msgstr[1] ""
-
-#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
-msgctxt "native.alerts.line"
-msgid "{name} : {text}"
-msgstr ""

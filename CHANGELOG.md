@@ -1,6 +1,7 @@
 # Historique des versions publiques
 
 ## 4.8 (en préparation)
+- **L'app parle anglais** (#81) : traduction anglaise complète (938 textes). Un téléphone réglé en anglais (ou dans une langue pas encore traduite) affiche l'app en anglais ; Plus › Apparence › Langue permet de forcer le français. L'heure de la journée et la durée sont désormais deux textes distincts (« 14:00 » contre « 3 hr », mêmes « 14 h » et « 3 h » en français), et « libellé : valeur » a son propre texte (« Here today: » sans espace en anglais).
 - **Traductions, fondation** (#81) : l'app sait choisir sa langue (celle du téléphone, sinon l'anglais, sinon le français) et formater dates et nombres selon elle. Rien ne change encore à l'écran : seul le français existe. Le réglage « Langue » apparaîtra dans Plus › Apparence avec la deuxième langue.
 - **Traductions avec Poedit** (#81) : tous les textes de l'écran principal et des fenêtres sont prêts à traduire (288 textes), une langue par fichier `po/xx.po` (anglais, allemand, espagnol, italien, néerlandais). Une langue s'active toute seule à 80 % traduite ; avant, on peut la choisir dans Plus › Apparence pour la relire. Mode d'emploi : `po/README.md`.
 - **Anglais** (#81) : tous les textes de l'écran et des fenêtres traduits. Un texte pas encore traduit dans une langue s'affiche en anglais, puis en français. Les textes écrits par le code (verdicts de Charly, statuts, fiches) suivent.
