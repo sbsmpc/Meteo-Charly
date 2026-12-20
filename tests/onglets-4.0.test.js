@@ -16,6 +16,10 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const page = await browser.newPage({ viewport: { width: 390, height: 820 }, timezoneId: 'Europe/Paris' }),
       errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    // Après-midi fixe : de 21 h à 6 h, Bouger devient « Partir » (#93) et le test échouait le soir.
+    const day = new Date();
+    day.setHours(14, 0, 0, 0);
+    await page.clock.setFixedTime(day);
     await mockNetwork(page);
     await page.addInitScript(() => {
       if (!sessionStorage.getItem('seeded')) {
