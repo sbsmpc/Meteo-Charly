@@ -1,0 +1,4 @@
+• Precise alerts: what, how much, when ("gusts 85 km/h from 2 pm"); tapping the notification opens the spot.
+• At night (10 pm – 7 am), alerts are silent, except storms or imminent gusts.
+• Alerts also where you sleep: last position or destination, 36 h, no background GPS.
+• Alerts screen: flags blocked notifications, shows the last check and offers "Test a notification".
