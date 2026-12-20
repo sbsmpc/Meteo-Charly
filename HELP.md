@@ -148,7 +148,7 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 
 Plus › **Alertes & hors connexion** :
 
-- **Alertes météo** : coche « Activer les alertes météo », règle tes seuils (rafales, pluie, gel, chaleur) et **Enregistrer les seuils**. Charly surveille tes favoris environ toutes les 3 heures et t'envoie une notification si un seuil est dépassé. Android te demandera d'autoriser les notifications.
+- **Alertes météo** : coche « Activer les alertes météo », règle tes seuils (rafales, pluie, gel, chaleur) et **Enregistrer les seuils**. Charly surveille tes favoris environ toutes les 3 heures et t'envoie une notification précise si un seuil est dépassé (« rafales 85 km/h dès 14 h ») ; la toucher ouvre le spot concerné. Entre 22 h et 7 h, elle arrive **sans son**, sauf orage ou rafales dans les 6 h. Sous les boutons, Charly dit quand a eu lieu la dernière vérification et la dernière alerte ; **🔔 Tester une notification** vérifie que tout arrive bien. Si Android bloque les notifications, un bouton ouvre directement ses réglages.
 - **Prévisions hors connexion** : avant de partir dans un coin sans réseau, choisis « Favoris » ou « Tous mes spots » et touche **Télécharger**. Les prévisions restent consultables sans Internet. Charly enregistre aussi **l'eau autour de ces spots**.
 - **💧 Eau hors connexion** : les aires et vidanges d'Europe sont déjà dans l'app. Les robinets et bornes d'eau sont gardés 60 jours dès que tu les cherches avec du réseau. Avant un coin perdu, touche **💧 Enregistrer l'eau autour de moi** (environ 100 km autour de toi). **Effacer** vide cette mémoire.
 

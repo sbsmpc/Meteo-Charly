@@ -790,7 +790,7 @@
       <p class="compare-intro">
         Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots
         surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de
-        notification.
+        notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h.
       </p>
       <label class="compare-check"><input id="alertEnabled" type="checkbox" /> Activer les alertes météo</label>
       <div class="compare-grid">
@@ -801,6 +801,9 @@
       </div>
       <button class="primary" id="alertSave" type="button">Enregistrer les seuils</button>
       <button id="alertCheck" type="button">Vérifier les prochaines 24 h</button>
+      <button id="alertTest" type="button">🔔 Tester une notification</button>
+      <p id="alertState" class="alert-state"></p>
+      <button id="alertSettings" type="button" hidden>Ouvrir les réglages de notification</button>
       <p id="travelStatus" role="status"></p>
       <div id="alertResults"></div>
       <hr />

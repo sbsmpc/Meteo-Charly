@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.7 (en préparation)
+- **Alertes météo fiables et lisibles** (#99) : la notification dit quoi, combien et quand (« Col venteux : rafales 85 km/h dès 14 h »), une par lieu, et la toucher ouvre le spot. La nuit (22 h – 7 h), elle arrive sans son, sauf orage ou rafales dans les 6 h. Une alerte déjà signalée ne revient pas quand une autre s'y ajoute. L'écran Alertes dit si Android bloque les notifications (bouton vers les réglages), quand a eu lieu la dernière vérification et la dernière alerte, et propose **🔔 Tester une notification**.
+
 ## 4.6.0 — Nouvelle barre, eau hors connexion et départ de nuit
 - **Nouvelle barre du bas** (#96) : cinq boutons, Météo · Dormir · **Bouger** · Eau · **Plus**. Bouger trône au centre, en grosse pastille aux couleurs de l'icône ; de 21 h à 6 h, il devient **Partir** (un van phares allumés) et ouvre directement le départ de nuit. **Plus** remplace le menu ☰ du haut : la recherche prend toute la largeur. L'onglet actif colore son icône : soleil jaune, lune jaune pâle, goutte bleue. Aide et captures du Store mises à jour.
 - **Partir de nuit** (#93) : délogé à 3 h du matin ? Bouger affiche **🌙 Délogé ? Partir maintenant** de 21 h à 6 h. Un geste, et Charly propose le lieu de nuit le plus proche à plus de 3 km (tes spots de nuit, puis les aires et parkings intégrés), sans attendre le réseau, sur un écran sombre avec un gros **🧭 Y aller**. La météo de la nuit fait passer derrière un lieu trop venté ou trop arrosé.
