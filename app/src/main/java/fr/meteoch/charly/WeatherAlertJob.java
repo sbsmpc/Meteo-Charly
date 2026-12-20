@@ -137,6 +137,7 @@ public class WeatherAlertJob extends JobService {
         JSONObject p=places.optJSONObject(i);if(p==null)continue;
         double a=p.optDouble("lat"),b=p.optDouble("lon");
         if(!Double.isFinite(a)||!Double.isFinite(b)||Math.abs(a)>90||Math.abs(b)>180)continue;
+        long until=p.optLong("until",0);if(until>0&&now>until)continue; // 4.7 : « là où je dors » périmé (36 h)
         batch.add(p);lat.add(String.format(Locale.US,"%.4f",a));lon.add(String.format(Locale.US,"%.4f",b));
       }
       if(batch.isEmpty())continue;

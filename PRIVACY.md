@@ -1,6 +1,6 @@
 # Confidentialité
 
-_Dernière mise à jour : version 4.6.0._
+_Dernière mise à jour : version 4.7.0._
 
 Météo Charly ne demande aucun compte et n'intègre ni publicité, ni module d'analyse d'audience, ni traceur. Il n'existe aucun serveur Météo Charly : l'application parle directement aux services publics listés ci-dessous, uniquement pour afficher ce que tu demandes.
 
@@ -12,7 +12,7 @@ Les spots (noms, descriptions, coordonnées, catégories, listes, favoris, lieux
 L'import et l'export GPX passent par le sélecteur de fichiers Android : rien n'est envoyé ailleurs. Une désinstallation ou l'effacement des données de l'application efface ces informations ; un export GPX permet de les sauvegarder. La liste complète des spots n'est jamais synchronisée ni envoyée en bloc.
 
 ## Localisation
-Au premier lancement, un écran explique à quoi sert la position avant qu'Android ne pose la question ; tu peux répondre « Plus tard ». Ensuite, la position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Eau », « Bouger », ajout d'un spot à ta position). Elle n'est jamais utilisée en arrière-plan. Si tu l'as déjà autorisée, l'ouverture de l'app (pour centrer la carte sur toi) et celle de « Où dort-on ce soir ? » la relisent discrètement, sans rien enregistrer en ligne.
+Au premier lancement, un écran explique à quoi sert la position avant qu'Android ne pose la question ; tu peux répondre « Plus tard ». Ensuite, la position GPS n'est demandée à Android que lorsque tu utilises une fonction qui en a besoin (« Me localiser », « Où dort-on ce soir ? », « Eau », « Bouger », ajout d'un spot à ta position). Elle n'est jamais lue en arrière-plan. Si tu l'as déjà autorisée, l'ouverture de l'app (pour centrer la carte sur toi) et celle de « Où dort-on ce soir ? » la relisent discrètement, sans rien enregistrer en ligne.
 
 **Trajet récent (cap du voyage).** Pour proposer en priorité les lieux dans la direction où tu voyages, l'app garde **sur le téléphone uniquement** les positions obtenues par ces fonctions et les destinations « Y aller » : quelques points arrondis à une dizaine de mètres, 14 jours au plus. Cette trace n'est jamais envoyée. Tu peux couper le cap (puce « 🧭 Cap » dans Dormir) et effacer la trace (À propos › Effacer). Les coordonnées peuvent être envoyées aux services ci-dessous pour obtenir la météo ou les lieux proches.
 
@@ -27,7 +27,7 @@ Au premier lancement, un écran explique à quoi sert la position avant qu'Andro
 | [Wikipédia](https://www.wikipedia.org/) | Coordonnées du centre de la zone explorée | Lieux à découvrir (univers Découvrir) |
 | Application de navigation choisie, ou [Google Maps](https://maps.google.com/) dans le navigateur à défaut | Destination choisie | Bouton « Y aller » |
 
-**Alertes météo (facultatives).** Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Cette vérification n'utilise pas ta position GPS. Désactiver les alertes dans le menu ☰ l'arrête.
+**Alertes météo (facultatives).** Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Si l'option « Surveiller aussi là où je dors » est cochée (elle l'est par défaut), elle envoie aussi le dernier point déjà gardé sur le téléphone pour le cap du voyage — dernière position obtenue par l'app ou destination « Y aller » — s'il a moins de 36 h, **arrondi à environ 1 km**. Cette vérification ne lit jamais ta position GPS : sans nouvelle position, ce point cesse d'être envoyé au bout de 36 h. Décocher l'option ou effacer la trace (À propos › Effacer) l'arrête. Désactiver les alertes (Plus › Alertes) arrête tout.
 
 Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et les métadonnées techniques habituelles. Leurs conditions s'appliquent : [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/de/geofabrik/imprint.html), [Wikimédia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
 

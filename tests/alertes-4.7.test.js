@@ -122,8 +122,43 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.waitForFunction(() => selected?.name === 'Ailleurs' && selected.sub === 'Alerte météo');
     assert.equal(await page.evaluate(() => Charly.openAlertPlace()), false, 'rendu une seule fois');
 
+    // 6. Lot B : là où je dors (dernier point gardé, < 36 h), arrondi à ~1 km, sans doublon avec un favori.
+    const places = () =>
+      page.evaluate(() => {
+        Charly.syncAlerts();
+        return window.bridgeLog.filter(x => x[0] === 'config').at(-1)[1].places;
+      });
+    const trail = (lat, lon, hours, kind = 'gps') =>
+      page.evaluate(
+        ([lat, lon, hours, kind]) => store.set('charly-trail', [{ lat, lon, t: Date.now() - hours * 36e5, kind }]),
+        [lat, lon, hours, kind]
+      );
+    await page.evaluate(() => (selected = null));
+    await trail(44.123456, 4.56789, 3);
+    let here = (await places())[0];
+    assert.equal(here.name, '📍 Ma dernière position');
+    assert.deepEqual([here.lat, here.lon], [44.12, 4.57], 'arrondi à ~1 km');
+    assert.equal(here.until, Math.round((now.getTime() - 3 * 36e5 + 36 * 36e5) / 1000));
+    await trail(44.5, 5, 2, 'goal');
+    assert.equal((await places())[0].name, '🧭 Ma destination');
+    await trail(43.3005, 3.4005, 1);
+    assert.equal((await places()).length, 2, 'déjà surveillé comme favori : pas de doublon');
+    await trail(44.1, 4.5, 40);
+    assert.equal((await places()).length, 2, 'plus de 36 h : ignoré');
+    await trail(44.1, 4.5, 1);
+    await page.locator('#menuOpen').click();
+    await page.locator('#travelOpen').click();
+    assert.match(
+      await page.locator('#alertWatch').innerText(),
+      /Surveillés : 2 lieux \+ 📍 Ma dernière position \(il y a 1 h\)/
+    );
+    await page.locator('#alertHere').uncheck();
+    await page.locator('#alertSave').click();
+    assert.equal((await places()).length, 2, 'option décochée');
+    assert.match(await page.locator('#alertWatch').innerText(), /^Surveillés : 2 lieux\.$/);
+
     assert.deepEqual(errors, []);
-    console.log('OK — alertes 4.7 : état réel, test, détail des seuils, ouverture du spot');
+    console.log('OK — alertes 4.7 : état réel, test, détail des seuils, ouverture du spot, là où je dors');
   } catch (e) {
     failed = true;
     console.error(e);

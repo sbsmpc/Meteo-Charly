@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const dialog = $('travelDialog'),
-    defaults = { enabled: false, wind: 65, rain: 80, cold: 0, heat: 35 };
+    defaults = { enabled: false, here: true, wind: 65, rain: 80, cold: 0, heat: 35 };
   let prefs = { ...defaults, ...store.get('charly-alerts', {}) },
     running = false,
     controller = null,
@@ -10,6 +10,7 @@
   function safePrefs() {
     return {
       enabled: $('alertEnabled').checked,
+      here: $('alertHere').checked,
       wind: valid(+$('alertWind').value, 20, 150, 65),
       rain: valid(+$('alertRain').value, 10, 100, 80),
       cold: valid(+$('alertCold').value, -20, 10, 0),
@@ -18,6 +19,7 @@
   }
   function init() {
     $('alertEnabled').checked = prefs.enabled;
+    $('alertHere').checked = prefs.here !== false;
     for (const [id, k] of [
       ['alertWind', 'wind'],
       ['alertRain', 'rain'],
@@ -26,11 +28,49 @@
     ])
       $(id).value = prefs[k];
   }
+  /* 4.7 (#88, lot B) : là où je dors. Le dernier point déjà gardé sur le téléphone pour le cap (position obtenue
+     par Me localiser, Dormir, Bouger… ou destination « Y aller »), s'il a moins de 36 h. Arrondi à ~1 km : la météo
+     n'a pas besoin de plus. Aucun GPS en arrière-plan : la vérification d'Android ne lit que ce point enregistré. */
+  const HERE_KEEP = 36 * 36e5;
+  function herePlace(now = Date.now()) {
+    if (prefs.here === false || typeof CharlyHeading !== 'object') return null;
+    const trail = CharlyHeading.trail(),
+      p = trail[trail.length - 1];
+    if (!p || now - p.t > HERE_KEEP || p.t > now + 6e4) return null;
+    const spot = SPOTS.find(x => CharlyHeading.distance(x, p) < 0.3);
+    return {
+      id: spot?.id,
+      name: spot ? spot.name : p.kind === 'goal' ? '🧭 Ma destination' : '📍 Ma dernière position',
+      lat: Math.round(p.lat * 100) / 100,
+      lon: Math.round(p.lon * 100) / 100,
+      at: p.t,
+      until: Math.round((p.t + HERE_KEEP) / 1000),
+      here: true
+    };
+  }
   function targets() {
     const watched = store.get('charly-watched-spots', []);
     const a = SPOTS.filter(x => x.favorite || watched.includes(x.id));
     if (selected && !a.some(x => key(x) === key(selected))) a.unshift(selected);
+    const here = herePlace();
+    if (
+      here &&
+      !a.some(x => (here.id != null && (x.id ?? x.spotId) === here.id) || CharlyHeading.distance(x, here) < 1)
+    )
+      a.unshift(here);
     return a;
+  }
+  // Ce qui est surveillé, dit en clair (dont « là où je dors » et son âge).
+  function renderWatch() {
+    const a = targets(),
+      here = a.find(x => x.here);
+    $('alertWatch').textContent = !a.length
+      ? 'Aucun lieu surveillé : ajoute des favoris ou va quelque part avec l’app.'
+      : 'Surveillés : ' +
+        (a.length - (here ? 1 : 0)) +
+        (a.length - (here ? 1 : 0) > 1 ? ' lieux' : ' lieu') +
+        (here ? ' + ' + here.name + ' (' + ago(here.at) + ')' : '') +
+        '.';
   }
   // 4.7 (#99) : état réel des alertes côté Android, au lieu d'un « Alertes activées » qui ignore un refus.
   function bridgeState() {
@@ -111,7 +151,7 @@
       window.CharlyBridge?.configureAlerts(
         JSON.stringify({
           ...prefs,
-          places: targets().map(x => ({ id: x.id ?? x.spotId, name: x.name, lat: x.lat, lon: x.lon }))
+          places: targets().map(x => ({ id: x.id ?? x.spotId, name: x.name, lat: x.lat, lon: x.lon, until: x.until }))
         }),
         request
       );
@@ -133,6 +173,7 @@
     syncNative(prefs.enabled);
     $('travelStatus').textContent = prefs.enabled ? 'Alertes activées.' : 'Alertes désactivées.';
     renderAlertState();
+    renderWatch();
     summary();
   };
   function dbOpen() {
@@ -490,6 +531,7 @@
     if ($('menuDialog').open) $('menuDialog').close();
     init();
     renderAlertState();
+    renderWatch();
     renderOffline();
     waterSummary();
     dialog.showModal();
