@@ -4,7 +4,7 @@
    sinon la première langue préférée d'Android (navigator.languages) dont on a le dictionnaire, sinon l'anglais,
    sinon le français. Tant qu'un seul dictionnaire existe, tout reste en français.
    Usage : tr('cle'), tr('cle', { n: 3, nom: 'Col' }) ; un texte à pluriels est un objet { one, other, … } choisi
-   par Intl.PluralRules selon `n`. Dans index.html : data-i18n (texte), data-i18n-aria, data-i18n-title,
+   par Intl.PluralRules selon `n`. Dans index.html : data-i18n (texte), data-i18n-html, data-i18n-aria, data-i18n-title,
    data-i18n-placeholder. Les dictionnaires (locales/xx.js) sont des scripts classiques qui appellent
    CharlyI18n.add('xx', { … }). */
 const CharlyI18n = (() => {
@@ -34,14 +34,21 @@ const CharlyI18n = (() => {
       return null;
     }
   }
+  /* Une langue s'impose toute seule quand 80 % des textes sont traduits (le reste s'affiche en français) ;
+     avant, on peut déjà la choisir dans Plus › Apparence pour la relire. */
+  const READY = 0.8;
+  const size = l => Object.keys(dicts[l] || {}).length;
+  const share = l => (l === 'fr' ? 1 : size(l) / Math.max(1, size('fr')));
+  const available = () => SUPPORTED.filter(l => l === 'fr' || size(l) > 0);
+  const ready = () => SUPPORTED.filter(l => dicts[l] && share(l) >= READY);
   function current() {
     if (!lang) {
-      const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
-      lang = pick(prefs, available(), forced());
+      const prefs = navigator.languages?.length ? navigator.languages : [navigator.language],
+        f = available().includes(forced()) ? forced() : null;
+      lang = pick(prefs, f ? [...ready(), f] : ready(), f);
     }
     return lang;
   }
-  const available = () => SUPPORTED.filter(l => dicts[l]);
   function add(l, dict) {
     dicts[l] = { ...dicts[l], ...dict };
     lang = null; // un dictionnaire de plus peut changer la langue choisie
@@ -69,11 +76,18 @@ const CharlyI18n = (() => {
     ['i18nTitle', 'title'],
     ['i18nPlaceholder', 'placeholder']
   ];
+  // La page est écrite en français : en français, rien à réécrire. data-i18n-html garde gras et liens (textes de
+  // nos dictionnaires uniquement, jamais de données reçues).
   function apply(root = document) {
     document.documentElement.lang = current();
+    if (current() === 'fr') return;
     for (const el of root.querySelectorAll('[data-i18n]')) {
       const v = raw(el.dataset.i18n);
       if (typeof v === 'string' && el.textContent !== v) el.textContent = v;
+    }
+    for (const el of root.querySelectorAll('[data-i18n-html]')) {
+      const v = raw(el.dataset.i18nHtml);
+      if (typeof v === 'string') el.innerHTML = v;
     }
     for (const [data, attr] of ATTRS)
       for (const el of root.querySelectorAll('[data-' + data.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) + ']')) {
@@ -106,7 +120,7 @@ const CharlyI18n = (() => {
       ...langs.map(l => {
         const o = document.createElement('option');
         o.value = l;
-        o.textContent = NAMES[l];
+        o.textContent = NAMES[l] + (share(l) < READY ? ' · ' + Math.floor(share(l) * 100) + ' %' : '');
         return o;
       })
     );
@@ -120,6 +134,8 @@ const CharlyI18n = (() => {
   return {
     start,
     dump,
+    ready,
+    share,
     pick,
     add,
     t,

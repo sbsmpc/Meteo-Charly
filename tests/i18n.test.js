@@ -49,6 +49,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       for (const el of src.querySelectorAll('[data-i18n]'))
         if (el.textContent.replace(/\s+/g, ' ').trim() !== CharlyI18n.raw(el.dataset.i18n, 'fr'))
           out.push(el.dataset.i18n);
+      for (const el of src.querySelectorAll('[data-i18n-html]'))
+        if (el.innerHTML.replace(/\s+/g, ' ').trim() !== CharlyI18n.raw(el.dataset.i18nHtml, 'fr'))
+          out.push(el.dataset.i18nHtml);
       for (const [d, a] of [
         ['i18nAria', 'aria-label'],
         ['i18nTitle', 'title'],
@@ -75,9 +78,22 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await pick(['es-ES'], ['fr', 'en', 'es'], 'de'), 'es', 'choix forcé indisponible : téléphone');
     assert.equal(await pick(['fr-CA', 'en'], ['fr', 'en'], null), 'fr');
 
-    // 4. Un deuxième dictionnaire : la langue du téléphone (anglais) l'emporte ; variables, pluriels, secours.
+    // 4. Anglais traduit à 10 % : pas encore imposé, mais proposé (avec son taux) dans Plus › Apparence.
     const en = await open('en-US');
+    const partial = await en.page.evaluate(() => {
+      const fr = Object.keys(CharlyI18n.dump('fr')),
+        few = Object.fromEntries(fr.slice(-Math.ceil(fr.length / 10)).map(k => [k, 'EN ' + k]));
+      CharlyI18n.add('en', few);
+      CharlyI18n.start();
+      return [CharlyI18n.lang, $('langSetting').hidden, [...$('langSelect').options].map(o => o.textContent).at(-1)];
+    });
+    assert.deepEqual(partial, ['fr', false, 'English · 10 %']);
+    // Traduit à 80 % et plus : la langue du téléphone (anglais) l'emporte ; variables, pluriels, secours.
     const r = await en.page.evaluate(() => {
+      const fr = CharlyI18n.dump('fr');
+      // Les textes du début (barre, « Automatique ») restent en français : le secours se voit.
+      const keys = Object.keys(fr).slice(-Math.ceil(Object.keys(fr).length * 0.8));
+      CharlyI18n.add('en', Object.fromEntries(keys.map(k => [k, 'EN'])));
       CharlyI18n.add('en', {
         'test.spots': { one: '{n} spot near {name}', other: '{n} spots near {name}' },
         'settings.language': 'Language'
@@ -124,7 +140,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       ['0 lieu', '1 lieu', '2 lieux', '1\u202f234,5']
     );
 
-    // 6. Toutes les langues ont les clés du français, avec les mêmes variables.
+    // 6. Langues partielles permises, mais pas de clé inconnue du français ni de variable différente.
     const gaps = await page.evaluate(() => {
       const out = [],
         vars = v =>
@@ -134,9 +150,11 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       for (const l of CharlyI18n.available())
         for (const k of Object.keys(CharlyI18n.dump('fr'))) {
           const v = CharlyI18n.dump(l)[k];
-          if (v == null) out.push(l + ' : ' + k + ' manquante');
-          else if (vars(v) !== vars(CharlyI18n.dump('fr')[k])) out.push(l + ' : ' + k + ' variables');
+          if (v != null && vars(v) !== vars(CharlyI18n.dump('fr')[k])) out.push(l + ' : ' + k + ' variables');
         }
+      for (const l of CharlyI18n.SUPPORTED)
+        for (const k of Object.keys(CharlyI18n.dump(l)))
+          if (!(k in CharlyI18n.dump('fr'))) out.push(l + ' : ' + k + ' inconnue');
       return out;
     });
     assert.deepEqual(gaps, []);

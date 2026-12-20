@@ -1,0 +1,81 @@
+'use strict';
+// #81 : traduire avec Poedit. Aller-retour po ↔ locales, marque « à revoir », nom et e-mail du traducteur jamais
+// repris, variable oubliée refusée, et dépôt à jour (po/ et locales/ conformes à fr.js).
+const assert = require('node:assert/strict'),
+  fs = require('node:fs'),
+  os = require('node:os'),
+  path = require('node:path'),
+  { execFileSync } = require('node:child_process');
+const ROOT = path.resolve(__dirname, '..'),
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'charly-po-'));
+const run = (cwd, cmd) => execFileSync('node', ['tools/i18n-po.js', cmd], { cwd, encoding: 'utf8' });
+try {
+  // Le dépôt est à jour : réexporter et réimporter ne change rien.
+  const before = ['po/en.po', 'po/charly.pot', 'app/src/main/assets/locales/en.js'].map(f =>
+    fs.readFileSync(path.join(ROOT, f), 'utf8')
+  );
+  fs.mkdirSync(path.join(tmp, 'tools'));
+  fs.mkdirSync(path.join(tmp, 'app/src/main/assets/locales'), { recursive: true });
+  fs.cpSync(path.join(ROOT, 'po'), path.join(tmp, 'po'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'tools/i18n-po.js'), path.join(tmp, 'tools/i18n-po.js'));
+  fs.copyFileSync(
+    path.join(ROOT, 'app/src/main/assets/locales/fr.js'),
+    path.join(tmp, 'app/src/main/assets/locales/fr.js')
+  );
+  run(tmp, 'export');
+  run(tmp, 'import');
+  assert.deepEqual(
+    ['po/en.po', 'po/charly.pot', 'app/src/main/assets/locales/en.js'].map(f =>
+      fs.readFileSync(path.join(tmp, f), 'utf8')
+    ),
+    before,
+    'po/ ou locales/ pas à jour : node tools/i18n-po.js export puis import'
+  );
+
+  // Traductions faites dans Poedit (avec son en-tête Last-Translator).
+  const po = path.join(tmp, 'po/en.po');
+  let text = fs.readFileSync(po, 'utf8');
+  const set = (key, msgstr, fuzzy) => {
+    const re = new RegExp('(msgctxt "' + key.replace(/\./g, '\\.') + '"\\nmsgid ".*"\\n)msgstr ""');
+    assert.match(text, re, key);
+    text = text.replace(re, (m, a) => (fuzzy ? '' : '') + a + 'msgstr ' + JSON.stringify(msgstr));
+    if (fuzzy) text = text.replace('msgctxt "' + key + '"', '#, fuzzy\nmsgctxt "' + key + '"');
+  };
+  set('nav.weather', 'Weather');
+  set('nav.night', 'Sleep', true);
+  set('ui.locAsk.6', '<b>Move</b>: is the extra sun worth the drive?');
+  text = text.replace('"Language: en\\n"', '"Language: en\\n"\n"Last-Translator: Jo <jo@example.org>\\n"');
+  fs.writeFileSync(po, text);
+  // Une variable oubliée est refusée (clé de test ajoutée au français).
+  const frFile = path.join(tmp, 'app/src/main/assets/locales/fr.js');
+  fs.writeFileSync(
+    frFile,
+    fs.readFileSync(frFile, 'utf8').replace("'app.nameCaps'", "'test.vars': 'Il y a {n} spots',\n  'app.nameCaps'")
+  );
+  run(tmp, 'export');
+  text = fs.readFileSync(po, 'utf8');
+  set('test.vars', 'There are spots');
+  fs.writeFileSync(po, text);
+  const out = run(tmp, 'import');
+  assert.match(out, /locales\/en\.js · 2 \/ \d+ traduites/);
+  assert.match(out, /⚠ test\.vars : variables \{n\} attendues/);
+  const en = fs.readFileSync(path.join(tmp, 'app/src/main/assets/locales/en.js'), 'utf8');
+  assert.match(en, /"nav\.weather": "Weather"/);
+  assert.match(en, /"ui\.locAsk\.6": "<b>Move<\/b>: is the extra sun worth the drive\?"/);
+  assert.doesNotMatch(en, /Sleep|There are/, 'à revoir ou variable oubliée : pas dans l’app');
+
+  // Réexport : traductions et « à revoir » gardés, e-mail retiré ; français modifié → « à revoir ».
+  fs.writeFileSync(
+    frFile,
+    fs.readFileSync(frFile, 'utf8').replace("'nav.weather': 'Météo'", "'nav.weather': 'La météo'")
+  );
+  run(tmp, 'export');
+  text = fs.readFileSync(po, 'utf8');
+  assert.doesNotMatch(text, /jo@example\.org|Last-Translator/);
+  assert.match(text, /#, fuzzy\nmsgctxt "nav\.night"\nmsgid "Dormir"\nmsgstr "Sleep"/);
+  assert.match(text, /#, fuzzy\nmsgctxt "nav\.weather"\nmsgid "La météo"\nmsgstr "Weather"/);
+  assert.match(text, /msgctxt "ui\.locAsk\.6"\nmsgid ".*"\nmsgstr "<b>Move<\/b>/);
+  console.log('OK — traductions Poedit : aller-retour, « à revoir », e-mail retiré, variables vérifiées');
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
