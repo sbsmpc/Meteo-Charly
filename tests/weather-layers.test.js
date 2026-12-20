@@ -5,7 +5,9 @@ const assert = require('node:assert/strict'),
   path = require('node:path');
 const c = vm.createContext({});
 vm.runInContext(
-  fs.readFileSync(path.join(__dirname, '../app/src/main/assets/weather-layers.js'), 'utf8') + '\nthis.L=WeatherLayers;',
+  ['i18n.js', 'locales/fr.js', 'weather-layers.js']
+    .map(f => fs.readFileSync(path.join(__dirname, '../app/src/main/assets', f), 'utf8'))
+    .join('\n') + '\nthis.L=WeatherLayers;',
   c
 );
 const L = c.L,

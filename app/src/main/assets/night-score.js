@@ -39,10 +39,30 @@ const CharlyNight = (() => {
     );
   }
   const KIND = {
-    aire: { icon: '🚐', label: 'Aire camping-car' },
-    camping: { icon: '⛺', label: 'Camping' },
-    parking: { icon: '🅿️', label: 'Parking autorisé' },
-    spot: { icon: '◆', label: 'Ton spot' }
+    aire: {
+      icon: '🚐',
+      get label() {
+        return tr('aires.kind.aire');
+      }
+    },
+    camping: {
+      icon: '⛺',
+      get label() {
+        return tr('night.kind.camping');
+      }
+    },
+    parking: {
+      icon: '🅿️',
+      get label() {
+        return tr('aires.kind.parking');
+      }
+    },
+    spot: {
+      icon: '◆',
+      get label() {
+        return tr('night.kind.spot');
+      }
+    }
   };
   // 3.7.3 : payant ou gratuit (fee=yes/no), et tarif quand OSM le donne (charge=« 12 EUR », « €8/night »…).
   function price(charge) {
@@ -50,8 +70,8 @@ const CharlyNight = (() => {
     if (!m) return null;
     const v = parseFloat((m[1] || m[2]).replace(',', '.'));
     if (!Number.isFinite(v)) return null;
-    const unit = /night|nuit|noche|nacht|24\s*h|day|jour|d[ií]a|tag/i.test(charge) ? '/nuit' : '';
-    return { value: v, text: String(v).replace('.', ',') + ' €' + unit };
+    const unit = /night|nuit|noche|nacht|24\s*h|day|jour|d[ií]a|tag/i.test(charge) ? tr('night.perNight') : '';
+    return { value: v, text: CharlyI18n.num(v) + ' €' + unit };
   }
   function cost(t) {
     const p = price(t.charge);
@@ -145,43 +165,49 @@ const CharlyNight = (() => {
     return {
       score: total,
       parts,
-      verdict: total >= 80 ? 'Nuit idéale' : total >= 65 ? 'Bonne nuit' : total >= 50 ? 'Nuit correcte' : 'Nuit agitée'
+      verdict: tr(
+        total >= 80 ? 'night.v.ideal' : total >= 65 ? 'night.v.good' : total >= 50 ? 'night.v.ok' : 'night.v.rough'
+      )
     };
   }
 
   /* ---------- Phrase ---------- */
-  const hhmm = d => d.getHours() + ' h ' + String(d.getMinutes()).padStart(2, '0');
-  const meters = m => (m < 950 ? Math.round(m / 50) * 50 + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km');
+  const hhmm = d => tr('time.hm', { h: d.getHours(), m: String(d.getMinutes()).padStart(2, '0') });
+  const meters = m =>
+    m < 950
+      ? Math.round(m / 50) * 50 + ' m'
+      : CharlyI18n.num(m / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km';
   function facts(c) {
     const s = c.stats,
       out = [];
     const g = Math.round(s.gust ?? s.wind ?? 0);
     out.push(
       g <= 20
-        ? { icon: '🍃', text: 'nuit calme, ' + g + ' km/h', good: true }
+        ? { icon: '🍃', text: tr('night.f.calm', { n: g }), good: true }
         : g <= 35
-          ? { icon: '💨', text: 'un peu de vent, rafales ' + g + ' km/h' }
-          : { icon: '🌬️', text: 'ça va tanguer : rafales ' + g + ' km/h', bad: true }
+          ? { icon: '💨', text: tr('night.f.breeze', { n: g }) }
+          : { icon: '🌬️', text: tr('night.f.gale', { n: g }), bad: true }
     );
     out.push(
       s.rain < 0.2 && (s.prob ?? 0) < 35
-        ? { icon: '☂️', text: 'au sec', good: true }
+        ? { icon: '☂️', text: tr('app.dry'), good: true }
         : s.rain < 2
-          ? { icon: '🌦️', text: 'quelques gouttes' }
-          : { icon: '🌧️', text: String(s.rain).replace('.', ',') + ' mm de pluie', bad: true }
+          ? { icon: '🌦️', text: tr('night.f.drops') }
+          : { icon: '🌧️', text: tr('night.f.rain', { mm: s.rain }), bad: true }
     );
     out.push({
       icon: '🌡️',
-      text: Math.round(s.tmin) + '° au plus frais',
+      text: tr('night.f.tmin', { t: Math.round(s.tmin) }),
       good: s.tmin >= 5 && s.tmin <= 17,
       bad: s.tmin < 0 || s.tmin > 22
     });
     if (c.sunrise && finite(s.morningCloud) && s.morningCloud < 55)
-      out.push({ icon: '☀️', text: 'soleil sur le toit à ' + hhmm(c.sunrise), good: true });
-    else if (finite(s.morningCloud) && s.morningCloud >= 75) out.push({ icon: '☁️', text: 'réveil sous les nuages' });
-    if (c.water) out.push({ icon: '🚰', text: 'eau sur place', good: true });
+      out.push({ icon: '☀️', text: tr('night.f.sunrise', { h: hhmm(c.sunrise) }), good: true });
+    else if (finite(s.morningCloud) && s.morningCloud >= 75)
+      out.push({ icon: '☁️', text: tr('night.f.cloudyMorning') });
+    if (c.water) out.push({ icon: '🚰', text: tr('night.f.water'), good: true });
     else if (finite(c.waterM) && c.waterM < 1500)
-      out.push({ icon: '🚰', text: 'eau à ' + meters(c.waterM), good: true });
+      out.push({ icon: '🚰', text: tr('night.f.waterAt', { d: meters(c.waterM) }), good: true });
     return out;
   }
   function sentence(c) {
@@ -190,15 +216,24 @@ const CharlyNight = (() => {
   }
   // Le conseil du soir quand même le meilleur choix n'est pas fameux.
   function headline(best) {
-    if (!best) return 'Aucun lieu de nuit trouvé par ici.';
+    if (!best) return tr('night.h.none');
     const s = best.rank.score;
-    return s >= 80
-      ? 'Belle nuit en vue : tu as l’embarras du choix.'
-      : s >= 65
-        ? 'Bonne nuit possible : voici les meilleurs coins.'
-        : s >= 50
-          ? 'Nuit mitigée dans le coin : voici le moins pire.'
-          : 'Nuit agitée partout : cale bien le van.';
+    return tr(s >= 80 ? 'night.h.great' : s >= 65 ? 'night.h.good' : s >= 50 ? 'night.h.meh' : 'night.h.rough');
   }
-  return { sql, parse, price, cost, cell, nightStats, score, facts, sentence, headline, distance, sleepSpot, freeOk, KIND };
+  return {
+    sql,
+    parse,
+    price,
+    cost,
+    cell,
+    nightStats,
+    score,
+    facts,
+    sentence,
+    headline,
+    distance,
+    sleepSpot,
+    freeOk,
+    KIND
+  };
 })();

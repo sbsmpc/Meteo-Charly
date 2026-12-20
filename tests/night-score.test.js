@@ -4,7 +4,9 @@ const assert = require('node:assert/strict'),
   fs = require('node:fs'),
   vm = require('node:vm'),
   path = require('node:path');
-const code = fs.readFileSync(path.join(__dirname, '../app/src/main/assets/night-score.js'), 'utf8');
+const code = ['i18n.js', 'locales/fr.js', 'night-score.js']
+  .map(f => fs.readFileSync(path.join(__dirname, '../app/src/main/assets', f), 'utf8'))
+  .join('\n');
 const ctx = {};
 vm.runInNewContext(code + ';this.CharlyNight = CharlyNight;', ctx);
 const N = ctx.CharlyNight,

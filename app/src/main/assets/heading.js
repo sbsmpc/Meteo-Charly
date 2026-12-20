@@ -58,7 +58,8 @@ const CharlyHeading = (() => {
     if (km / path < STRAIGHT) return null;
     const deg = bearing(a, b),
       s = sector(deg);
-    return { deg, km: Math.round(km), name: NAMES[s], arrow: ARROWS[s], since: a.t, points: pts.length };
+    // #81 : direction dans la langue de l'app (« vers le nord-est »…).
+    return { deg, km: Math.round(km), name: tr('heading.' + s), arrow: ARROWS[s], since: a.t, points: pts.length };
   }
 
   /* Bonus de classement pour un lieu vu depuis `origin` : devant (+8 / +4), sur le côté (0), derrière (−4 / −8).

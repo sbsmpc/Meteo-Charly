@@ -2912,3 +2912,476 @@ msgstr ""
 msgctxt "water.sourceLine"
 msgid "Source : {url} · {label} · © OpenStreetMap"
 msgstr ""
+
+msgctxt "night.noMap"
+msgid "Carte indisponible"
+msgstr ""
+
+msgctxt "night.expand"
+msgid "Agrandir le panneau"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.pin"
+msgid "N° {n} · {name}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.reading"
+msgid "🌙 Je lis la météo de la nuit… {pct} %"
+msgstr ""
+
+msgctxt "night.titleTomorrow"
+msgid "Où dort-on demain soir ?"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.searching.gps"
+msgid "🔭 Je cherche les aires, campings et parkings à {km} km de toi…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.searching.map"
+msgid "🔭 Je cherche les aires, campings et parkings à {km} km du centre de la carte…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.none"
+msgid "Aucun lieu de nuit recensé à {km} km"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.noneFree"
+msgid "Aucun lieu gratuit confirmé à {km} km"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.tooBig"
+msgid "pour ton gabarit ({n} trop bas ou trop légers)"
+msgstr ""
+
+msgctxt "night.widen"
+msgid "Élargis le rayon ?"
+msgstr ""
+
+msgctxt "night.widenFree"
+msgid "Élargis le rayon ou accepte les lieux payants ?"
+msgstr ""
+
+msgctxt "night.noSearch"
+msgid "Recherche des aires indisponible, et aucun de tes spots ne ressemble à un lieu de nuit par ici."
+msgstr ""
+
+msgctxt "night.noSearchOffline"
+msgid "Recherche des aires indisponible hors connexion, et aucun de tes spots ne ressemble à un lieu de nuit par ici."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.found"
+msgid "{n} lieu de nuit trouvé"
+msgid_plural "{n} lieux de nuit trouvés"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "night.spotsOnly"
+msgid "(tes spots seulement : recherche des aires indisponible)"
+msgstr ""
+
+msgctxt "night.weather"
+msgid "météo de la nuit…"
+msgstr ""
+
+msgctxt "night.offlineNoWeather"
+msgid "Hors connexion : pas de météo enregistrée pour ces lieux."
+msgstr ""
+
+msgctxt "night.noWeather"
+msgid "Météo indisponible pour l’instant."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.compared"
+msgid "{n} lieu comparé"
+msgid_plural "{n} lieux comparés"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.comparedFree"
+msgid "{n} lieu gratuit comparé"
+msgid_plural "{n} lieux gratuits comparés"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.discarded"
+msgid "{n} écarté pour ton gabarit"
+msgid_plural "{n} écartés pour ton gabarit"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "night.favorite"
+msgid "Ton spot favori"
+msgstr ""
+
+msgctxt "night.nextDoor"
+msgid "à côté"
+msgstr ""
+
+msgctxt "night.weatherBtn"
+msgid "🌤️ Météo"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.heading"
+msgid "🧭 Cap {dir} {arrow}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.heading.title"
+msgid "{km} km parcourus vers le {dir} cette semaine"
+msgstr ""
+
+msgctxt "night.kind.camping"
+msgid "Camping"
+msgstr ""
+
+msgctxt "night.kind.spot"
+msgid "Ton spot"
+msgstr ""
+
+msgctxt "night.perNight"
+msgid "/nuit"
+msgstr ""
+
+msgctxt "night.v.ideal"
+msgid "Nuit idéale"
+msgstr ""
+
+msgctxt "night.v.good"
+msgid "Bonne nuit"
+msgstr ""
+
+msgctxt "night.v.ok"
+msgid "Nuit correcte"
+msgstr ""
+
+msgctxt "night.v.rough"
+msgid "Nuit agitée"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.f.calm"
+msgid "nuit calme, {n} km/h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.f.breeze"
+msgid "un peu de vent, rafales {n} km/h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.f.gale"
+msgid "ça va tanguer : rafales {n} km/h"
+msgstr ""
+
+msgctxt "night.f.drops"
+msgid "quelques gouttes"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.f.rain"
+msgid "{mm} mm de pluie"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.f.tmin"
+msgid "{t}° au plus frais"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.f.sunrise"
+msgid "soleil sur le toit à {h}"
+msgstr ""
+
+msgctxt "night.f.cloudyMorning"
+msgid "réveil sous les nuages"
+msgstr ""
+
+msgctxt "night.f.water"
+msgid "eau sur place"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "night.f.waterAt"
+msgid "eau à {d}"
+msgstr ""
+
+msgctxt "night.h.none"
+msgid "Aucun lieu de nuit trouvé par ici."
+msgstr ""
+
+msgctxt "night.h.great"
+msgid "Belle nuit en vue : tu as l’embarras du choix."
+msgstr ""
+
+msgctxt "night.h.good"
+msgid "Bonne nuit possible : voici les meilleurs coins."
+msgstr ""
+
+msgctxt "night.h.meh"
+msgid "Nuit mitigée dans le coin : voici le moins pire."
+msgstr ""
+
+msgctxt "night.h.rough"
+msgid "Nuit agitée partout : cale bien le van."
+msgstr ""
+
+msgctxt "heading.0"
+msgid "nord"
+msgstr ""
+
+msgctxt "heading.1"
+msgid "nord-est"
+msgstr ""
+
+msgctxt "heading.2"
+msgid "est"
+msgstr ""
+
+msgctxt "heading.3"
+msgid "sud-est"
+msgstr ""
+
+msgctxt "heading.4"
+msgid "sud"
+msgstr ""
+
+msgctxt "heading.5"
+msgid "sud-ouest"
+msgstr ""
+
+msgctxt "heading.6"
+msgid "ouest"
+msgstr ""
+
+msgctxt "heading.7"
+msgid "nord-ouest"
+msgstr ""
+
+msgctxt "layer.weather.desc"
+msgid "Pictogrammes et températures · heure choisie"
+msgstr ""
+
+msgctxt "layer.temperature"
+msgid "Températures"
+msgstr ""
+
+msgctxt "layer.temperature.desc"
+msgid "Température en °C · heure choisie"
+msgstr ""
+
+msgctxt "layer.rain.desc"
+msgid "Probabilité de pluie en % · heure choisie"
+msgstr ""
+
+msgctxt "layer.wind"
+msgid "Vent et direction"
+msgstr ""
+
+msgctxt "layer.wind.desc"
+msgid "Vitesse en km/h · flèche vers où souffle le vent"
+msgstr ""
+
+msgctxt "layer.gust.desc"
+msgid "Rafale prévue en km/h · heure choisie"
+msgstr ""
+
+msgctxt "layer.cloud.desc"
+msgid "Couverture nuageuse en % · heure choisie"
+msgstr ""
+
+msgctxt "layer.sun"
+msgid "Ensoleillement"
+msgstr ""
+
+msgctxt "layer.sun.desc"
+msgid "Heures de soleil · journée entière"
+msgstr ""
+
+msgctxt "layer.discovery"
+msgid "Découverte"
+msgstr ""
+
+msgctxt "layer.discovery.desc"
+msgid "Activités, patrimoine et loisirs autour de la carte"
+msgstr ""
+
+msgctxt "layer.waterpoints"
+msgid "Points d’eau"
+msgstr ""
+
+msgctxt "layer.waterpoints.desc"
+msgid "Fontaines, robinets et remplissage du réservoir"
+msgstr ""
+
+msgctxt "layer.aires"
+msgid "Aires & vidange"
+msgstr ""
+
+msgctxt "layer.aires.desc"
+msgid "Aires de camping-car, parkings autorisés et vidange"
+msgstr ""
+
+msgctxt "layer.solar"
+msgid "Production solaire"
+msgstr ""
+
+msgctxt "layer.solar.desc"
+msgid "Énergie estimée en kWh · journée entière"
+msgstr ""
+
+msgctxt "compass.0"
+msgid "N"
+msgstr ""
+
+msgctxt "compass.1"
+msgid "NE"
+msgstr ""
+
+msgctxt "compass.2"
+msgid "E"
+msgstr ""
+
+msgctxt "compass.3"
+msgid "SE"
+msgstr ""
+
+msgctxt "compass.4"
+msgid "S"
+msgstr ""
+
+msgctxt "compass.5"
+msgid "SO"
+msgstr ""
+
+msgctxt "compass.6"
+msgid "O"
+msgstr ""
+
+msgctxt "compass.7"
+msgid "NO"
+msgstr ""
+
+msgctxt "layer.missing"
+msgid "Donnée indisponible"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "layer.rainP"
+msgid "{n} % de probabilité de pluie"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "layer.windDesc"
+msgid "Vent {n} km/h de {dir}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "layer.gustDesc"
+msgid "Rafales {n} km/h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "layer.cloudDesc"
+msgid "{n} % de nuages"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "layer.sunDesc"
+msgid "{n} heures de soleil"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "layer.solarDesc"
+msgid "{n} kWh estimés"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "solar.saved"
+msgid "Configuration enregistrée : {wp} Wc · {eff} %"
+msgstr ""
+
+msgctxt "solar.example"
+msgid "Exemple initial : 300 Wc, 75 %. À adapter à tes panneaux."
+msgstr ""
+
+msgctxt "universe.weather"
+msgid "MÉTÉO"
+msgstr ""
+
+msgctxt "universe.discover"
+msgid "DÉCOUVRIR"
+msgstr ""
+
+msgctxt "universe.discover.title"
+msgid "Explorer les alentours"
+msgstr ""
+
+msgctxt "universe.water"
+msgid "SERVICES"
+msgstr ""
+
+msgctxt "universe.water.title"
+msgid "Eau, aires et vidange"
+msgstr ""
+
+msgctxt "universe.energy"
+msgid "ÉNERGIE"
+msgstr ""
+
+msgctxt "universe.energy.title"
+msgid "Anticiper le soleil"
+msgstr ""
+
+msgctxt "layers.unfold"
+msgid "Garder les univers dépliés"
+msgstr ""
+
+msgctxt "layers.changeUniverse"
+msgid "changer d’univers"
+msgstr ""
+
+msgctxt "solar.invalid"
+msgid "Puissance : 10–10 000 Wc. Rendement : 10–100 %."
+msgstr ""
+
+msgctxt "solar.title"
+msgid "☀️ Potentiel solaire"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "solar.setup"
+msgid "{wp} Wc · {eff} %"
+msgstr ""
+
+msgctxt "solar.exampleTag"
+msgid "configuration exemple"
+msgstr ""
+
+msgctxt "solar.noData"
+msgid "Données indisponibles"
+msgstr ""
+
+msgctxt "solar.note"
+msgid "Estimation sur la journée · panneaux à plat, sans ombre"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "solar.sun"
+msgid "{n} h de soleil prévues"
+msgstr ""
+
+msgctxt "solar.unavailable"
+msgid "indisponible"
+msgstr ""
