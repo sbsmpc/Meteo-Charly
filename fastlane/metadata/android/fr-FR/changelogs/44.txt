@@ -1,0 +1,3 @@
+• Nouvelle barre : Bouger au centre, en grosse pastille ; Plus remplace le menu du haut.
+• Délogé la nuit ? « Partir » propose le lieu de nuit le plus proche en un geste, même sans réseau.
+• Eau hors connexion : robinets et bornes gardés 60 jours, et « Enregistrer l'eau autour de moi ».

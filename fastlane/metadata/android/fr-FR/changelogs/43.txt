@@ -1,2 +1,0 @@
-• Eau hors connexion : robinets et bornes gardés 60 jours, et « Enregistrer l'eau autour de moi » avant un coin sans réseau.
-• Délogé la nuit ? « Partir maintenant » propose le lieu de nuit le plus proche en un geste, même sans réseau, sur un écran sombre.

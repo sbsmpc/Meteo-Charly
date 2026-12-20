@@ -1,6 +1,6 @@
 # Privacy
 
-_Last updated: version 4.5.0. The French version ([PRIVACY.md](PRIVACY.md)) is the reference._
+_Last updated: version 4.6.0. The French version ([PRIVACY.md](PRIVACY.md)) is the reference._
 
 Météo Charly requires no account and contains no advertising, no audience analytics and no tracker. There is no Météo Charly server: the app talks directly to the public services listed below, only to show what you ask for.
 
