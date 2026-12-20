@@ -78,9 +78,33 @@ msgctxt "menu.solar.sub"
 msgid "Configurer mes panneaux"
 msgstr "Setting my solar panels"
 
-msgctxt "menu.help"
-msgid "❓ Aide : le mode d’emploi illustré"
-msgstr "❓ Help: illustrated user manual"
+msgctxt "menu.help.title"
+msgid "Aide"
+msgstr "Help"
+
+msgctxt "menu.help.sub"
+msgid "Le mode d’emploi illustré"
+msgstr "The illustrated guide"
+
+msgctxt "menu.sections"
+msgid "Rubriques"
+msgstr "Sections"
+
+msgctxt "menu.settings"
+msgid "Réglages"
+msgstr "Settings"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "menu.spots.favs"
+msgid "{n} favori"
+msgid_plural "{n} favoris"
+msgstr[0] "{n} favourite"
+msgstr[1] "{n} favourites"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "menu.solar.today"
+msgid "Aujourd’hui ≈ {kwh} kWh"
+msgstr "Today ≈ {kwh} kWh"
 
 msgctxt "settings.appearance"
 msgid "Apparence"

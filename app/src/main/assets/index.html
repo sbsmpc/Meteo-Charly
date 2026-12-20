@@ -386,20 +386,34 @@
         </div>
         <button id="menuClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
+      <h3 class="menu-section" data-i18n="menu.sections">Rubriques</h3>
       <div class="menu-grid">
-        <button id="manageSpots" type="button">
-          <span>📍</span><strong data-i18n="menu.spots">Mes spots</strong
+        <button id="manageSpots" type="button" class="menu-tile tile-spots">
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg
+          ><strong data-i18n="menu.spots">Mes spots</strong
           ><small data-i18n="menu.spots.sub">Ajouter, trier, importer</small>
         </button>
-        <button id="travelOpen" type="button">
-          <span>🔔</span><strong data-i18n="menu.alerts">Alertes &amp; hors connexion</strong
+        <button id="travelOpen" type="button" class="menu-tile tile-alerts">
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2.2H4.4z" /><path d="M10 21a2.1 2.1 0 0 0 4 0" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2.2H4.4z" /><path d="M10 21a2.1 2.1 0 0 0 4 0" /></svg
+          ><strong data-i18n="menu.alerts">Alertes &amp; hors connexion</strong
           ><small data-i18n="ui.travelOpen.1">Notifications et prévisions enregistrées</small>
         </button>
-        <button id="solarOpen" type="button">
-          <span>☀️</span><strong data-i18n="menu.solar">Mon solaire</strong
+        <button id="solarOpen" type="button" class="menu-tile tile-solar">
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.3" /><path d="M3.5 20 6 11h10.5L19 20z" /><path d="M4.6 15.5h13.3M9.6 11l-.9 9M13 11l.9 9" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.3" /><path d="M3.5 20 6 11h10.5L19 20z" /><path d="M4.6 15.5h13.3M9.6 11l-.9 9M13 11l.9 9" /></svg
+          ><strong data-i18n="menu.solar">Mon solaire</strong
           ><small data-i18n="menu.solar.sub">Configurer mes panneaux</small>
         </button>
+        <button id="helpOpen" type="button" class="menu-tile tile-help">
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.8" /><path d="m5.6 5.6 3.7 3.7m5.4 5.4 3.7 3.7m0-12.8-3.7 3.7m-5.4 5.4-3.7 3.7" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.8" /><path d="m5.6 5.6 3.7 3.7m5.4 5.4 3.7 3.7m0-12.8-3.7 3.7m-5.4 5.4-3.7 3.7" /></svg
+          ><strong data-i18n="menu.help.title">Aide</strong
+          ><small data-i18n="menu.help.sub">Le mode d’emploi illustré</small>
+        </button>
       </div>
+      <h3 class="menu-section" data-i18n="menu.settings">Réglages</h3>
       <h3 data-i18n="settings.appearance">Apparence</h3>
       <div class="theme-options" role="group" aria-label="Thème" data-i18n-aria="settings.theme">
         <button data-theme-choice="light" type="button" data-i18n="theme.light">☀ Jour</button
@@ -457,9 +471,6 @@
         /></label>
         <p id="vehicleNote" class="muted" role="status"></p>
       </div>
-      <button id="helpOpen" type="button" class="menu-about menu-help" data-i18n="menu.help">
-        ❓ Aide : le mode d’emploi illustré
-      </button>
       <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.8.1</button>
     </dialog>
     <dialog id="contextDialog" class="spot-dialog context-dialog">

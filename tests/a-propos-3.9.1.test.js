@@ -96,6 +96,31 @@ const BUNDLE = {
     await page.click('#close');
     assert.equal(await page.evaluate(() => $('about').open), false);
 
+    // #123 / #125 : Plus, quatre cartes couleur (Aide comprise) avec un sous-titre qui dit où on en est.
+    await page.evaluate(() => (SPOTS[0].favorite = true));
+    await page.click('#menuOpen');
+    assert.deepEqual(
+      await page.$$eval('.menu-grid .menu-tile', els =>
+        els.map(e => [e.id, e.querySelector('strong').textContent, e.querySelector('small').textContent])
+      ),
+      [
+        ['manageSpots', 'Mes spots', '2 spots · 1 favori'],
+        ['travelOpen', 'Alertes & hors connexion', 'Alertes désactivées · 0 spot enregistré'],
+        ['solarOpen', 'Mon solaire', 'Configurer mes panneaux'],
+        ['helpOpen', 'Aide', 'Le mode d’emploi illustré']
+      ]
+    );
+    assert.deepEqual(
+      await page.$$eval('.menu-tile', els => els.map(e => e.querySelectorAll('svg').length)),
+      [2, 2, 2, 2],
+      'icône dessinée et son reflet, plus d’emoji'
+    );
+    assert.deepEqual(await page.$$eval('#menuDialog .menu-section', els => els.map(e => e.textContent)), [
+      'Rubriques',
+      'Réglages'
+    ]);
+    await page.click('#menuClose');
+
     // Depuis Plus, sans spot ni véhicule.
     await page.evaluate(() => {
       SPOTS.splice(0, SPOTS.length);
