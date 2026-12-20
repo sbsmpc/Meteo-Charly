@@ -29,7 +29,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       page.on('pageerror', e => errors.push(e.message));
       await mockNetwork(page);
       await page.goto('http://127.0.0.1:' + server.address().port);
-      await page.waitForFunction(() => typeof window.map?.getStyle === 'function' && map.getStyle());
+      await page.waitForFunction(() => typeof map?.getStyle === 'function' && map.getStyle());
       return { page, errors };
     };
 
@@ -111,7 +111,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Forcer le français recharge l'app en français.
     await en.page.locator('#langSelect').selectOption('fr');
     await en.page.waitForFunction(
-      () => typeof window.map?.getStyle === 'function' && map.getStyle() && CharlyI18n.lang === 'fr'
+      () => typeof map?.getStyle === 'function' && map.getStyle() && CharlyI18n.lang === 'fr'
     );
     assert.equal(await en.page.evaluate(() => localStorage.getItem('charly-lang')), '"fr"');
 
