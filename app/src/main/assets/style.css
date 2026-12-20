@@ -981,6 +981,17 @@ body.sheet-hidden .maplibregl-ctrl-bottom-right {
   min-height: 18px;
   margin: 6px 0;
 }
+#spotError:not(:empty) {
+  color: #b3261e;
+  font-weight: 650;
+}
+:root[data-theme='dark'] #spotError:not(:empty) {
+  color: #ff8a80;
+}
+#spotForm [aria-invalid='true'] {
+  border-color: #d93025;
+  box-shadow: 0 0 0 2px rgba(217, 48, 37, 0.18);
+}
 #spotForm {
   display: grid;
   gap: 12px;

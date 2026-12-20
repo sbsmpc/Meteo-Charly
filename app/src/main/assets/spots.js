@@ -303,6 +303,7 @@
       ].map(v => new Option(v, v))
     );
     $('spotError').textContent = '';
+    for (const id of ['spotName', 'spotLat', 'spotLon']) $(id).removeAttribute('aria-invalid');
     if (manager.open) manager.close();
     if (!editor.open) editor.showModal();
   }
@@ -345,8 +346,15 @@
       avoid: $('spotAvoid').checked,
       paid: $('spotPaid').checked
     };
-    if (!SpotData.valid(d)) {
+    // novalidate : la WebView Android n'affiche pas les bulles de « required », l'envoi échouait sans un mot.
+    const bad = ['spotName', 'spotLat', 'spotLon'].filter(id =>
+      id === 'spotName' ? !d.name.trim() : !Number.isFinite(d[id === 'spotLat' ? 'lat' : 'lon'])
+    );
+    for (const id of ['spotName', 'spotLat', 'spotLon'])
+      bad.includes(id) ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
+    if (bad.length || !SpotData.valid(d)) {
       $('spotError').textContent = tr('spots.invalid');
+      $(bad[0] || 'spotLat').focus();
       return;
     }
     if (

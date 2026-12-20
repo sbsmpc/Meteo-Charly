@@ -1844,6 +1844,16 @@ $('query').addEventListener('focus', () => {
   if (q.length >= 2) renderResults(localMatches(q), remoteFor(q));
   else if (!q) renderQuickSpots();
 });
+// Android ferme le clavier (bouton retour) sans ôter le focus du champ : la barre du bas, masquée pendant la
+// saisie, restait cachée sous les panneaux. La fenêtre qui regrandit (adjustResize) signale le clavier fermé.
+let viewH = innerHeight;
+addEventListener('resize', () => {
+  if (innerHeight > viewH + 120 && document.activeElement === $('query')) {
+    $('query').blur();
+    if (!$('query').value.trim()) hideResults();
+  }
+  viewH = innerHeight;
+});
 $('search').onsubmit = async e => {
   e.preventDefault();
   const q = $('query').value.trim();
