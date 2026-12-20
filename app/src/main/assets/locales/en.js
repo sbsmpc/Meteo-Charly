@@ -40,7 +40,7 @@ CharlyI18n.add('en', {
   "ui.spotsFab": "Hide spots",
   "ui.locate": "My location",
   "common.collapsePanel": "Reduce panel",
-  "ui.nightWhen.aria": "Which night ?",
+  "ui.nightWhen.aria": "Which night?",
   "ui.nightRadius.aria": "Search area",
   "ui.page.1.aria": "World of travel",
   "ui.modesFold.aria": "Hide the universes",
@@ -59,7 +59,7 @@ CharlyI18n.add('en', {
   "ui.vehicleWeight.placeholder": "ex. 3,5",
   "ui.moveHelp": "How does \"moving\" work?",
   "ui.moveWant.aria": "My desire",
-  "ui.moveWhen.aria": "When ?",
+  "ui.moveWhen.aria": "When?",
   "ui.waterNeed.aria": "I look for",
   "ui.spotSearch.aria": "Look for a spot",
   "ui.spotSearch.placeholder": "Look for a spot…",
@@ -139,8 +139,6 @@ CharlyI18n.add('en', {
   "ui.moveIntro.5": "<strong>Stay put.</strong> The road would bring nothing",
   "ui.moveIntroGo": "Here we go!",
   "ui.moveIntro.6": "📖 Everything you need to know about \"Move on\"",
-  "ui.moveTitle": "Move on or stay put ?",
-  "ui.moveFrom": "From your position",
   "ui.moveWant.1": "<span>☀️</span>Best weather",
   "ui.moveWant.2": "<span>💧</span>Need water",
   "ui.waterNeed.1": "💧 Water",
@@ -256,5 +254,7 @@ CharlyI18n.add('en', {
   "app.avoidPlace": "⛔ Spot to avoid",
   "app.avoid": "⛔ To be avoided",
   "date.today": "Today",
-  "date.tomorrow": "Tomorrow"
+  "date.tomorrow": "Tomorrow",
+  "move.from.gps": "From your position",
+  "move.title.sun": "Move on or stay put?"
 });

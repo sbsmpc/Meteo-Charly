@@ -177,7 +177,7 @@ msgstr "Reduce panel"
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.nightWhen.aria"
 msgid "Quelle nuit ?"
-msgstr "Which night ?"
+msgstr "Which night?"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.nightRadius.aria"
@@ -268,7 +268,7 @@ msgstr "My desire"
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.moveWhen.aria"
 msgid "Quand ?"
-msgstr "When ?"
+msgstr "When?"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.waterNeed.aria"
@@ -602,14 +602,6 @@ msgstr "Here we go!"
 msgctxt "ui.moveIntro.6"
 msgid "📖 Tout savoir sur Bouger"
 msgstr "📖 Everything you need to know about \"Move on\""
-
-msgctxt "ui.moveTitle"
-msgid "Je bouge ou je reste ?"
-msgstr "Move on or stay put ?"
-
-msgctxt "ui.moveFrom"
-msgid "Depuis ta position"
-msgstr "From your position"
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveWant.1"
@@ -1508,3 +1500,567 @@ msgstr ""
 msgctxt "app.recenter"
 msgid "◎ Recentrer"
 msgstr ""
+
+msgctxt "move.from.gps"
+msgid "Depuis ta position"
+msgstr "From your position"
+
+msgctxt "move.from.map"
+msgid "Depuis le centre de la carte"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.from.place"
+msgid "Depuis {name}"
+msgstr ""
+
+msgctxt "move.noOrigin"
+msgid "Position inconnue"
+msgstr ""
+
+msgctxt "move.locating"
+msgid "Recherche de ta position…"
+msgstr ""
+
+msgctxt "move.gpsFail.gps"
+msgid "GPS indisponible : je reste sur ta position."
+msgstr ""
+
+msgctxt "move.gpsFail.map"
+msgid "GPS indisponible : je reste sur le centre de la carte."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.gpsFail.place"
+msgid "GPS indisponible : je reste sur {name}."
+msgstr ""
+
+msgctxt "move.title.sun"
+msgid "Je bouge ou je reste ?"
+msgstr "Move on or stay put?"
+
+msgctxt "move.title.water"
+msgid "Où trouver de l’eau ?"
+msgstr ""
+
+msgctxt "move.title.dump"
+msgid "Où faire la vidange ?"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.goodHours"
+msgid "{h} bonne heure"
+msgid_plural "{h} bonnes heures"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.brief"
+msgid "{t}° · {sun} h de soleil · pluie {rain} % · rafales {gust} km/h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.h"
+msgid "{h} h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.hHalf"
+msgid "{h} h 30"
+msgstr ""
+
+msgctxt "move.band.near"
+msgid "Tout près"
+msgstr ""
+
+msgctxt "move.band.hour"
+msgid "Une heure de route"
+msgstr ""
+
+msgctxt "move.band.far"
+msgid "Le grand saut"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.hereToday"
+msgid "Ici aujourd’hui (dès {h})"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.hereTomorrow"
+msgid "Ici demain (dès {h})"
+msgstr ""
+
+msgctxt "move.seeTomorrow"
+msgid "Voir demain →"
+msgstr ""
+
+msgctxt "move.stay"
+msgid "Reste."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.ending"
+msgid "Il ne reste qu’une heure de jour : la route mangerait tout. Pose-toi, et regarde plutôt demain."
+msgid_plural "Il ne reste qu’{n} heures de jour : la route mangerait tout. Pose-toi, et regarde plutôt demain."
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "move.nightFallen"
+msgid "Le jour est déjà tombé : la route mangerait tout. Pose-toi, et regarde plutôt demain."
+msgstr ""
+
+msgctxt "move.go"
+msgid "Bouge !"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.goSentence"
+msgid "{name}, à {drive} : {facts}. Tu y gagnes {gain}."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.noneInRange"
+msgid "Aucun de tes spots à moins de {drive} de route."
+msgstr ""
+
+msgctxt "move.noSpotYet"
+msgid "Tu n’as pas encore de spot : ajoute tes lieux favoris pour que Charly compare la météo."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.runnerUp"
+msgid "Le mieux ailleurs, {name} ({drive}), ne rapporte que {gain} : pas la peine de démonter le camp."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.nowhereBetter"
+msgid "Nulle part mieux à portée de volant ({n} spot regardé)."
+msgid_plural "Nulle part mieux à portée de volant ({n} spots regardés)."
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "move.greyEverywhere"
+msgid "Le ciel boude partout : rouler n’y changera rien, journée crêpes et cartes routières."
+msgstr ""
+
+msgctxt "move.enjoy"
+msgid "Profite, la route ne t’apporterait rien."
+msgstr ""
+
+msgctxt "move.mustLeave"
+msgid "🚐 Je dois partir"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "move.mustLeave.aria"
+msgid "Je dois partir : proposer le meilleur ailleurs, même si c’est moins bien qu’ici"
+msgstr ""
+
+msgctxt "move.back"
+msgid "← Revenir au verdict"
+msgstr ""
+
+msgctxt "move.forced.none"
+msgid "Nulle part où aller."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.forced.noneInRange"
+msgid "Aucun de tes spots entre 3 km et {drive} de route."
+msgstr ""
+
+msgctxt "move.forced.noSpotYet"
+msgid "Tu n’as pas encore de spot : ajoute tes lieux favoris (appui long sur la carte)."
+msgstr ""
+
+msgctxt "move.forced.nearest"
+msgid "Le plus près :"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.forced.nearest.text"
+msgid "{name}, à {drive}. Pas de prévision exploitable à l’arrivée : au moins, la route sera courte."
+msgstr ""
+
+msgctxt "move.forced.tomorrow"
+msgid "Pour demain matin :"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.forced.tomorrow.text"
+msgid "{name}, à {drive} : c’est là que tu te réveilleras sous le meilleur ciel."
+msgstr ""
+
+msgctxt "move.forced.better"
+msgid "Bonne nouvelle."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.forced.better.text"
+msgid "{name}, à {drive}, est même mieux qu’ici : {facts}."
+msgstr ""
+
+msgctxt "move.forced.worse"
+msgid "Le moins pire :"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.forced.worse.text"
+msgid "{name}, à {drive}. Moins beau qu’ici, mais il faut bien dormir quelque part."
+msgstr ""
+
+msgctxt "move.forced.same"
+msgid "Pars sans regret."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.forced.same.text"
+msgid "{name}, à {drive} : le temps y sera comparable à ici."
+msgstr ""
+
+msgctxt "move.vs.better"
+msgid "Mieux qu’ici"
+msgstr ""
+
+msgctxt "move.vs.same"
+msgid "Comme ici"
+msgstr ""
+
+msgctxt "move.vs.worse"
+msgid "Moins beau qu’ici"
+msgstr ""
+
+msgctxt "move.vs.none"
+msgid "Prévision inconnue"
+msgstr ""
+
+msgctxt "move.vs.tomorrow"
+msgid "Classé sur demain"
+msgstr ""
+
+msgctxt "move.yourSpot"
+msgid "ton spot"
+msgstr ""
+
+msgctxt "move.kind.aire"
+msgid "aire camping-car"
+msgstr ""
+
+msgctxt "move.kind.parking"
+msgid "parking autorisé"
+msgstr ""
+
+msgctxt "move.night.title"
+msgid "🌙 Partir de nuit"
+msgstr ""
+
+msgctxt "move.calm"
+msgid "calme"
+msgstr ""
+
+msgctxt "move.night.searching"
+msgid "Charly cherche un lieu de nuit tout près…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.night.count"
+msgid "{n} lieu de nuit à portée"
+msgid_plural "{n} lieux de nuit à portée"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "move.night.offline"
+msgid "sans réseau, prévisions enregistrées"
+msgstr ""
+
+msgctxt "move.night.updating"
+msgid "mise à jour de la météo de la nuit…"
+msgstr ""
+
+msgctxt "move.night.weak"
+msgid "réseau faible, prévisions enregistrées"
+msgstr ""
+
+msgctxt "move.night.none"
+msgid "Pas de lieu de nuit connu à portée."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.night.noneText"
+msgid "Aucun de tes spots de nuit ni aire intégrée entre 3 km et {drive} de route. Vise un grand parking éclairé, et repose-toi dès que possible."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.goTo"
+msgid "Y aller : {name}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.night.at"
+msgid "À {drive}"
+msgstr ""
+
+msgctxt "move.night.rough"
+msgid "nuit agitée prévue là-bas"
+msgstr ""
+
+msgctxt "move.night.far"
+msgid "rien à moins d’une heure"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.drive"
+msgid "{drive} de route"
+msgstr ""
+
+msgctxt "move.seeOnMap"
+msgid "Voir sur la carte"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "move.seeOnMap.aria"
+msgid "Voir {name} sur la carte"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.crowFlies"
+msgid "{km} km à vol d’oiseau"
+msgstr ""
+
+msgctxt "move.night.noForecast"
+msgid "Pas de prévision enregistrée pour cette nuit"
+msgstr ""
+
+msgctxt "move.seeWeather"
+msgid "Voir la météo"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "move.seeWeather.aria"
+msgid "Voir la météo de {name}"
+msgstr ""
+
+msgctxt "move.onSite"
+msgid "Sur place"
+msgstr ""
+
+msgctxt "move.onSiteToday"
+msgid "Sur place aujourd’hui"
+msgstr ""
+
+msgctxt "move.onSiteTomorrow"
+msgid "Sur place demain"
+msgstr ""
+
+msgctxt "move.noForecastThere"
+msgid "Pas de prévision à l’arrivée"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.arrival"
+msgid "arrivée vers {h}"
+msgstr ""
+
+msgctxt "move.fact.water"
+msgid "eau"
+msgstr ""
+
+msgctxt "move.fact.dump"
+msgid "vidange"
+msgstr ""
+
+msgctxt "move.fact.fill"
+msgid "remplissage réservoir"
+msgstr ""
+
+msgctxt "move.fact.potable"
+msgid "eau potable"
+msgstr ""
+
+msgctxt "move.why.noBundle"
+msgid "les aires embarquées sont absentes de cette version"
+msgstr ""
+
+msgctxt "move.why.down"
+msgid "le serveur OpenStreetMap ne répond pas"
+msgstr ""
+
+msgctxt "move.why.offline"
+msgid "pas de réseau, et pas de robinets enregistrés ici (Plus › Alertes & hors connexion › 💧 Eau)"
+msgstr ""
+
+msgctxt "move.water.none"
+msgid "Pas d’eau connue."
+msgstr ""
+
+msgctxt "move.water.noneFree"
+msgid "Pas d’eau gratuite connue."
+msgstr ""
+
+msgctxt "move.dump.none"
+msgid "Pas de vidange connue."
+msgstr ""
+
+msgctxt "move.dump.noneFree"
+msgid "Pas de vidange gratuite connue."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.water.partial"
+msgid "Je n’ai pas pu tout regarder : {why}."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.water.nothing"
+msgid "Rien de recensé à moins de {drive} de route."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.water.nothingFree"
+msgid "Rien de recensé à moins de {drive} de route parmi les lieux gratuits."
+msgstr ""
+
+msgctxt "move.water.tryPaid"
+msgid "Essaie sans « Gratuit » : beaucoup de lieux n’indiquent pas leur prix."
+msgstr ""
+
+msgctxt "move.water.tip"
+msgid "Note « eau » dans la description de tes spots qui en ont : Charly les retrouvera toujours, même sans réseau."
+msgstr ""
+
+msgctxt "move.dump.tip"
+msgid "Note « vidange » dans la description de tes spots qui en ont : Charly les retrouvera toujours, même sans réseau."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.water.found"
+msgid "💧 De l’eau à {drive}."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.dump.found"
+msgid "♻️ Vidange à {drive}."
+msgstr ""
+
+msgctxt "move.seeCard"
+msgid "Voir la fiche"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "move.see.aria"
+msgid "Voir {name}"
+msgstr ""
+
+msgctxt "move.water.searching.gps"
+msgid "Charly cherche de l’eau autour de ta position…"
+msgstr ""
+
+msgctxt "move.water.searching.map"
+msgid "Charly cherche de l’eau autour du centre de la carte…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.water.searching.place"
+msgid "Charly cherche de l’eau autour de {name}…"
+msgstr ""
+
+msgctxt "move.dump.searching.gps"
+msgid "Charly cherche une vidange autour de ta position…"
+msgstr ""
+
+msgctxt "move.dump.searching.map"
+msgid "Charly cherche une vidange autour du centre de la carte…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.dump.searching.place"
+msgid "Charly cherche une vidange autour de {name}…"
+msgstr ""
+
+msgctxt "move.water.readingStored"
+msgid "Pas de réseau : Charly relit les robinets enregistrés…"
+msgstr ""
+
+msgctxt "move.water.searchingOnline"
+msgid "Charly cherche aussi les robinets et bornes autour, en ligne…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.water.count"
+msgid "{n} lieu avec eau à portée"
+msgid_plural "{n} lieux avec eau à portée"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.dump.count"
+msgid "{n} lieu avec vidange à portée"
+msgid_plural "{n} lieux avec vidange à portée"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "move.offline"
+msgid "réseau coupé"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.water.storedAt"
+msgid "robinets enregistrés {when}"
+msgstr ""
+
+msgctxt "move.noOriginHelp"
+msgid "Position inconnue : ouvre la carte ou active le GPS."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.looking"
+msgid "Charly regarde le ciel sur {n} spot à portée…"
+msgid_plural "Charly regarde le ciel sur {n} spots à portée…"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.forced.status"
+msgid "Je dois partir · {n} spot ailleurs"
+msgid_plural "Je dois partir · {n} spots ailleurs"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "move.offlineSaved"
+msgid "réseau coupé, prévisions enregistrées"
+msgstr ""
+
+msgctxt "move.switchedTomorrow"
+msgid "La journée touche à sa fin : voici pour demain."
+msgstr ""
+
+msgctxt "move.error.offline"
+msgid "Pas de réseau et pas de prévision enregistrée ici : impossible de trancher."
+msgstr ""
+
+msgctxt "move.error.incomplete"
+msgid "Prévision incomplète ici : réessaie dans un instant."
+msgstr ""
+
+msgctxt "move.want.sun"
+msgid "Envie : meilleur temps"
+msgstr ""
+
+msgctxt "move.want.water"
+msgid "Envie : besoin d’eau"
+msgstr ""
+
+msgctxt "move.todayEnding"
+msgid "aujourd’hui touche à sa fin."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.compared"
+msgid "{n} spot comparé"
+msgid_plural "{n} spots comparés"
+msgstr[0] ""
+msgstr[1] ""

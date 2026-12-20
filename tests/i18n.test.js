@@ -72,7 +72,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       const src = new DOMParser().parseFromString(await (await fetch('./index.html')).text(), 'text/html'),
         out = [];
       for (const el of src.querySelectorAll('[data-i18n]'))
-        if (el.textContent.replace(/\s+/g, ' ').trim() !== CharlyI18n.raw(el.dataset.i18n, 'fr'))
+        if (el.textContent.replace(/\s+/g, ' ').trim() !== CharlyI18n.raw(el.dataset.i18n, 'fr').replace(/\s+/g, ' '))
           out.push(el.dataset.i18n);
       for (const el of src.querySelectorAll('[data-i18n-html]'))
         if (el.innerHTML.replace(/\s+/g, ' ').trim() !== CharlyI18n.raw(el.dataset.i18nHtml, 'fr'))

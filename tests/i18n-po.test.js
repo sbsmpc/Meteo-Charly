@@ -25,6 +25,13 @@ try {
     else seen.set(s, k);
   }
   assert.deepEqual(twice, [], 'même texte français sous deux clés : réutiliser la première');
+  // Chaque tr('clé') écrit en toutes lettres dans le code existe en français (sinon la clé s'afficherait).
+  const assets = path.join(ROOT, 'app/src/main/assets'),
+    unknown = [];
+  for (const f of fs.readdirSync(assets).filter(f => f.endsWith('.js') && f !== 'i18n.js'))
+    for (const [, k] of fs.readFileSync(path.join(assets, f), 'utf8').matchAll(/\btr\('([\w.]+)'[,)]/g))
+      if (!(k in fr)) unknown.push(f + ' : ' + k);
+  assert.deepEqual(unknown, [], 'clé absente de locales/fr.js');
 
   // Le dépôt est à jour : réexporter et réimporter ne change rien.
   const before = [
