@@ -1,0 +1,3 @@
+• New bar: Bouger (move) in the middle as a big round button; Plus replaces the top menu.
+• Moved on at night? "Partir" (leave) suggests the nearest place to sleep in one tap, even offline.
+• Water offline: taps kept for 60 days, and "save the water around me".
