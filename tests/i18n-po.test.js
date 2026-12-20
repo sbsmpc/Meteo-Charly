@@ -11,9 +11,13 @@ const ROOT = path.resolve(__dirname, '..'),
 const run = (cwd, cmd) => execFileSync('node', ['tools/i18n-po.js', cmd], { cwd, encoding: 'utf8' });
 try {
   // Le dépôt est à jour : réexporter et réimporter ne change rien.
-  const before = ['po/en.po', 'po/charly.pot', 'app/src/main/assets/locales/en.js'].map(f =>
-    fs.readFileSync(path.join(ROOT, f), 'utf8')
-  );
+  const before = [
+    'po/en.po',
+    'po/nl.po',
+    'po/charly.pot',
+    'app/src/main/assets/locales/en.js',
+    'app/src/main/assets/locales/nl.js'
+  ].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8'));
   fs.mkdirSync(path.join(tmp, 'tools'));
   fs.mkdirSync(path.join(tmp, 'app/src/main/assets/locales'), { recursive: true });
   fs.cpSync(path.join(ROOT, 'po'), path.join(tmp, 'po'), { recursive: true });
@@ -25,15 +29,19 @@ try {
   run(tmp, 'export');
   run(tmp, 'import');
   assert.deepEqual(
-    ['po/en.po', 'po/charly.pot', 'app/src/main/assets/locales/en.js'].map(f =>
-      fs.readFileSync(path.join(tmp, f), 'utf8')
-    ),
+    [
+      'po/en.po',
+      'po/nl.po',
+      'po/charly.pot',
+      'app/src/main/assets/locales/en.js',
+      'app/src/main/assets/locales/nl.js'
+    ].map(f => fs.readFileSync(path.join(tmp, f), 'utf8')),
     before,
     'po/ ou locales/ pas à jour : node tools/i18n-po.js export puis import'
   );
 
-  // Traductions faites dans Poedit (avec son en-tête Last-Translator).
-  const po = path.join(tmp, 'po/en.po');
+  // Traductions faites dans Poedit (avec son en-tête Last-Translator), sur une langue encore vide.
+  const po = path.join(tmp, 'po/nl.po');
   let text = fs.readFileSync(po, 'utf8');
   const set = (key, msgstr, fuzzy) => {
     const re = new RegExp('(msgctxt "' + key.replace(/\./g, '\\.') + '"\\nmsgid ".*"\\n)msgstr ""');
@@ -44,7 +52,7 @@ try {
   set('nav.weather', 'Weather');
   set('nav.night', 'Sleep', true);
   set('ui.locAsk.6', '<b>Move</b>: is the extra sun worth the drive?');
-  text = text.replace('"Language: en\\n"', '"Language: en\\n"\n"Last-Translator: Jo <jo@example.org>\\n"');
+  text = text.replace('"Language: nl\\n"', '"Language: nl\\n"\n"Last-Translator: Jo <jo@example.org>\\n"');
   fs.writeFileSync(po, text);
   // Une variable oubliée est refusée (clé de test ajoutée au français).
   const frFile = path.join(tmp, 'app/src/main/assets/locales/fr.js');
@@ -57,9 +65,9 @@ try {
   set('test.vars', 'There are spots');
   fs.writeFileSync(po, text);
   const out = run(tmp, 'import');
-  assert.match(out, /locales\/en\.js · 2 \/ \d+ traduites/);
+  assert.match(out, /locales\/nl\.js · 2 \/ \d+ traduites/);
   assert.match(out, /⚠ test\.vars : variables \{n\} attendues/);
-  const en = fs.readFileSync(path.join(tmp, 'app/src/main/assets/locales/en.js'), 'utf8');
+  const en = fs.readFileSync(path.join(tmp, 'app/src/main/assets/locales/nl.js'), 'utf8');
   assert.match(en, /"nav\.weather": "Weather"/);
   assert.match(en, /"ui\.locAsk\.6": "<b>Move<\/b>: is the extra sun worth the drive\?"/);
   assert.doesNotMatch(en, /Sleep|There are/, 'à revoir ou variable oubliée : pas dans l’app');
