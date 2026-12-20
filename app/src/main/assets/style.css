@@ -177,6 +177,52 @@ input:focus-visible {
   color: var(--muted);
   font-size: 14px;
 }
+/* #124 : pastille Mes spots dans la barre de recherche, et liste du champ vide. */
+.spots-quick {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #2fae74, #17795a);
+  box-shadow: 0 3px 8px #17795a55;
+}
+.spots-quick svg {
+  width: 21px;
+  height: 21px;
+  fill: #fff;
+}
+.results .r-fav .r-ico {
+  border-radius: 11px;
+  background: linear-gradient(140deg, #2fae74, #17795a);
+  color: #fff;
+}
+.results .r-wx {
+  flex: none;
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #fff3cf;
+  color: #6b4a00;
+  font-size: 13px;
+  font-weight: 800;
+}
+.results .r-all {
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #2fae74, #17795a);
+  color: #fff;
+  font-weight: 800;
+}
+.results .r-all:hover,
+.results .r-all:focus-visible {
+  background: linear-gradient(140deg, #2fae74, #17795a);
+  filter: brightness(1.08);
+}
 /* ---------- Outils ---------- */
 .tools {
   position: fixed;

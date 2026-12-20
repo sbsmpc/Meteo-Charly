@@ -138,8 +138,56 @@ assert.equal(u.searchParams.get('lang'), 'fr');
     await page.locator('#spotsFab').click();
     assert.equal(await page.evaluate(() => map.getLayoutProperty('charly-dots', 'visibility')), 'visible');
 
+    // #124 : champ vide touché → favoris (du plus proche au plus loin), vus récemment, « Tous mes spots ».
+    await page.evaluate(() => {
+      SPOTS.splice(
+        0,
+        SPOTS.length,
+        { id: 'f1', name: 'Plage', country: 'France', lat: 43, lon: 3.5, favorite: true },
+        { id: 'f2', name: 'Col', country: 'France', lat: 43, lon: 3.1, favorite: true },
+        { id: 'r1', name: 'Aire', country: 'France', lat: 43.1, lon: 3 },
+        { id: 'x1', name: 'Bruyant', country: 'France', lat: 43.2, lon: 3, favorite: true, avoid: true }
+      );
+      localStorage.setItem('charly-recent-spots', JSON.stringify(['f1', 'r1', 'disparu']));
+      map.jumpTo({ center: [3, 43] });
+    });
+    await page.locator('#query').click();
+    const quick = () => page.$$eval('#results > *', els => els.map(e => e.innerText.replace(/\s*\n\s*/g, ' | ')));
+    assert.deepEqual(await quick(), [
+      'MES FAVORIS',
+      '★ | Col | France · 8 km',
+      '★ | Plage | France · 41 km',
+      'VUS RÉCEMMENT',
+      '🕘 | Aire | France · 11 km',
+      'Tous mes spots · 4 | ›'
+    ]);
+    await page.locator('#results button', { hasText: 'Col' }).click();
+    await page.waitForFunction(() => selected && selected.spotId === 'f2');
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('charly-recent-spots'))), [
+      'f2',
+      'f1',
+      'r1',
+      'disparu'
+    ]);
+    await page.evaluate(() => closePlace());
+    // « Tous mes spots » et la pastille ★ de la barre ouvrent la liste.
+    await page.locator('#query').click();
+    await page.locator('#results .r-all').click();
+    assert.equal(await page.evaluate(() => $('spotManager').open && $('results').hidden), true);
+    await page.evaluate(() => $('spotManager').close());
+    assert.equal(await page.getAttribute('#spotsQuick', 'aria-label'), 'Mes spots');
+    await page.locator('#spotsQuick').click();
+    assert.equal(await page.evaluate(() => $('spotManager').open), true);
+    await page.evaluate(() => $('spotManager').close());
+    // Une lettre tapée : la liste rapide s'efface (les villes demandent 2 lettres).
+    await page.locator('#query').fill('C');
+    assert.equal(await page.evaluate(() => $('results').hidden), true);
+    await page.locator('#query').fill('');
+
     assert.deepEqual(errors, []);
-    console.log('Recherche 4.0.1 : coordonnées tous formats, adresses Photon, interrupteur des spots OK');
+    console.log(
+      'Recherche 4.0.1 : coordonnées tous formats, adresses Photon, interrupteur des spots, accès rapide à Mes spots OK'
+    );
   } catch (e) {
     failed = true;
     console.error(e);
