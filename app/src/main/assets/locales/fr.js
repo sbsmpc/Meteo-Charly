@@ -358,6 +358,7 @@ CharlyI18n.add('fr', {
   'app.count.tap': 'Touche une ville, un spot ou un point pour sa météo',
   'app.count.places': { one: '{n} lieu sur la carte', other: '{n} lieux sur la carte' },
   'app.hourly': 'HEURE PAR HEURE',
+  'app.week': '7 JOURS',
   'app.dayRange': '{day}, de {min} à {max} degrés',
   'app.closePlace': 'Fermer la fiche',
   'app.saved': 'Prévision enregistrée {when}',
@@ -400,6 +401,7 @@ CharlyI18n.add('fr', {
   'time.clock': '{h} h',
   'time.clockHalf': '{h} h 30',
   'time.clockHM': '{h} h {m}',
+  'time.hourShort': '{h}h',
   // « libellé : valeur » (espace avant les deux-points en français, pas en anglais)
   'common.colon': '{name} : {text}',
   'move.band.near': 'Tout près',

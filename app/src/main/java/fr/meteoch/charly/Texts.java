@@ -28,6 +28,12 @@ final class Texts {
     String v = all(c).optString(key, "");
     return fill(v.isEmpty() ? fr : v, vars);
   }
+  /** Heure de la journée déjà écrite par l'appli (« 14 h », « 2 PM ») ; sinon « 14 h ». */
+  static String hour(Context c, int h) {
+    org.json.JSONArray a = all(c).optJSONArray("hours");
+    String v = a == null ? "" : a.optString(h, "");
+    return v.isEmpty() ? h + " h" : v;
+  }
   /** Texte au singulier ou au pluriel selon n (n vaut toujours au moins 1 ici). */
   static String plural(Context c, String key, long n, String frOne, String frOther, Object... vars) {
     JSONObject o = all(c).optJSONObject(key);

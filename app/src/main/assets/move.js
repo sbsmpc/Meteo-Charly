@@ -356,7 +356,7 @@
       rain: Math.round(s.probMax),
       gust: Math.round(s.gustMax)
     });
-  const hourLabel = h => tr(h % 1 ? 'time.clockHalf' : 'time.clock', { h: Math.floor(h) });
+  const hourLabel = h => CharlyI18n.clock(Math.floor(h), h % 1 ? 30 : 0);
   const bandLabel = b => tr('move.band.' + b.id);
 
   function openSpot(d) {

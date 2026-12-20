@@ -1,5 +1,9 @@
 # Historique des versions publiques
 
+## 4.8.1 (en préparation)
+- **Heures à l'anglaise** : en anglais, l'heure de la journée s'écrit « 2 PM » partout (liste heure par heure, curseur, lever et coucher du soleil, Bouger, Dormir, alertes et notifications). En français, rien ne change.
+- **« 7 JOURS » traduit** (« 7 DAYS ») dans la fiche détaillée d'un lieu.
+
 ## 4.8.0 — Météo Charly parle anglais
 - **L'app en anglais** (#81) : tous les textes sont traduits, des fiches aux verdicts de Charly, jusqu'aux notifications d'alerte et aux messages d'Android. Un téléphone réglé en anglais, ou dans une langue pas encore traduite, affiche l'app en anglais ; **Plus › Apparence › Langue** permet de choisir. Dates, heures et nombres suivent la langue (« from 14:00 », « 3 hr »). Les lieux OpenStreetMap prennent leur nom dans la langue choisie quand il existe.
 - **Prête pour d'autres langues** (#81) : chaque langue se traduit avec Poedit, dans un fichier `po/xx.po` (allemand, espagnol, italien et néerlandais sont prêts à remplir ; mode d'emploi : `po/README.md`). Une langue s'active toute seule à 80 % traduite. Les phrases sont entières, pour que chaque langue garde sa grammaire, et un même texte ne se traduit qu'une fois (« Fermer » l'était 13 fois).

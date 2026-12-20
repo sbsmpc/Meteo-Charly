@@ -1412,6 +1412,10 @@ msgctxt "app.hourly"
 msgid "HEURE PAR HEURE"
 msgstr "HOURLY"
 
+msgctxt "app.week"
+msgid "7 JOURS"
+msgstr "7 DAYS"
+
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "app.dayRange"
 msgid "{day}, de {min} à {max} degrés"
@@ -1588,6 +1592,11 @@ msgstr "{h}:30"
 msgctxt "time.clockHM"
 msgid "{h} h {m}"
 msgstr "{h}:{m}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.hourShort"
+msgid "{h}h"
+msgstr "{h}h"
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "common.colon"

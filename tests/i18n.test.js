@@ -78,6 +78,13 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.deepEqual(Object.keys(enNat), Object.keys(frNat));
     assert.equal(enNat['when.today'], await de.page.evaluate(() => CharlyI18n.raw('alert.from')));
     assert.notEqual(enNat['when.today'], 'dès {h}');
+    // Heure de la journée : « 14 h » en français, « 2 PM » en anglais (listes, alertes, Bouger, notifications).
+    const clocks = p =>
+      p.evaluate(() => [CharlyI18n.clock(14), CharlyI18n.clock(14, 30), CharlyI18n.clock(0), CharlyI18n.hourShort(9)]);
+    assert.deepEqual(await clocks(page), ['14 h', '14 h 30', '0 h', '09h']);
+    assert.deepEqual(await clocks(de.page), ['2 PM', '2:30 PM', '12 AM', '9 AM']);
+    assert.equal(enNat.hours[14], '2 PM');
+    assert.equal(frNat.hours[14], '14 h');
 
     // 2. Rendu identique : chaque texte balisé de index.html est exactement celui de locales/fr.js.
     // Espaces de mise en forme du HTML ignorés : le navigateur les fond à l'affichage.

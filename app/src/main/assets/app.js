@@ -86,7 +86,6 @@ const NATIVE_TEXTS = {
   'alerts.more': 'native.alerts.more',
   'alerts.line': 'common.colon',
   spot: 'app.spot',
-  hour: 'time.clock',
   'when.now': 'alert.now',
   'when.today': 'alert.from',
   'when.tomorrow': 'alert.fromTomorrow',
@@ -99,12 +98,16 @@ const NATIVE_TEXTS = {
 function nativeTexts() {
   // Dans la notification, « rafales 70 km/h, pluie 80 % » : minuscule, sauf en allemand (noms communs).
   const lower = v => (CharlyI18n.lang === 'de' ? v : v.charAt(0).toLocaleLowerCase(CharlyI18n.locale) + v.slice(1));
-  return Object.fromEntries(
-    Object.entries(NATIVE_TEXTS).map(([k, key]) => {
-      const v = CharlyI18n.raw(key);
-      return [k, k.startsWith('kind.') ? lower(v) : v];
-    })
-  );
+  return {
+    ...Object.fromEntries(
+      Object.entries(NATIVE_TEXTS).map(([k, key]) => {
+        const v = CharlyI18n.raw(key);
+        return [k, k.startsWith('kind.') ? lower(v) : v];
+      })
+    ),
+    // Les 24 heures déjà écrites (« 14 h », « 2 PM ») : Java n'a qu'à choisir.
+    hours: Array.from({ length: 24 }, (_, h) => CharlyI18n.clock(h))
+  };
 }
 try {
   window.CharlyBridge?.texts?.(JSON.stringify(nativeTexts()));
@@ -181,6 +184,8 @@ function onBack(priority, close) {
 
 /* ---------- Petits outils ---------- */
 const pad = n => String(n).padStart(2, '0');
+// « 13:00 », ou « 1 PM » en anglais.
+const hhmm = (h, m = 0) => (CharlyI18n.h12 ? CharlyI18n.clock(h, m) : pad(h) + ':' + pad(m));
 const dateFor = d => {
   const x = new Date();
   x.setHours(12, 0, 0, 0);
@@ -217,7 +222,8 @@ function ago(t) {
       day: 'numeric',
       month: 'short',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
+      hour12: CharlyI18n.h12
     })
   });
 }
@@ -605,8 +611,8 @@ function syncControls() {
   });
   $('dateLabel').textContent = dayLong(day);
   $('hour').value = hour;
-  $('hourLabel').textContent = pad(hour) + ':00';
-  $('miniDate').textContent = dayLong(day) + ' · ' + pad(hour) + ':00';
+  $('hourLabel').textContent = hhmm(hour);
+  $('miniDate').textContent = dayLong(day) + ' · ' + hhmm(hour);
   $('now').classList.toggle('on', followNow);
 }
 let drawFrame = 0;
@@ -1138,7 +1144,7 @@ function buildDayParts(d) {
     );
     b.dataset.h = i;
     b.append(
-      h('span', null, pad(i) + 'h'),
+      h('span', null, CharlyI18n.hourShort(i)),
       h('i', null, sky(x.code, x.night)[0]),
       h('b', null, Math.round(x.t) + '°'),
       h('small', null, (x.rainP || 0) >= 20 ? x.rainP + '%' : '')
@@ -1153,7 +1159,7 @@ function buildDayParts(d) {
     if (x) week.push([i, x]);
   }
   if (week.length) {
-    nodes.push(h('div', 'section-title', '7 JOURS'));
+    nodes.push(h('div', 'section-title', tr('app.week')));
     const lo = Math.min(...week.map(([, x]) => x.min)),
       hi = Math.max(...week.map(([, x]) => x.max)),
       span = Math.max(1, hi - lo);
@@ -1242,7 +1248,11 @@ function renderPlace(message) {
         there = ForecastTime.localLabel(d, isoDay(day), hour);
       when.append(
         h('strong', null, dayLong(day)),
-        h('span', null, pad(hour) + ':00' + (there ? ' · ' + tr('app.localTime', { t: there }) : ''))
+        h(
+          'span',
+          null,
+          hhmm(hour) + (there ? ' · ' + tr('app.localTime', { t: hhmm(+there.slice(0, 2), +there.slice(3, 5)) }) : '')
+        )
       );
       now.append(h('span', 'now-ico', ico), main, when);
       parts.push(now, h('p', 'verdict', verdict(w)));
@@ -1270,7 +1280,9 @@ function renderPlace(message) {
           stat(
             '🌅',
             tr('app.sun'),
-            dd.rise.slice(11) + '–' + dd.set.slice(11),
+            hhmm(+dd.rise.slice(11, 13), +dd.rise.slice(14, 16)) +
+              '–' +
+              hhmm(+dd.set.slice(11, 13), +dd.set.slice(14, 16)),
             dd.rain ? tr('app.dayRain', { mm: mm(dd.rain) }) : tr('app.dryDay')
           )
         );
