@@ -1477,26 +1477,80 @@ body[data-sheet='detail'] .sheet {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-.menu-grid button {
+.menu-section {
+  margin: 4px 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.menu-grid + .menu-section {
+  margin-top: 18px;
+}
+/* #123 : quatre cartes couleur, de la même famille que le bloc « Bouge ! ». */
+.menu-grid .menu-tile {
+  position: relative;
+  overflow: hidden;
   text-align: left;
   display: grid;
-  gap: 6px;
-  align-content: start;
-  padding: 14px;
-  min-height: 112px;
-  background: var(--teal-soft);
-  color: var(--ink);
+  gap: 4px;
+  align-content: end;
+  padding: 15px;
+  min-height: 136px;
+  border-radius: 22px;
+  color: #fff;
+  box-shadow: 0 8px 20px #0002;
 }
-.menu-grid button > span {
-  font-size: 23px;
+.menu-tile .tile-ic,
+.menu-tile .tile-ghost {
+  position: absolute;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.menu-grid button strong {
-  font-size: 14px;
+.menu-tile .tile-ic {
+  top: 13px;
+  left: 14px;
+  width: 30px;
+  height: 30px;
+  stroke-width: 2;
 }
-.menu-grid button small {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
+.menu-tile .tile-ghost {
+  right: -18px;
+  top: -14px;
+  width: 96px;
+  height: 96px;
+  stroke-width: 1.4;
+  opacity: 0.18;
+}
+.menu-tile strong {
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.1;
+}
+.menu-tile small {
+  color: inherit;
+  opacity: 0.87;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tile-spots {
+  background: linear-gradient(140deg, #2fae74, #17795a);
+}
+.tile-alerts {
+  background: linear-gradient(140deg, #e0457b, #f08a4b);
+}
+.menu-grid .tile-solar {
+  background: linear-gradient(140deg, #ffc93c, #f39a1d);
+  color: #3b2400;
+}
+.tile-help {
+  background: linear-gradient(140deg, #2b2f7a, #1b1d4f);
+}
+.menu-tile:active {
+  transform: scale(0.97);
 }
 .theme-options {
   display: grid;
@@ -1667,7 +1721,7 @@ body[data-sheet='detail'] .sheet {
 :root[data-theme='dark'] .wx-temp {
   color: #163e65;
 }
-:root[data-theme='dark'] :is(.menu-grid button, .theme-options button, .context-actions button) {
+:root[data-theme='dark'] :is(.theme-options button, .context-actions button) {
   color: var(--ink);
 }
 :root[data-theme='dark'] .theme-options button[aria-pressed='true'] {
@@ -4750,9 +4804,6 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 }
 :root[data-theme='dark'] .help-bar button {
   background: #284a6b;
-}
-.menu-help {
-  font-weight: 750;
 }
 .help-link {
   display: block;

@@ -200,6 +200,16 @@
     if (mode === 'temperature' && m && WeatherLayers.finite(w.t)) m.color = tempColor(w.t);
     return m;
   };
+  // #123 : la tuile Mon solaire donne l'estimation du jour, là où on regarde la météo.
+  $('menuOpen').addEventListener('click', () => {
+    const p = selected || store.get('charly-last-place', null),
+      d = configured && p && cached.get(key(p)) ? dayOf(cached.get(key(p)).data, 0) : null,
+      v = d ? WeatherLayers.energy(d.radiation, settings.wp, settings.efficiency) : null;
+    $('solarOpen').querySelector('small').textContent =
+      v === null
+        ? tr('menu.solar.sub')
+        : tr('menu.solar.today', { kwh: CharlyI18n.num(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+  });
   Charly.solarCard = data => {
     const box = h('section', 'solar-card');
     const header = h('div', 'solar-head');
