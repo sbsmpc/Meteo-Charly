@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.8.2 (en préparation)
+- **La boussole tourne au toucher** (#122) : un appui sur Bouger lance l'aiguille comme une boussole qu'on fait tourner à la main : deux tours qui ralentissent, un léger dépassement, puis elle se pose sur son cap. Le téléphone vibre par petits crans qui s'espacent. Rien si les animations sont réduites.
+
 ## 4.8.1 — Bouger en grand
 - **Bouger, la réponse de Charly en grand** : le panneau s'ouvre presque en plein écran, avec un titre bien visible et les réglages (jour, position) sur une seule ligne. « Bouge ! » s'affiche en très grand sur un dégradé coucher de soleil, avec la destination, la comparaison ici / là-bas (soleil, pluie, rafales) et « Y aller » à portée de pouce. Une petite boussole cherche son cap puis pointe vers la destination. Les autres bons plans suivent. Eau, « Je dois partir » et départ de nuit gardent la carte visible pour leurs repères.
 - **Heures à l'anglaise** : en anglais, l'heure de la journée s'écrit « 2 PM » partout (liste heure par heure, curseur, lever et coucher du soleil, Bouger, Dormir, alertes et notifications). En français, rien ne change.

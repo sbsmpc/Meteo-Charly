@@ -56,6 +56,31 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Animations réduites (forcées ici) : l'aiguille ne tremble pas.
     await page.waitForTimeout(900);
     assert.equal(await page.evaluate(() => localStorage.getItem('charly-compass-day')), null);
+    // Toucher Bouger : l'aiguille tourne (#122)… sauf animations réduites.
+    assert.equal(
+      await page.evaluate(() => {
+        document.getElementById('compareOpen').dispatchEvent(new MouseEvent('click'));
+        return document.querySelector('.nav-compass.spin') !== null;
+      }),
+      false
+    );
+    assert.deepEqual(
+      await page.evaluate(() => {
+        localStorage.setItem('charly-reduce-motion', 'false');
+        document.body.classList.remove('reduce-motion');
+        let buzz = 0;
+        window.CharlyBridge = { ...(window.CharlyBridge || {}), haptic: () => buzz++ };
+        document.getElementById('compareOpen').dispatchEvent(new MouseEvent('click'));
+        const spin = [...document.querySelectorAll('.nav-compass.spin')].map(
+          x => getComputedStyle(x.querySelector('.needle')).animationName
+        );
+        localStorage.setItem('charly-reduce-motion', 'true');
+        document.body.classList.add('reduce-motion');
+        return new Promise(r => setTimeout(() => r([spin, buzz > 3]), 300));
+      }),
+      [['compass-spin'], true]
+    );
+    if (await page.evaluate(() => $('compareDialog').open)) await page.locator('#compareClose').click();
     // Actif : seule l'icône se colore (soleil jaune), le bouton reste sans fond.
     const sun = await page.$eval('#exploreNav', b => [
       getComputedStyle(b.querySelector('svg circle')).fill,

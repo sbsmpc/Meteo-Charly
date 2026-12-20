@@ -41,23 +41,32 @@ CharlyI18n.start(); // #81 : langue et textes de la page, avant tout rendu
     document.getElementById('aboutVersion').textContent = tr('about.version', { v });
   }
 }
-// L'aiguille de la boussole Bouger tremble à la première ouverture du jour (rien si animations réduites).
-setTimeout(() => {
-  const day = new Date().toDateString(),
-    c = document.querySelectorAll('.nav-compass'); // boussole du jour et boussole phosphorescente du soir
-  if (
-    !c.length ||
-    store.get('charly-compass-day', '') === day ||
-    store.get('charly-reduce-motion', false) ||
-    matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-    return;
-  store.set('charly-compass-day', day);
-  for (const x of [...c].filter(x => x.getClientRects().length)) {
-    x.classList.add('wobble');
-    x.addEventListener('animationend', () => x.classList.remove('wobble'), { once: true });
+// Boussole Bouger (#122) : rien si animations réduites (réglage de l'app ou du téléphone).
+const calmMotion = () =>
+  store.get('charly-reduce-motion', false) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Anime l'aiguille de la boussole visible (celle du jour ou, le soir, la phosphorescente).
+function compassMove(cls) {
+  for (const x of [...document.querySelectorAll('.nav-compass')].filter(x => x.getClientRects().length)) {
+    x.classList.remove('wobble', 'spin');
+    void x.getBoundingClientRect(); // relance l'animation à chaque toucher
+    x.classList.add(cls);
+    x.addEventListener('animationend', () => x.classList.remove(cls), { once: true });
   }
+}
+// Première ouverture du jour : l'aiguille tremble, comme une boussole qui cherche.
+setTimeout(() => {
+  const day = new Date().toDateString();
+  if (!document.querySelector('.nav-compass') || store.get('charly-compass-day', '') === day || calmMotion()) return;
+  store.set('charly-compass-day', day);
+  compassMove('wobble');
 }, 700);
+// Au toucher : l'aiguille tourne comme lancée à la main (élan, deux tours, ralenti, balancement), avec de petits
+// « tics » de vibration qui s'espacent avec le ralenti.
+document.getElementById('compareOpen')?.addEventListener('click', () => {
+  if (calmMotion()) return;
+  compassMove('spin');
+  for (const t of [0, 70, 150, 240, 350, 480, 640, 840]) setTimeout(() => window.CharlyBridge?.haptic?.(), t);
+});
 /* #81 : textes affichés par Java (notifications, messages, sélecteurs), dans la langue de l'appli. Java garde
    son français en secours. Clé côté Java → clé du dictionnaire (plusieurs reprennent des textes de l'appli). */
 const NATIVE_TEXTS = {
