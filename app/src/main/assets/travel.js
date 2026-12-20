@@ -271,7 +271,7 @@
       });
       b.append(
         h('strong', null, (d.favorite ? '★ ' : '') + d.name),
-        h('small', null, 'Enregistré ' + new Date(rec.at).toLocaleString('fr-FR'))
+        h('small', null, 'Enregistré ' + new Date(rec.at).toLocaleString(CharlyI18n.locale))
       );
       const row = h('div', 'spot-row');
       row.append(b);
@@ -350,7 +350,7 @@
       A = Charly.aires,
       aires =
         'Aires et vidanges d’Europe intégrées' +
-        (A?.generated ? ' (données du ' + new Date(A.generated).toLocaleDateString('fr-FR') + ')' : '') +
+        (A?.generated ? ' (données du ' + new Date(A.generated).toLocaleDateString(CharlyI18n.locale) + ')' : '') +
         '. ';
     $('waterOfflineStatus').textContent =
       (extra ? extra + ' ' : '') +

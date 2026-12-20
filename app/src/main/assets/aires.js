@@ -152,7 +152,7 @@
       (failed
         ? 'Aires intégrées indisponibles · « Mettre à jour cette zone » interroge OpenStreetMap.'
         : z < MIN_ZOOM
-          ? 'Rapproche-toi pour voir les aires (' + places.length.toLocaleString('fr-FR') + ' en Europe).'
+          ? 'Rapproche-toi pour voir les aires (' + places.length.toLocaleString(CharlyI18n.locale) + ' en Europe).'
           : n
             ? n + ' lieu' + (n > 1 ? 'x' : '') + ' · ' + originLabel()
             : 'Aucun lieu connu ici · essaie « Mettre à jour cette zone ».') + (notice ? ' · ' + notice : '');

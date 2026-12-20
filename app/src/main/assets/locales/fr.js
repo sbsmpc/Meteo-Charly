@@ -1,0 +1,36 @@
+'use strict';
+/* #81 : textes français, langue source de Météo Charly. Toute clé ajoutée ici doit exister dans les autres
+   langues (le test tests/i18n.test.js le vérifie) ; une clé absente d'une langue s'affiche en français. */
+CharlyI18n.add('fr', {
+  'app.nameCaps': 'MÉTÉO CHARLY',
+  'common.close': 'Fermer',
+  'nav.aria': 'Navigation principale',
+  'nav.weather': 'Météo',
+  'nav.night': 'Dormir',
+  'nav.move': 'Bouger',
+  'nav.leave': 'Partir',
+  'nav.water': 'Eau',
+  'nav.more': 'Plus',
+  'nav.more.aria': 'Plus : mes spots, alertes, véhicule, réglages, aide',
+  'menu.title': 'Menu',
+  'menu.spots': 'Mes spots',
+  'menu.spots.sub': 'Ajouter, trier, importer',
+  'menu.alerts': 'Alertes & hors connexion',
+  'menu.solar': 'Mon solaire',
+  'menu.solar.sub': 'Configurer mes panneaux',
+  'menu.help': '❓ Aide : le mode d’emploi illustré',
+  'settings.appearance': 'Apparence',
+  'settings.theme': 'Thème',
+  'theme.light': '☀ Jour',
+  'theme.dark': '☾ Nuit',
+  'theme.auto': '◐ Auto',
+  'settings.language': 'Langue',
+  'lang.auto': 'Automatique (langue du téléphone)',
+  'settings.sky': 'Ciel vivant · soleil, vent et pluie animés',
+  'settings.allPills': 'Météo sur toutes les villes (sinon : sur le lieu touché)',
+  'settings.reduceMotion': 'Réduire les animations',
+  'settings.textSize': 'Taille du texte',
+  'textSize.normal': 'A Normal',
+  'textSize.large': 'A Grand',
+  'textSize.xlarge': 'A Très grand'
+});
