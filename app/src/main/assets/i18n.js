@@ -132,6 +132,20 @@ const CharlyI18n = (() => {
       location.reload();
     };
   }
+  // Heure de la journée : 12 h (« 2 PM ») en anglais, sinon les textes de la langue (« 14 h », « 14 h 30 »).
+  const H12 = { en: true };
+  const h12 = () => !!H12[current()];
+  function clock(h, m = 0) {
+    if (h12())
+      return new Intl.DateTimeFormat('en-US', {
+        hour: 'numeric',
+        minute: m ? '2-digit' : undefined,
+        timeZone: 'UTC'
+      }).format(Date.UTC(2000, 0, 1, h, m));
+    return t(m === 30 ? 'time.clockHalf' : m ? 'time.clockHM' : 'time.clock', { h, m: String(m).padStart(2, '0') });
+  }
+  // Heure courte des listes (« 14h », « 2 PM »).
+  const hourShort = h => (h12() ? clock(h) : t('time.hourShort', { h: String(h).padStart(2, '0') }));
   const dump = l => ({ ...dicts[l] });
   return {
     start,
@@ -142,6 +156,11 @@ const CharlyI18n = (() => {
     add,
     t,
     raw,
+    clock,
+    hourShort,
+    get h12() {
+      return h12();
+    },
     apply,
     set,
     num,

@@ -172,7 +172,7 @@ const CharlyNight = (() => {
   }
 
   /* ---------- Phrase ---------- */
-  const hhmm = d => tr('time.clockHM', { h: d.getHours(), m: String(d.getMinutes()).padStart(2, '0') });
+  const hhmm = d => CharlyI18n.clock(d.getHours(), d.getMinutes());
   const meters = m =>
     m < 950
       ? Math.round(m / 50) * 50 + ' m'

@@ -71,7 +71,7 @@ public class WeatherAlertJob extends JobService {
     if(t<=now+1800)return Texts.get(x,"when.now","maintenant");
     Calendar c=Calendar.getInstance(),n=Calendar.getInstance();c.setTimeInMillis(t*1000);n.setTimeInMillis(now*1000);
     boolean today=c.get(Calendar.DAY_OF_YEAR)==n.get(Calendar.DAY_OF_YEAR)&&c.get(Calendar.YEAR)==n.get(Calendar.YEAR);
-    String h=Texts.get(x,"hour","{h} h","h",c.get(Calendar.HOUR_OF_DAY));
+    String h=Texts.hour(x,c.get(Calendar.HOUR_OF_DAY));
     return today?Texts.get(x,"when.today","dès {h}","h",h):Texts.get(x,"when.tomorrow","dès demain {h}","h",h);
   }
   private static String text(Context c,Hit x,long now){
