@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main id="map" aria-label="Carte météo interactive"></main>
+    <main id="map" aria-label="Carte météo interactive" data-i18n-aria="ui.map.aria"></main>
 
     <header class="top">
       <form id="search" class="searchbar" role="search" autocomplete="off">
@@ -26,24 +26,50 @@
           placeholder="Ville, adresse, spot ou GPS…"
           aria-label="Rechercher une ville, une adresse, un spot ou des coordonnées GPS"
           enterkeyhint="search"
+          data-i18n-aria="ui.query.aria"
+          data-i18n-placeholder="ui.query.placeholder"
         />
-        <button id="info" type="button" class="icon-btn" aria-label="À propos" hidden>ⓘ</button>
+        <button id="info" type="button" class="icon-btn" aria-label="À propos" hidden data-i18n-aria="ui.info.aria">
+          ⓘ
+        </button>
       </form>
       <div id="results" class="results" hidden></div>
     </header>
 
     <div class="tools">
-      <button id="layersFab" type="button" aria-label="Calques de la carte" title="Calques de la carte">
+      <button
+        id="layersFab"
+        type="button"
+        aria-label="Calques de la carte"
+        title="Calques de la carte"
+        data-i18n-aria="ui.layersFab.aria"
+        data-i18n-title="ui.layersFab.title"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>
       </button>
-      <button id="spotsFab" type="button" aria-pressed="true" aria-label="Masquer mes spots" title="Masquer mes spots">
+      <button
+        id="spotsFab"
+        type="button"
+        aria-pressed="true"
+        aria-label="Masquer mes spots"
+        title="Masquer mes spots"
+        data-i18n-aria="ui.spotsFab.aria"
+        data-i18n-title="ui.spotsFab.title"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z" />
           <circle cx="12" cy="10" r="2.5" />
           <path class="fab-slash" d="M4 3l16 18" />
         </svg>
       </button>
-      <button id="locate" type="button" aria-label="Ma position" title="Ma position">
+      <button
+        id="locate"
+        type="button"
+        aria-label="Ma position"
+        title="Ma position"
+        data-i18n-aria="ui.locate.aria"
+        data-i18n-title="ui.locate.title"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="7" />
           <circle cx="12" cy="12" r="2" />
@@ -51,7 +77,13 @@
         </svg>
       </button>
     </div>
-    <section id="nightPanel" class="night-panel" aria-label="Où dort-on ce soir ?" hidden>
+    <section
+      id="nightPanel"
+      class="night-panel"
+      aria-label="Où dort-on ce soir ?"
+      hidden
+      data-i18n-aria="ui.nightPanel.aria"
+    >
       <!-- #27 : poignée, toucher ou glisser pour réduire / agrandir le panneau et voir la carte. -->
       <button
         id="nightGrip"
@@ -60,62 +92,96 @@
         aria-controls="nightPanel"
         aria-expanded="true"
         aria-label="Réduire le panneau"
+        data-i18n-aria="ui.nightGrip.aria"
       ></button>
       <div class="night-head">
         <div>
-          <small class="kicker">CHARLY CHERCHE POUR TOI</small>
-          <h2 id="nightTitle">Où dort-on ce soir ?</h2>
+          <small class="kicker" data-i18n="ui.nightPanel.1">CHARLY CHERCHE POUR TOI</small>
+          <h2 id="nightTitle" data-i18n="ui.nightTitle">Où dort-on ce soir ?</h2>
         </div>
-        <button id="nightClose" type="button" aria-label="Fermer">✕</button>
+        <button id="nightClose" type="button" aria-label="Fermer" data-i18n-aria="ui.nightClose.aria">✕</button>
       </div>
       <div class="night-options">
-        <div id="nightWhen" class="night-chips" role="group" aria-label="Quelle nuit ?">
-          <button type="button" data-when="0">Ce soir</button><button type="button" data-when="1">Demain soir</button>
+        <div
+          id="nightWhen"
+          class="night-chips"
+          role="group"
+          aria-label="Quelle nuit ?"
+          data-i18n-aria="ui.nightWhen.aria"
+        >
+          <button type="button" data-when="0" data-i18n="ui.nightWhen.1">Ce soir</button
+          ><button type="button" data-when="1" data-i18n="ui.nightWhen.2">Demain soir</button>
         </div>
-        <div id="nightRadius" class="night-chips" role="group" aria-label="Rayon de recherche">
-          <button type="button" data-radius="30">30 km</button><button type="button" data-radius="60">60 km</button
-          ><button type="button" data-radius="120">120 km</button>
+        <div
+          id="nightRadius"
+          class="night-chips"
+          role="group"
+          aria-label="Rayon de recherche"
+          data-i18n-aria="ui.nightRadius.aria"
+        >
+          <button type="button" data-radius="30" data-i18n="ui.nightRadius.1">30 km</button
+          ><button type="button" data-radius="60" data-i18n="ui.nightRadius.2">60 km</button
+          ><button type="button" data-radius="120" data-i18n="ui.nightRadius.3">120 km</button>
         </div>
         <div class="night-chips">
-          <button id="nightFree" type="button" aria-pressed="false">Gratuit seulement</button
+          <button id="nightFree" type="button" aria-pressed="false" data-i18n="ui.nightFree">Gratuit seulement</button
           ><button id="nightHeading" type="button" aria-pressed="true" hidden></button>
         </div>
       </div>
       <p id="nightStatus" class="night-status" role="status"></p>
       <div id="nightCards" class="night-cards"></div>
-      <small class="night-credit"
+      <small class="night-credit" data-i18n="ui.nightPanel.2"
         >Lieux © OpenStreetMap · météo Open-Meteo · vérifie la réglementation sur place.</small
       >
     </section>
-    <div class="map-modes" role="group" aria-label="Univers de voyage" hidden>
+    <div class="map-modes" role="group" aria-label="Univers de voyage" hidden data-i18n-aria="ui.page.1.aria">
       <button id="weatherMode" type="button" data-universe="weather">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" /></svg
-        ><span>Météo</span></button
+        ><span data-i18n="ui.weatherMode.1">Météo</span></button
       ><button id="activityMode" type="button" data-universe="discover">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="m16 8-3 5-5 3 3-5z" /></svg
-        ><span>Découvrir</span></button
+        ><span data-i18n="ui.activityMode.1">Découvrir</span></button
       ><button id="waterMode" type="button" data-universe="water">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12zM9 16c0 2 1 3 3 3" /></svg
-        ><span>Services</span></button
+        ><span data-i18n="ui.waterMode.1">Services</span></button
       ><button id="energyMode" type="button" data-universe="energy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z" /></svg
-        ><span>Énergie</span></button
-      ><button id="modesFold" type="button" class="modes-fold" aria-label="Replier les univers">
+        ><span data-i18n="ui.energyMode.1">Énergie</span></button
+      ><button
+        id="modesFold"
+        type="button"
+        class="modes-fold"
+        aria-label="Replier les univers"
+        data-i18n-aria="ui.modesFold.aria"
+      >
         <svg class="fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg
         ><svg class="fold-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 3 3H7l3-3zM12 12v9" /></svg>
       </button>
     </div>
     <div id="activityToolbar" hidden>
-      <div id="discoveryCategories" class="discovery-categories" aria-label="Types d’activités"></div>
+      <div
+        id="discoveryCategories"
+        class="discovery-categories"
+        aria-label="Types d’activités"
+        data-i18n-aria="ui.discoveryCategories.aria"
+      ></div>
       <div class="activity-toolbar-info">
         <span id="discoverySummary" role="status"></span
-        ><button id="discoveryZoom" type="button" hidden>Zoomer ici ＋</button
-        ><button id="discoveryRetry" type="button" aria-label="Relancer la recherche" hidden>↻</button>
+        ><button id="discoveryZoom" type="button" hidden data-i18n="ui.discoveryZoom">Zoomer ici ＋</button
+        ><button
+          id="discoveryRetry"
+          type="button"
+          aria-label="Relancer la recherche"
+          hidden
+          data-i18n-aria="ui.discoveryRetry.aria"
+        >
+          ↻
+        </button>
       </div>
     </div>
     <!-- 4.0 : une seule barre, un onglet = une réponse. 4.6 : cinq boutons, Bouger au centre, ☰ devenu « Plus ». -->
@@ -163,90 +229,142 @@
         ><span data-i18n="nav.more">Plus</span>
       </button>
     </nav>
-    <div id="status" role="status" aria-live="polite">Chargement de la carte…</div>
+    <div id="status" role="status" aria-live="polite" data-i18n="ui.status">Chargement de la carte…</div>
 
-    <section id="sheet" class="sheet" aria-label="Prévisions">
+    <section id="sheet" class="sheet" aria-label="Prévisions" data-i18n-aria="ui.sheet.aria">
       <div class="sheet-grip">
         <button
           id="handle"
           class="handle"
           type="button"
           aria-label="Glisser ou toucher pour changer la taille du panneau"
+          data-i18n-aria="ui.handle.aria"
         ></button>
-        <div class="sheet-levels" role="group" aria-label="Taille du panneau">
-          <button id="sheetImmersive" type="button" aria-label="Carte immersive" title="Carte immersive">▁</button
-          ><button id="sheetCompact" type="button" aria-label="Prévisions compactes" title="Prévisions compactes">
+        <div class="sheet-levels" role="group" aria-label="Taille du panneau" data-i18n-aria="ui.sheet.1.aria">
+          <button
+            id="sheetImmersive"
+            type="button"
+            aria-label="Carte immersive"
+            title="Carte immersive"
+            data-i18n-aria="ui.sheetImmersive.aria"
+            data-i18n-title="ui.sheetImmersive.title"
+          >
+            ▁</button
+          ><button
+            id="sheetCompact"
+            type="button"
+            aria-label="Prévisions compactes"
+            title="Prévisions compactes"
+            data-i18n-aria="ui.sheetCompact.aria"
+            data-i18n-title="ui.sheetCompact.title"
+          >
             ▅</button
-          ><button id="sheetDetail" type="button" aria-label="Prévisions détaillées" title="Prévisions détaillées">
+          ><button
+            id="sheetDetail"
+            type="button"
+            aria-label="Prévisions détaillées"
+            title="Prévisions détaillées"
+            data-i18n-aria="ui.sheetDetail.aria"
+            data-i18n-title="ui.sheetDetail.title"
+          >
             ▉
           </button>
         </div>
       </div>
-      <button id="toggleSheet" type="button" class="immersive-label" aria-label="Afficher les prévisions">
-        <span>▴</span> <span id="miniDate">Aujourd’hui</span>
+      <button
+        id="toggleSheet"
+        type="button"
+        class="immersive-label"
+        aria-label="Afficher les prévisions"
+        data-i18n-aria="ui.toggleSheet.aria"
+      >
+        <span>▴</span> <span id="miniDate" data-i18n="ui.miniDate">Aujourd’hui</span>
       </button>
       <div class="context-bar">
         <div id="contextHeading">
-          <small id="universeKicker">EXPLORER · MÉTÉO</small><strong id="universeTitle">Prévisions sur la carte</strong>
+          <small id="universeKicker" data-i18n="ui.universeKicker">EXPLORER · MÉTÉO</small
+          ><strong id="universeTitle" data-i18n="ui.universeTitle">Prévisions sur la carte</strong>
         </div>
-        <button id="layerLegend" type="button" aria-label="Changer de calque">Calques ⌄</button>
+        <button
+          id="layerLegend"
+          type="button"
+          aria-label="Changer de calque"
+          data-i18n-aria="ui.layerLegend.aria"
+          data-i18n="ui.layerLegend"
+        >
+          Calques ⌄
+        </button>
       </div>
-      <div id="contextFilters" class="context-filters" role="group" aria-label="Filtres du contexte"></div>
+      <div
+        id="contextFilters"
+        class="context-filters"
+        role="group"
+        aria-label="Filtres du contexte"
+        data-i18n-aria="ui.contextFilters.aria"
+      ></div>
       <div id="explore" class="explore">
         <section id="discoveryPanel" hidden>
           <div class="discovery-head">
-            <h2>À découvrir ici</h2>
-            <button id="discoveryListOpen" type="button">Liste complète ›</button>
+            <h2 data-i18n="ui.discoveryPanel.1">À découvrir ici</h2>
+            <button id="discoveryListOpen" type="button" data-i18n="ui.discoveryListOpen">Liste complète ›</button>
           </div>
           <div id="discoveryPreview"></div>
-          <button id="discoveryTime" type="button" aria-expanded="false">🕒 Aujourd’hui · 12:00 ⌄</button>
+          <button id="discoveryTime" type="button" aria-expanded="false" data-i18n="ui.discoveryTime">
+            🕒 Aujourd’hui · 12:00 ⌄
+          </button>
         </section>
         <section id="waterPanel" hidden>
           <div class="discovery-head">
-            <h2>🚰 Points d’eau</h2>
-            <button id="waterListOpen" type="button">Liste ›</button>
+            <h2 data-i18n="ui.waterPanel.1">🚰 Points d’eau</h2>
+            <button id="waterListOpen" type="button" data-i18n="ui.waterListOpen">Liste ›</button>
           </div>
           <div class="water-filters" id="waterFilters"></div>
           <p id="waterSummary" role="status"></p>
-          <button id="waterSearch" type="button" class="primary">Rechercher dans cette zone</button>
+          <button id="waterSearch" type="button" class="primary" data-i18n="ui.waterSearch">
+            Rechercher dans cette zone
+          </button>
           <div id="waterPreview"></div>
-          <small class="muted">Données OSM · Vérifie la signalisation sur place.</small>
+          <small class="muted" data-i18n="ui.waterPanel.2">Données OSM · Vérifie la signalisation sur place.</small>
         </section>
         <section id="airesPanel" hidden>
           <div class="discovery-head">
-            <h2>🚐 Aires &amp; vidange</h2>
-            <button id="airesListOpen" type="button">Liste ›</button>
+            <h2 data-i18n="ui.airesPanel.1">🚐 Aires &amp; vidange</h2>
+            <button id="airesListOpen" type="button" data-i18n="ui.airesListOpen">Liste ›</button>
           </div>
           <div class="water-filters" id="airesFilters"></div>
           <p id="airesSummary" role="status"></p>
           <div id="airesPreview"></div>
-          <button id="airesSearch" type="button">Mettre à jour cette zone</button>
-          <small id="airesCredit" class="muted"
+          <button id="airesSearch" type="button" data-i18n="ui.airesSearch">Mettre à jour cette zone</button>
+          <small id="airesCredit" class="muted" data-i18n="ui.airesCredit"
             >© contributeurs OpenStreetMap · vérifie la réglementation sur place.</small
           >
         </section>
         <div id="localOverview" class="local-overview" hidden></div>
         <div class="topline">
           <div>
-            <small class="kicker">PRÉVISIONS · HEURE LOCALE</small>
-            <h2 id="dateLabel">Aujourd’hui</h2>
+            <small class="kicker" data-i18n="ui.explore.1">PRÉVISIONS · HEURE LOCALE</small>
+            <h2 id="dateLabel" data-i18n="ui.dateLabel">Aujourd’hui</h2>
           </div>
-          <button id="now" type="button" class="chip">Maintenant</button>
+          <button id="now" type="button" class="chip" data-i18n="ui.now">Maintenant</button>
         </div>
         <div class="collapsible">
           <div id="days" class="days"></div>
           <div class="hour">
-            <label for="hour">Heure <strong id="hourLabel">12:00</strong></label>
+            <label for="hour"><span data-i18n="ui.explore.2">Heure</span> <strong id="hourLabel">12:00</strong></label>
             <input id="hour" type="range" min="0" max="23" value="12" />
-            <div class="ticks"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div>
+            <div class="ticks">
+              <span data-i18n="ui.explore.3">00h</span><span data-i18n="ui.explore.4">06h</span
+              ><span data-i18n="ui.explore.5">12h</span><span data-i18n="ui.explore.6">18h</span
+              ><span data-i18n="ui.explore.7">23h</span>
+            </div>
           </div>
-          <p class="hint">Touche une ville ou un ◆ pour sa fiche détaillée.</p>
+          <p class="hint" data-i18n="ui.explore.8">Touche une ville ou un ◆ pour sa fiche détaillée.</p>
         </div>
       </div>
       <div id="place" class="place" hidden></div>
       <div class="foot">
-        <span id="count">Déplace la carte pour explorer</span
-        ><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+        <span id="count" data-i18n="ui.count">Déplace la carte pour explorer</span
+        ><a href="https://open-meteo.com/" target="_blank" rel="noopener" data-i18n="ui.sheet.2">Open-Meteo</a>
       </div>
     </section>
 
@@ -264,8 +382,8 @@
           ><small data-i18n="menu.spots.sub">Ajouter, trier, importer</small>
         </button>
         <button id="travelOpen" type="button">
-          <span>🔔</span><strong data-i18n="menu.alerts">Alertes & hors connexion</strong
-          ><small>Notifications et prévisions enregistrées</small>
+          <span>🔔</span><strong data-i18n="menu.alerts">Alertes &amp; hors connexion</strong
+          ><small data-i18n="ui.travelOpen.1">Notifications et prévisions enregistrées</small>
         </button>
         <button id="solarOpen" type="button">
           <span>☀️</span><strong data-i18n="menu.solar">Mon solaire</strong
@@ -304,16 +422,28 @@
         </div>
       </div>
       <div class="shortcut-settings vehicle-settings">
-        <h3>Mon véhicule</h3>
-        <p class="muted">
+        <h3 data-i18n="ui.menuDialog.1">Mon véhicule</h3>
+        <p class="muted" data-i18n="ui.menuDialog.2">
           Pour écarter les aires et parkings trop bas ou interdits à ton poids. Vide : aucune limitation.
         </p>
         <label
-          >Hauteur (m)
-          <input id="vehicleHeight" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 2,90" /></label
+          ><span data-i18n="ui.menuDialog.3">Hauteur (m)</span>
+          <input
+            id="vehicleHeight"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="ex. 2,90"
+            data-i18n-placeholder="ui.vehicleHeight.placeholder" /></label
         ><label
-          >Poids total (t)
-          <input id="vehicleWeight" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 3,5"
+          ><span data-i18n="ui.menuDialog.4">Poids total (t)</span>
+          <input
+            id="vehicleWeight"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="ex. 3,5"
+            data-i18n-placeholder="ui.vehicleWeight.placeholder"
         /></label>
         <p id="vehicleNote" class="muted" role="status"></p>
       </div>
@@ -325,30 +455,31 @@
     <dialog id="contextDialog" class="spot-dialog context-dialog">
       <div class="spot-head">
         <div>
-          <small>MON SPOT</small>
+          <small data-i18n="ui.contextDialog.1">MON SPOT</small>
           <h2 id="contextName"></h2>
         </div>
-        <button id="contextClose" type="button" aria-label="Fermer">✕</button>
+        <button id="contextClose" type="button" aria-label="Fermer" data-i18n-aria="ui.contextClose.aria">✕</button>
       </div>
       <div id="contextActions" class="context-actions"></div>
     </dialog>
     <dialog id="discoveryDialog" class="spot-dialog">
       <div class="spot-head">
         <div>
-          <small>OPENSTREETMAP</small>
-          <h2>Activités & découvertes</h2>
+          <small data-i18n="ui.discoveryDialog.1">OPENSTREETMAP</small>
+          <h2 data-i18n="ui.discoveryDialog.2">Activités &amp; découvertes</h2>
         </div>
-        <button id="discoveryClose" type="button" aria-label="Fermer">✕</button>
+        <button id="discoveryClose" type="button" aria-label="Fermer" data-i18n-aria="ui.discoveryClose.aria">✕</button>
       </div>
-      <p class="compare-intro">
+      <p class="compare-intro" data-i18n="ui.discoveryDialog.3">
         Lieux et itinéraires cartographiés, pas un agenda. Les horaires, prix et accès ne sont pas garantis.
       </p>
       <label class="compare-check"
-        ><input id="discoveryWeatherFirst" type="checkbox" /> Prioriser selon la météo de la zone</label
+        ><input id="discoveryWeatherFirst" type="checkbox" />
+        <span data-i18n="ui.discoveryDialog.4">Prioriser selon la météo de la zone</span></label
       >
       <p id="discoveryListStatus" role="status"></p>
       <div id="discoveryList"></div>
-      <p class="muted">
+      <p class="muted" data-i18n-html="ui.discoveryDialog.5">
         Données © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a> (ODbL), via
         OpenFreeMap, et lieux géolocalisés de Wikipédia. Distance à vol d’oiseau depuis le centre de la carte.
       </p>
@@ -359,7 +490,7 @@
           <small id="activityType"></small>
           <h2 id="activityName"></h2>
         </div>
-        <button id="activityClose" type="button" aria-label="Fermer">✕</button>
+        <button id="activityClose" type="button" aria-label="Fermer" data-i18n-aria="ui.activityClose.aria">✕</button>
       </div>
       <div id="activityDetails"></div>
       <div id="activityActions" class="spot-actions"></div>
@@ -367,42 +498,32 @@
     <dialog id="layerDialog" class="spot-dialog layer-dialog">
       <div class="spot-head">
         <div>
-          <small>EXPLORER LA CARTE</small>
-          <h2>Calques de la carte</h2>
+          <small data-i18n="ui.layerDialog.1">EXPLORER LA CARTE</small>
+          <h2 data-i18n="ui.layerDialog.2">Calques de la carte</h2>
         </div>
-        <button id="layerClose" type="button" aria-label="Fermer">✕</button>
+        <button id="layerClose" type="button" aria-label="Fermer" data-i18n-aria="ui.layerClose.aria">✕</button>
       </div>
-      <p class="compare-intro">
+      <p class="compare-intro" data-i18n="ui.layerDialog.3">
         Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure
         de la carte.
       </p>
       <div id="layerChoices" class="layer-choices"></div>
       <details class="compare-prefs" id="solarSettings">
-        <summary>☀️ Mon installation solaire</summary>
-        <p class="compare-intro">
+        <summary data-i18n="ui.solarSettings.1">☀️ Mon installation solaire</summary>
+        <p class="compare-intro" data-i18n="ui.solarSettings.2">
           Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre.
         </p>
         <label
-          >Puissance des panneaux (Wc)<input
-            id="solarWp"
-            type="number"
-            min="10"
-            max="10000"
-            step="10"
-            inputmode="numeric"
+          ><span data-i18n="ui.solarSettings.3">Puissance des panneaux (Wc)</span
+          ><input id="solarWp" type="number" min="10" max="10000" step="10" inputmode="numeric"
         /></label>
         <label
-          >Rendement global estimé (%)<input
-            id="solarEfficiency"
-            type="number"
-            min="10"
-            max="100"
-            step="1"
-            inputmode="numeric"
+          ><span data-i18n="ui.solarSettings.4">Rendement global estimé (%)</span
+          ><input id="solarEfficiency" type="number" min="10" max="100" step="1" inputmode="numeric"
         /></label>
         <p id="solarSettingsNote" class="compare-intro"></p>
-        <button id="solarSave" class="primary" type="button">Enregistrer</button>
-        <p class="compare-intro">
+        <button id="solarSave" class="primary" type="button" data-i18n="ui.solarSave">Enregistrer</button>
+        <p class="compare-intro" data-i18n="ui.solarSettings.5">
           Estimation = énergie solaire horizontale × puissance nominale × rendement global. Ombrage, inclinaison,
           température, batterie pleine et matériel peuvent réduire la production réelle.
         </p>
@@ -415,16 +536,16 @@
           <svg class="move-intro-art" viewBox="0 14 300 164" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             <defs>
               <linearGradient id="miSkyL" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#64748b" />
-                <stop offset="1" stop-color="#a5b4c8" />
+                <stop offset="0" stop-color="#64748b"></stop>
+                <stop offset="1" stop-color="#a5b4c8"></stop>
               </linearGradient>
               <linearGradient id="miSkyR" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#38bdf8" />
-                <stop offset="1" stop-color="#fde68a" />
+                <stop offset="0" stop-color="#38bdf8"></stop>
+                <stop offset="1" stop-color="#fde68a"></stop>
               </linearGradient>
               <linearGradient id="miMix" x1="0" x2="1">
-                <stop offset="0.38" stop-color="#fff" stop-opacity="0" />
-                <stop offset="0.62" stop-color="#fff" stop-opacity="1" />
+                <stop offset="0.38" stop-color="#fff" stop-opacity="0"></stop>
+                <stop offset="0.62" stop-color="#fff" stop-opacity="1"></stop>
               </linearGradient>
               <mask id="miFade"><rect width="300" height="178" fill="url(#miMix)" /></mask>
             </defs>
@@ -511,25 +632,33 @@
           </svg>
         </div>
         <div class="move-intro-body">
-          <small class="move-intro-kicker">NOUVEAU · BOUGER</small>
-          <h2 id="moveIntroTitle">Il pleut ici ? Charly cherche le soleil pour toi.</h2>
-          <p>Chaque kilomètre doit se mériter : Charly ne te dit de bouger que si le soleil gagné vaut la route.</p>
+          <small class="move-intro-kicker" data-i18n="ui.moveIntro.1">NOUVEAU · BOUGER</small>
+          <h2 id="moveIntroTitle" data-i18n="ui.moveIntroTitle">Il pleut ici ? Charly cherche le soleil pour toi.</h2>
+          <p data-i18n="ui.moveIntro.2">
+            Chaque kilomètre doit se mériter : Charly ne te dit de bouger que si le soleil gagné vaut la route.
+          </p>
           <ul class="move-intro-steps">
             <li>
               <span aria-hidden="true">📍</span
-              ><span><b>Ici sert de référence</b> : ta position, ou le centre de la carte.</span>
+              ><span data-i18n-html="ui.moveIntro.3"
+                ><b>Ici sert de référence</b> : ta position, ou le centre de la carte.</span
+              >
             </li>
             <li id="moveIntroSpots">
               <span aria-hidden="true">◆</span
-              ><span><b>Tes spots jusqu’à 3 h 30</b> de route, aujourd’hui ou demain.</span>
+              ><span data-i18n-html="ui.moveIntroSpots.1"
+                ><b>Tes spots jusqu’à 3 h 30</b> de route, aujourd’hui ou demain.</span
+              >
             </li>
           </ul>
           <div class="move-intro-verdicts">
-            <div class="go"><strong>Bouge !</strong>À 35 min, +6 h de soleil</div>
-            <div class="stay"><strong>Reste.</strong>La route n’apporterait rien</div>
+            <div class="go" data-i18n-html="ui.moveIntro.4"><strong>Bouge !</strong>À 35 min, +6 h de soleil</div>
+            <div class="stay" data-i18n-html="ui.moveIntro.5"><strong>Reste.</strong>La route n’apporterait rien</div>
           </div>
-          <button id="moveIntroGo" type="button" class="primary">C’est parti !</button>
-          <button type="button" class="help-link" data-help="bouger">📖 Tout savoir sur Bouger</button>
+          <button id="moveIntroGo" type="button" class="primary" data-i18n="ui.moveIntroGo">C’est parti !</button>
+          <button type="button" class="help-link" data-help="bouger" data-i18n="ui.moveIntro.6">
+            📖 Tout savoir sur Bouger
+          </button>
         </div>
       </section>
       <!-- #55 : poignée, toucher ou glisser pour réduire / agrandir le panneau et voir la carte. -->
@@ -540,43 +669,65 @@
         aria-controls="compareDialog"
         aria-expanded="true"
         aria-label="Réduire le panneau"
+        data-i18n-aria="ui.moveGrip.aria"
       ></button>
       <div class="spot-head">
         <div>
-          <h2 id="moveTitle">Je bouge ou je reste ?</h2>
-          <small id="moveFrom">Depuis ta position</small>
+          <h2 id="moveTitle" data-i18n="ui.moveTitle">Je bouge ou je reste&nbsp;?</h2>
+          <small id="moveFrom" data-i18n="ui.moveFrom">Depuis ta position</small>
         </div>
-        <button id="compareClose" type="button" aria-label="Fermer">✕</button>
+        <button id="compareClose" type="button" aria-label="Fermer" data-i18n-aria="ui.compareClose.aria">✕</button>
         <button
           id="moveHelp"
           type="button"
           class="move-help"
           aria-label="Comment marche Bouger ?"
           title="Comment marche Bouger ?"
+          data-i18n-aria="ui.moveHelp.aria"
+          data-i18n-title="ui.moveHelp.title"
         >
           ?
         </button>
       </div>
-      <div id="moveWant" class="compare-goals move-want" role="group" aria-label="Mon envie" hidden>
-        <button type="button" data-want="sun" aria-pressed="true"><span>☀️</span>Meilleur temps</button>
-        <button type="button" data-want="water" aria-pressed="false"><span>💧</span>Besoin d’eau</button>
+      <div
+        id="moveWant"
+        class="compare-goals move-want"
+        role="group"
+        aria-label="Mon envie"
+        hidden
+        data-i18n-aria="ui.moveWant.aria"
+      >
+        <button type="button" data-want="sun" aria-pressed="true" data-i18n-html="ui.moveWant.1">
+          <span>☀️</span>Meilleur temps
+        </button>
+        <button type="button" data-want="water" aria-pressed="false" data-i18n-html="ui.moveWant.2">
+          <span>💧</span>Besoin d’eau
+        </button>
       </div>
       <div class="move-options">
-        <div id="moveWhen" class="night-chips" role="group" aria-label="Quand ?">
-          <button type="button" data-when="0" aria-pressed="true">Aujourd’hui</button>
-          <button type="button" data-when="1" aria-pressed="false">Demain</button>
+        <div id="moveWhen" class="night-chips" role="group" aria-label="Quand ?" data-i18n-aria="ui.moveWhen.aria">
+          <button type="button" data-when="0" aria-pressed="true" data-i18n="ui.moveWhen.1">Aujourd’hui</button>
+          <button type="button" data-when="1" aria-pressed="false" data-i18n="ui.moveWhen.2">Demain</button>
         </div>
         <div class="water-need">
-          <div id="waterNeed" class="night-chips" role="group" aria-label="Je cherche">
-            <button type="button" data-need="water" aria-pressed="true">💧 Eau</button
-            ><button type="button" data-need="dump" aria-pressed="false">♻️ Vidange</button>
+          <div
+            id="waterNeed"
+            class="night-chips"
+            role="group"
+            aria-label="Je cherche"
+            data-i18n-aria="ui.waterNeed.aria"
+          >
+            <button type="button" data-need="water" aria-pressed="true" data-i18n="ui.waterNeed.1">💧 Eau</button
+            ><button type="button" data-need="dump" aria-pressed="false" data-i18n="ui.waterNeed.2">♻️ Vidange</button>
           </div>
-          <button id="waterFree" type="button" class="water-free" aria-pressed="false">Gratuit</button>
+          <button id="waterFree" type="button" class="water-free" aria-pressed="false" data-i18n="ui.waterFree">
+            Gratuit
+          </button>
         </div>
-        <button id="moveGps" type="button" class="move-gps" hidden>📍 Depuis ma position</button>
+        <button id="moveGps" type="button" class="move-gps" hidden data-i18n="ui.moveGps">📍 Depuis ma position</button>
       </div>
       <!-- 4.5 (#88) : de nuit, partir en un geste (délogé, lieu bruyant…). -->
-      <button id="moveNightGo" type="button" class="move-night-entry" hidden>
+      <button id="moveNightGo" type="button" class="move-night-entry" hidden data-i18n-html="ui.moveNightGo.html">
         🌙 Délogé ? <b>Partir maintenant</b>
       </button>
       <p id="moveStatus" class="move-status" role="status" aria-live="polite"></p>
@@ -584,8 +735,8 @@
       <section id="moveVerdict" class="move-verdict" hidden></section>
       <div id="moveCards" class="move-cards"></div>
       <details class="compare-method">
-        <summary>Comment Charly décide ?</summary>
-        <p>
+        <summary data-i18n="ui.compareDialog.1">Comment Charly décide ?</summary>
+        <p data-i18n="ui.compareDialog.2">
           Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon ton envie (soleil, pluie, rafales,
           température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps
           de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne
@@ -593,7 +744,7 @@
           h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont
           exclus. Consulte les alertes officielles avant de prendre la route.
         </p>
-        <p>
+        <p data-i18n="ui.compareDialog.3">
           « Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes
           OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange.
         </p>
@@ -601,17 +752,22 @@
     </dialog>
     <dialog id="welcome" class="spot-dialog welcome-dialog" aria-labelledby="welcomeTitle">
       <img src="./icon.svg" alt="" class="welcome-icon" width="72" height="72" />
-      <h2 id="welcomeTitle">Bienvenue à bord !</h2>
-      <p>
+      <h2 id="welcomeTitle" data-i18n="ui.welcomeTitle">Bienvenue à bord !</h2>
+      <p data-i18n="ui.welcome.1">
         Météo Charly garde tes spots (aires, criques, parkings, maisons d’amis) et te dit où le ciel sera le plus
         clément. Ta liste démarre vide et reste sur ton téléphone : elle n’est ni envoyée ni partagée.
       </p>
       <div class="welcome-actions">
-        <button id="welcomeAdd" type="button" class="primary">📍 Ajouter mon premier spot</button
-        ><button id="welcomeImport" type="button">📂 Importer un fichier GPX</button
-        ><button id="welcomeExplore" type="button" class="welcome-later">Explorer d’abord</button>
+        <button id="welcomeAdd" type="button" class="primary" data-i18n="ui.welcomeAdd">
+          📍 Ajouter mon premier spot</button
+        ><button id="welcomeImport" type="button" data-i18n="ui.welcomeImport">📂 Importer un fichier GPX</button
+        ><button id="welcomeExplore" type="button" class="welcome-later" data-i18n="ui.welcomeExplore">
+          Explorer d’abord
+        </button>
       </div>
-      <small class="welcome-tip">Astuce : un appui long sur la carte pose un spot à cet endroit.</small>
+      <small class="welcome-tip" data-i18n="ui.welcome.2"
+        >Astuce : un appui long sur la carte pose un spot à cet endroit.</small
+      >
     </dialog>
     <dialog id="locIntro" class="loc-dialog" aria-labelledby="locTitle">
       <section id="locAsk">
@@ -654,314 +810,388 @@
           </svg>
         </div>
         <div class="loc-body">
-          <small class="loc-kicker">AVANT DE PRENDRE LA ROUTE</small>
-          <h2 id="locTitle">Charly a besoin de savoir où tu es</h2>
-          <p>Pour te donner la météo <b>là où tu es</b>, et pas à Paris par défaut.</p>
+          <small class="loc-kicker" data-i18n="ui.locAsk.1">AVANT DE PRENDRE LA ROUTE</small>
+          <h2 id="locTitle" data-i18n="ui.locTitle">Charly a besoin de savoir où tu es</h2>
+          <p data-i18n-html="ui.locAsk.2">Pour te donner la météo <b>là où tu es</b>, et pas à Paris par défaut.</p>
           <ul class="loc-uses">
             <li>
-              <span>🗺️</span><span><b>La carte s’ouvre sur toi</b>, avec la météo de ton coin.</span>
+              <span>🗺️</span
+              ><span data-i18n-html="ui.locAsk.3"><b>La carte s’ouvre sur toi</b>, avec la météo de ton coin.</span>
             </li>
             <li>
-              <span>🌙</span><span><b>Dormir</b> : les meilleurs lieux de nuit autour de toi.</span>
+              <span>🌙</span
+              ><span data-i18n-html="ui.locAsk.4"><b>Dormir</b> : les meilleurs lieux de nuit autour de toi.</span>
             </li>
             <li>
-              <span>💧</span><span><b>Eau</b> : le robinet ou la vidange le plus proche.</span>
+              <span>💧</span
+              ><span data-i18n-html="ui.locAsk.5"><b>Eau</b> : le robinet ou la vidange le plus proche.</span>
             </li>
             <li>
-              <span>🧭</span><span><b>Bouger</b> : le soleil gagné vaut-il la route&nbsp;?</span>
+              <span>🧭</span
+              ><span data-i18n-html="ui.locAsk.6"><b>Bouger</b> : le soleil gagné vaut-il la route&nbsp;?</span>
             </li>
           </ul>
           <div class="loc-private">
             <span>🔒</span
-            ><span
+            ><span data-i18n-html="ui.locAsk.7"
               >Ta position n’est ni stockée en ligne ni partagée : elle sert seulement à demander la météo et les lieux
               autour de toi. <b>Jamais de suivi en arrière-plan.</b></span
             >
           </div>
           <div class="loc-actions">
-            <button id="locAllow" type="button" class="primary">📍 Autoriser la localisation</button
-            ><button id="locLater" type="button" class="later">Plus tard</button>
+            <button id="locAllow" type="button" class="primary" data-i18n="ui.locAllow">
+              📍 Autoriser la localisation</button
+            ><button id="locLater" type="button" class="later" data-i18n="ui.locLater">Plus tard</button>
           </div>
-          <small class="loc-note"
+          <small class="loc-note" data-i18n-html="ui.locAsk.8"
             >Android va te demander : choisis « Pendant l’utilisation de l’appli ».<br />Tu pourras changer d’avis dans
             les réglages.</small
           >
         </div>
       </section>
       <section id="locDenied" class="loc-body loc-plain" hidden>
-        <small class="loc-kicker">PAS DE SOUCI</small>
-        <h2>Charly fera sans, pour l’instant</h2>
-        <p>
+        <small class="loc-kicker" data-i18n="ui.locDenied.1">PAS DE SOUCI</small>
+        <h2 data-i18n="ui.locDenied.2">Charly fera sans, pour l’instant</h2>
+        <p data-i18n="ui.locDenied.3">
           La carte démarre sur la France. Touche une ville ou un spot pour sa météo ; Dormir, Eau et Bouger partiront du
           centre de la carte.
         </p>
         <div class="loc-private loc-tip">
           <span>📍</span
-          ><span
+          ><span data-i18n-html="ui.locDenied.4"
             >Pour l’activer plus tard : le bouton <b>◎</b> sur la carte, ou les réglages Android › Applications › Météo
             Charly › Autorisations.</span
           >
         </div>
-        <div class="loc-actions"><button id="locOk" type="button" class="primary">C’est noté</button></div>
+        <div class="loc-actions">
+          <button id="locOk" type="button" class="primary" data-i18n="ui.locOk">C’est noté</button>
+        </div>
       </section>
       <section id="locBlocked" class="loc-body loc-plain" hidden>
-        <small class="loc-kicker">LOCALISATION BLOQUÉE</small>
-        <h2>Android ne me laisse plus demander</h2>
-        <p>Tu as refusé deux fois : toi seul peux la réactiver, dans les réglages de l’app.</p>
+        <small class="loc-kicker" data-i18n="ui.locBlocked.1">LOCALISATION BLOQUÉE</small>
+        <h2 data-i18n="ui.locBlocked.2">Android ne me laisse plus demander</h2>
+        <p data-i18n="ui.locBlocked.3">
+          Tu as refusé deux fois : toi seul peux la réactiver, dans les réglages de l’app.
+        </p>
         <div class="loc-actions">
-          <button id="locSettings" type="button" class="primary">⚙️ Ouvrir les réglages</button
-          ><button id="locWithout" type="button" class="later">Continuer sans</button>
+          <button id="locSettings" type="button" class="primary" data-i18n="ui.locSettings">
+            ⚙️ Ouvrir les réglages</button
+          ><button id="locWithout" type="button" class="later" data-i18n="ui.locWithout">Continuer sans</button>
         </div>
-        <button type="button" class="help-link" data-help="faq-position">📖 Comment faire, pas à pas ?</button>
+        <button type="button" class="help-link" data-help="faq-position" data-i18n="ui.locBlocked.4">
+          📖 Comment faire, pas à pas ?
+        </button>
       </section>
     </dialog>
     <dialog id="spotManager" class="spot-dialog">
       <div class="spot-head">
         <div>
-          <h2>Mes spots</h2>
+          <h2 data-i18n="ui.spotManager.2">Mes spots</h2>
           <small id="spotCount"></small>
         </div>
-        <button id="spotClose" type="button" aria-label="Fermer">✕</button>
+        <button id="spotClose" type="button" aria-label="Fermer" data-i18n-aria="ui.spotClose.aria">✕</button>
       </div>
       <div class="spot-filters">
-        <input id="spotSearch" type="search" placeholder="Rechercher un spot…" aria-label="Rechercher un spot" /><select
-          id="spotCountryFilter"
-          aria-label="Filtrer par pays"
-        >
-          <option value="">Tous les pays</option>
+        <input
+          id="spotSearch"
+          type="search"
+          placeholder="Rechercher un spot…"
+          aria-label="Rechercher un spot"
+          data-i18n-aria="ui.spotSearch.aria"
+          data-i18n-placeholder="ui.spotSearch.placeholder"
+        /><select id="spotCountryFilter" aria-label="Filtrer par pays" data-i18n-aria="ui.spotCountryFilter.aria">
+          <option value="" data-i18n="ui.spotCountryFilter.1">Tous les pays</option>
         </select>
       </div>
       <div class="spot-filters">
-        <select id="spotCategoryFilter" aria-label="Catégorie"></select
-        ><select id="spotListFilter" aria-label="Liste"></select>
+        <select id="spotCategoryFilter" aria-label="Catégorie" data-i18n-aria="ui.spotCategoryFilter.aria"></select
+        ><select id="spotListFilter" aria-label="Liste" data-i18n-aria="ui.spotListFilter.aria"></select>
       </div>
-      <div class="spot-kind-tabs" role="group" aria-label="Type de lieu">
-        <button id="spotKindAll" type="button" aria-pressed="true">Tous</button
-        ><button id="spotKindGood" type="button" aria-pressed="false">Mes spots</button
-        ><button id="spotKindAvoid" type="button" aria-pressed="false">⛔ À éviter</button>
+      <div class="spot-kind-tabs" role="group" aria-label="Type de lieu" data-i18n-aria="ui.spotManager.1.aria">
+        <button id="spotKindAll" type="button" aria-pressed="true" data-i18n="ui.spotKindAll">Tous</button
+        ><button id="spotKindGood" type="button" aria-pressed="false" data-i18n="ui.spotKindGood">Mes spots</button
+        ><button id="spotKindAvoid" type="button" aria-pressed="false" data-i18n="ui.spotKindAvoid">⛔ À éviter</button>
       </div>
-      <label class="compare-check"><input type="checkbox" id="spotFavoriteFilter" /> Favoris seulement</label>
-      <label class="compare-check"><input type="checkbox" id="spotMapFilter" /> Appliquer ces filtres à la carte</label>
+      <label class="compare-check"
+        ><input type="checkbox" id="spotFavoriteFilter" />
+        <span data-i18n="ui.spotManager.3">Favoris seulement</span></label
+      >
+      <label class="compare-check"
+        ><input type="checkbox" id="spotMapFilter" />
+        <span data-i18n="ui.spotManager.4">Appliquer ces filtres à la carte</span></label
+      >
       <div class="spot-actions">
-        <button id="spotAdd" type="button" class="primary">＋ Spot</button
-        ><button id="spotAddAvoid" class="avoid-button" type="button">＋ À éviter</button
-        ><button id="spotImport" type="button">Importer GPX</button
-        ><button id="spotExport" type="button">Exporter GPX</button
-        ><button id="spotShare" type="button">📤 Partager la liste</button
-        ><button id="spotTravel" type="button">🔔 Alertes · hors ligne</button>
+        <button id="spotAdd" type="button" class="primary" data-i18n="ui.spotAdd">＋ Spot</button
+        ><button id="spotAddAvoid" class="avoid-button" type="button" data-i18n="ui.spotAddAvoid">＋ À éviter</button
+        ><button id="spotImport" type="button" data-i18n="ui.spotImport">Importer GPX</button
+        ><button id="spotExport" type="button" data-i18n="ui.spotExport">Exporter GPX</button
+        ><button id="spotShare" type="button" data-i18n="ui.spotShare">📤 Partager la liste</button
+        ><button id="spotTravel" type="button" data-i18n="ui.spotTravel">🔔 Alertes · hors ligne</button>
       </div>
       <div id="backupReminder" class="backup-reminder" role="status" hidden>
         <span id="backupReminderText"></span>
-        <button id="backupNow" type="button" class="primary">💾 Exporter maintenant</button>
+        <button id="backupNow" type="button" class="primary" data-i18n="ui.backupNow">💾 Exporter maintenant</button>
       </div>
       <div id="spotNotice" role="status" aria-live="polite"></div>
       <div id="spotList" class="spot-list"></div>
     </dialog>
     <dialog id="spotEditor" class="spot-dialog">
       <div class="spot-head">
-        <h2 id="spotEditorTitle">Ajouter un spot</h2>
-        <button id="spotCancel" type="button" aria-label="Fermer">✕</button>
+        <h2 id="spotEditorTitle" data-i18n="ui.spotEditorTitle">Ajouter un spot</h2>
+        <button id="spotCancel" type="button" aria-label="Fermer" data-i18n-aria="ui.spotCancel.aria">✕</button>
       </div>
       <form id="spotForm">
         <div class="spot-actions">
-          <button type="button" id="spotGPS">🚐 Ma position</button
-          ><button type="button" id="spotMap">⌖ Sur la carte</button>
+          <button type="button" id="spotGPS" data-i18n="ui.spotGPS">🚐 Ma position</button
+          ><button type="button" id="spotMap" data-i18n="ui.spotMap">⌖ Sur la carte</button>
         </div>
-        <label>Nom<input id="spotName" required maxlength="160" /></label>
-        <label>Pays<input id="spotCountry" maxlength="80" placeholder="France, Espagne…" /></label>
+        <label><span data-i18n="ui.spotForm.1">Nom</span><input id="spotName" required maxlength="160" /></label>
+        <label
+          ><span data-i18n="ui.spotForm.2">Pays</span
+          ><input
+            id="spotCountry"
+            maxlength="80"
+            placeholder="France, Espagne…"
+            data-i18n-placeholder="ui.spotCountry.placeholder"
+        /></label>
         <div class="spot-coords">
-          <label>Latitude<input id="spotLat" required inputmode="decimal" placeholder="42.123456" /></label
-          ><label>Longitude<input id="spotLon" required inputmode="decimal" placeholder="2.123456" /></label>
+          <label
+            ><span data-i18n="ui.spotForm.3">Latitude</span
+            ><input id="spotLat" required inputmode="decimal" placeholder="42.123456" /></label
+          ><label
+            ><span data-i18n="ui.spotForm.4">Longitude</span
+            ><input id="spotLon" required inputmode="decimal" placeholder="2.123456"
+          /></label>
         </div>
         <label
-          >Catégorie<input
+          ><span data-i18n="ui.spotForm.5">Catégorie</span
+          ><input
             id="spotCategory"
             maxlength="80"
             list="categorySuggestions"
-            placeholder="Nature, aire, camping…" /><datalist id="categorySuggestions"></datalist
+            placeholder="Nature, aire, camping…"
+            data-i18n-placeholder="ui.spotCategory.placeholder" /><datalist id="categorySuggestions"></datalist
         ></label>
         <label
-          >Listes personnalisées (séparées par des virgules)<input
+          ><span data-i18n="ui.spotForm.6">Listes personnalisées (séparées par des virgules)</span
+          ><input
             id="spotLists"
             maxlength="1000"
             placeholder="Hiver, Bretagne, à découvrir…"
+            data-i18n-placeholder="ui.spotLists.placeholder"
         /></label>
-        <label class="avoid-toggle"><input id="spotAvoid" type="checkbox" /> ⛔ Lieu à éviter</label
-        ><label class="compare-check"><input id="spotFavorite" type="checkbox" /> Favori ★</label
-        ><label class="compare-check"><input id="spotPaid" type="checkbox" /> Payant €</label>
+        <label class="avoid-toggle"
+          ><input id="spotAvoid" type="checkbox" /> <span data-i18n="ui.spotForm.7">⛔ Lieu à éviter</span></label
+        ><label class="compare-check"
+          ><input id="spotFavorite" type="checkbox" /> <span data-i18n="ui.spotForm.8">Favori ★</span></label
+        ><label class="compare-check"
+          ><input id="spotPaid" type="checkbox" /> <span data-i18n="ui.spotForm.9">Payant €</span></label
+        >
         <label id="spotDescriptionLabel"
-          >Description / raison à éviter<textarea id="spotDescription" rows="3" maxlength="4000"></textarea>
+          ><span data-i18n="ui.spotDescriptionLabel.t0">Description / raison à éviter</span
+          ><textarea id="spotDescription" rows="3" maxlength="4000"></textarea>
         </label>
         <p id="spotError" role="alert"></p>
-        <button class="primary" type="submit">Enregistrer</button>
+        <button class="primary" type="submit" data-i18n="ui.spotForm.10">Enregistrer</button>
       </form>
     </dialog>
     <dialog id="travelDialog" class="spot-dialog">
       <div class="spot-head">
         <div>
-          <small>PRÉPARER LA ROUTE</small>
-          <h2>🔔 Alertes et hors connexion</h2>
+          <small data-i18n="ui.travelDialog.1">PRÉPARER LA ROUTE</small>
+          <h2 data-i18n="ui.travelDialog.2">🔔 Alertes et hors connexion</h2>
         </div>
-        <button id="travelClose" type="button" aria-label="Fermer">✕</button>
+        <button id="travelClose" type="button" aria-label="Fermer" data-i18n-aria="ui.travelClose.aria">✕</button>
       </div>
-      <p class="compare-intro">
+      <p class="compare-intro" data-i18n="ui.travelDialog.3">
         Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots
         surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de
         notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h.
       </p>
-      <label class="compare-check"><input id="alertEnabled" type="checkbox" /> Activer les alertes météo</label>
       <label class="compare-check"
-        ><input id="alertHere" type="checkbox" /> Surveiller aussi là où je dors (dernière position ou destination « Y
-        aller », moins de 36 h)</label
+        ><input id="alertEnabled" type="checkbox" />
+        <span data-i18n="ui.travelDialog.4">Activer les alertes météo</span></label
+      >
+      <label class="compare-check"
+        ><input id="alertHere" type="checkbox" />
+        <span data-i18n="ui.travelDialog.5"
+          >Surveiller aussi là où je dors (dernière position ou destination « Y aller », moins de 36 h)</span
+        ></label
       >
       <p id="alertWatch" class="alert-state"></p>
       <div class="compare-grid">
-        <label>Rafales (km/h)<input id="alertWind" type="number" min="20" max="150" /></label
-        ><label>Pluie (%)<input id="alertRain" type="number" min="10" max="100" /></label
-        ><label>Gel (°C)<input id="alertCold" type="number" min="-20" max="10" /></label
-        ><label>Chaleur (°C)<input id="alertHeat" type="number" min="20" max="50" /></label>
+        <label
+          ><span data-i18n="ui.travelDialog.6">Rafales (km/h)</span
+          ><input id="alertWind" type="number" min="20" max="150" /></label
+        ><label
+          ><span data-i18n="ui.travelDialog.7">Pluie (%)</span
+          ><input id="alertRain" type="number" min="10" max="100" /></label
+        ><label
+          ><span data-i18n="ui.travelDialog.8">Gel (°C)</span
+          ><input id="alertCold" type="number" min="-20" max="10" /></label
+        ><label
+          ><span data-i18n="ui.travelDialog.9">Chaleur (°C)</span><input id="alertHeat" type="number" min="20" max="50"
+        /></label>
       </div>
-      <button class="primary" id="alertSave" type="button">Enregistrer les seuils</button>
-      <button id="alertCheck" type="button">Vérifier les prochaines 24 h</button>
-      <button id="alertTest" type="button">🔔 Tester une notification</button>
+      <button class="primary" id="alertSave" type="button" data-i18n="ui.alertSave">Enregistrer les seuils</button>
+      <button id="alertCheck" type="button" data-i18n="ui.alertCheck">Vérifier les prochaines 24 h</button>
+      <button id="alertTest" type="button" data-i18n="ui.alertTest">🔔 Tester une notification</button>
       <p id="alertState" class="alert-state"></p>
-      <button id="alertSettings" type="button" hidden>Ouvrir les réglages de notification</button>
+      <button id="alertSettings" type="button" hidden data-i18n="ui.alertSettings">
+        Ouvrir les réglages de notification
+      </button>
       <p id="travelStatus" role="status"></p>
       <div id="alertResults"></div>
       <hr />
-      <h3>Prévisions hors connexion</h3>
-      <p class="compare-intro">
+      <h3 data-i18n="ui.travelDialog.10">Prévisions hors connexion</h3>
+      <p class="compare-intro" data-i18n="ui.travelDialog.11">
         Télécharge les prévisions de tes spots avant de partir. Les données sont datées et restent consultables sans
         Internet ; le fond cartographique n’est pas garanti hors ligne (carte simplifiée si indisponible ; relance
         l’application après reconnexion).
       </p>
       <label
-        >Spots à télécharger<select id="offlineScope">
-          <option value="favorite">Favoris</option>
-          <option value="all">Tous mes spots</option>
+        ><span data-i18n="ui.travelDialog.12">Spots à télécharger</span
+        ><select id="offlineScope">
+          <option value="favorite" data-i18n="ui.offlineScope.1">Favoris</option>
+          <option value="all" data-i18n="ui.offlineScope.2">Tous mes spots</option>
         </select></label
       >
       <div class="spot-actions">
-        <button id="offlineGet" type="button" class="primary">Télécharger</button
-        ><button id="offlineStop" type="button" hidden>Arrêter</button>
+        <button id="offlineGet" type="button" class="primary" data-i18n="ui.offlineGet">Télécharger</button
+        ><button id="offlineStop" type="button" hidden data-i18n="ui.offlineStop">Arrêter</button>
       </div>
       <p id="offlineStatus" role="status"></p>
       <div id="offlineList" class="spot-list"></div>
       <hr />
-      <h3>💧 Eau hors connexion</h3>
-      <p class="compare-intro">
+      <h3 data-i18n="ui.travelDialog.13">💧 Eau hors connexion</h3>
+      <p class="compare-intro" data-i18n="ui.travelDialog.14">
         Les aires et vidanges d’Europe sont déjà dans l’appli. Les robinets et bornes d’eau d’OpenStreetMap sont gardés
         60 jours dès que tu les cherches avec du réseau ; enregistre aussi une zone avant de partir dans un coin sans
         réseau. « Télécharger » ci-dessus prend aussi l’eau autour des spots choisis.
       </p>
       <div class="spot-actions">
-        <button id="waterOfflineGet" type="button" class="primary">💧 Enregistrer l’eau autour de moi</button
-        ><button id="waterOfflineClear" type="button">Effacer</button>
+        <button id="waterOfflineGet" type="button" class="primary" data-i18n="ui.waterOfflineGet">
+          💧 Enregistrer l’eau autour de moi</button
+        ><button id="waterOfflineClear" type="button" data-i18n="ui.waterOfflineClear">Effacer</button>
       </div>
       <p id="waterOfflineStatus" role="status"></p>
     </dialog>
     <dialog id="askDialog" class="spot-dialog ask-dialog">
       <p id="askText"></p>
       <div class="spot-actions">
-        <button id="askNo" type="button">Annuler</button><button id="askYes" type="button" class="primary">Oui</button>
+        <button id="askNo" type="button" data-i18n="ui.askNo">Annuler</button
+        ><button id="askYes" type="button" class="primary" data-i18n="ui.askYes">Oui</button>
       </div>
     </dialog>
     <dialog id="about" class="about-dialog" aria-labelledby="aboutTitle">
       <header class="about-head">
         <img src="./icon.svg" alt="" width="56" height="56" />
         <div>
-          <h2 id="aboutTitle">Météo Charly</h2>
+          <h2 id="aboutTitle" data-i18n="ui.aboutTitle">Météo Charly</h2>
           <small id="aboutVersion">Version 4.7.0 · logiciel libre (MIT)</small>
         </div>
       </header>
-      <p class="about-pitch">
+      <p class="about-pitch" data-i18n="ui.about.2">
         La météo de la route pour la vie en van : où dormir ce soir, où trouver de l’eau, s’il vaut la peine de bouger.
         Sans pub, sans compte, sans blabla. Le ciel, lui, n’a signé aucun contrat : vérifie toujours sur place.
       </p>
       <section class="about-block">
-        <h3>Sur ce téléphone</h3>
+        <h3 data-i18n="ui.about.3">Sur ce téléphone</h3>
         <ul id="aboutLocal" class="about-list"></ul>
       </section>
       <section class="about-block">
-        <h3>Ta vie privée</h3>
+        <h3 data-i18n="ui.about.4">Ta vie privée</h3>
         <ul class="about-list">
-          <li>Aucun compte, aucune publicité, aucun pisteur.</li>
-          <li>Tes spots et réglages restent sur le téléphone ; exporte-les en GPX pour les sauvegarder.</li>
-          <li>
+          <li data-i18n="ui.about.5">Aucun compte, aucune publicité, aucun pisteur.</li>
+          <li data-i18n="ui.about.6">
+            Tes spots et réglages restent sur le téléphone ; exporte-les en GPX pour les sauvegarder.
+          </li>
+          <li data-i18n="ui.about.7">
             Pour la météo, la carte et les lieux, l’app interroge directement les services ci-dessous avec la zone
             affichée, jamais ton identité.
           </li>
         </ul>
       </section>
       <section class="about-block">
-        <h3>Données et crédits</h3>
+        <h3 data-i18n="ui.about.8">Données et crédits</h3>
         <ul class="about-list about-credits">
-          <li>
+          <li data-i18n-html="ui.about.9">
             <strong>Météo</strong> · <a href="https://open-meteo.com/">Open-Meteo</a>, données
             <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
           </li>
           <li>
-            <strong>Carte</strong> · <a href="https://openfreemap.org/">OpenFreeMap</a>, ©
-            <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>
+            <strong data-i18n="ui.about.10">Carte</strong> ·
+            <a href="https://openfreemap.org/" data-i18n="ui.about.11">OpenFreeMap</a>, ©
+            <a href="https://www.openstreetmap.org/copyright" data-i18n="ui.about.12">contributeurs OpenStreetMap</a>
           </li>
-          <li>
+          <li data-i18n-html="ui.about.13">
             <strong>Aires, eau, lieux</strong> · ©
             <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>, base
             <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, via
             <a href="https://postpass.geofabrik.de/">Postpass (Geofabrik)</a>
           </li>
           <li>
-            <strong>Recherche d’adresses</strong> · <a href="https://photon.komoot.io/">Photon (komoot)</a>, ©
-            <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>
+            <strong data-i18n="ui.about.14">Recherche d’adresses</strong> ·
+            <a href="https://photon.komoot.io/" data-i18n="ui.about.15">Photon (komoot)</a>, ©
+            <a href="https://www.openstreetmap.org/copyright" data-i18n="ui.about.16">contributeurs OpenStreetMap</a>
           </li>
-          <li>
+          <li data-i18n-html="ui.about.17">
             <strong>Découvrir</strong> · <a href="https://fr.wikipedia.org/">Wikipédia</a>, textes
             <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>
           </li>
-          <li><strong>Moteur de carte</strong> · <a href="https://maplibre.org/">MapLibre GL JS</a> (licence BSD)</li>
-          <li><strong>Lever du soleil</strong> · formules astronomiques de la NOAA</li>
+          <li data-i18n-html="ui.about.18">
+            <strong>Moteur de carte</strong> · <a href="https://maplibre.org/">MapLibre GL JS</a> (licence BSD)
+          </li>
+          <li data-i18n-html="ui.about.19"><strong>Lever du soleil</strong> · formules astronomiques de la NOAA</li>
         </ul>
       </section>
-      <nav class="about-links" aria-label="Liens">
-        <button type="button" class="about-help" data-help="haut">📖 Mode d’emploi</button>
-        <a href="https://github.com/sbsmpc/Meteo-Charly">Code source</a>
-        <a href="https://github.com/sbsmpc/Meteo-Charly/issues">Signaler un problème</a>
-        <a href="https://github.com/sbsmpc/Meteo-Charly/blob/main/PRIVACY.md">Confidentialité</a>
+      <nav class="about-links" aria-label="Liens" data-i18n-aria="ui.about.1.aria">
+        <button type="button" class="about-help" data-help="haut" data-i18n="ui.about.20">📖 Mode d’emploi</button>
+        <a href="https://github.com/sbsmpc/Meteo-Charly" data-i18n="ui.about.21">Code source</a>
+        <a href="https://github.com/sbsmpc/Meteo-Charly/issues" data-i18n="ui.about.22">Signaler un problème</a>
+        <a href="https://github.com/sbsmpc/Meteo-Charly/blob/main/PRIVACY.md" data-i18n="ui.about.23"
+          >Confidentialité</a
+        >
       </nav>
-      <button id="close" type="button" class="primary">Fermer</button>
+      <button id="close" type="button" class="primary" data-i18n="ui.close">Fermer</button>
     </dialog>
 
     <!-- #80 : mode d'emploi illustré (aide.html, le même que sur GitHub Pages), consultable hors connexion. -->
     <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
       <div class="help-bar">
-        <h2 id="helpTitle">❓ Aide</h2>
-        <button id="helpClose" type="button" aria-label="Fermer l’aide">✕</button>
+        <h2 id="helpTitle" data-i18n="ui.helpTitle">❓ Aide</h2>
+        <button id="helpClose" type="button" aria-label="Fermer l’aide" data-i18n-aria="ui.helpClose.aria">✕</button>
       </div>
-      <iframe id="helpFrame" title="Mode d’emploi de Météo Charly"></iframe>
+      <iframe id="helpFrame" title="Mode d’emploi de Météo Charly" data-i18n-title="ui.helpFrame.title"></iframe>
     </dialog>
     <dialog id="airesDialog" class="spot-dialog">
       <div class="spot-head">
         <div>
-          <small id="airesKicker">AIRES &amp; VIDANGE</small>
-          <h2 id="airesTitle">À proximité</h2>
+          <small id="airesKicker" data-i18n="ui.airesKicker">AIRES &amp; VIDANGE</small>
+          <h2 id="airesTitle" data-i18n="ui.airesTitle">À proximité</h2>
         </div>
-        <button id="airesClose" type="button" aria-label="Fermer">✕</button>
+        <button id="airesClose" type="button" aria-label="Fermer" data-i18n-aria="ui.airesClose.aria">✕</button>
       </div>
       <div id="airesContent"></div>
     </dialog>
     <dialog id="waterDialog" class="spot-dialog">
       <div class="spot-head">
         <div>
-          <small>POINTS D’EAU</small>
-          <h2 id="waterTitle">À proximité</h2>
+          <small data-i18n="ui.waterDialog.1">POINTS D’EAU</small>
+          <h2 id="waterTitle" data-i18n="ui.waterTitle">À proximité</h2>
         </div>
-        <button id="waterClose" type="button" aria-label="Fermer">✕</button>
+        <button id="waterClose" type="button" aria-label="Fermer" data-i18n-aria="ui.waterClose.aria">✕</button>
       </div>
       <div id="waterContent"></div>
     </dialog>
     <script src="./vendor/maplibre-gl.js"></script>
     <script src="./i18n.js"></script>
     <script src="./locales/fr.js"></script>
+    <script src="./locales/en.js"></script>
+    <script src="./locales/de.js"></script>
+    <script src="./locales/es.js"></script>
+    <script src="./locales/it.js"></script>
+    <script src="./locales/nl.js"></script>
     <script src="./destinations.js"></script>
     <script src="./spot-data.js"></script>
     <script src="./spot-types.js"></script>

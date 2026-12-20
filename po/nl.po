@@ -1,0 +1,1249 @@
+# Météo Charly — Nederlands. Source : français (locales/fr.js).
+# Ton de Charly : chaleureux, un brin d’humour, tutoiement (du, tú, tu, je).
+# Ne pas modifier msgctxt (la clé). Régénérer : node tools/i18n-po.js export
+msgid ""
+msgstr ""
+"Project-Id-Version: Meteo Charly\n"
+"Language-Team: Nederlands\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"X-Source-Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "app.nameCaps"
+msgid "MÉTÉO CHARLY"
+msgstr ""
+
+msgctxt "common.close"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "nav.aria"
+msgid "Navigation principale"
+msgstr ""
+
+msgctxt "nav.weather"
+msgid "Météo"
+msgstr ""
+
+msgctxt "nav.night"
+msgid "Dormir"
+msgstr ""
+
+msgctxt "nav.move"
+msgid "Bouger"
+msgstr ""
+
+msgctxt "nav.leave"
+msgid "Partir"
+msgstr ""
+
+msgctxt "nav.water"
+msgid "Eau"
+msgstr ""
+
+msgctxt "nav.more"
+msgid "Plus"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "nav.more.aria"
+msgid "Plus : mes spots, alertes, véhicule, réglages, aide"
+msgstr ""
+
+msgctxt "menu.title"
+msgid "Menu"
+msgstr ""
+
+msgctxt "menu.spots"
+msgid "Mes spots"
+msgstr ""
+
+msgctxt "menu.spots.sub"
+msgid "Ajouter, trier, importer"
+msgstr ""
+
+msgctxt "menu.alerts"
+msgid "Alertes & hors connexion"
+msgstr ""
+
+msgctxt "menu.solar"
+msgid "Mon solaire"
+msgstr ""
+
+msgctxt "menu.solar.sub"
+msgid "Configurer mes panneaux"
+msgstr ""
+
+msgctxt "menu.help"
+msgid "❓ Aide : le mode d’emploi illustré"
+msgstr ""
+
+msgctxt "settings.appearance"
+msgid "Apparence"
+msgstr ""
+
+msgctxt "settings.theme"
+msgid "Thème"
+msgstr ""
+
+msgctxt "theme.light"
+msgid "☀ Jour"
+msgstr ""
+
+msgctxt "theme.dark"
+msgid "☾ Nuit"
+msgstr ""
+
+msgctxt "theme.auto"
+msgid "◐ Auto"
+msgstr ""
+
+msgctxt "settings.language"
+msgid "Langue"
+msgstr ""
+
+msgctxt "lang.auto"
+msgid "Automatique (langue du téléphone)"
+msgstr ""
+
+msgctxt "settings.sky"
+msgid "Ciel vivant · soleil, vent et pluie animés"
+msgstr ""
+
+msgctxt "settings.allPills"
+msgid "Météo sur toutes les villes (sinon : sur le lieu touché)"
+msgstr ""
+
+msgctxt "settings.reduceMotion"
+msgid "Réduire les animations"
+msgstr ""
+
+msgctxt "settings.textSize"
+msgid "Taille du texte"
+msgstr ""
+
+msgctxt "textSize.normal"
+msgid "A Normal"
+msgstr ""
+
+msgctxt "textSize.large"
+msgid "A Grand"
+msgstr ""
+
+msgctxt "textSize.xlarge"
+msgid "A Très grand"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.map.aria"
+msgid "Carte météo interactive"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.query.aria"
+msgid "Rechercher une ville, une adresse, un spot ou des coordonnées GPS"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "ui.query.placeholder"
+msgid "Ville, adresse, spot ou GPS…"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.info.aria"
+msgid "À propos"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.layersFab.aria"
+msgid "Calques de la carte"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.layersFab.title"
+msgid "Calques de la carte"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotsFab.aria"
+msgid "Masquer mes spots"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.spotsFab.title"
+msgid "Masquer mes spots"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.locate.aria"
+msgid "Ma position"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.locate.title"
+msgid "Ma position"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.nightPanel.aria"
+msgid "Où dort-on ce soir ?"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.nightGrip.aria"
+msgid "Réduire le panneau"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.nightClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.nightWhen.aria"
+msgid "Quelle nuit ?"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.nightRadius.aria"
+msgid "Rayon de recherche"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.page.1.aria"
+msgid "Univers de voyage"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.modesFold.aria"
+msgid "Replier les univers"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.discoveryCategories.aria"
+msgid "Types d’activités"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.discoveryRetry.aria"
+msgid "Relancer la recherche"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.sheet.aria"
+msgid "Prévisions"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.handle.aria"
+msgid "Glisser ou toucher pour changer la taille du panneau"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.sheet.1.aria"
+msgid "Taille du panneau"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.sheetImmersive.aria"
+msgid "Carte immersive"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.sheetImmersive.title"
+msgid "Carte immersive"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.sheetCompact.aria"
+msgid "Prévisions compactes"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.sheetCompact.title"
+msgid "Prévisions compactes"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.sheetDetail.aria"
+msgid "Prévisions détaillées"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.sheetDetail.title"
+msgid "Prévisions détaillées"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.toggleSheet.aria"
+msgid "Afficher les prévisions"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.layerLegend.aria"
+msgid "Changer de calque"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.contextFilters.aria"
+msgid "Filtres du contexte"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "ui.vehicleHeight.placeholder"
+msgid "ex. 2,90"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "ui.vehicleWeight.placeholder"
+msgid "ex. 3,5"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.contextClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.discoveryClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.activityClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.layerClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.moveGrip.aria"
+msgid "Réduire le panneau"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.compareClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.moveHelp.aria"
+msgid "Comment marche Bouger ?"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.moveHelp.title"
+msgid "Comment marche Bouger ?"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.moveWant.aria"
+msgid "Mon envie"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.moveWhen.aria"
+msgid "Quand ?"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.waterNeed.aria"
+msgid "Je cherche"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotSearch.aria"
+msgid "Rechercher un spot"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "ui.spotSearch.placeholder"
+msgid "Rechercher un spot…"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotCountryFilter.aria"
+msgid "Filtrer par pays"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotCategoryFilter.aria"
+msgid "Catégorie"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotListFilter.aria"
+msgid "Liste"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotManager.1.aria"
+msgid "Type de lieu"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.spotCancel.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "ui.spotCountry.placeholder"
+msgid "France, Espagne…"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "ui.spotCategory.placeholder"
+msgid "Nature, aire, camping…"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "ui.spotLists.placeholder"
+msgid "Hiver, Bretagne, à découvrir…"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.travelClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.about.1.aria"
+msgid "Liens"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.helpClose.aria"
+msgid "Fermer l’aide"
+msgstr ""
+
+#. Info-bulle (title).
+msgctxt "ui.helpFrame.title"
+msgid "Mode d’emploi de Météo Charly"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.airesClose.aria"
+msgid "Fermer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "ui.waterClose.aria"
+msgid "Fermer"
+msgstr ""
+
+msgctxt "ui.nightPanel.1"
+msgid "CHARLY CHERCHE POUR TOI"
+msgstr ""
+
+msgctxt "ui.nightTitle"
+msgid "Où dort-on ce soir ?"
+msgstr ""
+
+msgctxt "ui.nightWhen.1"
+msgid "Ce soir"
+msgstr ""
+
+msgctxt "ui.nightWhen.2"
+msgid "Demain soir"
+msgstr ""
+
+msgctxt "ui.nightRadius.1"
+msgid "30 km"
+msgstr ""
+
+msgctxt "ui.nightRadius.2"
+msgid "60 km"
+msgstr ""
+
+msgctxt "ui.nightRadius.3"
+msgid "120 km"
+msgstr ""
+
+msgctxt "ui.nightFree"
+msgid "Gratuit seulement"
+msgstr ""
+
+msgctxt "ui.nightPanel.2"
+msgid "Lieux © OpenStreetMap · météo Open-Meteo · vérifie la réglementation sur place."
+msgstr ""
+
+msgctxt "ui.weatherMode.1"
+msgid "Météo"
+msgstr ""
+
+msgctxt "ui.activityMode.1"
+msgid "Découvrir"
+msgstr ""
+
+msgctxt "ui.waterMode.1"
+msgid "Services"
+msgstr ""
+
+msgctxt "ui.energyMode.1"
+msgid "Énergie"
+msgstr ""
+
+msgctxt "ui.discoveryZoom"
+msgid "Zoomer ici ＋"
+msgstr ""
+
+msgctxt "ui.status"
+msgid "Chargement de la carte…"
+msgstr ""
+
+msgctxt "ui.miniDate"
+msgid "Aujourd’hui"
+msgstr ""
+
+msgctxt "ui.universeKicker"
+msgid "EXPLORER · MÉTÉO"
+msgstr ""
+
+msgctxt "ui.universeTitle"
+msgid "Prévisions sur la carte"
+msgstr ""
+
+msgctxt "ui.layerLegend"
+msgid "Calques ⌄"
+msgstr ""
+
+msgctxt "ui.discoveryPanel.1"
+msgid "À découvrir ici"
+msgstr ""
+
+msgctxt "ui.discoveryListOpen"
+msgid "Liste complète ›"
+msgstr ""
+
+msgctxt "ui.discoveryTime"
+msgid "🕒 Aujourd’hui · 12:00 ⌄"
+msgstr ""
+
+msgctxt "ui.waterPanel.1"
+msgid "🚰 Points d’eau"
+msgstr ""
+
+msgctxt "ui.waterListOpen"
+msgid "Liste ›"
+msgstr ""
+
+msgctxt "ui.waterSearch"
+msgid "Rechercher dans cette zone"
+msgstr ""
+
+msgctxt "ui.waterPanel.2"
+msgid "Données OSM · Vérifie la signalisation sur place."
+msgstr ""
+
+msgctxt "ui.airesPanel.1"
+msgid "🚐 Aires & vidange"
+msgstr ""
+
+msgctxt "ui.airesListOpen"
+msgid "Liste ›"
+msgstr ""
+
+msgctxt "ui.airesSearch"
+msgid "Mettre à jour cette zone"
+msgstr ""
+
+msgctxt "ui.airesCredit"
+msgid "© contributeurs OpenStreetMap · vérifie la réglementation sur place."
+msgstr ""
+
+msgctxt "ui.explore.1"
+msgid "PRÉVISIONS · HEURE LOCALE"
+msgstr ""
+
+msgctxt "ui.dateLabel"
+msgid "Aujourd’hui"
+msgstr ""
+
+msgctxt "ui.now"
+msgid "Maintenant"
+msgstr ""
+
+msgctxt "ui.explore.2"
+msgid "Heure"
+msgstr ""
+
+msgctxt "ui.explore.3"
+msgid "00h"
+msgstr ""
+
+msgctxt "ui.explore.4"
+msgid "06h"
+msgstr ""
+
+msgctxt "ui.explore.5"
+msgid "12h"
+msgstr ""
+
+msgctxt "ui.explore.6"
+msgid "18h"
+msgstr ""
+
+msgctxt "ui.explore.7"
+msgid "23h"
+msgstr ""
+
+msgctxt "ui.explore.8"
+msgid "Touche une ville ou un ◆ pour sa fiche détaillée."
+msgstr ""
+
+msgctxt "ui.count"
+msgid "Déplace la carte pour explorer"
+msgstr ""
+
+msgctxt "ui.sheet.2"
+msgid "Open-Meteo"
+msgstr ""
+
+msgctxt "ui.travelOpen.1"
+msgid "Notifications et prévisions enregistrées"
+msgstr ""
+
+msgctxt "ui.menuDialog.1"
+msgid "Mon véhicule"
+msgstr ""
+
+msgctxt "ui.menuDialog.2"
+msgid "Pour écarter les aires et parkings trop bas ou interdits à ton poids. Vide : aucune limitation."
+msgstr ""
+
+msgctxt "ui.menuDialog.3"
+msgid "Hauteur (m)"
+msgstr ""
+
+msgctxt "ui.menuDialog.4"
+msgid "Poids total (t)"
+msgstr ""
+
+msgctxt "ui.contextDialog.1"
+msgid "MON SPOT"
+msgstr ""
+
+msgctxt "ui.discoveryDialog.1"
+msgid "OPENSTREETMAP"
+msgstr ""
+
+msgctxt "ui.discoveryDialog.2"
+msgid "Activités & découvertes"
+msgstr ""
+
+msgctxt "ui.discoveryDialog.3"
+msgid "Lieux et itinéraires cartographiés, pas un agenda. Les horaires, prix et accès ne sont pas garantis."
+msgstr ""
+
+msgctxt "ui.discoveryDialog.4"
+msgid "Prioriser selon la météo de la zone"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.discoveryDialog.5"
+msgid "Données © <a href=\"https://www.openstreetmap.org/copyright\">contributeurs OpenStreetMap</a> (ODbL), via OpenFreeMap, et lieux géolocalisés de Wikipédia. Distance à vol d’oiseau depuis le centre de la carte."
+msgstr ""
+
+msgctxt "ui.layerDialog.1"
+msgid "EXPLORER LA CARTE"
+msgstr ""
+
+msgctxt "ui.layerDialog.2"
+msgid "Calques de la carte"
+msgstr ""
+
+msgctxt "ui.layerDialog.3"
+msgid "Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte."
+msgstr ""
+
+msgctxt "ui.solarSettings.1"
+msgid "☀️ Mon installation solaire"
+msgstr ""
+
+msgctxt "ui.solarSettings.2"
+msgid "Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre."
+msgstr ""
+
+msgctxt "ui.solarSettings.3"
+msgid "Puissance des panneaux (Wc)"
+msgstr ""
+
+msgctxt "ui.solarSettings.4"
+msgid "Rendement global estimé (%)"
+msgstr ""
+
+msgctxt "ui.solarSave"
+msgid "Enregistrer"
+msgstr ""
+
+msgctxt "ui.solarSettings.5"
+msgid "Estimation = énergie solaire horizontale × puissance nominale × rendement global. Ombrage, inclinaison, température, batterie pleine et matériel peuvent réduire la production réelle."
+msgstr ""
+
+msgctxt "ui.moveIntro.1"
+msgid "NOUVEAU · BOUGER"
+msgstr ""
+
+msgctxt "ui.moveIntroTitle"
+msgid "Il pleut ici ? Charly cherche le soleil pour toi."
+msgstr ""
+
+msgctxt "ui.moveIntro.2"
+msgid "Chaque kilomètre doit se mériter : Charly ne te dit de bouger que si le soleil gagné vaut la route."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveIntro.3"
+msgid "<b>Ici sert de référence</b> : ta position, ou le centre de la carte."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveIntroSpots.1"
+msgid "<b>Tes spots jusqu’à 3 h 30</b> de route, aujourd’hui ou demain."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveIntro.4"
+msgid "<strong>Bouge !</strong>À 35 min, +6 h de soleil"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveIntro.5"
+msgid "<strong>Reste.</strong>La route n’apporterait rien"
+msgstr ""
+
+msgctxt "ui.moveIntroGo"
+msgid "C’est parti !"
+msgstr ""
+
+msgctxt "ui.moveIntro.6"
+msgid "📖 Tout savoir sur Bouger"
+msgstr ""
+
+msgctxt "ui.moveTitle"
+msgid "Je bouge ou je reste ?"
+msgstr ""
+
+msgctxt "ui.moveFrom"
+msgid "Depuis ta position"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveWant.1"
+msgid "<span>☀️</span>Meilleur temps"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveWant.2"
+msgid "<span>💧</span>Besoin d’eau"
+msgstr ""
+
+msgctxt "ui.moveWhen.1"
+msgid "Aujourd’hui"
+msgstr ""
+
+msgctxt "ui.moveWhen.2"
+msgid "Demain"
+msgstr ""
+
+msgctxt "ui.waterNeed.1"
+msgid "💧 Eau"
+msgstr ""
+
+msgctxt "ui.waterNeed.2"
+msgid "♻️ Vidange"
+msgstr ""
+
+msgctxt "ui.waterFree"
+msgid "Gratuit"
+msgstr ""
+
+msgctxt "ui.moveGps"
+msgid "📍 Depuis ma position"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveNightGo.html"
+msgid "🌙 Délogé ? <b>Partir maintenant</b>"
+msgstr ""
+
+msgctxt "ui.compareDialog.1"
+msgid "Comment Charly décide ?"
+msgstr ""
+
+msgctxt "ui.compareDialog.2"
+msgid "Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon ton envie (soleil, pluie, rafales, température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3 h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont exclus. Consulte les alertes officielles avant de prendre la route."
+msgstr ""
+
+msgctxt "ui.compareDialog.3"
+msgid "« Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange."
+msgstr ""
+
+msgctxt "ui.welcomeTitle"
+msgid "Bienvenue à bord !"
+msgstr ""
+
+msgctxt "ui.welcome.1"
+msgid "Météo Charly garde tes spots (aires, criques, parkings, maisons d’amis) et te dit où le ciel sera le plus clément. Ta liste démarre vide et reste sur ton téléphone : elle n’est ni envoyée ni partagée."
+msgstr ""
+
+msgctxt "ui.welcomeAdd"
+msgid "📍 Ajouter mon premier spot"
+msgstr ""
+
+msgctxt "ui.welcomeImport"
+msgid "📂 Importer un fichier GPX"
+msgstr ""
+
+msgctxt "ui.welcomeExplore"
+msgid "Explorer d’abord"
+msgstr ""
+
+msgctxt "ui.welcome.2"
+msgid "Astuce : un appui long sur la carte pose un spot à cet endroit."
+msgstr ""
+
+msgctxt "ui.locAsk.1"
+msgid "AVANT DE PRENDRE LA ROUTE"
+msgstr ""
+
+msgctxt "ui.locTitle"
+msgid "Charly a besoin de savoir où tu es"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locAsk.2"
+msgid "Pour te donner la météo <b>là où tu es</b>, et pas à Paris par défaut."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locAsk.3"
+msgid "<b>La carte s’ouvre sur toi</b>, avec la météo de ton coin."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locAsk.4"
+msgid "<b>Dormir</b> : les meilleurs lieux de nuit autour de toi."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locAsk.5"
+msgid "<b>Eau</b> : le robinet ou la vidange le plus proche."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locAsk.6"
+msgid "<b>Bouger</b> : le soleil gagné vaut-il la route&nbsp;?"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locAsk.7"
+msgid "Ta position n’est ni stockée en ligne ni partagée : elle sert seulement à demander la météo et les lieux autour de toi. <b>Jamais de suivi en arrière-plan.</b>"
+msgstr ""
+
+msgctxt "ui.locAllow"
+msgid "📍 Autoriser la localisation"
+msgstr ""
+
+msgctxt "ui.locLater"
+msgid "Plus tard"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locAsk.8"
+msgid "Android va te demander : choisis « Pendant l’utilisation de l’appli ».<br>Tu pourras changer d’avis dans les réglages."
+msgstr ""
+
+msgctxt "ui.locDenied.1"
+msgid "PAS DE SOUCI"
+msgstr ""
+
+msgctxt "ui.locDenied.2"
+msgid "Charly fera sans, pour l’instant"
+msgstr ""
+
+msgctxt "ui.locDenied.3"
+msgid "La carte démarre sur la France. Touche une ville ou un spot pour sa météo ; Dormir, Eau et Bouger partiront du centre de la carte."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.locDenied.4"
+msgid "Pour l’activer plus tard : le bouton <b>◎</b> sur la carte, ou les réglages Android › Applications › Météo Charly › Autorisations."
+msgstr ""
+
+msgctxt "ui.locOk"
+msgid "C’est noté"
+msgstr ""
+
+msgctxt "ui.locBlocked.1"
+msgid "LOCALISATION BLOQUÉE"
+msgstr ""
+
+msgctxt "ui.locBlocked.2"
+msgid "Android ne me laisse plus demander"
+msgstr ""
+
+msgctxt "ui.locBlocked.3"
+msgid "Tu as refusé deux fois : toi seul peux la réactiver, dans les réglages de l’app."
+msgstr ""
+
+msgctxt "ui.locSettings"
+msgid "⚙️ Ouvrir les réglages"
+msgstr ""
+
+msgctxt "ui.locWithout"
+msgid "Continuer sans"
+msgstr ""
+
+msgctxt "ui.locBlocked.4"
+msgid "📖 Comment faire, pas à pas ?"
+msgstr ""
+
+msgctxt "ui.spotManager.2"
+msgid "Mes spots"
+msgstr ""
+
+msgctxt "ui.spotCountryFilter.1"
+msgid "Tous les pays"
+msgstr ""
+
+msgctxt "ui.spotKindAll"
+msgid "Tous"
+msgstr ""
+
+msgctxt "ui.spotKindGood"
+msgid "Mes spots"
+msgstr ""
+
+msgctxt "ui.spotKindAvoid"
+msgid "⛔ À éviter"
+msgstr ""
+
+msgctxt "ui.spotManager.3"
+msgid "Favoris seulement"
+msgstr ""
+
+msgctxt "ui.spotManager.4"
+msgid "Appliquer ces filtres à la carte"
+msgstr ""
+
+msgctxt "ui.spotAdd"
+msgid "＋ Spot"
+msgstr ""
+
+msgctxt "ui.spotAddAvoid"
+msgid "＋ À éviter"
+msgstr ""
+
+msgctxt "ui.spotImport"
+msgid "Importer GPX"
+msgstr ""
+
+msgctxt "ui.spotExport"
+msgid "Exporter GPX"
+msgstr ""
+
+msgctxt "ui.spotShare"
+msgid "📤 Partager la liste"
+msgstr ""
+
+msgctxt "ui.spotTravel"
+msgid "🔔 Alertes · hors ligne"
+msgstr ""
+
+msgctxt "ui.backupNow"
+msgid "💾 Exporter maintenant"
+msgstr ""
+
+msgctxt "ui.spotEditorTitle"
+msgid "Ajouter un spot"
+msgstr ""
+
+msgctxt "ui.spotGPS"
+msgid "🚐 Ma position"
+msgstr ""
+
+msgctxt "ui.spotMap"
+msgid "⌖ Sur la carte"
+msgstr ""
+
+msgctxt "ui.spotForm.1"
+msgid "Nom"
+msgstr ""
+
+msgctxt "ui.spotForm.2"
+msgid "Pays"
+msgstr ""
+
+msgctxt "ui.spotForm.3"
+msgid "Latitude"
+msgstr ""
+
+msgctxt "ui.spotForm.4"
+msgid "Longitude"
+msgstr ""
+
+msgctxt "ui.spotForm.5"
+msgid "Catégorie"
+msgstr ""
+
+msgctxt "ui.spotForm.6"
+msgid "Listes personnalisées (séparées par des virgules)"
+msgstr ""
+
+msgctxt "ui.spotForm.7"
+msgid "⛔ Lieu à éviter"
+msgstr ""
+
+msgctxt "ui.spotForm.8"
+msgid "Favori ★"
+msgstr ""
+
+msgctxt "ui.spotForm.9"
+msgid "Payant €"
+msgstr ""
+
+msgctxt "ui.spotDescriptionLabel.t0"
+msgid "Description / raison à éviter"
+msgstr ""
+
+msgctxt "ui.spotForm.10"
+msgid "Enregistrer"
+msgstr ""
+
+msgctxt "ui.travelDialog.1"
+msgid "PRÉPARER LA ROUTE"
+msgstr ""
+
+msgctxt "ui.travelDialog.2"
+msgid "🔔 Alertes et hors connexion"
+msgstr ""
+
+msgctxt "ui.travelDialog.3"
+msgid "Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h."
+msgstr ""
+
+msgctxt "ui.travelDialog.4"
+msgid "Activer les alertes météo"
+msgstr ""
+
+msgctxt "ui.travelDialog.5"
+msgid "Surveiller aussi là où je dors (dernière position ou destination « Y aller », moins de 36 h)"
+msgstr ""
+
+msgctxt "ui.travelDialog.6"
+msgid "Rafales (km/h)"
+msgstr ""
+
+msgctxt "ui.travelDialog.7"
+msgid "Pluie (%)"
+msgstr ""
+
+msgctxt "ui.travelDialog.8"
+msgid "Gel (°C)"
+msgstr ""
+
+msgctxt "ui.travelDialog.9"
+msgid "Chaleur (°C)"
+msgstr ""
+
+msgctxt "ui.alertSave"
+msgid "Enregistrer les seuils"
+msgstr ""
+
+msgctxt "ui.alertCheck"
+msgid "Vérifier les prochaines 24 h"
+msgstr ""
+
+msgctxt "ui.alertTest"
+msgid "🔔 Tester une notification"
+msgstr ""
+
+msgctxt "ui.alertSettings"
+msgid "Ouvrir les réglages de notification"
+msgstr ""
+
+msgctxt "ui.travelDialog.10"
+msgid "Prévisions hors connexion"
+msgstr ""
+
+msgctxt "ui.travelDialog.11"
+msgid "Télécharge les prévisions de tes spots avant de partir. Les données sont datées et restent consultables sans Internet ; le fond cartographique n’est pas garanti hors ligne (carte simplifiée si indisponible ; relance l’application après reconnexion)."
+msgstr ""
+
+msgctxt "ui.travelDialog.12"
+msgid "Spots à télécharger"
+msgstr ""
+
+msgctxt "ui.offlineScope.1"
+msgid "Favoris"
+msgstr ""
+
+msgctxt "ui.offlineScope.2"
+msgid "Tous mes spots"
+msgstr ""
+
+msgctxt "ui.offlineGet"
+msgid "Télécharger"
+msgstr ""
+
+msgctxt "ui.offlineStop"
+msgid "Arrêter"
+msgstr ""
+
+msgctxt "ui.travelDialog.13"
+msgid "💧 Eau hors connexion"
+msgstr ""
+
+msgctxt "ui.travelDialog.14"
+msgid "Les aires et vidanges d’Europe sont déjà dans l’appli. Les robinets et bornes d’eau d’OpenStreetMap sont gardés 60 jours dès que tu les cherches avec du réseau ; enregistre aussi une zone avant de partir dans un coin sans réseau. « Télécharger » ci-dessus prend aussi l’eau autour des spots choisis."
+msgstr ""
+
+msgctxt "ui.waterOfflineGet"
+msgid "💧 Enregistrer l’eau autour de moi"
+msgstr ""
+
+msgctxt "ui.waterOfflineClear"
+msgid "Effacer"
+msgstr ""
+
+msgctxt "ui.askNo"
+msgid "Annuler"
+msgstr ""
+
+msgctxt "ui.askYes"
+msgid "Oui"
+msgstr ""
+
+msgctxt "ui.aboutTitle"
+msgid "Météo Charly"
+msgstr ""
+
+msgctxt "ui.about.2"
+msgid "La météo de la route pour la vie en van : où dormir ce soir, où trouver de l’eau, s’il vaut la peine de bouger. Sans pub, sans compte, sans blabla. Le ciel, lui, n’a signé aucun contrat : vérifie toujours sur place."
+msgstr ""
+
+msgctxt "ui.about.3"
+msgid "Sur ce téléphone"
+msgstr ""
+
+msgctxt "ui.about.4"
+msgid "Ta vie privée"
+msgstr ""
+
+msgctxt "ui.about.5"
+msgid "Aucun compte, aucune publicité, aucun pisteur."
+msgstr ""
+
+msgctxt "ui.about.6"
+msgid "Tes spots et réglages restent sur le téléphone ; exporte-les en GPX pour les sauvegarder."
+msgstr ""
+
+msgctxt "ui.about.7"
+msgid "Pour la météo, la carte et les lieux, l’app interroge directement les services ci-dessous avec la zone affichée, jamais ton identité."
+msgstr ""
+
+msgctxt "ui.about.8"
+msgid "Données et crédits"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.about.9"
+msgid "<strong>Météo</strong> · <a href=\"https://open-meteo.com/\">Open-Meteo</a>, données <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
+msgstr ""
+
+msgctxt "ui.about.10"
+msgid "Carte"
+msgstr ""
+
+msgctxt "ui.about.11"
+msgid "OpenFreeMap"
+msgstr ""
+
+msgctxt "ui.about.12"
+msgid "contributeurs OpenStreetMap"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.about.13"
+msgid "<strong>Aires, eau, lieux</strong> · © <a href=\"https://www.openstreetmap.org/copyright\">contributeurs OpenStreetMap</a>, base <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">ODbL 1.0</a>, via <a href=\"https://postpass.geofabrik.de/\">Postpass (Geofabrik)</a>"
+msgstr ""
+
+msgctxt "ui.about.14"
+msgid "Recherche d’adresses"
+msgstr ""
+
+msgctxt "ui.about.15"
+msgid "Photon (komoot)"
+msgstr ""
+
+msgctxt "ui.about.16"
+msgid "contributeurs OpenStreetMap"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.about.17"
+msgid "<strong>Découvrir</strong> · <a href=\"https://fr.wikipedia.org/\">Wikipédia</a>, textes <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.fr\">CC BY-SA 4.0</a>"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.about.18"
+msgid "<strong>Moteur de carte</strong> · <a href=\"https://maplibre.org/\">MapLibre GL JS</a> (licence BSD)"
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.about.19"
+msgid "<strong>Lever du soleil</strong> · formules astronomiques de la NOAA"
+msgstr ""
+
+msgctxt "ui.about.20"
+msgid "📖 Mode d’emploi"
+msgstr ""
+
+msgctxt "ui.about.21"
+msgid "Code source"
+msgstr ""
+
+msgctxt "ui.about.22"
+msgid "Signaler un problème"
+msgstr ""
+
+msgctxt "ui.about.23"
+msgid "Confidentialité"
+msgstr ""
+
+msgctxt "ui.close"
+msgid "Fermer"
+msgstr ""
+
+msgctxt "ui.helpTitle"
+msgid "❓ Aide"
+msgstr ""
+
+msgctxt "ui.airesKicker"
+msgid "AIRES & VIDANGE"
+msgstr ""
+
+msgctxt "ui.airesTitle"
+msgid "À proximité"
+msgstr ""
+
+msgctxt "ui.waterDialog.1"
+msgid "POINTS D’EAU"
+msgstr ""
+
+msgctxt "ui.waterTitle"
+msgid "À proximité"
+msgstr ""
