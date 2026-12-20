@@ -158,50 +158,21 @@ msgctxt "ui.info.aria"
 msgid "À propos"
 msgstr "About"
 
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.layersFab.aria"
+msgctxt "common.mapLayers"
 msgid "Calques de la carte"
 msgstr "Map layers"
 
-#. Info-bulle (title).
-msgctxt "ui.layersFab.title"
-msgid "Calques de la carte"
-msgstr "Map Layers"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.spotsFab.aria"
+msgctxt "ui.spotsFab"
 msgid "Masquer mes spots"
 msgstr "Hide spots"
 
-#. Info-bulle (title).
-msgctxt "ui.spotsFab.title"
-msgid "Masquer mes spots"
-msgstr "Hide spots"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.locate.aria"
+msgctxt "ui.locate"
 msgid "Ma position"
 msgstr "My location"
 
-#. Info-bulle (title).
-msgctxt "ui.locate.title"
-msgid "Ma position"
-msgstr "My location"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.nightPanel.aria"
-msgid "Où dort-on ce soir ?"
-msgstr "Where are we sleeping tonight?"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.nightGrip.aria"
+msgctxt "common.collapsePanel"
 msgid "Réduire le panneau"
 msgstr "Reduce panel"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.nightClose.aria"
-msgid "Fermer"
-msgstr "Close"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.nightWhen.aria"
@@ -248,33 +219,15 @@ msgctxt "ui.sheet.1.aria"
 msgid "Taille du panneau"
 msgstr "Size of panel"
 
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.sheetImmersive.aria"
+msgctxt "ui.sheetImmersive"
 msgid "Carte immersive"
 msgstr "Immersive map"
 
-#. Info-bulle (title).
-msgctxt "ui.sheetImmersive.title"
-msgid "Carte immersive"
-msgstr "Immersive map"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.sheetCompact.aria"
+msgctxt "ui.sheetCompact"
 msgid "Prévisions compactes"
 msgstr "Compact forecasts"
 
-#. Info-bulle (title).
-msgctxt "ui.sheetCompact.title"
-msgid "Prévisions compactes"
-msgstr "Compact forecasts"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.sheetDetail.aria"
-msgid "Prévisions détaillées"
-msgstr "Detailed forecasts"
-
-#. Info-bulle (title).
-msgctxt "ui.sheetDetail.title"
+msgctxt "ui.sheetDetail"
 msgid "Prévisions détaillées"
 msgstr "Detailed forecasts"
 
@@ -303,43 +256,7 @@ msgctxt "ui.vehicleWeight.placeholder"
 msgid "ex. 3,5"
 msgstr "ex. 3,5"
 
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.contextClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.discoveryClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.activityClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.layerClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.moveGrip.aria"
-msgid "Réduire le panneau"
-msgstr "Reduce panel"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.compareClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.moveHelp.aria"
-msgid "Comment marche Bouger ?"
-msgstr "How does \"moving\" work?"
-
-#. Info-bulle (title).
-msgctxt "ui.moveHelp.title"
+msgctxt "ui.moveHelp"
 msgid "Comment marche Bouger ?"
 msgstr "How does \"moving\" work?"
 
@@ -359,11 +276,6 @@ msgid "Je cherche"
 msgstr "I look for"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.spotClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.spotSearch.aria"
 msgid "Rechercher un spot"
 msgstr "Look for a spot"
@@ -378,8 +290,7 @@ msgctxt "ui.spotCountryFilter.aria"
 msgid "Filtrer par pays"
 msgstr "Filter by country"
 
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.spotCategoryFilter.aria"
+msgctxt "common.category"
 msgid "Catégorie"
 msgstr "Category"
 
@@ -392,11 +303,6 @@ msgstr "List"
 msgctxt "ui.spotManager.1.aria"
 msgid "Type de lieu"
 msgstr "Type of location"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.spotCancel.aria"
-msgid "Fermer"
-msgstr "Close"
 
 #. Texte grisé dans un champ vide.
 msgctxt "ui.spotCountry.placeholder"
@@ -414,11 +320,6 @@ msgid "Hiver, Bretagne, à découvrir…"
 msgstr "Winter, Brittany, waiting to be discovered…"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.travelClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.about.1.aria"
 msgid "Liens"
 msgstr "Links"
@@ -432,16 +333,6 @@ msgstr "Close help"
 msgctxt "ui.helpFrame.title"
 msgid "Mode d’emploi de Météo Charly"
 msgstr "User manual of the app"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.airesClose.aria"
-msgid "Fermer"
-msgstr "Close"
-
-#. Lu par le lecteur d’écran (aria-label), invisible.
-msgctxt "ui.waterClose.aria"
-msgid "Fermer"
-msgstr "Close"
 
 msgctxt "ui.nightPanel.1"
 msgid "CHARLY CHERCHE POUR TOI"
@@ -479,10 +370,6 @@ msgctxt "ui.nightPanel.2"
 msgid "Lieux © OpenStreetMap · météo Open-Meteo · vérifie la réglementation sur place."
 msgstr "Places © OpenStreetMap · weather Open-Meteo · check the local regulations."
 
-msgctxt "ui.weatherMode.1"
-msgid "Météo"
-msgstr "Weather"
-
 msgctxt "ui.activityMode.1"
 msgid "Découvrir"
 msgstr "Discover"
@@ -502,10 +389,6 @@ msgstr "Zoom here +"
 msgctxt "ui.status"
 msgid "Chargement de la carte…"
 msgstr "Loading map…"
-
-msgctxt "ui.miniDate"
-msgid "Aujourd’hui"
-msgstr "Today"
 
 msgctxt "ui.universeKicker"
 msgid "EXPLORER · MÉTÉO"
@@ -535,7 +418,7 @@ msgctxt "ui.waterPanel.1"
 msgid "🚰 Points d’eau"
 msgstr "🚰 Water taps"
 
-msgctxt "ui.waterListOpen"
+msgctxt "common.listMore"
 msgid "Liste ›"
 msgstr "List ›"
 
@@ -551,10 +434,6 @@ msgctxt "ui.airesPanel.1"
 msgid "🚐 Aires & vidange"
 msgstr "🚐 Service areas & waste disposal"
 
-msgctxt "ui.airesListOpen"
-msgid "Liste ›"
-msgstr "List ›"
-
 msgctxt "ui.airesSearch"
 msgid "Mettre à jour cette zone"
 msgstr "Update this area"
@@ -566,10 +445,6 @@ msgstr "© OpenStreetMap contributors · check local regulations."
 msgctxt "ui.explore.1"
 msgid "PRÉVISIONS · HEURE LOCALE"
 msgstr "FORECAST · LOCAL TIME"
-
-msgctxt "ui.dateLabel"
-msgid "Aujourd’hui"
-msgstr "Today"
 
 msgctxt "ui.now"
 msgid "Maintenant"
@@ -660,10 +535,6 @@ msgctxt "ui.layerDialog.1"
 msgid "EXPLORER LA CARTE"
 msgstr "EXPLORE THE MAP"
 
-msgctxt "ui.layerDialog.2"
-msgid "Calques de la carte"
-msgstr "Map layers"
-
 msgctxt "ui.layerDialog.3"
 msgid "Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte."
 msgstr "Choose the information displayed directly on the cities. The hourly values ​​correspond to the day and time shown on the map."
@@ -684,7 +555,7 @@ msgctxt "ui.solarSettings.4"
 msgid "Rendement global estimé (%)"
 msgstr "Estimated overall yield (%)"
 
-msgctxt "ui.solarSave"
+msgctxt "common.save"
 msgid "Enregistrer"
 msgstr "Save"
 
@@ -749,14 +620,6 @@ msgstr "<span>☀️</span>Best weather"
 msgctxt "ui.moveWant.2"
 msgid "<span>💧</span>Besoin d’eau"
 msgstr "<span>💧</span>Need water"
-
-msgctxt "ui.moveWhen.1"
-msgid "Aujourd’hui"
-msgstr "Today"
-
-msgctxt "ui.moveWhen.2"
-msgid "Demain"
-msgstr "Tomorrow"
 
 msgctxt "ui.waterNeed.1"
 msgid "💧 Eau"
@@ -911,10 +774,6 @@ msgctxt "ui.locBlocked.4"
 msgid "📖 Comment faire, pas à pas ?"
 msgstr "📖 How-to, step by step?"
 
-msgctxt "ui.spotManager.2"
-msgid "Mes spots"
-msgstr "My spots"
-
 msgctxt "ui.spotCountryFilter.1"
 msgid "Tous les pays"
 msgstr "All countries"
@@ -922,14 +781,6 @@ msgstr "All countries"
 msgctxt "ui.spotKindAll"
 msgid "Tous"
 msgstr "All"
-
-msgctxt "ui.spotKindGood"
-msgid "Mes spots"
-msgstr "My spots"
-
-msgctxt "ui.spotKindAvoid"
-msgid "⛔ À éviter"
-msgstr "⛔ To be avoided"
 
 msgctxt "ui.spotManager.3"
 msgid "Favoris seulement"
@@ -995,17 +846,9 @@ msgctxt "ui.spotForm.4"
 msgid "Longitude"
 msgstr "Longitude"
 
-msgctxt "ui.spotForm.5"
-msgid "Catégorie"
-msgstr "Category"
-
 msgctxt "ui.spotForm.6"
 msgid "Listes personnalisées (séparées par des virgules)"
 msgstr "Custom lists (comma-separated)"
-
-msgctxt "ui.spotForm.7"
-msgid "⛔ Lieu à éviter"
-msgstr "⛔ Spot to avoid"
 
 msgctxt "ui.spotForm.8"
 msgid "Favori ★"
@@ -1018,10 +861,6 @@ msgstr "Paid €"
 msgctxt "ui.spotDescriptionLabel.t0"
 msgid "Description / raison à éviter"
 msgstr "Description / reason to avoid"
-
-msgctxt "ui.spotForm.10"
-msgid "Enregistrer"
-msgstr "Save"
 
 msgctxt "ui.travelDialog.1"
 msgid "PRÉPARER LA ROUTE"
@@ -1115,10 +954,6 @@ msgctxt "ui.waterOfflineGet"
 msgid "💧 Enregistrer l’eau autour de moi"
 msgstr "💧 Record the water around me"
 
-msgctxt "ui.waterOfflineClear"
-msgid "Effacer"
-msgstr "Erase"
-
 msgctxt "ui.askNo"
 msgid "Annuler"
 msgstr "Cancel"
@@ -1172,7 +1007,7 @@ msgctxt "ui.about.11"
 msgid "OpenFreeMap"
 msgstr "OpenFreeMap"
 
-msgctxt "ui.about.12"
+msgctxt "common.osmContributors"
 msgid "contributeurs OpenStreetMap"
 msgstr "OpenStreetMap contributors"
 
@@ -1188,10 +1023,6 @@ msgstr "Address search"
 msgctxt "ui.about.15"
 msgid "Photon (komoot)"
 msgstr "Photon (komoot)"
-
-msgctxt "ui.about.16"
-msgid "contributeurs OpenStreetMap"
-msgstr "OpenStreetMap contributors"
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.about.17"
@@ -1224,10 +1055,6 @@ msgctxt "ui.about.23"
 msgid "Confidentialité"
 msgstr "Privacy"
 
-msgctxt "ui.close"
-msgid "Fermer"
-msgstr "Close"
-
 msgctxt "ui.helpTitle"
 msgid "❓ Aide"
 msgstr "❓ Help"
@@ -1236,7 +1063,7 @@ msgctxt "ui.airesKicker"
 msgid "AIRES & VIDANGE"
 msgstr "SERVICE AREAS & DUMP STATIONS"
 
-msgctxt "ui.airesTitle"
+msgctxt "common.nearby"
 msgid "À proximité"
 msgstr "Nearby"
 
@@ -1244,6 +1071,440 @@ msgctxt "ui.waterDialog.1"
 msgid "POINTS D’EAU"
 msgstr "WATER POINTS"
 
-msgctxt "ui.waterTitle"
-msgid "À proximité"
-msgstr "Nearby"
+msgctxt "time.justNow"
+msgid "à l’instant"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.minAgo"
+msgid "il y a {n} min"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.hoursAgo"
+msgid "il y a {n} h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.onDate"
+msgid "le {date}"
+msgstr ""
+
+msgctxt "common.clear"
+msgid "Effacer"
+msgstr "Erase"
+
+msgctxt "app.copied"
+msgid "Coordonnées copiées"
+msgstr ""
+
+msgctxt "app.copyFailed"
+msgid "Copie impossible"
+msgstr ""
+
+msgctxt "app.share.somePlace"
+msgid "Un lieu"
+msgstr ""
+
+msgctxt "app.avoidPlace"
+msgid "⛔ Lieu à éviter"
+msgstr "⛔ Spot to avoid"
+
+msgctxt "app.share.footer"
+msgid "— partagé avec Météo Charly"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.share.first"
+msgid "(les {n} premiers)"
+msgstr ""
+
+msgctxt "app.share.avoid"
+msgid "(à éviter)"
+msgstr ""
+
+msgctxt "app.share.copied"
+msgid "Texte du partage copié : colle-le dans ta messagerie"
+msgstr ""
+
+msgctxt "app.avoid"
+msgid "⛔ À éviter"
+msgstr "⛔ To be avoided"
+
+msgctxt "app.spot"
+msgid "Spot"
+msgstr ""
+
+msgctxt "app.paid"
+msgid "€ payant"
+msgstr ""
+
+msgctxt "app.favorite"
+msgid "★ favori"
+msgstr ""
+
+msgctxt "date.todayShort"
+msgid "Auj."
+msgstr ""
+
+msgctxt "date.tomorrowShort"
+msgid "Dem."
+msgstr ""
+
+msgctxt "date.today"
+msgid "Aujourd’hui"
+msgstr "Today"
+
+msgctxt "date.tomorrow"
+msgid "Demain"
+msgstr "Tomorrow"
+
+msgctxt "wx.clearNight"
+msgid "Nuit claire"
+msgstr ""
+
+msgctxt "wx.sunny"
+msgid "Grand soleil"
+msgstr ""
+
+msgctxt "wx.fewCloudsNight"
+msgid "Nuit peu nuageuse"
+msgstr ""
+
+msgctxt "wx.sunnySpells"
+msgid "Belles éclaircies"
+msgstr ""
+
+msgctxt "wx.partlyCloudy"
+msgid "Partiellement nuageux"
+msgstr ""
+
+msgctxt "wx.overcast"
+msgid "Couvert"
+msgstr ""
+
+msgctxt "wx.fog"
+msgid "Brouillard"
+msgstr ""
+
+msgctxt "wx.drizzle"
+msgid "Bruine"
+msgstr ""
+
+msgctxt "wx.freezingRain"
+msgid "Pluie verglaçante"
+msgstr ""
+
+msgctxt "wx.heavyRain"
+msgid "Forte pluie"
+msgstr ""
+
+msgctxt "wx.rain"
+msgid "Pluie"
+msgstr ""
+
+msgctxt "wx.snow"
+msgid "Neige"
+msgstr ""
+
+msgctxt "wx.heavyShowers"
+msgid "Fortes averses"
+msgstr ""
+
+msgctxt "wx.showers"
+msgid "Averses"
+msgstr ""
+
+msgctxt "wx.storms"
+msgid "Orages"
+msgstr ""
+
+msgctxt "wx.variable"
+msgid "Variable"
+msgstr ""
+
+msgctxt "tip.storm"
+msgid "⚡ Orages annoncés : on évite les pins, les crêtes et le bivouac sous les arbres."
+msgstr ""
+
+msgctxt "tip.gale"
+msgid "🌬️ Rafales musclées : auvent rangé, toit baissé, nez du van face au vent."
+msgstr ""
+
+msgctxt "tip.snow"
+msgid "❄️ Neige : chaînes, antigel, et la couette double épaisseur."
+msgstr ""
+
+msgctxt "tip.ice"
+msgid "🧊 Verglas possible : la route attendra bien un café de plus."
+msgstr ""
+
+msgctxt "tip.rain"
+msgid "☔ Grosse pluie : journée bouquins, thé et câlins dans le van."
+msgstr ""
+
+msgctxt "tip.heat"
+msgid "🥵 Cagnard : cap sur l’ombre, la mer ou l’altitude. T-shirt facultatif, crème solaire obligatoire."
+msgstr ""
+
+msgctxt "tip.cold"
+msgid "🥶 Ça pique : chauffage, bouillotte et pantoufles en laine."
+msgstr ""
+
+msgctxt "tip.wind"
+msgid "💨 Ça souffle : attention aux portes et au linge qui sèche dehors."
+msgstr ""
+
+msgctxt "tip.showers"
+msgid "🌂 Averses probables : parapluie à portée de main."
+msgstr ""
+
+msgctxt "tip.fog"
+msgid "🌫️ Brouillard : phares allumés et on roule cool."
+msgstr ""
+
+msgctxt "tip.stars"
+msgid "✨ Nuit claire : idéal pour compter les étoiles… à deux, c’est mieux."
+msgstr ""
+
+msgctxt "tip.blueSky"
+msgid "😎 Grand bleu : feu vert pour la route… ou pour la sieste."
+msgstr ""
+
+msgctxt "tip.nothing"
+msgid "🚐 Rien à signaler : la route est à toi."
+msgstr ""
+
+msgctxt "app.sheet.immersive"
+msgid "Panneau immersif · toucher ou glisser pour changer"
+msgstr ""
+
+msgctxt "app.sheet.compact"
+msgid "Panneau compact · toucher ou glisser pour changer"
+msgstr ""
+
+msgctxt "app.sheet.detail"
+msgid "Panneau détaillé · toucher ou glisser pour changer"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "common.spots"
+msgid "{n} spot"
+msgid_plural "{n} spots"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.avoid"
+msgid "et {n} lieu à éviter"
+msgid_plural "et {n} lieux à éviter"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "about.noSpot"
+msgid "Aucun spot pour l’instant : appui long sur la carte pour en créer un."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.vehicle"
+msgid "Véhicule : {v}"
+msgstr ""
+
+msgctxt "about.noVehicle"
+msgid "Véhicule non renseigné (Plus › Mon véhicule)"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.trail"
+msgid "Trajet récent : {n} position sur 14 jours au plus"
+msgid_plural "Trajet récent : {n} positions sur 14 jours au plus"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.heading"
+msgid ", cap {dir} {arrow}"
+msgstr ""
+
+msgctxt "about.noTrail"
+msgid "Aucun trajet récent enregistré"
+msgstr ""
+
+msgctxt "about.trailCleared"
+msgid "Trajet récent effacé"
+msgstr ""
+
+msgctxt "about.aires.loading"
+msgid "Aires d’Europe embarquées…"
+msgstr ""
+
+msgctxt "about.aires.none"
+msgid "Aires embarquées indisponibles dans cette version"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.aires"
+msgid "{n} aire, parking ou vidange embarqué"
+msgid_plural "{n} aires, parkings et vidanges embarqués"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.aires.date"
+msgid "(OpenStreetMap du {date})"
+msgstr ""
+
+msgctxt "app.status.simpleMapSaved"
+msgid "Carte simplifiée · prévisions enregistrées"
+msgstr ""
+
+msgctxt "app.status.offlineSaved"
+msgid "Hors ligne · prévisions enregistrées"
+msgstr ""
+
+msgctxt "app.status.zoomIn"
+msgid "Zoome pour voir les villes"
+msgstr ""
+
+msgctxt "app.status.noCity"
+msgid "Aucune ville par ici"
+msgstr ""
+
+msgctxt "app.status.refreshing"
+msgid "Actualisation météo…"
+msgstr ""
+
+msgctxt "app.status.offlineLast"
+msgid "Hors ligne · dernières prévisions connues"
+msgstr ""
+
+msgctxt "app.status.unreachableLast"
+msgid "Météo injoignable · dernières prévisions connues"
+msgstr ""
+
+msgctxt "app.mapPoint"
+msgid "Point sur la carte"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.degrees"
+msgid "{n} degrés"
+msgstr ""
+
+msgctxt "app.count.another"
+msgid "Touche la carte pour un autre lieu"
+msgstr ""
+
+msgctxt "app.count.tap"
+msgid "Touche une ville, un spot ou un point pour sa météo"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.count.places"
+msgid "{n} lieu sur la carte"
+msgid_plural "{n} lieux sur la carte"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "app.hourly"
+msgid "HEURE PAR HEURE"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.dayRange"
+msgid "{day}, de {min} à {max} degrés"
+msgstr ""
+
+msgctxt "app.closePlace"
+msgid "Fermer la fiche"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.saved"
+msgid "Prévision enregistrée {when}"
+msgstr ""
+
+msgctxt "app.notRefreshed"
+msgid "non actualisée"
+msgstr ""
+
+msgctxt "app.offlineNone"
+msgid "Hors connexion : aucune prévision enregistrée"
+msgstr ""
+
+msgctxt "app.loadingWeather"
+msgid "Chargement de la météo…"
+msgstr ""
+
+msgctxt "app.noSlot"
+msgid "Pas de prévision pour ce créneau"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.feels"
+msgid "ressenti {t}°"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.localTime"
+msgid "{t} sur place"
+msgstr ""
+
+msgctxt "app.wind"
+msgid "Vent"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.windFrom"
+msgid "de {dir}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.gusts"
+msgid "rafales {n} km/h"
+msgstr ""
+
+msgctxt "app.dry"
+msgid "au sec"
+msgstr ""
+
+msgctxt "app.sun"
+msgid "Soleil"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.dayRain"
+msgid "{mm} sur la journée"
+msgstr ""
+
+msgctxt "app.dryDay"
+msgid "journée sèche"
+msgstr ""
+
+msgctxt "app.clouds"
+msgid "Nuages"
+msgstr ""
+
+msgctxt "app.copyGps"
+msgid "📋 Copier GPS"
+msgstr ""
+
+msgctxt "app.edit"
+msgid "✎ Modifier"
+msgstr ""
+
+msgctxt "app.spotActions"
+msgid "••• Actions du spot"
+msgstr ""
+
+msgctxt "app.share"
+msgid "📤 Partager"
+msgstr ""
+
+msgctxt "app.goThere"
+msgid "🧭 Y aller"
+msgstr ""
+
+msgctxt "app.recenter"
+msgid "◎ Recentrer"
+msgstr ""

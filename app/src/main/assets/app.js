@@ -131,18 +131,17 @@ function withTimeout(signal, ms) {
 }
 function ago(t) {
   const m = Math.round((Date.now() - t) / 60000);
-  if (m < 1) return 'à l’instant';
-  if (m < 60) return 'il y a ' + m + ' min';
-  if (m < 24 * 60) return 'il y a ' + Math.round(m / 60) + ' h';
-  return (
-    'le ' +
-    new Date(t).toLocaleString(CharlyI18n.locale, {
+  if (m < 1) return tr('time.justNow');
+  if (m < 60) return tr('time.minAgo', { n: m });
+  if (m < 24 * 60) return tr('time.hoursAgo', { n: Math.round(m / 60) });
+  return tr('time.onDate', {
+    date: new Date(t).toLocaleString(CharlyI18n.locale, {
       day: 'numeric',
       month: 'short',
       hour: '2-digit',
       minute: '2-digit'
     })
-  );
+  });
 }
 // Copie « lat, lon » (6 décimales) : pont Android, sinon presse-papiers du navigateur. Renvoie true si réussi.
 async function copyCoords(lat, lon) {
@@ -157,7 +156,7 @@ async function copyCoords(lat, lon) {
 }
 // Copie avec message dans la barre d'état (fiches Découvrir, Services, menu d'un spot).
 async function copyCoordsWithStatus(lat, lon) {
-  status((await copyCoords(lat, lon)) ? 'Coordonnées copiées' : 'Copie impossible', 2500);
+  status((await copyCoords(lat, lon)) ? tr('app.copied') : tr('app.copyFailed'), 2500);
 }
 /* #35 : partager un spot ou un lieu par WhatsApp, Signal, SMS… Un texte lisible sans l'app : nom, note,
    coordonnées et deux liens de carte. Ta note part avec : c'est toi qui choisis l'app et le destinataire. */
@@ -168,13 +167,13 @@ function shareText(p) {
       .replace(/\s+/g, ' ')
       .trim();
   return [
-    '📍 ' + (p.name || 'Un lieu'),
-    p.avoid ? '⛔ Lieu à éviter' : null,
+    '📍 ' + (p.name || tr('app.share.somePlace')),
+    p.avoid ? tr('app.avoidPlace') : null,
     note ? (note.length > 280 ? note.slice(0, 279) + '…' : note) : null,
     lat + ', ' + lon,
     'Google Maps : https://maps.google.com/?q=' + lat + ',' + lon,
     'OpenStreetMap : https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=16/' + lat + '/' + lon,
-    '— partagé avec Météo Charly'
+    tr('app.share.footer')
   ]
     .filter(Boolean)
     .join('\n');
@@ -185,18 +184,22 @@ function listShareText(spots, title) {
   const some = spots.slice(0, LIST_MAX),
     n = spots.length;
   const lines = [
-    '📋 ' + title + ' · ' + n + (n > 1 ? ' spots' : ' spot') + (n > LIST_MAX ? ' (les ' + LIST_MAX + ' premiers)' : '')
+    '📋 ' +
+      title +
+      ' · ' +
+      tr('common.spots', { n }) +
+      (n > LIST_MAX ? ' ' + tr('app.share.first', { n: LIST_MAX }) : '')
   ];
   for (const d of some) {
     const lat = d.lat.toFixed(6),
       lon = d.lon.toFixed(6);
     lines.push(
       '',
-      SpotTypes.of(d).emoji + ' ' + d.name + (d.avoid ? ' (à éviter)' : d.paid ? ' €' : ''),
+      SpotTypes.of(d).emoji + ' ' + d.name + (d.avoid ? ' ' + tr('app.share.avoid') : d.paid ? ' €' : ''),
       lat + ', ' + lon + ' · https://maps.google.com/?q=' + lat + ',' + lon
     );
   }
-  lines.push('', '— partagé avec Météo Charly');
+  lines.push('', tr('app.share.footer'));
   return lines.join('\n');
 }
 /** Feuille de partage d'Android, sinon partage du navigateur, sinon copie. Renvoie 'shared', 'copied' ou 'failed'. */
@@ -209,7 +212,7 @@ async function shareRaw(title, text) {
   }
   try {
     await navigator.clipboard.writeText(text);
-    status('Texte du partage copié : colle-le dans ta messagerie', 3500);
+    status(tr('app.share.copied'), 3500);
     return 'copied';
   } catch {
     status('Partage impossible', 2500);
@@ -221,9 +224,14 @@ Charly.sharePlace = sharePlace;
 Charly.shareSpots = (spots, title) => shareRaw(title, listShareText(spots, title));
 // Lieu affichable (fiche météo) d'un spot, à partir de son indice dans SPOTS.
 const spotSub = d => {
-  if (d.avoid) return '⛔ À éviter · ' + d.country;
+  if (d.avoid) return tr('app.avoid') + ' · ' + d.country;
   const t = SpotTypes.of(d); // #36 : type, payant, favori
-  return [t.emoji + ' ' + (d.category || 'Spot'), d.country, d.paid ? '€ payant' : null, d.favorite ? '★ favori' : null]
+  return [
+    t.emoji + ' ' + (d.category || tr('app.spot')),
+    d.country,
+    d.paid ? tr('app.paid') : null,
+    d.favorite ? tr('app.favorite') : null
+  ]
     .filter(Boolean)
     .join(' · ');
 };
@@ -284,12 +292,16 @@ function btn(cls, text, onclick, label) {
   return b;
 }
 const dayShort = d =>
-  d === 0 ? 'Auj.' : d === 1 ? 'Dem.' : cap(fmt({ weekday: 'short' }, dateFor(d)).replace('.', ''));
+  d === 0
+    ? tr('date.todayShort')
+    : d === 1
+      ? tr('date.tomorrowShort')
+      : cap(fmt({ weekday: 'short' }, dateFor(d)).replace('.', ''));
 const dayLong = d =>
   d === 0
-    ? 'Aujourd’hui'
+    ? tr('date.today')
     : d === 1
-      ? 'Demain'
+      ? tr('date.tomorrow')
       : cap(fmt({ weekday: 'long', day: 'numeric', month: 'long' }, dateFor(d)));
 
 function status(text, ms) {
@@ -303,18 +315,18 @@ function status(text, ms) {
 
 /* ---------- Météo : codes WMO, couleurs, verdict ---------- */
 function sky(c, night) {
-  if (c === 0) return night ? ['🌙', 'Nuit claire'] : ['☀️', 'Grand soleil'];
-  if (c === 1) return night ? ['🌙', 'Nuit peu nuageuse'] : ['🌤️', 'Belles éclaircies'];
-  if (c === 2) return [night ? '☁️' : '⛅', 'Partiellement nuageux'];
-  if (c === 3) return ['☁️', 'Couvert'];
-  if (c === 45 || c === 48) return ['🌫️', 'Brouillard'];
-  if (c >= 51 && c <= 55) return ['🌦️', 'Bruine'];
-  if (c === 56 || c === 57 || c === 66 || c === 67) return ['🧊', 'Pluie verglaçante'];
-  if (c >= 61 && c <= 65) return ['🌧️', c === 65 ? 'Forte pluie' : 'Pluie'];
-  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['🌨️', 'Neige'];
-  if (c >= 80 && c <= 82) return ['🌦️', c === 82 ? 'Fortes averses' : 'Averses'];
-  if (c >= 95) return ['⛈️', 'Orages'];
-  return ['⛅', 'Variable'];
+  if (c === 0) return night ? ['🌙', tr('wx.clearNight')] : ['☀️', tr('wx.sunny')];
+  if (c === 1) return night ? ['🌙', tr('wx.fewCloudsNight')] : ['🌤️', tr('wx.sunnySpells')];
+  if (c === 2) return [night ? '☁️' : '⛅', tr('wx.partlyCloudy')];
+  if (c === 3) return ['☁️', tr('wx.overcast')];
+  if (c === 45 || c === 48) return ['🌫️', tr('wx.fog')];
+  if (c >= 51 && c <= 55) return ['🌦️', tr('wx.drizzle')];
+  if (c === 56 || c === 57 || c === 66 || c === 67) return ['🧊', tr('wx.freezingRain')];
+  if (c >= 61 && c <= 65) return ['🌧️', c === 65 ? tr('wx.heavyRain') : tr('wx.rain')];
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['🌨️', tr('wx.snow')];
+  if (c >= 80 && c <= 82) return ['🌦️', c === 82 ? tr('wx.heavyShowers') : tr('wx.showers')];
+  if (c >= 95) return ['⛈️', tr('wx.storms')];
+  return ['⛅', tr('wx.variable')];
 }
 
 const STOPS = [
@@ -343,23 +355,19 @@ function verdict(w) {
   const g = w.gust || 0,
     t = w.t,
     c = w.code;
-  if (c >= 95) return '⚡ Orages annoncés : on évite les pins, les crêtes et le bivouac sous les arbres.';
-  if (g >= 75) return '🌬️ Rafales musclées : auvent rangé, toit baissé, nez du van face au vent.';
-  if ((c >= 71 && c <= 77) || c === 85 || c === 86)
-    return '❄️ Neige : chaînes, antigel, et la couette double épaisseur.';
-  if (c === 56 || c === 57 || c === 66 || c === 67)
-    return '🧊 Verglas possible : la route attendra bien un café de plus.';
-  if ((w.rain || 0) >= 2 || c === 65 || c === 82)
-    return '☔ Grosse pluie : journée bouquins, thé et câlins dans le van.';
-  if (t >= 33)
-    return '🥵 Cagnard : cap sur l’ombre, la mer ou l’altitude. T-shirt facultatif, crème solaire obligatoire.';
-  if (t <= 2) return '🥶 Ça pique : chauffage, bouillotte et pantoufles en laine.';
-  if (g >= 50) return '💨 Ça souffle : attention aux portes et au linge qui sèche dehors.';
-  if ((w.rainP || 0) >= 60) return '🌂 Averses probables : parapluie à portée de main.';
-  if (c === 45 || c === 48) return '🌫️ Brouillard : phares allumés et on roule cool.';
-  if (w.night && c <= 1) return '✨ Nuit claire : idéal pour compter les étoiles… à deux, c’est mieux.';
-  if (c <= 1 && t >= 17 && t <= 29) return '😎 Grand bleu : feu vert pour la route… ou pour la sieste.';
-  return '🚐 Rien à signaler : la route est à toi.';
+  if (c >= 95) return tr('tip.storm');
+  if (g >= 75) return tr('tip.gale');
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return tr('tip.snow');
+  if (c === 56 || c === 57 || c === 66 || c === 67) return tr('tip.ice');
+  if ((w.rain || 0) >= 2 || c === 65 || c === 82) return tr('tip.rain');
+  if (t >= 33) return tr('tip.heat');
+  if (t <= 2) return tr('tip.cold');
+  if (g >= 50) return tr('tip.wind');
+  if ((w.rainP || 0) >= 60) return tr('tip.showers');
+  if (c === 45 || c === 48) return tr('tip.fog');
+  if (w.night && c <= 1) return tr('tip.stars');
+  if (c <= 1 && t >= 17 && t <= 29) return tr('tip.blueSky');
+  return tr('tip.nothing');
 }
 
 /* ---------- Données ---------- */
@@ -563,12 +571,7 @@ function setSheetMode(mode, refreshMap = true) {
     ['sheetDetail', 'detail']
   ])
     $(id).setAttribute('aria-pressed', String(mode === v));
-  $('handle').setAttribute(
-    'aria-label',
-    'Panneau ' +
-      { immersive: 'immersif', compact: 'compact', detail: 'détaillé' }[mode] +
-      ' · toucher ou glisser pour changer'
-  );
+  $('handle').setAttribute('aria-label', tr('app.sheet.' + mode));
   store.set('charly-sheet-mode', mode);
   store.set('charly-sheet-hidden', sheetHidden);
   if (refreshMap && map) {
@@ -594,18 +597,14 @@ function openAbout() {
     avoid = SPOTS.length - mine,
     v = typeof Vehicle === 'object' ? Vehicle.get() : {};
   const items = [
-    mine
-      ? mine.toLocaleString(CharlyI18n.locale) +
-        ' spot' +
-        (mine > 1 ? 's' : '') +
-        (avoid ? ' et ' + avoid + ' lieu' + (avoid > 1 ? 'x' : '') + ' à éviter' : '')
-      : 'Aucun spot pour l’instant : appui long sur la carte pour en créer un.',
+    mine ? tr('common.spots', { n: mine }) + (avoid ? ' ' + tr('about.avoid', { n: avoid }) : '') : tr('about.noSpot'),
     v.height != null || v.weight != null
-      ? 'Véhicule : ' +
-        [v.height != null && CharlyLimits.meters(v.height), v.weight != null && CharlyLimits.tons(v.weight)]
-          .filter(Boolean)
-          .join(' · ')
-      : 'Véhicule non renseigné (Plus › Mon véhicule)'
+      ? tr('about.vehicle', {
+          v: [v.height != null && CharlyLimits.meters(v.height), v.weight != null && CharlyLimits.tons(v.weight)]
+            .filter(Boolean)
+            .join(' · ')
+        })
+      : tr('about.noVehicle')
   ];
   list.replaceChildren(...items.map(t => h('li', null, t)));
   // #26 : la trace qui donne le cap du voyage, effaçable.
@@ -615,40 +614,36 @@ function openAbout() {
       'li',
       'about-trail',
       trail.length
-        ? 'Trajet récent : ' +
-            trail.length +
-            ' position' +
-            (trail.length > 1 ? 's' : '') +
-            ' sur 14 jours au plus' +
-            (cap ? ', cap ' + cap.name + ' ' + cap.arrow : '') +
+        ? tr('about.trail', { n: trail.length }) +
+            (cap ? tr('about.heading', { dir: cap.name, arrow: cap.arrow }) : '') +
             ' '
-        : 'Aucun trajet récent enregistré'
+        : tr('about.noTrail')
     );
   if (trail.length)
     route.append(
-      btn('about-clear', 'Effacer', () => {
+      btn('about-clear', tr('common.clear'), () => {
         CharlyHeading.clear();
-        route.textContent = 'Trajet récent effacé';
+        route.textContent = tr('about.trailCleared');
       })
     );
   list.append(route);
-  const aires = h('li', null, 'Aires d’Europe embarquées…');
+  const aires = h('li', null, tr('about.aires.loading'));
   list.append(aires);
   Promise.resolve(Charly.aires?.load()).then(() => {
     const A = Charly.aires;
     aires.textContent =
       !A || A.failed
-        ? 'Aires embarquées indisponibles dans cette version'
-        : A.places.length.toLocaleString(CharlyI18n.locale) +
-          ' aires, parkings et vidanges embarqués' +
+        ? tr('about.aires.none')
+        : tr('about.aires', { n: A.places.length }) +
           (A.generated
-            ? ' (OpenStreetMap du ' +
-              new Date(A.generated + 'T12:00:00').toLocaleDateString(CharlyI18n.locale, {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-              }) +
-              ')'
+            ? ' ' +
+              tr('about.aires.date', {
+                date: new Date(A.generated + 'T12:00:00').toLocaleDateString(CharlyI18n.locale, {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric'
+                })
+              })
             : '');
   });
   $('about').showModal();
@@ -808,7 +803,7 @@ async function refresh() {
   if (navigator.onLine === false || offlineMap) {
     visible = findCities();
     draw();
-    status(offlineMap ? 'Carte simplifiée · prévisions enregistrées' : 'Hors ligne · prévisions enregistrées');
+    status(offlineMap ? tr('app.status.simpleMapSaved') : tr('app.status.offlineSaved'));
     if (offlineMap) restoreMap();
     return;
   }
@@ -820,15 +815,15 @@ async function refresh() {
       map.once('idle', schedule);
       return;
     }
-    if (!selected) status(map.getZoom() < 5 ? 'Zoome pour voir les villes' : 'Aucune ville par ici', 3000);
+    if (!selected) status(map.getZoom() < 5 ? tr('app.status.zoomIn') : tr('app.status.noCity'), 3000);
     return;
   }
   const missing = visible.filter(stale);
   if (!missing.length) {
-    if ($('status').textContent.startsWith('Actualisation')) status('');
+    if ($('status').textContent === tr('app.status.refreshing')) status('');
     return;
   }
-  status('Actualisation météo…');
+  status(tr('app.status.refreshing'));
   try {
     await fetchMany(missing);
     if (ticket === generation) {
@@ -837,12 +832,7 @@ async function refresh() {
     }
   } catch (e) {
     if (ticket === generation)
-      status(
-        navigator.onLine === false
-          ? 'Hors ligne · dernières prévisions connues'
-          : 'Météo injoignable · dernières prévisions connues',
-        6000
-      );
+      status(navigator.onLine === false ? tr('app.status.offlineLast') : tr('app.status.unreachableLast'), 6000);
   }
 }
 function schedule() {
@@ -885,10 +875,7 @@ function pickWeatherAt(e) {
     return;
   }
   const { lat, lng } = e.lngLat;
-  selectPlace(
-    { name: 'Point sur la carte', lat: +lat.toFixed(5), lon: +lng.toFixed(5), kind: 'point' },
-    { fly: false }
-  );
+  selectPlace({ name: tr('app.mapPoint'), lat: +lat.toFixed(5), lon: +lng.toFixed(5), kind: 'point' }, { fly: false });
 }
 // 3.3 : les repères météo sont réutilisés d'un rendu à l'autre. Le curseur horaire ne détruit et ne recrée
 // plus ~35 éléments DOM et marqueurs MapLibre à chaque image : seuls leurs textes et couleurs changent.
@@ -1013,7 +1000,7 @@ function draw() {
     const m = weatherMarker(k, c);
     shown.add(k);
     m.el.classList.toggle('selected', k === sk);
-    m.el.setAttribute('aria-label', c.name + ', ' + (layer?.description || t + ' degrés, ' + label));
+    m.el.setAttribute('aria-label', c.name + ', ' + (layer?.description || tr('app.degrees', { n: t }) + ', ' + label));
     m.temp.textContent = layer?.value ?? t + '°';
     m.temp.style.background = layer?.color ?? tempColor(w.t);
     m.ico.textContent = layer?.icon ?? ico;
@@ -1032,11 +1019,11 @@ function draw() {
     }
   $('count').textContent = !allPills
     ? selected
-      ? 'Touche la carte pour un autre lieu'
-      : 'Touche une ville, un spot ou un point pour sa météo'
+      ? tr('app.count.another')
+      : tr('app.count.tap')
     : n
-      ? n + (n > 1 ? ' lieux' : ' lieu') + ' sur la carte'
-      : 'Déplace la carte pour explorer';
+      ? tr('app.count.places', { n })
+      : tr('ui.count');
 }
 
 /* ---------- Fiche détaillée d’un lieu ---------- */
@@ -1055,7 +1042,7 @@ function buildDayParts(d) {
     if (solar) nodes.push(solar);
   }
   // Heure par heure, sur le jour choisi
-  nodes.push(h('div', 'section-title', 'HEURE PAR HEURE · ' + dayLong(day).toUpperCase()));
+  nodes.push(h('div', 'section-title', tr('app.hourly') + ' · ' + dayLong(day).toUpperCase()));
   const strip = h('div', 'hours');
   for (let i = 0; i < 24; i++) {
     const x = at(d, day, i);
@@ -1114,7 +1101,10 @@ function buildDayParts(d) {
         bar,
         h('span', 'w-max', Math.round(x.max) + '°')
       );
-      b.setAttribute('aria-label', dayLong(i) + ', de ' + Math.round(x.min) + ' à ' + Math.round(x.max) + ' degrés');
+      b.setAttribute(
+        'aria-label',
+        tr('app.dayRange', { day: dayLong(i), min: Math.round(x.min), max: Math.round(x.max) })
+      );
       list.append(b);
     }
     nodes.push(list);
@@ -1133,9 +1123,10 @@ function renderPlace(message) {
     h('h2', null, p.name),
     h('small', null, [p.sub, p.lat.toFixed(4) + ', ' + p.lon.toFixed(4)].filter(Boolean).join(' · '))
   );
-  head.append(title, btn('icon-btn', '✕', closePlace, 'Fermer la fiche'));
+  head.append(title, btn('icon-btn', '✕', closePlace, tr('app.closePlace')));
   const parts = [head];
-  if (p.avoid) parts.push(h('div', 'avoid-banner', '⛔ Lieu à éviter' + (p.description ? ' · ' + p.description : '')));
+  if (p.avoid)
+    parts.push(h('div', 'avoid-banner', tr('app.avoidPlace') + (p.description ? ' · ' + p.description : '')));
   if (p.kind === 'spot' && Charly.photos) parts.push(Charly.photos.strip(p.spotId)); // #34
   if (rec) {
     const old = Date.now() - rec.at > FRESH;
@@ -1143,7 +1134,7 @@ function renderPlace(message) {
       h(
         'small',
         'freshness' + (old ? ' old' : ''),
-        (old ? '⚠ ' : '✓ ') + 'Prévision enregistrée ' + ago(rec.at) + (old ? ' · non actualisée' : '')
+        (old ? '⚠ ' : '✓ ') + tr('app.saved', { when: ago(rec.at) }) + (old ? ' · ' + tr('app.notRefreshed') : '')
       )
     );
   }
@@ -1153,18 +1144,13 @@ function renderPlace(message) {
 
   if (!rec || Date.now() - rec.at > KEEP)
     parts.push(
-      h(
-        'div',
-        'loading',
-        message ||
-          (navigator.onLine === false ? 'Hors connexion : aucune prévision enregistrée' : 'Chargement de la météo…')
-      )
+      h('div', 'loading', message || (navigator.onLine === false ? tr('app.offlineNone') : tr('app.loadingWeather')))
     );
   else {
     const d = rec.data,
       w = at(d, day, hour),
       dd = dayOf(d, day);
-    if (!w) parts.push(h('div', 'loading', 'Pas de prévision pour ce créneau'));
+    if (!w) parts.push(h('div', 'loading', tr('app.noSlot')));
     else {
       const [ico, label] = sky(w.code, w.night);
       const now = h('div', 'now');
@@ -1172,13 +1158,13 @@ function renderPlace(message) {
       const main = h('div', 'now-main');
       main.append(
         h('div', 'now-temp', Math.round(w.t) + '°'),
-        h('div', 'now-desc', label + (w.feel != null ? ' · ressenti ' + Math.round(w.feel) + '°' : ''))
+        h('div', 'now-desc', label + (w.feel != null ? ' · ' + tr('app.feels', { t: Math.round(w.feel) }) : ''))
       );
       const when = h('div', 'now-when'),
         there = ForecastTime.localLabel(d, isoDay(day), hour);
       when.append(
         h('strong', null, dayLong(day)),
-        h('span', null, pad(hour) + ':00' + (there ? ' · ' + there + ' sur place' : ''))
+        h('span', null, pad(hour) + ':00' + (there ? ' · ' + tr('app.localTime', { t: there }) : ''))
       );
       now.append(h('span', 'now-ico', ico), main, when);
       parts.push(now, h('p', 'verdict', verdict(w)));
@@ -1187,28 +1173,30 @@ function renderPlace(message) {
       stats.append(
         stat(
           '💨',
-          'Vent',
+          tr('app.wind'),
           Math.round(w.wind ?? 0) + ' km/h',
           [
-            WeatherLayers.cardinal(w.direction) ? 'de ' + WeatherLayers.cardinal(w.direction) : '',
-            w.gust != null ? 'rafales ' + Math.round(w.gust) + ' km/h' : ''
+            WeatherLayers.cardinal(w.direction) ? tr('app.windFrom', { dir: WeatherLayers.cardinal(w.direction) }) : '',
+            w.gust != null ? tr('app.gusts', { n: Math.round(w.gust) }) : ''
           ]
             .filter(Boolean)
             .join(' · '),
           (w.gust || 0) >= 50
         )
       );
-      stats.append(stat('💧', 'Pluie', (w.rainP ?? '—') + ' %', w.rain ? mm(w.rain) : 'au sec', (w.rainP || 0) >= 60));
+      stats.append(
+        stat('💧', tr('wx.rain'), (w.rainP ?? '—') + ' %', w.rain ? mm(w.rain) : tr('app.dry'), (w.rainP || 0) >= 60)
+      );
       if (dd && dd.rise)
         stats.append(
           stat(
             '🌅',
-            'Soleil',
+            tr('app.sun'),
             dd.rise.slice(11) + '–' + dd.set.slice(11),
-            dd.rain ? mm(dd.rain) + ' sur la journée' : 'journée sèche'
+            dd.rain ? tr('app.dayRain', { mm: mm(dd.rain) }) : tr('app.dryDay')
           )
         );
-      if (Number.isFinite(w.cloud)) stats.append(stat('☁️', 'Nuages', Math.round(w.cloud) + ' %'));
+      if (Number.isFinite(w.cloud)) stats.append(stat('☁️', tr('app.clouds'), Math.round(w.cloud) + ' %'));
       parts.push(stats);
     }
 
@@ -1228,31 +1216,31 @@ function renderPlace(message) {
 
   // Actions
   const actions = h('div', 'actions');
-  const copyLabel = '📋 Copier GPS';
+  const copyLabel = tr('app.copyGps');
   const copy = btn('', copyLabel, async () => {
     const ok = await copyCoords(p.lat, p.lon);
-    copy.textContent = ok ? '✓ Coordonnées copiées' : 'Copie impossible';
+    copy.textContent = ok ? '✓ ' + tr('app.copied') : tr('app.copyFailed');
     setTimeout(() => {
       copy.textContent = copyLabel;
     }, 1800);
   });
   actions.append(copy);
   if (p.kind === 'spot' && Charly.editSpot) {
-    actions.append(btn('', '✎ Modifier', () => Charly.editSpot(p.spotId)));
-    if (Charly.spotContext) actions.append(btn('', '••• Actions du spot', () => Charly.spotContext(p.spotId)));
+    actions.append(btn('', tr('app.edit'), () => Charly.editSpot(p.spotId)));
+    if (Charly.spotContext) actions.append(btn('', tr('app.spotActions'), () => Charly.spotContext(p.spotId)));
   } else if (Charly.addSpotAt) {
-    actions.append(btn('', '＋ Spot', () => Charly.addSpotAt(p.lat, p.lon, p.name)));
-    actions.append(btn('avoid-button', '⛔ À éviter', () => Charly.addSpotAt(p.lat, p.lon, p.name, '', '', true)));
+    actions.append(btn('', tr('ui.spotAdd'), () => Charly.addSpotAt(p.lat, p.lon, p.name)));
+    actions.append(btn('avoid-button', tr('app.avoid'), () => Charly.addSpotAt(p.lat, p.lon, p.name, '', '', true)));
   }
   // #35 : un spot partage aussi sa note ; un lieu quelconque, son nom et ses coordonnées.
   actions.append(
-    btn('', '📤 Partager', () => {
+    btn('', tr('app.share'), () => {
       const d = p.kind === 'spot' ? SPOTS.find(x => x.id === p.spotId) : null;
       sharePlace(d || p);
     })
   );
-  if (p.kind !== 'me' && !p.avoid) actions.append(btn('primary', '🧭 Y aller', () => navigateTo(p)));
-  else if (p.kind === 'me') actions.append(btn('primary', '◎ Recentrer', () => flyToPlace(p, true)));
+  if (p.kind !== 'me' && !p.avoid) actions.append(btn('primary', tr('app.goThere'), () => navigateTo(p)));
+  else if (p.kind === 'me') actions.append(btn('primary', tr('app.recenter'), () => flyToPlace(p, true)));
   parts.push(actions);
 
   // Blocs du jour déjà en place : on ne remplace que ce qui les entoure (pas de détachement, pas de re-mise en page complète).
