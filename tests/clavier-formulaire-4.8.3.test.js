@@ -22,7 +22,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const nav = () => page.evaluate(() => getComputedStyle(document.querySelector('.bottom-nav')).visibility);
 
     /* ---------- Clavier ---------- */
+    // Focus rendu au champ sans clavier (fermeture de Mes spots sur Android) : barre et panneaux restent.
     await page.locator('#query').focus();
+    assert.equal(await nav(), 'visible');
     await page.setViewportSize({ width: 390, height: 480 }); // clavier ouvert (adjustResize)
     await page.waitForTimeout(250); // un événement resize par étape, comme l'animation du clavier
     assert.equal(await nav(), 'hidden');
