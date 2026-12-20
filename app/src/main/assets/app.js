@@ -33,6 +33,18 @@ const store = {
   }
 };
 CharlyI18n.start(); // #81 : langue et textes de la page, avant tout rendu
+// L'aiguille de la boussole Bouger tremble à la première ouverture du jour (rien si animations réduites).
+setTimeout(() => {
+  const day = new Date().toDateString(),
+    c = document.querySelectorAll('.nav-compass'); // boussole du jour et boussole phosphorescente du soir
+  if (!c.length || store.get('charly-compass-day', '') === day || document.body.classList.contains('reduce-motion'))
+    return;
+  store.set('charly-compass-day', day);
+  for (const x of [...c].filter(x => x.getClientRects().length)) {
+    x.classList.add('wobble');
+    x.addEventListener('animationend', () => x.classList.remove('wobble'), { once: true });
+  }
+}, 700);
 /* #81 : textes affichés par Java (notifications, messages, sélecteurs), dans la langue de l'appli. Java garde
    son français en secours. Clé côté Java → clé du dictionnaire (plusieurs reprennent des textes de l'appli). */
 const NATIVE_TEXTS = {
