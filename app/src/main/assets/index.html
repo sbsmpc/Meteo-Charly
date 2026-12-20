@@ -392,7 +392,6 @@
         </div>
         <button id="menuClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
-      <h3 class="menu-section" data-i18n="menu.sections">Rubriques</h3>
       <div class="menu-grid">
         <button id="vehicleOpen" type="button" class="menu-tile tile-vehicle">
           <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5V8.5a2 2 0 0 1 2-2h10l3.5 4h1.5a2 2 0 0 1 2 2v4z" /><path d="M14.5 6.5v4h3.5M2.5 11h8" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg
@@ -418,40 +417,60 @@
           ><strong data-i18n="menu.help.title">Aide</strong
           ><small data-i18n="menu.help.sub">Le mode d’emploi illustré</small>
         </button>
+        <!-- #134 : tous les réglages dans leur propre écran. -->
+        <button id="settingsOpen" type="button" class="menu-tile tile-settings">
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h5M13 12h7" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /><circle cx="11" cy="12" r="2.2" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h5M13 12h7" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /><circle cx="11" cy="12" r="2.2" /></svg
+          ><strong data-i18n="menu.settings">Réglages</strong
+          ><small id="settingsSummary"></small>
+        </button>
       </div>
-      <h3 class="menu-section" data-i18n="menu.settings">Réglages</h3>
-      <h3 data-i18n="settings.appearance">Apparence</h3>
-      <div class="theme-options" role="group" aria-label="Thème" data-i18n-aria="settings.theme">
-        <button data-theme-choice="light" type="button" data-i18n="theme.light">☀ Jour</button
-        ><button data-theme-choice="dark" type="button" data-i18n="theme.dark">☾ Nuit</button
-        ><button data-theme-choice="auto" type="button" data-i18n="theme.auto">◐ Auto</button>
+      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.8.2</button>
+    </dialog>
+    <dialog id="settingsDialog" class="spot-dialog settings-dialog">
+      <div class="spot-head">
+        <div>
+          <small data-i18n="app.nameCaps">MÉTÉO CHARLY</small>
+          <h2 data-i18n="menu.settings">Réglages</h2>
+        </div>
+        <button id="settingsClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
-      <!-- #81 : affiché dès qu'une deuxième langue existe. -->
-      <div id="langSetting" class="lang-setting" hidden>
-        <h3 data-i18n="settings.language">Langue</h3>
-        <select id="langSelect" aria-label="Langue" data-i18n-aria="settings.language"></select>
-      </div>
-      <label class="compare-check"
-        ><input id="skySetting" type="checkbox" checked />
-        <span data-i18n="settings.sky">Ciel vivant · soleil, vent et pluie animés</span></label
-      >
-      <label class="compare-check"
-        ><input id="allPills" type="checkbox" />
-        <span data-i18n="settings.allPills">Météo sur toutes les villes (sinon : sur le lieu touché)</span></label
-      >
-      <label class="compare-check"
-        ><input id="reduceMotion" type="checkbox" />
-        <span data-i18n="settings.reduceMotion">Réduire les animations</span></label
-      >
-      <div id="textSizeSetting" class="text-size-setting" hidden>
+      <section class="settings-group">
+        <h3 data-i18n="settings.appearance">Apparence</h3>
+        <div class="theme-options" role="group" aria-label="Thème" data-i18n-aria="settings.theme">
+          <button data-theme-choice="light" type="button" data-i18n="theme.light">☀ Jour</button
+          ><button data-theme-choice="dark" type="button" data-i18n="theme.dark">☾ Nuit</button
+          ><button data-theme-choice="auto" type="button" data-i18n="theme.auto">◐ Auto</button>
+        </div>
+      </section>
+      <section id="textSizeSetting" class="settings-group text-size-setting" hidden>
         <h3 data-i18n="settings.textSize">Taille du texte</h3>
         <div class="theme-options" role="group" aria-label="Taille du texte" data-i18n-aria="settings.textSize">
           <button data-text-zoom="100" type="button" data-i18n="textSize.normal">A Normal</button
           ><button data-text-zoom="115" type="button" data-i18n="textSize.large">A Grand</button
           ><button data-text-zoom="130" type="button" data-i18n="textSize.xlarge">A Très grand</button>
         </div>
-      </div>
-      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.8.2</button>
+      </section>
+      <!-- #81 : affiché dès qu'une deuxième langue existe. -->
+      <section id="langSetting" class="settings-group lang-setting" hidden>
+        <h3 data-i18n="settings.language">Langue</h3>
+        <select id="langSelect" aria-label="Langue" data-i18n-aria="settings.language"></select>
+      </section>
+      <section class="settings-group settings-switches">
+        <h3 data-i18n="settings.mapMotion">Carte et animations</h3>
+        <label class="compare-check"
+          ><input id="skySetting" type="checkbox" checked />
+          <span data-i18n="settings.sky">Ciel vivant · soleil, vent et pluie animés</span></label
+        >
+        <label class="compare-check"
+          ><input id="allPills" type="checkbox" />
+          <span data-i18n="settings.allPills">Météo sur toutes les villes (sinon : sur le lieu touché)</span></label
+        >
+        <label class="compare-check"
+          ><input id="reduceMotion" type="checkbox" />
+          <span data-i18n="settings.reduceMotion">Réduire les animations</span></label
+        >
+      </section>
     </dialog>
     <!-- #129 : Mon véhicule a sa carte dans Plus et sa propre fenêtre. -->
     <dialog id="vehicleDialog" class="spot-dialog vehicle-dialog">

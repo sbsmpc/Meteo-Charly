@@ -57,7 +57,27 @@
     $('textSizeSetting').hidden = false;
     applyZoom();
   }
-  $('menuOpen').onclick = () => menu.showModal();
+  // #134 : les réglages (apparence, langue, carte et animations, taille du texte) ont leur propre écran.
+  const settings = $('settingsDialog'),
+    label = el => (el?.textContent || '').replace(/^[^\p{L}]+|^A\s+/u, '').trim();
+  $('settingsOpen').onclick = () => {
+    menu.close();
+    settings.showModal();
+  };
+  $('settingsClose').onclick = () => settings.close();
+  function settingsSummary() {
+    const lang = $('langSelect'),
+      parts = [label(document.querySelector('[data-theme-choice][aria-pressed=true]'))];
+    if (!$('langSetting').hidden && lang.value) parts.push(label(lang.selectedOptions[0]).split(' · ')[0]);
+    const size = label(document.querySelector('[data-text-zoom][aria-pressed=true]'));
+    if (!$('textSizeSetting').hidden && size)
+      parts.push(tr('settings.textSummary', { size: size.toLocaleLowerCase() }));
+    $('settingsSummary').textContent = parts.filter(Boolean).join(' · ');
+  }
+  $('menuOpen').onclick = () => {
+    settingsSummary();
+    menu.showModal();
+  };
   $('menuClose').onclick = () => menu.close();
   $('menuAbout').onclick = () => {
     menu.close();
@@ -132,6 +152,10 @@
   onBack(30, () => {
     if (context.open) {
       context.close();
+      return true;
+    }
+    if (settings.open) {
+      settings.close();
       return true;
     }
     if (menu.open) {

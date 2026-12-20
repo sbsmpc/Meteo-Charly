@@ -159,12 +159,16 @@ Plus › **Alertes & hors connexion** :
 
 ![Le menu et les réglages](aide/menu.jpg)
 
-Dans **Plus**, tu trouves aussi :
+Dans **Plus**, la carte **Réglages** ouvre :
 
 - **Apparence** : ☀ Jour, ☾ Nuit, ou ◐ Auto (suit ton téléphone).
 - **Taille du texte** : Normal, Grand ou Très grand.
 - **Ciel vivant** (soleil, vent et pluie animés) et **Réduire les animations** si l'écran bouge trop.
+- **Langue** : celle du téléphone (Automatique) ou celle de ton choix.
 - **Météo sur toutes les villes** : la carte affiche la météo partout, au lieu du seul lieu touché.
+
+Toujours dans **Plus** :
+
 - **Mon véhicule** : hauteur et poids, pour écarter les passages trop bas ou interdits. Enregistré dès la saisie.
 - **Calques** : chaque univers rouvre le dernier calque que tu as choisi.
 - **À propos** : la version, les sources des données et la licence.

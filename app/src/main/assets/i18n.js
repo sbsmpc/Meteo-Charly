@@ -1,6 +1,6 @@
 'use strict';
 /* #81 : traductions. Le français reste la langue source : il est écrit dans index.html et dans locales/fr.js, et
-   sert de dernier secours (après l'anglais) pour toute clé absente d'une autre langue. Langue affichée : le choix fait dans Plus › Apparence,
+   sert de dernier secours (après l'anglais) pour toute clé absente d'une autre langue. Langue affichée : le choix fait dans Plus › Réglages,
    sinon la première langue préférée d'Android (navigator.languages) dont on a le dictionnaire, sinon l'anglais,
    sinon le français. Tant qu'un seul dictionnaire existe, tout reste en français.
    Usage : tr('cle'), tr('cle', { n: 3, nom: 'Col' }) ; un texte à pluriels est un objet { one, other, … } choisi
@@ -35,7 +35,7 @@ const CharlyI18n = (() => {
     }
   }
   /* Une langue s'impose toute seule quand 80 % des textes sont traduits (le reste s'affiche en français) ;
-     avant, on peut déjà la choisir dans Plus › Apparence pour la relire. */
+     avant, on peut déjà la choisir dans Plus › Réglages pour la relire. */
   const READY = 0.8;
   const size = l => Object.keys(dicts[l] || {}).length;
   const share = l => (l === 'fr' ? 1 : size(l) / Math.max(1, size('fr')));
@@ -104,7 +104,7 @@ const CharlyI18n = (() => {
     } catch {}
     lang = null;
   }
-  /* Au démarrage (app.js) : textes de la page, et réglage « Langue » de Plus › Apparence dès que deux langues
+  /* Au démarrage (app.js) : textes de la page, et réglage « Langue » de Plus › Réglages dès que deux langues
      existent. Changer de langue recharge l'app : tous les textes, formats et services repartent dans la bonne. */
   function start() {
     apply();

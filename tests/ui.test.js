@@ -132,11 +132,12 @@ const server = http.createServer((req, res) => {
     await page.locator('#menuOpen').click();
     // 4.4 : plus de réglage « Mes raccourcis » : chaque univers rouvre son dernier calque.
     assert.equal(await page.locator('#weatherDefault, #energyDefault').count(), 0);
+    await page.locator('#settingsOpen').click();
     await page.locator('[data-theme-choice=dark]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     await page.locator('#reduceMotion').check();
     assert(await page.locator('body').evaluate(e => e.classList.contains('reduce-motion')));
-    await page.locator('#menuClose').click();
+    assert.equal(await page.evaluate(() => charlyBack() && !$('settingsDialog').open), true, 'retour Android');
     await page.evaluate(() => $('weatherMode').click());
     assert.equal(await page.evaluate(() => window.charlyLayerMode), 'rain');
     await page.locator('#query').fill('42.267, 2.96');
@@ -309,8 +310,9 @@ const server = http.createServer((req, res) => {
     await page.locator('#contextActions button').last().click();
     await page.locator('#spotCancel').click();
     await page.locator('#menuOpen').click();
+    await page.locator('#settingsOpen').click();
     await page.locator('[data-theme-choice=light]').click();
-    await page.locator('#menuClose').click();
+    await page.locator('#settingsClose').click();
     await page.screenshot({ path: '/tmp/charly-2-preview.png' });
     await page.evaluate(() => $('sheetImmersive').click());
     await page.evaluate(() => {

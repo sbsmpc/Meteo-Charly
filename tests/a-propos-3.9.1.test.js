@@ -96,7 +96,7 @@ const BUNDLE = {
     await page.click('#close');
     assert.equal(await page.evaluate(() => $('about').open), false);
 
-    // #123 / #125 / #129 : Plus, quatre cartes couleur (Mon véhicule, Aide…) avec un sous-titre qui dit où on en est.
+    // #123 / #125 / #129 / #134 : Plus, cartes couleur (Mon véhicule, Aide, Réglages…) qui disent où on en est.
     await page.click('#menuOpen');
     assert.deepEqual(
       await page.$$eval('.menu-grid .menu-tile', els =>
@@ -106,18 +106,20 @@ const BUNDLE = {
         ['vehicleOpen', 'Mon véhicule', '2,90 m'],
         ['travelOpen', 'Alertes & hors connexion', 'Alertes désactivées · 0 spot enregistré'],
         ['solarOpen', 'Mon solaire', 'Configurer mes panneaux'],
-        ['helpOpen', 'Aide', 'Le mode d’emploi illustré']
+        ['helpOpen', 'Aide', 'Le mode d’emploi illustré'],
+        ['settingsOpen', 'Réglages', 'Auto · Français']
       ]
     );
     assert.deepEqual(
       await page.$$eval('.menu-tile', els => els.map(e => e.querySelectorAll('svg').length)),
-      [2, 2, 2, 2],
+      [2, 2, 2, 2, 2],
       'icône dessinée et son reflet, plus d’emoji'
     );
-    assert.deepEqual(await page.$$eval('#menuDialog .menu-section', els => els.map(e => e.textContent)), [
-      'Rubriques',
-      'Réglages'
-    ]);
+    assert.equal(
+      await page.locator('#menuDialog .compare-check, #menuDialog .theme-options').count(),
+      0,
+      'réglages hors du menu'
+    );
     await page.click('#menuClose');
 
     // Depuis Plus, sans spot ni véhicule.

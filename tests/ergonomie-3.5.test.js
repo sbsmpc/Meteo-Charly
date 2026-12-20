@@ -120,7 +120,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       /^Alertes désactivées · \d+ spots? enregistrés?$/
     );
 
-    // Taille du texte (pont Android).
+    // Taille du texte (pont Android), dans Plus › Réglages (#134).
+    await page.locator('#settingsOpen').click();
+    assert.equal(await page.evaluate(() => $('menuDialog').open), false);
     assert(await page.locator('#textSizeSetting').isVisible());
     await page.locator('[data-text-zoom="115"]').click();
     assert.equal(await page.evaluate(() => window.zoomed.at(-1)), 115);
@@ -128,6 +130,10 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // Thème sombre : le bouton ⚙ solaire n'est plus un carré blanc.
     await page.locator('[data-theme-choice=dark]').click();
+    await page.locator('#settingsClose').click();
+    // La carte Réglages résume le choix.
+    await page.locator('#menuOpen').click();
+    assert.match(await page.locator('#settingsSummary').innerText(), /^Nuit · .*Texte grand$/);
     await page.locator('#menuClose').click();
     await page.evaluate(() => $('energyMode').click());
     await page.evaluate(() => selectSpot(1));

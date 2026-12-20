@@ -161,12 +161,16 @@ Plus › **Alertes & hors connexion**:
 
 ![The menu and settings](aide/menu.jpg)
 
-The **Plus** menu also holds:
+In **Plus**, the **Réglages** (settings) card opens:
 
 - **Apparence** (appearance): ☀ Jour (day), ☾ Nuit (night) or ◐ Auto (follows your phone).
 - **Taille du texte** (text size): normal, large or very large.
 - **Ciel vivant** (animated sun, wind and rain) and **Réduire les animations** (reduce motion) if the screen moves too much.
+- **Langue** (language): your phone's (automatic) or one you pick.
 - **Météo sur toutes les villes**: weather on every town, instead of only the place you touched.
+
+Also in **Plus**:
+
 - **Mon véhicule**: height and weight, to leave out low or restricted places. Saved as you type.
 - **Layers**: each universe reopens the last layer you chose.
 - **À propos** (about): version, data sources and licence.
