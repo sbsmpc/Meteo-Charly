@@ -3517,6 +3517,21 @@ msgctxt "search.mySpots"
 msgid "MES SPOTS"
 msgstr "MY SPOTS"
 
+msgctxt "search.favorites"
+msgid "MES FAVORIS"
+msgstr "MY FAVOURITES"
+
+msgctxt "search.recent"
+msgid "VUS RÉCEMMENT"
+msgstr "RECENTLY VIEWED"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "search.allSpots"
+msgid "Mon spot · {n}"
+msgid_plural "Tous mes spots · {n}"
+msgstr[0] "My spot · {n}"
+msgstr[1] "All my spots · {n}"
+
 msgctxt "app.avoidShort"
 msgid "À éviter"
 msgstr "Avoid"

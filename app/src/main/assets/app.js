@@ -1394,6 +1394,11 @@ function selectPlace(p, opt = {}) {
     requestAnimationFrame(() => ensureVisible(p));
   }
   if (p.kind !== 'me') store.set('charly-last-place', p);
+  if (p.kind === 'spot')
+    store.set(
+      'charly-recent-spots',
+      [p.spotId, ...store.get('charly-recent-spots', []).filter(x => x !== p.spotId)].slice(0, 6)
+    );
   if (Charly.syncAlerts) Charly.syncAlerts();
   if (stale(p) && navigator.onLine !== false)
     fetchMany([p])
@@ -1714,6 +1719,60 @@ function renderResults(local, remote) {
   box.replaceChildren(...parts);
   box.hidden = false;
 }
+// #124 : champ vide touché → favoris (les plus proches de la carte), spots vus récemment, puis « Tous mes spots ».
+function quickWx(d) {
+  const rec = cached.get(key(d));
+  if (!rec || Date.now() - rec.at > KEEP) return null;
+  const w = at(rec.data, 0, new Date().getHours());
+  return w ? sky(w.code, w.night)[0] + ' ' + Math.round(w.t) + '°' : null;
+}
+function openSpotList() {
+  hideResults();
+  $('query').blur();
+  $('manageSpots').click();
+}
+function renderQuickSpots() {
+  if (!SPOTS.length) return hideResults();
+  const c = map?.getCenter(),
+    here = c ? { lat: c.lat, lon: c.lng } : null,
+    far = d => (here ? CharlyHeading.distance(here, d) : 0);
+  const row = (d, icon, cls) => {
+    const k = far(d),
+      b = resultButton(
+        icon,
+        d.name,
+        [d.country, here ? Math.round(k) + ' km' : null].filter(Boolean).join(' · '),
+        () => {
+          if (!showSpots) {
+            showSpots = true;
+            applySpotsVisibility();
+          }
+          selectSpot(SPOTS.indexOf(d));
+        }
+      ),
+      wx = quickWx(d);
+    b.classList.add(cls);
+    if (wx) b.append(h('span', 'r-wx', wx));
+    return b;
+  };
+  const parts = [],
+    favs = SPOTS.filter(d => d.favorite && !d.avoid)
+      .sort((a, b) => far(a) - far(b))
+      .slice(0, 5),
+    recent = store
+      .get('charly-recent-spots', [])
+      .map(id => SPOTS.find(d => d.id === id))
+      .filter(d => d && !favs.includes(d))
+      .slice(0, 3);
+  if (favs.length) parts.push(h('h3', null, tr('search.favorites')), ...favs.map(d => row(d, '★', 'r-fav')));
+  if (recent.length) parts.push(h('h3', null, tr('search.recent')), ...recent.map(d => row(d, '🕘', 'r-recent')));
+  const all = btn('r-all', null, openSpotList);
+  all.append(h('span', null, tr('search.allSpots', { n: SPOTS.length })), h('span', null, '›'));
+  parts.push(all);
+  $('results').replaceChildren(...parts);
+  $('results').hidden = false;
+}
+$('spotsQuick').onclick = openSpotList;
 // 3.3 : les villes sont cherchées automatiquement après une courte pause de frappe (plus besoin d'Entrée).
 const geoCache = new Map();
 let geoTimer = null,
@@ -1771,7 +1830,8 @@ $('query').addEventListener('input', () => {
   clearTimeout(geoTimer);
   if (q.length < 2) {
     geoController?.abort();
-    hideResults();
+    if (q) hideResults();
+    else renderQuickSpots();
     return;
   }
   const cached = remoteFor(q),
@@ -1780,8 +1840,9 @@ $('query').addEventListener('input', () => {
   if (auto) geoTimer = setTimeout(() => searchCities(q), 450);
 });
 $('query').addEventListener('focus', () => {
-  if ($('query').value.trim().length >= 2)
-    renderResults(localMatches($('query').value.trim()), remoteFor($('query').value.trim()));
+  const q = $('query').value.trim();
+  if (q.length >= 2) renderResults(localMatches(q), remoteFor(q));
+  else if (!q) renderQuickSpots();
 });
 $('search').onsubmit = async e => {
   e.preventDefault();
