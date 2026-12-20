@@ -31,7 +31,7 @@
 
   /* ---------- Ouverture / fermeture ---------- */
   function open() {
-    if (!map) return status('Carte indisponible', 3000);
+    if (!map) return status(tr('night.noMap'), 3000);
     previousSheet = sheetMode;
     previousLayer = null;
     // Ouvert depuis Découvrir, Services ou Énergie : leurs repères s'effacent le temps de la recherche,
@@ -86,7 +86,7 @@
     reduced = !!on;
     panel.classList.toggle('reduced', reduced);
     grip.setAttribute('aria-expanded', String(!reduced));
-    grip.setAttribute('aria-label', reduced ? 'Agrandir le panneau' : 'Réduire le panneau');
+    grip.setAttribute('aria-label', reduced ? tr('night.expand') : tr('common.collapsePanel'));
     store.set(REDUCED, reduced);
     if (!refit || !isOpen || !results.length) return;
     // La carte se recadre sur la place libérée (ou reprise) par le panneau.
@@ -199,7 +199,10 @@
       pin.append(h('span', null, String(i + 1)));
       if (c.free === false) pin.append(h('i', 'night-pin-euro', '€'));
       pin.style.animationDelay = i * 160 + 'ms';
-      pin.setAttribute('aria-label', 'N° ' + (i + 1) + ' · ' + c.name + (c.free === false ? ' · payant' : ''));
+      pin.setAttribute(
+        'aria-label',
+        tr('night.pin', { n: i + 1, name: c.name }) + (c.free === false ? ' · ' + tr('water.fee.yes') : '')
+      );
       el.append(pin);
       el.onclick = e => {
         e.stopPropagation();
@@ -300,7 +303,7 @@
     if (missing.length && navigator.onLine !== false)
       for (let i = 0; i < missing.length; i += BATCH) {
         if (token !== run) return null;
-        say('🌙 Je lis la météo de la nuit… ' + Math.min(100, Math.round((i / missing.length) * 100)) + ' %');
+        say(tr('night.reading', { pct: Math.min(100, Math.round((i / missing.length) * 100)) }));
         try {
           await fetchMany(missing.slice(i, i + BATCH));
         } catch {
@@ -331,14 +334,8 @@
     const gps = userMarker?.getLngLat(),
       c = map.getCenter();
     origin = gps ? { lat: gps.lat, lon: gps.lng } : { lat: c.lat, lon: c.lng };
-    $('nightTitle').textContent = when === 0 ? 'Où dort-on ce soir ?' : 'Où dort-on demain soir ?';
-    say(
-      '🔭 Je cherche les aires, campings et parkings à ' +
-        radius +
-        ' km ' +
-        (gps ? 'de toi' : 'du centre de la carte') +
-        '…'
-    );
+    $('nightTitle').textContent = when === 0 ? tr('ui.nightTitle') : tr('night.titleTomorrow');
+    say(tr(gps ? 'night.searching.gps' : 'night.searching.map', { km: radius }));
     panel.classList.add('searching');
     map.fitBounds(circleBounds(origin, radius), { padding: padding(), duration: motion() ? 1400 : 0 });
     const b = circleBounds(origin, radius),
@@ -354,28 +351,20 @@
       panel.classList.remove('searching');
       return say(
         osm
-          ? (freeOnly ? 'Aucun lieu gratuit confirmé' : 'Aucun lieu de nuit recensé') +
-              ' à ' +
-              radius +
-              ' km' +
-              (tooBig ? ' pour ton gabarit (' + tooBig + ' trop bas ou trop légers)' : '') +
-              '. Élargis le rayon' +
-              (freeOnly ? ' ou accepte les lieux payants ?' : ' ?')
-          : 'Recherche des aires indisponible' +
-              (navigator.onLine === false ? ' hors connexion' : '') +
-              ', et aucun de tes spots ne ressemble à un lieu de nuit par ici.'
+          ? tr(freeOnly ? 'night.noneFree' : 'night.none', { km: radius }) +
+              (tooBig ? ' ' + tr('night.tooBig', { n: tooBig }) : '') +
+              '. ' +
+              tr(freeOnly ? 'night.widenFree' : 'night.widen')
+          : tr(navigator.onLine === false ? 'night.noSearchOffline' : 'night.noSearch')
       );
     }
     setDots(list);
     say(
       '✨ ' +
-        list.length +
-        ' lieu' +
-        (list.length > 1 ? 'x' : '') +
-        ' de nuit trouvé' +
-        (list.length > 1 ? 's' : '') +
-        (osm ? '' : ' (tes spots seulement : recherche des aires indisponible)') +
-        ' · météo de la nuit…'
+        tr('night.found', { n: list.length }) +
+        (osm ? '' : ' ' + tr('night.spotsOnly')) +
+        ' · ' +
+        tr('night.weather')
     );
     await wait(700);
     list = await weather(list, token);
@@ -399,25 +388,16 @@
     const ranked = list.filter(x => x.rank).sort((a, b) => b.order - a.order || a.dist - b.dist);
     setDots(list);
     panel.classList.remove('searching');
-    if (!ranked.length)
-      return say(
-        navigator.onLine === false
-          ? 'Hors connexion : pas de météo enregistrée pour ces lieux.'
-          : 'Météo indisponible pour l’instant.'
-      );
+    if (!ranked.length) return say(navigator.onLine === false ? tr('night.offlineNoWeather') : tr('night.noWeather'));
     // Podium varié : trois lieux à plus de 1,5 km les uns des autres.
     const top = [];
     for (const x of ranked) if (top.length < 3 && !top.some(t => N.distance(t, x) < 1.5)) top.push(x);
     results = top;
-    const many = ranked.length > 1;
     say(
       N.headline(top[0]) +
         ' ' +
-        ranked.length +
-        (many ? ' lieux' : ' lieu') +
-        (freeOnly ? (many ? ' gratuits' : ' gratuit') : '') +
-        (many ? ' comparés' : ' comparé') +
-        (tooBig ? ' · ' + tooBig + ' écarté' + (tooBig > 1 ? 's' : '') + ' pour ton gabarit' : '') +
+        tr(freeOnly ? 'night.comparedFree' : 'night.compared', { n: ranked.length }) +
+        (tooBig ? ' · ' + tr('night.discarded', { n: tooBig }) : '') +
         '.'
     );
     renderCards(top);
@@ -466,9 +446,9 @@
           title = h('div', 'night-title');
         title.append(h('span', 'night-medal', String(i + 1)), h('strong', null, c.name));
         const meta = [
-          kind.icon + ' ' + (c.kind === 'spot' && c.favorite ? 'Ton spot favori' : kind.label),
-          c.dump ? 'vidange' : null,
-          c.dist < 1 ? 'à côté' : Math.round(c.dist) + ' km'
+          kind.icon + ' ' + (c.kind === 'spot' && c.favorite ? tr('night.favorite') : kind.label),
+          c.dump ? tr('move.fact.dump') : null,
+          c.dist < 1 ? tr('night.nextDoor') : Math.round(c.dist) + ' km'
         ].filter(Boolean);
         const sc = h('div', 'night-score');
         sc.append(h('b', null, String(c.rank.score)), h('span', null, c.rank.verdict));
@@ -482,20 +462,22 @@
         });
         const actions = h('div', 'night-actions');
         actions.append(
-          btn('primary', '🧭 Y aller', () => navigateTo(c)),
-          btn('', '🌤️ Météo', () => {
+          btn('primary', tr('app.goThere'), () => navigateTo(c)),
+          btn('', tr('night.weatherBtn'), () => {
             close();
             if (c.kind === 'spot') selectSpot(c.index);
             else selectPlace({ name: c.name, sub: kind.label, lat: c.lat, lon: c.lon, kind: 'city' });
           })
         );
         if (c.kind !== 'spot' && Charly.addSpotAt)
-          actions.append(btn('', '＋ Spot', () => Charly.addSpotAt(c.lat, c.lon, c.named ? c.name : '', 'Nuit')));
+          actions.append(
+            btn('', tr('ui.spotAdd'), () => Charly.addSpotAt(c.lat, c.lon, c.named ? c.name : '', 'Nuit'))
+          );
         // Payant : pastille « € » (avec le tarif si OSM le connaît) ; gratuit : pastille verte ; inconnu : rien.
         const metaEl = h('small', 'night-meta');
         if (c.free === false)
-          metaEl.append(h('span', 'night-price paid', '€' + (c.price ? ' ' + c.price : ' payant')), ' ');
-        else if (c.free === true) metaEl.append(h('span', 'night-price free', 'Gratuit'), ' ');
+          metaEl.append(h('span', 'night-price paid', '€ ' + (c.price || tr('water.fee.yes'))), ' ');
+        else if (c.free === true) metaEl.append(h('span', 'night-price free', tr('ui.waterFree')), ' ');
         metaEl.append(meta.join(' · '));
         if (c.side)
           metaEl.append(' ', h('span', 'night-side ' + c.side, c.side === 'ahead' ? 'dans ton sens' : 'en arrière'));
@@ -560,9 +542,9 @@
       chip = $('nightHeading');
     chip.hidden = !cap;
     if (cap) {
-      chip.textContent = '🧭 Cap ' + cap.name + ' ' + cap.arrow;
+      chip.textContent = tr('night.heading', { dir: cap.name, arrow: cap.arrow });
       chip.setAttribute('aria-pressed', String(CharlyHeading.enabled()));
-      chip.title = cap.km + ' km parcourus vers le ' + cap.name + ' cette semaine';
+      chip.title = tr('night.heading.title', { km: cap.km, dir: cap.name });
     }
   }
   $('nightHeading').onclick = () => {

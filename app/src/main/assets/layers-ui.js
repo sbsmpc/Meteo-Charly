@@ -14,8 +14,8 @@
   if (!WeatherLayers.modes.some(x => x.id === mode)) mode = 'weather';
   const note = () => {
     $('solarSettingsNote').textContent = configured
-      ? 'Configuration enregistrée : ' + settings.wp + ' Wc · ' + settings.efficiency + ' %'
-      : 'Exemple initial : 300 Wc, 75 %. À adapter à tes panneaux.';
+      ? tr('solar.saved', { wp: settings.wp, eff: settings.efficiency })
+      : tr('solar.example');
   };
   const groups = {
     weather: ['weather', 'temperature', 'rain', 'wind', 'gust', 'cloud'],
@@ -33,10 +33,10 @@
   };
   for (const k of ['weather', 'water', 'energy']) if (!groups[k].includes(defaults[k])) defaults[k] = groups[k][0];
   const headings = {
-    weather: ['MÉTÉO', 'Prévisions sur la carte'],
-    discover: ['DÉCOUVRIR', 'Explorer les alentours'],
-    water: ['SERVICES', 'Eau, aires et vidange'],
-    energy: ['ÉNERGIE', 'Anticiper le soleil']
+    weather: [tr('universe.weather'), tr('ui.universeTitle')],
+    discover: [tr('universe.discover'), tr('universe.discover.title')],
+    water: [tr('universe.water'), tr('universe.water.title')],
+    energy: [tr('universe.energy'), tr('universe.energy.title')]
   };
   function update() {
     Charly.layerMode = window.charlyLayerMode = mode;
@@ -69,7 +69,7 @@
     $('sheet').setAttribute('aria-label', heading[1]);
     Charly.updateOverview?.();
     legend.title = m.desc;
-    legend.setAttribute('aria-label', m.name + ' · ' + m.desc + ' · Changer de calque');
+    legend.setAttribute('aria-label', m.name + ' · ' + m.desc + ' · ' + tr('ui.layerLegend.aria'));
     for (const el of choices.querySelectorAll('[data-mode]'))
       el.setAttribute('aria-pressed', String(el.dataset.mode === mode));
   }
@@ -104,10 +104,10 @@
   function syncFold() {
     document.body.classList.toggle('modes-folded', folded && !peek);
     document.body.classList.toggle('modes-peek', folded && peek);
-    fold.setAttribute('aria-label', folded ? 'Garder les univers dépliés' : 'Replier les univers');
+    fold.setAttribute('aria-label', folded ? tr('layers.unfold') : tr('ui.modesFold.aria'));
     fold.setAttribute('aria-pressed', String(folded && peek));
     for (const b of bar.querySelectorAll('[data-universe]'))
-      if (folded && !peek) b.setAttribute('aria-label', b.textContent.trim() + ' · changer d’univers');
+      if (folded && !peek) b.setAttribute('aria-label', b.textContent.trim() + ' · ' + tr('layers.changeUniverse'));
       else b.removeAttribute('aria-label');
   }
   bar.addEventListener(
@@ -184,7 +184,7 @@
     const wp = +$('solarWp').value,
       eff = +$('solarEfficiency').value;
     if (!valid(wp, 10, 10000) || !valid(eff, 10, 100)) {
-      $('solarSettingsNote').textContent = 'Puissance : 10–10 000 Wc. Rendement : 10–100 %.';
+      $('solarSettingsNote').textContent = tr('solar.invalid');
       return;
     }
     settings = { wp, efficiency: eff };
@@ -204,8 +204,8 @@
     const box = h('section', 'solar-card');
     const header = h('div', 'solar-head');
     header.append(
-      h('strong', null, '☀️ Potentiel solaire'),
-      btn('solar-config', '⚙', () => open(true), 'Configurer mes panneaux')
+      h('strong', null, tr('solar.title')),
+      btn('solar-config', '⚙', () => open(true), tr('menu.solar.sub'))
     );
     const d = dayOf(data, day),
       v = WeatherLayers.energy(d?.radiation, settings.wp, settings.efficiency);
@@ -214,20 +214,32 @@
       null,
       dayLong(day) +
         ' · ' +
-        settings.wp +
-        ' Wc · ' +
-        settings.efficiency +
-        ' %' +
-        (configured ? '' : ' · configuration exemple')
+        tr('solar.setup', { wp: settings.wp, eff: settings.efficiency }) +
+        (configured ? '' : ' · ' + tr('solar.exampleTag'))
     );
     box.append(
       header,
       label,
-      h('b', 'solar-value', v === null ? 'Données indisponibles' : v.toFixed(2).replace('.', ',') + ' kWh'),
-      h('small', null, 'Estimation sur la journée · panneaux à plat, sans ombre')
+      h(
+        'b',
+        'solar-value',
+        v === null
+          ? tr('solar.noData')
+          : CharlyI18n.num(v, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kWh'
+      ),
+      h('small', null, tr('solar.note'))
     );
     if (v !== null && WeatherLayers.finite(d.sunshine))
-      box.append(h('small', null, '☀ ' + (d.sunshine / 3600).toFixed(1).replace('.', ',') + ' h de soleil prévues'));
+      box.append(
+        h(
+          'small',
+          null,
+          '☀ ' +
+            tr('solar.sun', {
+              n: CharlyI18n.num(d.sunshine / 3600, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+            })
+        )
+      );
     const week = h('div', 'solar-week');
     for (let i = 0; i < 7; i++) {
       const x = dayOf(data, i),
@@ -241,9 +253,12 @@
           syncControls();
           draw();
         },
-        dayLong(i) + ' ' + (n === null ? 'indisponible' : n.toFixed(2) + ' kWh')
+        dayLong(i) + ' ' + (n === null ? tr('solar.unavailable') : n.toFixed(2) + ' kWh')
       );
-      b.append(h('small', null, dayShort(i)), h('strong', null, n === null ? '—' : n.toFixed(1).replace('.', ',')));
+      b.append(
+        h('small', null, dayShort(i)),
+        h('strong', null, n === null ? '—' : CharlyI18n.num(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 }))
+      );
       week.append(b);
     }
     box.append(week, h('small', null, 'kWh/jour estimés · production réelle variable'));

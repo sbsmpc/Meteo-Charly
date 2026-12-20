@@ -6,7 +6,9 @@ const assert = require('node:assert/strict'),
   path = require('node:path');
 const ctx = {};
 vm.runInNewContext(
-  fs.readFileSync(path.join(__dirname, '../app/src/main/assets/heading.js'), 'utf8') + ';this.C = CharlyHeading;',
+  ['i18n.js', 'locales/fr.js', 'heading.js']
+    .map(f => fs.readFileSync(path.join(__dirname, '../app/src/main/assets', f), 'utf8'))
+    .join('\n') + ';this.C = CharlyHeading;',
   ctx
 );
 const C = ctx.C,
