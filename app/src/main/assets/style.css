@@ -431,8 +431,8 @@ body.collapsed .sheet h2 {
 body.has-place .explore {
   display: none;
 }
-.top:has(#query:focus) ~ .sheet,
-.top:has(#query:focus) ~ .tools {
+body.typing .sheet,
+body.typing .tools {
   visibility: hidden;
 }
 /* ---------- Fiche lieu ---------- */
@@ -1178,7 +1178,7 @@ body.sheet-hidden .maplibregl-ctrl-bottom-right {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.top:has(#query:focus) ~ #layerLegend {
+body.typing #layerLegend {
   visibility: hidden;
 }
 .layer-choices {
@@ -1737,7 +1737,7 @@ body[data-sheet='detail'] .sheet {
 .context-actions strong {
   font-size: 14px;
 }
-.top:has(#query:focus) ~ .bottom-nav {
+body.typing .bottom-nav {
   visibility: hidden;
 }
 @media (min-width: 760px) {
@@ -2034,8 +2034,8 @@ body[data-sheet='immersive'] .sheet-grip {
   text-overflow: ellipsis;
   max-width: 45%;
 }
-.top:has(#query:focus) ~ .map-modes,
-.top:has(#query:focus) ~ #activityToolbar {
+body.typing .map-modes,
+body.typing #activityToolbar {
   visibility: hidden;
 }
 #activityToolbar {
@@ -3318,7 +3318,7 @@ body.reduce-motion .undo-toast {
       0 0 0 6px rgba(255, 178, 94, 0.25);
   }
 }
-.top:has(#query:focus) ~ .night-open,
+body.typing .night-open,
 body.night-no-room .night-open,
 body[data-night] :is(.night-open, .sheet, .bottom-nav, .tools, .map-modes, .immersive-label) {
   display: none;
@@ -5054,6 +5054,15 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   color: #e5e7eb;
   background: #1e2a4a;
   border-color: #3b4a75;
+}
+/* Partir de nuit ouvert : la barre du bas prend le noir de la feuille (elle restait claire dessous). */
+body:has(#compareDialog.move-night[open]) .bottom-nav.tabs {
+  --card: #070b16;
+  --line: #1e2a4a;
+  --ink: #eef8ff;
+  --muted: #b2cee3;
+  background: #070b16;
+  border-top-color: #1e2a4a;
 }
 #compareDialog.move-night .move-grip {
   background: #070b16;

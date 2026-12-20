@@ -38,6 +38,8 @@ const BUNDLE = {
     await page.addInitScript(() => {
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 9 }));
       localStorage.setItem('charly-reduce-motion', 'true');
+      window.bars = [];
+      window.CharlyBridge = { ...window.CharlyBridge, appearance: dark => window.bars.push(dark) };
     });
     await page.goto('http://127.0.0.1:' + server.address().port);
     await page.waitForFunction(() => window.map && map.getStyle());
@@ -89,6 +91,12 @@ const BUNDLE = {
     assert.equal(forecasts, before, 'de nuit, sans réseau : aucune requête');
     assert.equal(await page.evaluate(() => $('compareDialog').classList.contains('move-night')), true);
     assert.equal(await page.locator('#moveNightGo').isVisible(), false);
+    // La barre du bas passe au noir de la feuille, et les barres Android en sombre (pont appearance).
+    assert.equal(
+      await page.evaluate(() => getComputedStyle(document.querySelector('.bottom-nav')).backgroundColor),
+      'rgb(7, 11, 22)'
+    );
+    assert.equal(await page.evaluate(() => window.bars.at(-1)), true);
     assert.equal(await page.locator('.move-word').innerText(), '🌙 Aire du lac');
     assert.match(await page.locator('.move-sentence').innerText(), /^À \d+ min · aire camping-car\.$/);
     // Bivouac et parking ont tous deux une nuit agitée prévue (rafales à 68 km/h) : le bivouac, plus près en coût, passe devant.
@@ -109,7 +117,7 @@ const BUNDLE = {
     assert.match(await page.locator('.water-pin').first().innerText(), /🌙/);
     await page.evaluate(() => {
       window.went = null;
-      window.CharlyBridge = { navigate: (lat, lon, name) => (window.went = name) };
+      window.CharlyBridge = { ...window.CharlyBridge, navigate: (lat, lon, name) => (window.went = name) };
     });
     await page.locator('.move-verdict .move-night-go').click();
     assert.equal(await page.evaluate(() => window.went), 'Aire du lac');
@@ -118,6 +126,11 @@ const BUNDLE = {
     await page.locator('.move-verdict .move-force').click();
     await settle();
     assert.equal(await page.evaluate(() => $('compareDialog').classList.contains('move-night')), false);
+    assert.equal(await page.evaluate(() => window.bars.at(-1)), false);
+    assert.notEqual(
+      await page.evaluate(() => getComputedStyle(document.querySelector('.bottom-nav')).backgroundColor),
+      'rgb(7, 11, 22)'
+    );
     assert.equal(await page.locator('#moveNightGo').isVisible(), true);
 
     // Avec du réseau : la nuit des lieux proposés est mise à jour, puis reclassée.

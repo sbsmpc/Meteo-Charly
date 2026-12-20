@@ -546,9 +546,17 @@
   // Écran sombre, gros boutons ; « 🧭 Y aller » directement dans le verdict.
   const isNight = (d = new Date()) => d.getHours() >= 21 || d.getHours() < 6;
   const nightKind = k => tr(k === 'spot' ? 'move.yourSpot' : 'move.kind.' + k);
+  // Barres Android (état et navigation) en sombre avec la feuille de nuit, rendues au thème à la fermeture.
+  const nightBars = on => {
+    try {
+      window.CharlyBridge?.appearance(on || document.documentElement.dataset.theme === 'dark');
+    } catch {}
+  };
+  dlg.addEventListener('close', () => dlg.classList.contains('move-night') && nightBars(false));
   function syncNight() {
     const on = forced && want === 'sun' && isNight();
     dlg.classList.toggle('move-night', on);
+    nightBars(on);
     // Le titre de nuit remplace celui de Bouger, puis lui rend la place (l'Eau garde le sien, « vidange » compris).
     if (on) $('moveTitle').textContent = tr('move.night.title');
     else if ($('moveTitle').textContent === tr('move.night.title')) $('moveTitle').textContent = title(want);

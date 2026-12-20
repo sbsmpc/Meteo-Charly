@@ -1844,16 +1844,28 @@ $('query').addEventListener('focus', () => {
   if (q.length >= 2) renderResults(localMatches(q), remoteFor(q));
   else if (!q) renderQuickSpots();
 });
-// Android ferme le clavier (bouton retour) sans ôter le focus du champ : la barre du bas, masquée pendant la
-// saisie, restait cachée sous les panneaux. La fenêtre qui regrandit (adjustResize) signale le clavier fermé.
-let viewH = innerHeight;
-addEventListener('resize', () => {
-  if (innerHeight > viewH + 120 && document.activeElement === $('query')) {
+// Barre du bas et panneaux ne se cachent que clavier ouvert (body.typing), plus au seul focus du champ :
+// Android peut rendre le focus à la recherche sans clavier (fermeture de Mes spots), ou fermer le clavier par
+// le bouton retour en laissant le focus ; l'écran restait alors sans panneau ni barre du bas. Le clavier
+// rétrécit la WebView (marge ime de MainActivity) : la hauteur le révèle.
+let fullH = innerHeight,
+  fullW = innerWidth,
+  keyboard = false;
+function syncTyping() {
+  if (innerWidth !== fullW) [fullW, fullH] = [innerWidth, innerHeight]; // rotation
+  fullH = Math.max(fullH, innerHeight);
+  const was = keyboard,
+    focused = document.activeElement === $('query');
+  keyboard = innerHeight < fullH - 120;
+  if (was && !keyboard && focused) {
     $('query').blur();
     if (!$('query').value.trim()) hideResults();
   }
-  viewH = innerHeight;
-});
+  document.body.classList.toggle('typing', keyboard && document.activeElement === $('query'));
+}
+addEventListener('resize', syncTyping);
+$('query').addEventListener('focus', syncTyping);
+$('query').addEventListener('blur', syncTyping);
 $('search').onsubmit = async e => {
   e.preventDefault();
   const q = $('query').value.trim();
