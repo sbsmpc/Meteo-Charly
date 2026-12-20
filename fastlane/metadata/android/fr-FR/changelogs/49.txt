@@ -1,0 +1,3 @@
+• Plus : nouvelles cartes Mon véhicule et Réglages (apparence, texte, langue, animations).
+• Barre du bas : elle ne disparaît plus après Mes spots ou le clavier, et passe au noir avec Partir de nuit.
+• Ajouter un spot : un message clair si le nom ou les coordonnées manquent.

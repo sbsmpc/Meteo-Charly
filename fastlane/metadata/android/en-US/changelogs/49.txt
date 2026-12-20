@@ -1,0 +1,3 @@
+• More: new My vehicle and Settings cards (appearance, text, language, animations).
+• Bottom bar: no longer vanishes after My spots or the keyboard, and turns dark with “Find somewhere for the night”.
+• Add a spot: a clear message when the name or coordinates are missing.
