@@ -61,10 +61,7 @@
   function syncHours() {
     const on = nightHours();
     document.body.classList.toggle('night-hours', on);
-    $('compareOpen').setAttribute(
-      'aria-label',
-      on ? 'Partir : le lieu de nuit le plus proche' : 'Bouger : je bouge ou je reste ?'
-    );
+    $('compareOpen').setAttribute('aria-label', on ? tr('tabs.leave.aria') : tr('tabs.move.aria'));
   }
   syncHours();
   setInterval(syncHours, 60e3);

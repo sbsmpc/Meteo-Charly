@@ -31,7 +31,10 @@ function storage(initial) {
 }
 function load(ls) {
   const ctx = { localStorage: ls };
-  vm.runInNewContext(read('spot-data.js') + ';this.SpotData = SpotData;', ctx);
+  vm.runInNewContext(
+    read('i18n.js') + read('locales/fr.js') + read('spot-data.js') + ';this.SpotData = SpotData;',
+    ctx
+  );
   return ctx.SpotData.load(seed);
 }
 const night = seed.find(d => d.name === 'Aire de la Garrigue'),

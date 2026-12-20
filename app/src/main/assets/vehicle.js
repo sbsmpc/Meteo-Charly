@@ -10,9 +10,7 @@ const Vehicle = (() => {
     const parts = [];
     if (value.height != null) parts.push(CharlyLimits.meters(value.height));
     if (value.weight != null) parts.push(CharlyLimits.tons(value.weight));
-    $('vehicleNote').textContent = parts.length
-      ? 'Charly écarte les lieux trop bas ou interdits au-delà de ' + parts.join(' · ') + '.'
-      : 'Aucune limitation : tous les lieux sont proposés.';
+    $('vehicleNote').textContent = parts.length ? tr('vehicle.note', { v: parts.join(' · ') }) : tr('vehicle.none');
   }
   // 4.4 : enregistré à chaque frappe valide, pas seulement à la sortie du champ. Sur téléphone, « change »
   // n'arrive pas toujours (menu fermé clavier ouvert, app quittée ou mise à jour juste après la saisie).
@@ -21,11 +19,11 @@ const Vehicle = (() => {
     const raw = { height: $('vehicleHeight').value.trim(), weight: $('vehicleWeight').value.trim() },
       next = CharlyLimits.vehicle(raw);
     const bad = [];
-    if (raw.height && next.height == null) bad.push('hauteur entre 1 et 6 m');
-    if (raw.weight && next.weight == null) bad.push('poids entre 0,5 et 60 t');
+    if (raw.height && next.height == null) bad.push(tr('vehicle.badHeight'));
+    if (raw.weight && next.weight == null) bad.push(tr('vehicle.badWeight'));
     if (bad.length) {
       if (silent === true) return;
-      $('vehicleNote').textContent = 'À corriger : ' + bad.join(', ') + '.';
+      $('vehicleNote').textContent = tr('vehicle.fix', { v: bad.join(', ') });
       return;
     }
     if (next.height === value.height && next.weight === value.weight) return note();

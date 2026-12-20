@@ -3385,3 +3385,585 @@ msgstr ""
 msgctxt "solar.unavailable"
 msgid "indisponible"
 msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "app.hours"
+msgid "{n} heure"
+msgid_plural "{n} heures"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "app.offlineNoForecast"
+msgid "Hors ligne : pas encore de prévision pour ce lieu"
+msgstr ""
+
+msgctxt "app.showSpots"
+msgid "Afficher mes spots"
+msgstr ""
+
+msgctxt "app.spotsShown"
+msgid "◆ Spots affichés"
+msgstr ""
+
+msgctxt "app.spotsHidden"
+msgid "Spots masqués"
+msgstr ""
+
+msgctxt "search.gpsTitle"
+msgid "COORDONNÉES GPS"
+msgstr ""
+
+msgctxt "search.showOnMap"
+msgid "Afficher sur la carte"
+msgstr ""
+
+msgctxt "search.gps"
+msgid "Coordonnées GPS"
+msgstr ""
+
+msgctxt "search.typed"
+msgid "Position saisie"
+msgstr ""
+
+msgctxt "search.nearby"
+msgid "LIEUX AUTOUR DE LA CARTE"
+msgstr ""
+
+msgctxt "search.mySpots"
+msgid "MES SPOTS"
+msgstr ""
+
+msgctxt "app.avoidShort"
+msgid "À éviter"
+msgstr ""
+
+msgctxt "search.loading"
+msgid "Recherche des villes et adresses…"
+msgstr ""
+
+msgctxt "search.error"
+msgid "Recherche de villes indisponible (connexion ?)"
+msgstr ""
+
+msgctxt "search.cities"
+msgid "VILLES"
+msgstr ""
+
+msgctxt "search.addresses"
+msgid "ADRESSES ET LIEUX"
+msgstr ""
+
+msgctxt "search.nothing"
+msgid "Rien trouvé. Même Charly ne connaît pas ce coin-là."
+msgstr ""
+
+msgctxt "search.offline"
+msgid "Hors ligne · recherche limitée à tes spots"
+msgstr ""
+
+msgctxt "search.moreLetters"
+msgid "Encore une lettre pour chercher les villes…"
+msgstr ""
+
+msgctxt "app.hereNow"
+msgid "Ici et maintenant"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "app.myVan.aria"
+msgid "Mon camping-car · afficher la météo"
+msgstr ""
+
+msgctxt "app.locating"
+msgid "Je cherche où tu es garé…"
+msgstr ""
+
+msgctxt "app.positionNotFound"
+msgid "Position introuvable pour l’instant"
+msgstr ""
+
+msgctxt "app.map.simple"
+msgid "Carte simplifiée · fond non disponible"
+msgstr ""
+
+msgctxt "app.map.fallback"
+msgid "Fond de carte indisponible · carte simplifiée"
+msgstr ""
+
+msgctxt "app.map.restoring"
+msgid "Réseau retrouvé · chargement de la carte…"
+msgstr ""
+
+msgctxt "app.map.stillDown"
+msgid "Fond de carte toujours indisponible · nouvel essai plus tard"
+msgstr ""
+
+msgctxt "app.map.restored"
+msgid "Carte rétablie"
+msgstr ""
+
+msgctxt "app.map.none"
+msgid "Carte indisponible : WebGL ou connexion nécessaire"
+msgstr ""
+
+msgctxt "move.introNoSpot"
+msgid "Ajoute d’abord tes spots : appui long sur la carte, ou Plus › Mes spots."
+msgstr ""
+
+msgctxt "spots.invalid"
+msgid "Renseigne un nom et des coordonnées valides (latitude ±90, longitude ±180)."
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "tabs.leave.aria"
+msgid "Partir : le lieu de nuit le plus proche"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "tabs.move.aria"
+msgid "Bouger : je bouge ou je reste ?"
+msgstr ""
+
+msgctxt "ux.nearMe"
+msgid "PRÈS DE MOI"
+msgstr ""
+
+msgctxt "ux.nearCenter"
+msgid "PRÈS DU CENTRE"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "ux.wind"
+msgid "Vent {n} km/h"
+msgstr ""
+
+msgctxt "ux.noWind"
+msgid "Vent non renseigné"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "ux.rain"
+msgid "{n} % pluie"
+msgstr ""
+
+msgctxt "ux.noRain"
+msgid "Pluie non renseignée"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "vehicle.note"
+msgid "Charly écarte les lieux trop bas ou interdits au-delà de {v}."
+msgstr ""
+
+msgctxt "vehicle.none"
+msgid "Aucune limitation : tous les lieux sont proposés."
+msgstr ""
+
+msgctxt "vehicle.badHeight"
+msgid "hauteur entre 1 et 6 m"
+msgstr ""
+
+msgctxt "vehicle.badWeight"
+msgid "poids entre 0,5 et 60 t"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "vehicle.fix"
+msgid "À corriger : {v}."
+msgstr ""
+
+msgctxt "loc.searching"
+msgid "📍 Je cherche où tu es…"
+msgstr ""
+
+msgctxt "loc.notFound"
+msgid "Position introuvable pour l’instant · le bouton ◎ réessaiera"
+msgstr ""
+
+msgctxt "loc.refused"
+msgid "Position refusée · touche ◎ pour qu’Android te la redemande"
+msgstr ""
+
+msgctxt "solar.weekNote"
+msgid "kWh/jour estimés · production réelle variable"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.group"
+msgid "{n} points d’eau · zoomer ou afficher la liste"
+msgstr ""
+
+msgctxt "water.listTitle"
+msgid "Points d’eau à proximité"
+msgstr ""
+
+msgctxt "night.ahead"
+msgid "dans ton sens"
+msgstr ""
+
+msgctxt "night.behind"
+msgid "en arrière"
+msgstr ""
+
+msgctxt "discovery.cat.heritage"
+msgid "Patrimoine"
+msgstr ""
+
+msgctxt "discovery.cat.hike"
+msgid "Randonnée"
+msgstr ""
+
+msgctxt "discovery.cat.nature"
+msgid "Nature"
+msgstr ""
+
+msgctxt "discovery.cat.culture"
+msgid "Culture"
+msgstr ""
+
+msgctxt "discovery.cat.photo"
+msgid "Panoramas"
+msgstr ""
+
+msgctxt "discovery.cat.water"
+msgid "Loisirs & eau"
+msgstr ""
+
+msgctxt "discovery.cat.bike"
+msgid "Vélo"
+msgstr ""
+
+msgctxt "discovery.cat.family"
+msgid "Famille"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "discovery.unnamed"
+msgid "{cat} (sans nom)"
+msgstr ""
+
+msgctxt "discovery.a.none"
+msgid "Météo indisponible"
+msgstr ""
+
+msgctxt "discovery.a.indoorAlt"
+msgid "Alternative intérieure"
+msgstr ""
+
+msgctxt "discovery.a.indoor"
+msgid "Activité intérieure"
+msgstr ""
+
+msgctxt "discovery.a.check"
+msgid "Conditions à vérifier"
+msgstr ""
+
+msgctxt "discovery.a.night"
+msgid "Prévision nocturne"
+msgstr ""
+
+msgctxt "discovery.a.mixed"
+msgid "Météo mitigée"
+msgstr ""
+
+msgctxt "discovery.a.good"
+msgid "Météo plutôt favorable"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "discovery.count"
+msgid "{n} activité à proximité"
+msgid_plural "{n} activités à proximité"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "discovery.searchingShort"
+msgid "recherche…"
+msgstr ""
+
+msgctxt "discovery.searching"
+msgid "Recherche des activités…"
+msgstr ""
+
+msgctxt "discovery.none"
+msgid "Aucun lieu identifié à proximité"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "discovery.radius"
+msgid "rayon {km} km"
+msgstr ""
+
+msgctxt "discovery.weatherCenter"
+msgid "météo indicative au centre de la carte"
+msgstr ""
+
+msgctxt "discovery.searchingZone"
+msgid "Recherche dans cette zone…"
+msgstr ""
+
+msgctxt "discovery.noneSelected"
+msgid "Aucun lieu dans cette sélection. Déplace la carte ou change de catégorie."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "discovery.group"
+msgid "{n} activités · zoomer ou afficher la liste"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "discovery.count.short"
+msgid "{n} activités"
+msgstr ""
+
+msgctxt "discovery.offline"
+msgid "Hors connexion · résultats enregistrés uniquement"
+msgstr ""
+
+msgctxt "discovery.noWiki"
+msgid "Pas de lieu touristique identifié dans Wikipédia"
+msgstr ""
+
+msgctxt "discovery.wikiDown"
+msgid "Wikipédia indisponible · carte uniquement"
+msgstr ""
+
+msgctxt "discovery.noRain"
+msgid "pluie non renseignée"
+msgstr ""
+
+msgctxt "discovery.noForecast"
+msgid "Prévision du lieu indisponible"
+msgstr ""
+
+msgctxt "discovery.loadingWeather"
+msgid "Recherche météo…"
+msgstr ""
+
+msgctxt "discovery.disclaimer"
+msgid "Prévisions indicatives, pas une garantie de sécurité ni d’ouverture."
+msgstr ""
+
+msgctxt "discovery.approxRoute"
+msgid "Repère approximatif au centre de l’itinéraire, pas le départ du parcours. Consulte la carte OSM avant de partir."
+msgstr ""
+
+msgctxt "discovery.tag.hours"
+msgid "Horaires OSM"
+msgstr ""
+
+msgctxt "discovery.tag.fee"
+msgid "Tarif indiqué"
+msgstr ""
+
+msgctxt "discovery.tag.access"
+msgid "Accès"
+msgstr ""
+
+msgctxt "discovery.tag.wheelchair"
+msgid "Fauteuil roulant"
+msgstr ""
+
+msgctxt "discovery.tag.length"
+msgid "Longueur indiquée"
+msgstr ""
+
+msgctxt "discovery.tag.surface"
+msgid "Surface"
+msgstr ""
+
+msgctxt "discovery.tag.description"
+msgid "Description"
+msgstr ""
+
+msgctxt "discovery.noFee"
+msgid "Tarif non renseigné"
+msgstr ""
+
+msgctxt "discovery.wikiLink"
+msgid "Lire la fiche Wikipédia"
+msgstr ""
+
+msgctxt "discovery.osmCard"
+msgid "Voir la fiche OpenStreetMap"
+msgstr ""
+
+msgctxt "discovery.website"
+msgid "Site du lieu"
+msgstr ""
+
+msgctxt "discovery.addSpot"
+msgid "＋ Ajouter à mes spots"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "discovery.source"
+msgid "Source : {url}"
+msgstr ""
+
+msgctxt "discovery.approxShort"
+msgid "repère approximatif"
+msgstr ""
+
+msgctxt "discovery.weatherCard"
+msgid "🌤️ Fiche météo"
+msgstr ""
+
+msgctxt "discovery.activity"
+msgid "Activité"
+msgstr ""
+
+msgctxt "ctx.weather"
+msgid "Consulter la météo"
+msgstr ""
+
+msgctxt "ctx.unfavorite"
+msgid "Retirer des favoris"
+msgstr ""
+
+msgctxt "ctx.favorite"
+msgid "Ajouter aux favoris"
+msgstr ""
+
+msgctxt "ctx.unfavorited"
+msgid "Favori retiré"
+msgstr ""
+
+msgctxt "ctx.favorited"
+msgid "Favori ajouté"
+msgstr ""
+
+msgctxt "ctx.navigate"
+msgid "Naviguer vers ce spot"
+msgstr ""
+
+msgctxt "ctx.copy"
+msgid "Copier les coordonnées GPS"
+msgstr ""
+
+msgctxt "ctx.share"
+msgid "Partager ce spot"
+msgstr ""
+
+msgctxt "ctx.unwatch"
+msgid "Retirer de la surveillance dédiée"
+msgstr ""
+
+msgctxt "ctx.watch"
+msgid "Surveiller la météo"
+msgstr ""
+
+msgctxt "ctx.watched"
+msgid "Spot ajouté à la surveillance"
+msgstr ""
+
+msgctxt "ctx.unwatched"
+msgid "Surveillance dédiée retirée"
+msgstr ""
+
+msgctxt "ctx.edit"
+msgid "Modifier le spot"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "photos.max"
+msgid "{n} photos au plus par spot."
+msgstr ""
+
+msgctxt "photos.notAdded"
+msgid "Photo non ajoutée."
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "photos.aria"
+msgid "Photos du spot"
+msgstr ""
+
+msgctxt "photos.off"
+msgid "Photos indisponibles sur cet appareil."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "photos.see"
+msgid "Voir la photo {i} sur {n}"
+msgstr ""
+
+msgctxt "photos.camera"
+msgid "Prendre une photo"
+msgstr ""
+
+msgctxt "photos.gallery"
+msgid "Ajouter depuis la galerie"
+msgstr ""
+
+msgctxt "photos.mine"
+msgid "Mes photos"
+msgstr ""
+
+msgctxt "photos.add"
+msgid "Ajoute tes photos du spot"
+msgstr ""
+
+msgctxt "photos.viewer"
+msgid "Photo du spot"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "photos.alt"
+msgid "Photo {i} sur {n}"
+msgstr ""
+
+msgctxt "photos.prev"
+msgid "Photo précédente"
+msgstr ""
+
+msgctxt "photos.next"
+msgid "Photo suivante"
+msgstr ""
+
+msgctxt "photos.deleteAsk"
+msgid "Supprimer cette photo ?"
+msgstr ""
+
+msgctxt "photos.deleteOk"
+msgid "Supprimer"
+msgstr ""
+
+msgctxt "photos.delete"
+msgid "Supprimer la photo"
+msgstr ""
+
+msgctxt "photos.close"
+msgid "Fermer la photo"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spotData.lost"
+msgid "{n} spot illisible ignoré"
+msgid_plural "{n} spots illisibles ignorés"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "spotData.backupKept"
+msgid "copie de secours conservée"
+msgstr ""
+
+msgctxt "spotData.unreadable"
+msgid "Spots enregistrés illisibles · liste d’origine affichée, copie de secours conservée"
+msgstr ""
+
+msgctxt "spotData.gpxBad"
+msgid "Fichier GPX invalide ou trop volumineux."
+msgstr ""
+
+msgctxt "spotData.gpxInvalid"
+msgid "Ce fichier n’est pas un GPX valide."
+msgstr ""
+
+msgctxt "spotData.gpxMax"
+msgid "Maximum 10 000 points par import."
+msgstr ""
+
+msgctxt "spotData.imported"
+msgid "Spot importé"
+msgstr ""

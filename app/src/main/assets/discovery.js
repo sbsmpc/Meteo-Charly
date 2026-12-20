@@ -58,19 +58,19 @@
   function summary(items = filtered()) {
     const n = items.length;
     const s = n
-      ? n + ' activité' + (n === 1 ? '' : 's') + ' à proximité' + (loading ? ' · recherche…' : '')
+      ? tr('discovery.count', { n }) + (loading ? ' · ' + tr('discovery.searchingShort') : '')
       : loading
-        ? 'Recherche des activités…'
-        : error || 'Aucun lieu identifié à proximité';
+        ? tr('discovery.searching')
+        : error || tr('discovery.none');
     $('discoverySummary').textContent = s;
     $('discoveryZoom').hidden = !map || map.getZoom() >= 12;
     $('discoveryRetry').hidden = loading;
     $('discoveryTime').textContent = '🕒 ' + dayLong(day) + ' · ' + pad(hour) + ':00 ⌄';
     $('discoveryListStatus').textContent =
       s +
-      (area ? ' · rayon ' + area.radius / 1000 + ' km' : '') +
+      (area ? ' · ' + tr('discovery.radius', { km: area.radius / 1000 }) : '') +
       (error ? ' · ' + error : '') +
-      (weather(area) ? ' · météo indicative au centre de la carte' : '');
+      (weather(area) ? ' · ' + tr('discovery.weatherCenter') : '');
     $('count').textContent = '© OpenStreetMap · Wikipédia';
   }
   function renderList(items = filtered()) {
@@ -90,15 +90,7 @@
     const el = $('discoveryPreview');
     el.replaceChildren();
     if (!items.length) {
-      el.append(
-        h(
-          'small',
-          'muted',
-          loading
-            ? 'Recherche dans cette zone…'
-            : error || 'Aucun lieu dans cette sélection. Déplace la carte ou change de catégorie.'
-        )
-      );
+      el.append(h('small', 'muted', loading ? tr('discovery.searchingZone') : error || tr('discovery.noneSelected')));
       return;
     }
     for (const p of items.slice(0, 3)) {
@@ -153,10 +145,10 @@
               multiple ? 'discovery-pin group-pin' : 'discovery-pin',
               multiple ? String(g.points.length) : c.icon,
               null,
-              multiple ? g.points.length + ' activités · zoomer ou afficher la liste' : p.name + ' · ' + c.name
+              multiple ? tr('discovery.group', { n: g.points.length }) : p.name + ' · ' + c.name
             );
             b.style.setProperty('--pin', multiple ? '#105282' : c.color);
-            b.title = multiple ? g.points.length + ' activités' : p.name;
+            b.title = multiple ? tr('discovery.count.short', { n: g.points.length }) : p.name;
             return b;
           }
         };
@@ -277,7 +269,7 @@
     }
     if (navigator.onLine === false) {
       loading = false;
-      error = 'Hors connexion · résultats enregistrés uniquement';
+      error = tr('discovery.offline');
       combine();
       return;
     }
@@ -321,10 +313,10 @@
       cache.push({ area: a, points: results, at: loadedAt });
       cache = cache.slice(-maxCache);
       saveCache();
-      error = results.length ? '' : 'Pas de lieu touristique identifié dans Wikipédia';
+      error = results.length ? '' : tr('discovery.noWiki');
     } catch (e) {
       if (request === controller && active) {
-        error = 'Wikipédia indisponible · carte uniquement';
+        error = tr('discovery.wikiDown');
         lastArea = a;
         loadedAt = Date.now() - ttl + 60000;
       }
@@ -351,7 +343,7 @@
   };
   $('discoveryListOpen').onclick = showList;
   $('discoveryClose').onclick = () => dlg.close();
-  const all = btn('discovery-category', 'Tout', () => pick(null));
+  const all = btn('discovery-category', tr('common.all'), () => pick(null));
   $('discoveryCategories').append(all);
   const chips = new Map();
   let category = null;
@@ -396,10 +388,10 @@
         ':00 · ' +
         Math.round(w.t) +
         '° · ' +
-        (Number.isFinite(w.rainP) ? Math.round(w.rainP) + ' % pluie' : 'pluie non renseignée') +
+        (Number.isFinite(w.rainP) ? tr('ux.rain', { n: Math.round(w.rainP) }) : tr('discovery.noRain')) +
         ' · ' +
         a.label
-      : 'Prévision du lieu indisponible';
+      : tr('discovery.noForecast');
   }
   function openDetail(p) {
     if (dlg.open) dlg.close();
@@ -414,41 +406,34 @@
       actions = $('activityActions');
     box.replaceChildren();
     actions.replaceChildren();
-    const wx = h('p', 'activity-weather', 'Recherche météo…');
+    const wx = h('p', 'activity-weather', tr('discovery.loadingWeather'));
     wx.id = 'activityWeather';
-    box.append(wx, h('p', 'muted', 'Prévisions indicatives, pas une garantie de sécurité ni d’ouverture.'));
-    if (p.area)
-      box.append(
-        h(
-          'p',
-          'muted',
-          p.route
-            ? 'Repère approximatif au centre de l’itinéraire, pas le départ du parcours. Consulte la carte OSM avant de partir.'
-            : 'Repère approximatif au centre de la zone cartographiée.'
-        )
-      );
+    box.append(wx, h('p', 'muted', tr('discovery.disclaimer')));
+    if (p.area) box.append(h('p', 'muted', p.route ? tr('discovery.approxRoute') : tr('water.approx')));
     for (const [k, label] of [
-      ['opening_hours', 'Horaires OSM'],
-      ['fee', 'Tarif indiqué'],
-      ['access', 'Accès'],
-      ['wheelchair', 'Fauteuil roulant'],
-      ['distance', 'Longueur indiquée'],
-      ['surface', 'Surface'],
-      ['description', 'Description']
+      ['opening_hours', tr('discovery.tag.hours')],
+      ['fee', tr('discovery.tag.fee')],
+      ['access', tr('discovery.tag.access')],
+      ['wheelchair', tr('discovery.tag.wheelchair')],
+      ['distance', tr('discovery.tag.length')],
+      ['surface', tr('discovery.tag.surface')],
+      ['description', tr('discovery.tag.description')]
     ])
       if (p.tags[k])
         box.append(
           h(
             'p',
             null,
-            label + ' : ' + (k === 'fee' ? { yes: 'Payant', no: 'Gratuit' }[p.tags[k]] || p.tags[k] : p.tags[k])
+            label +
+              ' : ' +
+              (k === 'fee' ? { yes: tr('aires.paid'), no: tr('ui.waterFree') }[p.tags[k]] || p.tags[k] : p.tags[k])
           )
         );
-    if (!p.tags.fee) box.append(h('p', 'muted', 'Tarif non renseigné'));
+    if (!p.tags.fee) box.append(h('p', 'muted', tr('discovery.noFee')));
     const link = h(
       'a',
       null,
-      p.wiki ? 'Lire la fiche Wikipédia' : p.tile ? 'Voir sur OpenStreetMap' : 'Voir la fiche OpenStreetMap'
+      p.wiki ? tr('discovery.wikiLink') : p.tile ? tr('water.osmLink') : tr('discovery.osmCard')
     );
     link.href =
       p.wiki ||
@@ -463,7 +448,7 @@
       try {
         const u = new URL(website);
         if (['https:', 'http:'].includes(u.protocol)) {
-          const a = h('a', 'activity-site', 'Site du lieu');
+          const a = h('a', 'activity-site', tr('discovery.website'));
           a.href = u.href;
           a.target = '_blank';
           a.rel = 'noopener';
@@ -472,22 +457,22 @@
       } catch {}
     }
     actions.append(
-      btn('primary', '＋ Ajouter à mes spots', () => {
+      btn('primary', tr('discovery.addSpot'), () => {
         closeDetail();
         Charly.addSpotAt(
           p.lat,
           p.lon,
           p.name,
-          c.name,
-          'Source : ' +
-            link.href +
-            (p.area ? ' · repère approximatif' : '') +
-            (p.wiki ? ' · Wikipédia' : ' · © contributeurs OpenStreetMap (ODbL)')
+          c.category,
+          tr('discovery.source', { url: link.href }) +
+            (p.area ? ' · ' + tr('discovery.approxShort') : '') +
+            ' · ' +
+            (p.wiki ? 'Wikipédia' : tr('aires.credit'))
         );
       }),
-      btn('', '📋 Copier GPS', () => copyCoordsWithStatus(p.lat, p.lon)),
-      btn('', '↗ Naviguer', () => navigateTo(p)),
-      btn('', '🌤️ Fiche météo', () => {
+      btn('', tr('app.copyGps'), () => copyCoordsWithStatus(p.lat, p.lon)),
+      btn('', tr('aires.navigate'), () => navigateTo(p)),
+      btn('', tr('discovery.weatherCard'), () => {
         closeDetail();
         $('weatherMode').click();
         selectPlace({ ...p, kind: 'city', sub: c.name });
@@ -507,7 +492,7 @@
   const search = () =>
     points.map(p => ({
       name: p.name,
-      sub: D.cats.find(c => c.id === p.cat)?.name || 'Activité',
+      sub: D.cats.find(c => c.id === p.cat)?.name || tr('discovery.activity'),
       icon: '🧭',
       open: () => {
         Charly.chooseLayer?.('discovery');

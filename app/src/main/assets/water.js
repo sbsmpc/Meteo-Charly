@@ -120,7 +120,7 @@
               multiple ? 'water-pin group-pin' : 'water-pin',
               multiple ? String(g.points.length) : c.icon,
               null,
-              multiple ? g.points.length + ' points d’eau · zoomer ou afficher la liste' : p.name + ' · ' + c.label
+              multiple ? tr('water.group', { n: g.points.length }) : p.name + ' · ' + c.label
             );
             b.style.setProperty('--pin', multiple ? '#287c9e' : c.color);
             return b;
@@ -286,7 +286,7 @@
   search.onclick = load;
   $('waterListOpen').onclick = () => {
     listOpen = true;
-    $('waterTitle').textContent = 'Points d’eau à proximité';
+    $('waterTitle').textContent = tr('water.listTitle');
     renderList();
     dlg.showModal();
   };

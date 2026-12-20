@@ -66,13 +66,12 @@ const SpotData = (() => {
           try {
             save(out);
           } catch {}
-        issue =
-          lost + (lost > 1 ? ' spots illisibles ignorés' : ' spot illisible ignoré') + ' · copie de secours conservée';
+        issue = tr('spotData.lost', { n: lost }) + ' · ' + tr('spotData.backupKept');
         return out;
       }
       // Sauvegarde illisible : copie de secours, puis liste d'origine affichée SANS écraser la sauvegarde.
       backup(raw);
-      issue = 'Spots enregistrés illisibles · liste d’origine affichée, copie de secours conservée';
+      issue = tr('spotData.unreadable');
       return seed.filter(valid).map((d, i) => normalize(d, 'initial-' + i));
     }
     const out = seed.filter(valid).map((d, i) => normalize(d, 'initial-' + i));
@@ -162,12 +161,12 @@ const SpotData = (() => {
   }
   function parseGPX(text) {
     if (typeof text !== 'string' || text.length > 10000000 || /<!DOCTYPE|<!ENTITY/i.test(text))
-      throw Error('Fichier GPX invalide ou trop volumineux.');
+      throw Error(tr('spotData.gpxBad'));
     const doc = new DOMParser().parseFromString(text, 'application/xml');
     if (doc.getElementsByTagName('parsererror').length || doc.documentElement.localName !== 'gpx')
-      throw Error('Ce fichier n’est pas un GPX valide.');
+      throw Error(tr('spotData.gpxInvalid'));
     const nodes = Array.from(doc.getElementsByTagNameNS('*', 'wpt'));
-    if (nodes.length > 10000) throw Error('Maximum 10 000 points par import.');
+    if (nodes.length > 10000) throw Error(tr('spotData.gpxMax'));
     const child = (n, name) => Array.from(n.children).find(e => e.localName === name)?.textContent || '';
     let invalid = 0;
     const points = [];
@@ -176,7 +175,7 @@ const SpotData = (() => {
         lon = n.getAttribute('lon');
       const ext = Array.from(n.getElementsByTagNameNS('*', 'country'))[0];
       const d = {
-        name: child(n, 'name') || 'Spot importé',
+        name: child(n, 'name') || tr('spotData.imported'),
         country: ext?.textContent || 'Non renseigné',
         lat: lat == null || !lat.trim() ? NaN : Number(lat),
         lon: lon == null || !lon.trim() ? NaN : Number(lon),

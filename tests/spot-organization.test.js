@@ -6,7 +6,7 @@ const fs = require('node:fs'),
 const data = new Map(),
   ctx = vm.createContext({ localStorage: { getItem: k => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) } });
 const source = name => fs.readFileSync(path.join(__dirname, '../app/src/main/assets', name), 'utf8');
-vm.runInContext(source('spot-data.js') + '\nthis.S=SpotData;', ctx);
+vm.runInContext(source('i18n.js') + source('locales/fr.js') + source('spot-data.js') + '\nthis.S=SpotData;', ctx);
 const S = ctx.S,
   old = { id: 'old', name: 'A', country: 'France', lat: 42, lon: 2, description: '<test>' };
 data.set('charly-spots-v1', JSON.stringify([old]));

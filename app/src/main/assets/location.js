@@ -36,7 +36,7 @@
     showUser(lat, lon);
     CharlyHeading.record(lat, lon);
     store.set('charly-geo-ok', true);
-    selectPlace({ name: 'Ma position', sub: 'Ici et maintenant', lat, lon, kind: 'me' }, opt);
+    selectPlace({ name: tr('ui.locate'), sub: tr('app.hereNow'), lat, lon, kind: 'me' }, opt);
   }
 
   function show(step) {
@@ -57,19 +57,19 @@
 
   $('locAllow').onclick = () => {
     for (const b of dlg.querySelectorAll('button')) b.disabled = true;
-    $('locAllow').textContent = '📍 Je cherche où tu es…';
+    $('locAllow').textContent = tr('loc.searching');
     navigator.geolocation.getCurrentPosition(
       pos => {
-        $('locAllow').textContent = '📍 Autoriser la localisation';
+        $('locAllow').textContent = tr('ui.locAllow');
         finish();
         found(pos);
       },
       async err => {
-        $('locAllow').textContent = '📍 Autoriser la localisation';
+        $('locAllow').textContent = tr('ui.locAllow');
         if (err.code !== 1) {
           // Autorisée, mais pas de signal pour l'instant : la carte se recentrera au prochain démarrage.
           finish();
-          status('Position introuvable pour l’instant · le bouton ◎ réessaiera', 5000);
+          status(tr('loc.notFound'), 5000);
           return;
         }
         show((await permission()) === 'blocked' ? 'locBlocked' : 'locDenied');
@@ -97,7 +97,7 @@
   /** Le bouton ◎ a essuyé un refus : si Android ne redemandera plus, l'écran « bloquée » mène aux réglages. */
   async function refused() {
     if ((await permission()) === 'blocked') show('locBlocked');
-    else status('Position refusée · touche ◎ pour qu’Android te la redemande', 5000);
+    else status(tr('loc.refused'), 5000);
   }
 
   /** Retours 4.3 : le bouton ◎ sans autorisation (jamais donnée, refusée, ou retirée dans les réglages d'Android)

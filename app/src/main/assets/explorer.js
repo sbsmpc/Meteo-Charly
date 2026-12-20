@@ -111,21 +111,21 @@
       b.append(h('span', null, icon), h('strong', null, label));
       box.append(b);
     };
-    action('🌤️', 'Consulter la météo', () => selectSpot(SPOTS.findIndex(x => x.id === id)));
-    action(d.favorite ? '★' : '☆', d.favorite ? 'Retirer des favoris' : 'Ajouter aux favoris', () => {
+    action('🌤️', tr('ctx.weather'), () => selectSpot(SPOTS.findIndex(x => x.id === id)));
+    action(d.favorite ? '★' : '☆', d.favorite ? tr('ctx.unfavorite') : tr('ctx.favorite'), () => {
       Charly.toggleFavorite(id);
-      status(d.favorite ? 'Favori retiré' : 'Favori ajouté', 2000);
+      status(d.favorite ? tr('ctx.unfavorited') : tr('ctx.favorited'), 2000);
     });
-    if (!d.avoid) action('↗', 'Naviguer vers ce spot', () => navigateTo(d));
-    action('▣', 'Copier les coordonnées GPS', () => copyCoordsWithStatus(d.lat, d.lon));
-    action('📤', 'Partager ce spot', () => sharePlace(d)); // #35
+    if (!d.avoid) action('↗', tr('ctx.navigate'), () => navigateTo(d));
+    action('▣', tr('ctx.copy'), () => copyCoordsWithStatus(d.lat, d.lon));
+    action('📤', tr('ctx.share'), () => sharePlace(d)); // #35
     const watched = store.get('charly-watched-spots', []).includes(id);
-    action('🔔', watched ? 'Retirer de la surveillance dédiée' : 'Surveiller la météo', () => {
+    action('🔔', watched ? tr('ctx.unwatch') : tr('ctx.watch'), () => {
       const enabled = Charly.watchSpot(id);
-      status(enabled ? 'Spot ajouté à la surveillance' : 'Surveillance dédiée retirée', 2500);
+      status(enabled ? tr('ctx.watched') : tr('ctx.unwatched'), 2500);
       if (enabled) $('travelOpen').click();
     });
-    action('✎', 'Modifier le spot', () => Charly.editSpot(id));
+    action('✎', tr('ctx.edit'), () => Charly.editSpot(id));
     if (!context.open) context.showModal();
   };
   $('contextClose').onclick = () => context.close();

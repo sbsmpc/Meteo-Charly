@@ -1,15 +1,18 @@
 'use strict';
 const DiscoveryData = (() => {
   const cats = [
-    { id: 'heritage', name: 'Patrimoine', icon: '🏰', color: '#b56d38' },
-    { id: 'hike', name: 'Randonnée', icon: '🥾', color: '#438851' },
-    { id: 'nature', name: 'Nature', icon: '🌳', color: '#438851' },
-    { id: 'culture', name: 'Culture', icon: '🏛️', color: '#8161ac' },
-    { id: 'photo', name: 'Panoramas', icon: '📷', color: '#b56d38' },
-    { id: 'water', name: 'Loisirs & eau', icon: '🏖️', color: '#3287a8' },
-    { id: 'bike', name: 'Vélo', icon: '🚲', color: '#3287a8' },
-    { id: 'family', name: 'Famille', icon: '🛝', color: '#b96682' }
+    { id: 'heritage', category: 'Patrimoine', icon: '🏰', color: '#b56d38' },
+    { id: 'hike', category: 'Randonnée', icon: '🥾', color: '#438851' },
+    { id: 'nature', category: 'Nature', icon: '🌳', color: '#438851' },
+    { id: 'culture', category: 'Culture', icon: '🏛️', color: '#8161ac' },
+    { id: 'photo', category: 'Panoramas', icon: '📷', color: '#b56d38' },
+    { id: 'water', category: 'Loisirs & eau', icon: '🏖️', color: '#3287a8' },
+    { id: 'bike', category: 'Vélo', icon: '🚲', color: '#3287a8' },
+    { id: 'family', category: 'Famille', icon: '🛝', color: '#b96682' }
   ];
+  // #81 : nom affiché dans la langue de l'app ; « category » (français) reste la catégorie d'un spot adopté.
+  for (const c of cats) Object.defineProperty(c, 'name', { get: () => tr('discovery.cat.' + c.id), enumerable: true });
+  const NAME_TAG = () => 'name:' + (typeof CharlyI18n === 'object' ? CharlyI18n.lang : 'fr');
   const yes = (v, a) => a.includes(v);
   function category(t) {
     if (yes(t.route, ['hiking', 'foot'])) return 'hike';
@@ -100,7 +103,7 @@ const DiscoveryData = (() => {
         continue;
       seen.add(id);
       const c = cats.find(x => x.id === cat),
-        name = String(t['name:fr'] || t.name || t.ref || c.name + ' (sans nom)').slice(0, 160);
+        name = String(t[NAME_TAG()] || t.name || t.ref || tr('discovery.unnamed', { cat: c.name })).slice(0, 160);
       out.push({
         id,
         cat,
@@ -237,7 +240,11 @@ const DiscoveryData = (() => {
       if (!cat) continue;
       const [lon, lat] = f.geometry.coordinates;
       if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
-      const name = t['name:fr'] || t.name_fr || t.name || cats.find(c => c.id === cat).name + ' (sans nom)';
+      const name =
+        t[NAME_TAG()] ||
+        t['name_' + NAME_TAG().slice(5)] ||
+        t.name ||
+        tr('discovery.unnamed', { cat: cats.find(c => c.id === cat).name });
       found.push({
         id: 'tile:' + lat.toFixed(5) + ',' + lon.toFixed(5) + ':' + cat,
         cat,
@@ -275,14 +282,14 @@ const DiscoveryData = (() => {
   }
   function advice(p, w) {
     if (!w || !Number.isFinite(w.t) || !Number.isFinite(w.rainP) || !Number.isFinite(w.gust))
-      return { rank: 0, label: 'Météo indisponible', tone: 'neutral' };
+      return { rank: 0, label: tr('discovery.a.none'), tone: 'neutral' };
     const rough = w.rainP >= 60 || w.gust >= 50 || (w.code >= 95 && w.code <= 99) || w.t < 2 || w.t > 33;
     if (p.indoor)
-      return { rank: rough ? 3 : 1, label: rough ? 'Alternative intérieure' : 'Activité intérieure', tone: 'info' };
-    if (rough) return { rank: -2, label: 'Conditions à vérifier', tone: 'caution' };
-    if (w.night) return { rank: -1, label: 'Prévision nocturne', tone: 'neutral' };
-    if (w.rainP >= 35 || w.gust >= 30) return { rank: 0, label: 'Météo mitigée', tone: 'neutral' };
-    return { rank: 2, label: 'Météo plutôt favorable', tone: 'good' };
+      return { rank: rough ? 3 : 1, label: tr(rough ? 'discovery.a.indoorAlt' : 'discovery.a.indoor'), tone: 'info' };
+    if (rough) return { rank: -2, label: tr('discovery.a.check'), tone: 'caution' };
+    if (w.night) return { rank: -1, label: tr('discovery.a.night'), tone: 'neutral' };
+    if (w.rainP >= 35 || w.gust >= 30) return { rank: 0, label: tr('discovery.a.mixed'), tone: 'neutral' };
+    return { rank: 2, label: tr('discovery.a.good'), tone: 'good' };
   }
   function distance(a, b) {
     const r = Math.PI / 180,
