@@ -11,7 +11,6 @@
     cardsEl = $('moveCards');
   const FRESH_MOVE = 60 * 60e3; // une prévision de moins d'une heure suffit pour décider
   // 3.9 : deux envies seulement (#8) ; un ancien choix « au sec », « calme » ou « douceur » revient à « meilleur temps ».
-  const WANT_LABEL = { sun: 'meilleur temps', water: 'besoin d’eau' };
   let want = ['sun', 'water'].includes(store.get('charly-move-want')) ? store.get('charly-move-want') : 'sun',
     when = 0,
     origin = null,
@@ -45,32 +44,34 @@
   function setOrigin() {
     if (userMarker) {
       const p = userMarker.getLngLat();
-      origin = { lat: p.lat, lon: p.lng, name: 'ta position', kind: 'gps' };
+      origin = { lat: p.lat, lon: p.lng, kind: 'gps' };
     } else if (selected && selected.kind !== 'me') {
       origin = { lat: selected.lat, lon: selected.lon, name: selected.name, kind: 'place' };
     } else if (!(origin?.kind === 'map' && ownMove)) {
       // #53 : si la carte n'a bougé que pour montrer les suggestions, le point de départ ne change pas.
       const c = map?.getCenter();
-      origin = c ? { lat: c.lat, lon: c.lng, name: 'le centre de la carte', kind: 'map' } : null;
+      origin = c ? { lat: c.lat, lon: c.lng, kind: 'map' } : null;
     }
-    $('moveFrom').textContent = origin ? 'Depuis ' + origin.name : 'Position inconnue';
+    // #81 : une phrase entière par point de départ (« ta position » ne se décline pas pareil partout).
+    $('moveFrom').textContent = origin ? tr('move.from.' + origin.kind, { name: origin.name }) : tr('move.noOrigin');
     $('moveGps').hidden = !origin || origin.kind === 'gps' || !navigator.geolocation;
   }
   $('moveGps').onclick = () => {
     const token = ++gpsToken;
-    status.textContent = 'Recherche de ta position…';
+    status.textContent = tr('move.locating');
     navigator.geolocation.getCurrentPosition(
       p => {
         if (token !== gpsToken || !dlg.open) return;
-        origin = { lat: p.coords.latitude, lon: p.coords.longitude, name: 'ta position', kind: 'gps' };
+        origin = { lat: p.coords.latitude, lon: p.coords.longitude, kind: 'gps' };
         CharlyHeading.record(origin.lat, origin.lon);
         store.set('charly-geo-ok', true);
-        $('moveFrom').textContent = 'Depuis ta position';
+        $('moveFrom').textContent = tr('move.from.gps');
         $('moveGps').hidden = true;
         run();
       },
       () => {
-        if (token === gpsToken && dlg.open) status.textContent = 'GPS indisponible : je reste sur ' + origin.name + '.';
+        if (token === gpsToken && dlg.open)
+          status.textContent = tr('move.gpsFail.' + origin.kind, { name: origin.name });
       },
       { timeout: 15000, maximumAge: 60000 }
     );
@@ -85,13 +86,13 @@
     dlg.classList.remove('move-busy');
   }
   // 4.0 : deux onglets de la barre, « Eau » et « Bouger », ouvrent ce panneau avec l'envie fixée.
-  const TITLE = { sun: 'Je bouge ou je reste\u00a0?', water: 'Où trouver de l’eau\u00a0?' };
+  const title = w => tr('move.title.' + w);
   function open(next, night = false) {
     if (next === 'sun' || next === 'water') {
       want = next;
       store.set('charly-move-want', want);
     }
-    $('moveTitle').textContent = TITLE[want];
+    $('moveTitle').textContent = title(want);
     dlg.dataset.want = want;
     // 4.0.2 : la première fois, l'accueil illustré ; le calcul tourne déjà derrière.
     showIntro(want === 'sun' && !night && !store.get(INTRO_SEEN, false)); // la nuit, pas d'accueil : on part
@@ -343,7 +344,7 @@
 
   const fmtHours = v => {
     const r = Math.round(v * 2) / 2;
-    return r.toLocaleString(CharlyI18n.locale) + ' bonne' + (r > 1 ? 's' : '') + ' heure' + (r > 1 ? 's' : '');
+    return tr('move.goodHours', { n: Math.ceil(r), h: r }); // 1,5 → « bonnes heures », comme avant
   };
   function skyOf(s) {
     if (s.probMax >= 60 && s.rain >= 1) return '🌧️';
@@ -353,15 +354,14 @@
   const brief = s =>
     skyOf(s) +
     ' ' +
-    Math.round(s.tMax) +
-    '° · ' +
-    Math.round(s.sunHours) +
-    ' h de soleil · pluie ' +
-    Math.round(s.probMax) +
-    ' % · rafales ' +
-    Math.round(s.gustMax) +
-    ' km/h';
-  const hourLabel = h => Math.floor(h) + ' h' + (h % 1 ? ' 30' : '');
+    tr('move.brief', {
+      t: Math.round(s.tMax),
+      sun: Math.round(s.sunHours),
+      rain: Math.round(s.probMax),
+      gust: Math.round(s.gustMax)
+    });
+  const hourLabel = h => tr(h % 1 ? 'time.hHalf' : 'time.h', { h: Math.floor(h) });
+  const bandLabel = b => tr('move.band.' + b.id);
 
   function openSpot(d) {
     const i = SPOTS.findIndex(s => s.id === d.id);
@@ -380,29 +380,22 @@
   }
 
   function render(p) {
-    const label = when ? 'demain' : 'aujourd’hui';
     verdictEl.hidden = false;
     verdictEl.dataset.verdict = p.verdict;
     const here = h(
       'p',
       'move-here',
-      'Ici ' + label + ' (dès ' + hourLabel(Math.ceil(p.depart)) + ') : ' + brief(p.here)
+      tr(when ? 'move.hereTomorrow' : 'move.hereToday', { h: hourLabel(Math.ceil(p.depart)) }) + ' : ' + brief(p.here)
     );
     if (p.ending) {
       const left = p.here.hours;
       verdictEl.dataset.verdict = 'stay';
-      const tomorrow = btn('move-tomorrow', 'Voir demain →', () =>
+      const tomorrow = btn('move-tomorrow', tr('move.seeTomorrow'), () =>
         $('moveWhen').querySelector('[data-when="1"]').click()
       );
       verdictEl.replaceChildren(
-        h('strong', 'move-word', 'Reste.'),
-        h(
-          'p',
-          'move-sentence',
-          (left
-            ? 'Il ne reste qu’' + (left > 1 ? left + ' heures' : 'une heure') + ' de jour'
-            : 'Le jour est déjà tombé') + ' : la route mangerait tout. Pose-toi, et regarde plutôt demain.'
-        ),
+        h('strong', 'move-word', tr('move.stay')),
+        h('p', 'move-sentence', left ? tr('move.ending', { n: left }) : tr('move.nightFallen')),
         verdictButtons(tomorrow, forceBtn())
       );
       cardsEl.replaceChildren();
@@ -411,18 +404,16 @@
     if (p.verdict === 'move') {
       const b = p.best;
       verdictEl.replaceChildren(
-        h('strong', 'move-word', 'Bouge !'),
+        h('strong', 'move-word', tr('move.go')),
         h(
           'p',
           'move-sentence',
-          b.d.name +
-            ', à ' +
-            M.duration(b.drive) +
-            ' : ' +
-            b.facts.join(', ') +
-            '. Tu y gagnes ' +
-            fmtHours(b.gain) +
-            '.'
+          tr('move.goSentence', {
+            name: b.d.name,
+            drive: M.duration(b.drive),
+            facts: b.facts.join(', '),
+            gain: fmtHours(b.gain)
+          })
         ),
         here
       );
@@ -430,24 +421,15 @@
       const r = p.runnerUp;
       const why = !p.compared
         ? SPOTS.some(d => !d.avoid)
-          ? 'Aucun de tes spots à moins de ' + M.duration(3.5) + ' de route.'
-          : 'Tu n’as pas encore de spot : ajoute tes lieux favoris pour que Charly compare la météo.'
+          ? tr('move.noneInRange', { drive: M.duration(3.5) })
+          : tr('move.noSpotYet')
         : r && Math.round(r.gain * 2) / 2 > 0 // #44 : un gain arrondi à 0 ne fait pas « 0 bonne heure »
-          ? 'Le mieux ailleurs, ' +
-            r.d.name +
-            ' (' +
-            M.duration(r.drive) +
-            '), ne rapporte que ' +
-            fmtHours(r.gain) +
-            ' : pas la peine de démonter le camp.'
-          : 'Nulle part mieux à portée de volant (' +
-            p.compared +
-            ' spots regardés). ' +
-            (p.here.quality < 35
-              ? 'Le ciel boude partout : rouler n’y changera rien, journée crêpes et cartes routières.'
-              : 'Profite, la route ne t’apporterait rien.');
+          ? tr('move.runnerUp', { name: r.d.name, drive: M.duration(r.drive), gain: fmtHours(r.gain) })
+          : tr('move.nowhereBetter', { n: p.compared }) +
+            ' ' +
+            (p.here.quality < 35 ? tr('move.greyEverywhere') : tr('move.enjoy'));
       verdictEl.replaceChildren(
-        h('strong', 'move-word', 'Reste.'),
+        h('strong', 'move-word', tr('move.stay')),
         h('p', 'move-sentence', why),
         here,
         verdictButtons(p.compared ? forceBtn() : null)
@@ -465,46 +447,40 @@
   const forceBtn = () =>
     btn(
       'move-force',
-      '🚐 Je dois partir',
+      tr('move.mustLeave'),
       () => {
         forced = true;
         run();
       },
-      'Je dois partir : proposer le meilleur ailleurs, même si c’est moins bien qu’ici'
+      tr('move.mustLeave.aria')
     );
-  const VS = { better: 'Mieux qu’ici', same: 'Comme ici', worse: 'Moins beau qu’ici' };
   function renderForced(f) {
     verdictEl.hidden = false;
     verdictEl.dataset.verdict = 'forced';
-    const back = btn('move-force', '← Revenir au verdict', () => {
+    const back = btn('move-force', tr('move.back'), () => {
       forced = false;
       run();
     });
     const b = f.best;
     let word, sentence;
     if (!b) {
-      word = 'Nulle part où aller.';
+      word = tr('move.forced.none');
       sentence = SPOTS.some(d => !d.avoid)
-        ? 'Aucun de tes spots entre 3 km et ' + M.duration(3.5) + ' de route.'
-        : 'Tu n’as pas encore de spot : ajoute tes lieux favoris (appui long sur la carte).';
+        ? tr('move.forced.noneInRange', { drive: M.duration(3.5) })
+        : tr('move.forced.noSpotYet');
     } else {
-      const where = b.d.name + ', à ' + M.duration(b.drive);
-      if (!b.stats) {
-        word = 'Le plus près :';
-        sentence = where + '. Pas de prévision exploitable à l’arrivée : au moins, la route sera courte.';
-      } else if (b.nextDay) {
-        word = 'Pour demain matin :';
-        sentence = where + ' : c’est là que tu te réveilleras sous le meilleur ciel.';
-      } else if (b.vs === 'better') {
-        word = 'Bonne nouvelle.';
-        sentence = where + ', est même mieux qu’ici : ' + b.facts.join(', ') + '.';
-      } else if (b.vs === 'worse') {
-        word = 'Le moins pire :';
-        sentence = where + '. Moins beau qu’ici, mais il faut bien dormir quelque part.';
-      } else {
-        word = 'Pars sans regret.';
-        sentence = where + ' : le temps y sera comparable à ici.';
-      }
+      const v = { name: b.d.name, drive: M.duration(b.drive), facts: b.facts.join(', ') },
+        c = !b.stats
+          ? 'nearest'
+          : b.nextDay
+            ? 'tomorrow'
+            : b.vs === 'better'
+              ? 'better'
+              : b.vs === 'worse'
+                ? 'worse'
+                : 'same';
+      word = tr('move.forced.' + c);
+      sentence = tr('move.forced.' + c + '.text', v);
     }
     verdictEl.replaceChildren(h('strong', 'move-word', word), h('p', 'move-sentence', sentence), verdictButtons(back));
     renderCards(f);
@@ -519,13 +495,13 @@
   // Rien n'attend le réseau : tes spots de nuit, les aires intégrées et les prévisions déjà enregistrées.
   // Écran sombre, gros boutons ; « 🧭 Y aller » directement dans le verdict.
   const isNight = (d = new Date()) => d.getHours() >= 21 || d.getHours() < 6;
-  const NIGHT_KIND = { spot: 'ton spot', aire: 'aire camping-car', parking: 'parking autorisé' };
+  const nightKind = k => tr(k === 'spot' ? 'move.yourSpot' : 'move.kind.' + k);
   function syncNight() {
     const on = forced && want === 'sun' && isNight();
     dlg.classList.toggle('move-night', on);
     // Le titre de nuit remplace celui de Bouger, puis lui rend la place (l'Eau garde le sien, « vidange » compris).
-    if (on) $('moveTitle').textContent = '🌙 Partir de nuit';
-    else if ($('moveTitle').textContent === '🌙 Partir de nuit') $('moveTitle').textContent = TITLE[want];
+    if (on) $('moveTitle').textContent = tr('move.night.title');
+    else if ($('moveTitle').textContent === tr('move.night.title')) $('moveTitle').textContent = title(want);
     $('moveNightGo').hidden = !(want === 'sun' && isNight() && !forced);
   }
   $('moveNightGo').onclick = () => {
@@ -563,9 +539,13 @@
     const g = Math.round(n.gust ?? n.wind ?? 0),
       wet = n.rain >= 0.2 || (n.prob ?? 0) >= 35;
     return (
-      (g > 50 ? '🌬️ rafales ' + g + ' km/h' : g > 30 ? '💨 rafales ' + g + ' km/h' : '🍃 calme') +
+      (g > 50
+        ? '🌬️ ' + tr('app.gusts', { n: g })
+        : g > 30
+          ? '💨 ' + tr('app.gusts', { n: g })
+          : '🍃 ' + tr('move.calm')) +
       ' · ' +
-      (wet ? '🌧️ ' + String(n.rain).replace('.', ',') + ' mm' : '☂️ au sec') +
+      (wet ? '🌧️ ' + CharlyI18n.num(n.rain) + ' mm' : '☂️ ' + tr('app.dry')) +
       ' · 🌡️ ' +
       Math.round(n.tmin) +
       '°'
@@ -573,30 +553,28 @@
   };
   async function runNight() {
     const id = runId;
-    status.textContent = 'Charly cherche un lieu de nuit tout près…';
+    status.textContent = tr('move.night.searching');
     if (Charly.aires) await Charly.aires.load();
     if (id !== runId) return;
     let f = M.nightEscape({ origin, candidates: nightCandidates() });
     renderNight(f);
     const say = extra =>
       (status.textContent =
-        '🌙 Partir de nuit · ' +
-        f.compared +
-        ' lieu' +
-        (f.compared > 1 ? 'x' : '') +
-        ' de nuit à portée' +
+        tr('move.night.title') +
+        ' · ' +
+        tr('move.night.count', { n: f.compared }) +
         extra +
         (extra.endsWith('…') ? '' : '.'));
-    say(navigator.onLine === false ? ' · sans réseau, prévisions enregistrées' : '');
+    say(navigator.onLine === false ? ' · ' + tr('move.night.offline') : '');
     // Avec du réseau : la nuit des lieux proposés est mise à jour, sans rien faire attendre.
     const pending = f.options.map(o => o.d).filter(c => stale(c, FRESH_MOVE));
     if (!pending.length || navigator.onLine === false) return;
-    say(' · mise à jour de la météo de la nuit…');
+    say(' · ' + tr('move.night.updating'));
     controller = new AbortController();
     try {
       await fetchMany(pending, controller.signal);
     } catch {
-      if (id === runId) say(' · réseau faible, prévisions enregistrées');
+      if (id === runId) say(' · ' + tr('move.night.weak'));
       return;
     }
     if (id !== runId) return;
@@ -608,40 +586,38 @@
   function renderNight(f) {
     verdictEl.hidden = false;
     verdictEl.dataset.verdict = 'night';
-    const back = btn('move-force', '← Revenir au verdict', () => {
+    const back = btn('move-force', tr('move.back'), () => {
       forced = false;
       run();
     });
     const b = f.best;
     if (!b) {
       verdictEl.replaceChildren(
-        h('strong', 'move-word', 'Pas de lieu de nuit connu à portée.'),
-        h(
-          'p',
-          'move-sentence',
-          'Aucun de tes spots de nuit ni aire intégrée entre 3 km et ' +
-            M.duration(3.5) +
-            ' de route. Vise un grand parking éclairé, et repose-toi dès que possible.'
-        ),
+        h('strong', 'move-word', tr('move.night.none')),
+        h('p', 'move-sentence', tr('move.night.noneText', { drive: M.duration(3.5) })),
         verdictButtons(back)
       );
       cardsEl.replaceChildren();
       clearWaterPins();
       return;
     }
-    const go = btn('primary move-night-go', '🧭 Y aller', () => navigateTo(b.d), 'Y aller : ' + b.d.name);
+    const go = btn(
+      'primary move-night-go',
+      tr('app.goThere'),
+      () => navigateTo(b.d),
+      tr('move.goTo', { name: b.d.name })
+    );
     verdictEl.replaceChildren(
       h('strong', 'move-word', '🌙 ' + b.d.name),
       h(
         'p',
         'move-sentence',
-        'À ' +
-          M.duration(b.drive) +
+        tr('move.night.at', { drive: M.duration(b.drive) }) +
           ' · ' +
-          NIGHT_KIND[b.d.kind] +
+          nightKind(b.d.kind) +
           (b.d.favorite ? ' ★' : '') +
-          (b.rough ? ' · nuit agitée prévue là-bas' : '') +
-          (f.far ? ' · rien à moins d’une heure' : '') +
+          (b.rough ? ' · ' + tr('move.night.rough') : '') +
+          (f.far ? ' · ' + tr('move.night.far') : '') +
           '.'
       ),
       verdictButtons(go, back)
@@ -652,13 +628,13 @@
       if (o === b) card.classList.add('best');
       const head = h('div', 'move-card-head');
       head.append(
-        h('span', 'move-band', M.duration(o.drive) + ' de route'),
+        h('span', 'move-band', tr('move.drive', { drive: M.duration(o.drive) })),
         h('span', 'move-sky move-rank', '🌙 ' + (i + 1))
       );
       const actions = h('div', 'move-actions');
       actions.append(
-        btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name),
-        btn('', 'Voir sur la carte', () => focusOption(i), 'Voir ' + o.d.name + ' sur la carte')
+        btn('primary', tr('app.goThere'), () => navigateTo(o.d), tr('move.goTo', { name: o.d.name })),
+        btn('', tr('move.seeOnMap'), () => focusOption(i), tr('move.seeOnMap.aria', { name: o.d.name }))
       );
       card.onclick = e => !e.target.closest('button') && focusOption(i);
       card.append(
@@ -667,9 +643,9 @@
         h(
           'small',
           'move-meta',
-          NIGHT_KIND[o.d.kind] + (o.d.favorite ? ' ★' : '') + ' · ' + Math.round(o.km) + ' km à vol d’oiseau'
+          nightKind(o.d.kind) + (o.d.favorite ? ' ★' : '') + ' · ' + tr('move.crowFlies', { km: Math.round(o.km) })
         ),
-        h('small', 'move-stats', nightLine(o.d.night) || 'Pas de prévision enregistrée pour cette nuit')
+        h('small', 'move-stats', nightLine(o.d.night) || tr('move.night.noForecast'))
       );
       card.append(actions);
       cardsEl.append(card);
@@ -686,7 +662,7 @@
       if (o === p.best) card.classList.add('best');
       const head = h('div', 'move-card-head');
       head.append(
-        h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)),
+        h('span', 'move-band', bandLabel(o.band) + ' · ' + M.duration(o.drive)),
         p.verdict === 'forced'
           ? h('span', 'move-sky move-rank', pinIcon(o) + ' ' + (i + 1)) // #59 : même numéro que sur la carte
           : h('span', 'move-sky', o.stats ? skyOf(o.stats) : '❔')
@@ -696,14 +672,14 @@
       // #28 : en mode « je dois partir », chaque option dit franchement ce qu'elle vaut face à ici.
       if (p.verdict === 'forced' && !o.facts.length)
         facts.append(
-          h('span', 'move-vs ' + (o.vs || 'none'), o.nextDay ? 'Classé sur demain' : VS[o.vs] || 'Prévision inconnue')
+          h('span', 'move-vs ' + (o.vs || 'none'), tr(o.nextDay ? 'move.vs.tomorrow' : 'move.vs.' + (o.vs || 'none')))
         );
-      const go = btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name);
-      const see = btn('', 'Voir la météo', () => openSpot(o.d), 'Voir la météo de ' + o.d.name);
+      const go = btn('primary', tr('app.goThere'), () => navigateTo(o.d), tr('move.goTo', { name: o.d.name }));
+      const see = btn('', tr('move.seeWeather'), () => openSpot(o.d), tr('move.seeWeather.aria', { name: o.d.name }));
       if (p.verdict === 'forced') card.onclick = e => !e.target.closest('button') && focusOption(i);
       const onSite = o.stats
-        ? 'Sur place' + (o.nextDay ? ' demain' : '') + ' : ' + brief(o.stats)
-        : 'Pas de prévision à l’arrivée';
+        ? tr(o.nextDay ? 'move.onSiteTomorrow' : 'move.onSite') + ' : ' + brief(o.stats)
+        : tr('move.noForecastThere');
       const actions = h('div', 'move-actions');
       actions.append(go, see);
       card.append(
@@ -713,9 +689,9 @@
           'small',
           'move-meta',
           (o.d.country ? o.d.country + ' · ' : '') +
-            Math.round(o.km) +
-            ' km à vol d’oiseau · arrivée vers ' +
-            hourLabel(o.arrive)
+            tr('move.crowFlies', { km: Math.round(o.km) }) +
+            ' · ' +
+            tr('move.arrival', { h: hourLabel(o.arrive) })
         ),
         facts,
         h('small', 'move-stats', onSite),
@@ -734,27 +710,12 @@
   let need = store.get('charly-water-need') === 'dump' ? 'dump' : 'water',
     freeOnly = store.get('charly-water-free') === true;
   const NEED = {
-    water: {
-      label: 'de l’eau',
-      word: '💧 De l’eau',
-      none: 'Pas d’eau connue.',
-      noneFree: 'Pas d’eau gratuite connue.',
-      what: 'eau',
-      words: WATER_WORDS
-    },
-    dump: {
-      label: 'une vidange',
-      word: '♻️ Vidange',
-      none: 'Pas de vidange connue.',
-      noneFree: 'Pas de vidange gratuite connue.',
-      what: 'vidange',
-      words: DUMP_WORDS
-    }
+    water: { words: WATER_WORDS },
+    dump: { words: DUMP_WORDS }
   };
   function syncNeed() {
     press('waterNeed', 'need', need);
-    if (dlg.dataset.want === 'water')
-      $('moveTitle').textContent = need === 'dump' ? 'Où faire la vidange\u00a0?' : TITLE.water;
+    if (dlg.dataset.want === 'water') $('moveTitle').textContent = title(need === 'dump' ? 'dump' : 'water');
     $('waterFree').setAttribute('aria-pressed', String(freeOnly));
   }
   for (const b of $('waterNeed').querySelectorAll('button'))
@@ -795,7 +756,7 @@
         name: d.name,
         country: d.country,
         spot: d,
-        facts: ['ton spot', NEED[need].what]
+        facts: [tr('move.yourSpot'), tr('move.fact.' + need)]
       })),
       ...pub
         .filter(p => !mine.some(d => near(p, d, 0.08)))
@@ -820,7 +781,7 @@
           lon: w.lon,
           name: w.name,
           water: w,
-          facts: [w.cat === 'fill' ? 'remplissage réservoir' : 'eau potable']
+          facts: [tr(w.cat === 'fill' ? 'move.fact.fill' : 'move.fact.potable')]
         }));
     const stored = state =>
       W && W.around(box).length ? { state, places: keep(W.points(box)), at: W.since(box) } : null;
@@ -862,10 +823,9 @@
   // Pourquoi on n'a rien (ou peu) : dit en clair plutôt qu'un « rien » muet.
   function waterWhy(online, noBundle) {
     const out = [];
-    if (noBundle) out.push('les aires embarquées sont absentes de cette version');
-    if (online === 'down') out.push('le serveur OpenStreetMap ne répond pas');
-    if (online === 'offline')
-      out.push('pas de réseau, et pas de robinets enregistrés ici (Plus › Alertes & hors connexion › 💧 Eau)');
+    if (noBundle) out.push(tr('move.why.noBundle'));
+    if (online === 'down') out.push(tr('move.why.down'));
+    if (online === 'offline') out.push(tr('move.why.offline'));
     return out;
   }
   function renderWater(p, briefs, why) {
@@ -875,21 +835,16 @@
     if (!b) {
       verdictEl.dataset.verdict = 'stay';
       verdictEl.replaceChildren(
-        h('strong', 'move-word', freeOnly ? NEED[need].noneFree : NEED[need].none),
+        h('strong', 'move-word', tr('move.' + need + '.' + (freeOnly ? 'noneFree' : 'none'))),
         h(
           'p',
           'move-sentence',
           (why.length
-            ? 'Je n’ai pas pu tout regarder : ' + why.join(', ') + '. '
-            : 'Rien de recensé à moins de ' +
-              M.duration(3.5) +
-              ' de route' +
-              (freeOnly ? ' parmi les lieux gratuits' : '') +
-              '. ') +
-            (freeOnly ? 'Essaie sans « Gratuit » : beaucoup de lieux n’indiquent pas leur prix. ' : '') +
-            'Note « ' +
-            NEED[need].what +
-            ' » dans la description de tes spots qui en ont : Charly les retrouvera toujours, même sans réseau.'
+            ? tr('move.water.partial', { why: why.join(', ') })
+            : tr(freeOnly ? 'move.water.nothingFree' : 'move.water.nothing', { drive: M.duration(3.5) })) +
+            ' ' +
+            (freeOnly ? tr('move.water.tryPaid') + ' ' : '') +
+            tr('move.' + need + '.tip')
         )
       );
       return;
@@ -898,7 +853,7 @@
     addWaterPins(p.options);
     requestAnimationFrame(fitWater);
     verdictEl.replaceChildren(
-      h('strong', 'move-word', NEED[need].word + ' à ' + M.duration(b.drive) + '.'),
+      h('strong', 'move-word', tr('move.' + need + '.found', { drive: M.duration(b.drive) })),
       h('p', 'move-sentence', b.d.name + ' : ' + b.d.facts.join(' · ') + '.')
     );
     p.options.forEach((o, i) => {
@@ -907,36 +862,41 @@
       if (o === b) card.classList.add('best');
       const head = h('div', 'move-card-head');
       head.append(
-        h('span', 'move-band', o.band.label + ' · ' + M.duration(o.drive)),
+        h('span', 'move-band', bandLabel(o.band) + ' · ' + M.duration(o.drive)),
         h('span', 'move-sky move-rank', (need === 'dump' ? '♻️' : '💧') + ' ' + (i + 1)) // même numéro que sur la carte
       );
       const facts = h('div', 'move-facts');
       for (const f of o.d.facts) facts.append(h('span', null, f));
       const actions = h('div', 'move-actions');
       actions.append(
-        btn('primary', '🧭 Y aller', () => navigateTo(o.d), 'Y aller : ' + o.d.name),
+        btn('primary', tr('app.goThere'), () => navigateTo(o.d), tr('move.goTo', { name: o.d.name })),
         btn(
           '',
-          o.d.spot ? 'Voir la météo' : o.d.place ? 'Voir la fiche' : 'Voir sur la carte',
+          tr(o.d.spot ? 'move.seeWeather' : o.d.place ? 'move.seeCard' : 'move.seeOnMap'),
           () => showPlace(o.d, i),
-          'Voir ' + o.d.name
+          tr('move.see.aria', { name: o.d.name })
         )
       );
       card.append(
         head,
         h('strong', 'move-name', o.d.name),
-        h('small', 'move-meta', (o.d.country ? o.d.country + ' · ' : '') + Math.round(o.km) + ' km à vol d’oiseau'),
+        h(
+          'small',
+          'move-meta',
+          (o.d.country ? o.d.country + ' · ' : '') + tr('move.crowFlies', { km: Math.round(o.km) })
+        ),
         facts
       );
       const s = briefs.get(o);
-      if (s) card.append(h('small', 'move-stats', 'Sur place ' + (when ? 'demain' : 'aujourd’hui') + ' : ' + brief(s)));
+      if (s)
+        card.append(h('small', 'move-stats', tr(when ? 'move.onSiteTomorrow' : 'move.onSiteToday') + ' : ' + brief(s)));
       card.append(actions);
       cardsEl.append(card);
     });
   }
   async function runWater() {
     const id = runId;
-    status.textContent = 'Charly cherche ' + NEED[need].label + ' autour de ' + origin.name + '…';
+    status.textContent = tr('move.' + need + '.searching.' + origin.kind, { name: origin.name });
     const offlinePlaces = await waterPlaces();
     if (id !== runId) return;
     let p = M.water({ origin, places: offlinePlaces }),
@@ -945,9 +905,7 @@
     // Les robinets en ligne ne servent que pour l'eau : les vidanges d'Europe sont déjà toutes embarquées.
     if (need === 'water' && (p.options.length < 3 || p.options[0].drive > 0.5)) {
       status.textContent =
-        navigator.onLine === false
-          ? 'Pas de réseau : Charly relit les robinets enregistrés…'
-          : 'Charly cherche aussi les robinets et bornes autour, en ligne…';
+        navigator.onLine === false ? tr('move.water.readingStored') : tr('move.water.searchingOnline');
       controller = new AbortController();
       dlg.classList.add('move-busy');
       const r = await waterOnline(controller.signal);
@@ -984,24 +942,19 @@
     }
     renderWater(p, briefs, why);
     status.textContent =
-      (freeOnly ? 'Gratuit · ' : '') +
-      p.compared +
-      ' lieu' +
-      (p.compared > 1 ? 'x' : '') +
-      ' avec ' +
-      NEED[need].what +
-      ' à portée' +
+      (freeOnly ? tr('ui.waterFree') + ' · ' : '') +
+      tr('move.' + need + '.count', { n: p.compared }) +
       (p.options.length && why.length ? ' · ' + why.join(', ') : '') +
-      (offline && !why.length ? ' · réseau coupé' : '') +
+      (offline && !why.length ? ' · ' + tr('move.offline') : '') +
       // #91 : robinets relus sans réseau (ou serveur muet) : on dit de quand ils datent.
-      (storedAt && online !== 'stored' ? ' · robinets enregistrés ' + ago(storedAt) : '') +
+      (storedAt && online !== 'stored' ? ' · ' + tr('move.water.storedAt', { when: ago(storedAt) }) : '') +
       '.';
   }
 
   async function run(auto = false) {
     stop();
     if (!origin) {
-      status.textContent = 'Position inconnue : ouvre la carte ou active le GPS.';
+      status.textContent = tr('move.noOriginHelp');
       return;
     }
     syncNight();
@@ -1017,8 +970,7 @@
     const pending = [here, ...spots.map(x => x.d)].filter(c => stale(c, FRESH_MOVE));
     const unique = [...new Map(pending.map(c => [key(c), c])).values()];
     dlg.classList.add('move-busy');
-    status.textContent =
-      'Charly regarde le ciel sur ' + spots.length + ' spot' + (spots.length > 1 ? 's' : '') + ' à portée…';
+    status.textContent = tr('move.looking', { n: spots.length });
     progress.hidden = !unique.length;
     progress.max = unique.length || 1;
     progress.value = 0;
@@ -1068,13 +1020,7 @@
       });
       renderForced(f);
       status.textContent =
-        'Je dois partir · ' +
-        f.compared +
-        ' spot' +
-        (f.compared > 1 ? 's' : '') +
-        ' ailleurs' +
-        (offline ? ' · réseau coupé, prévisions enregistrées' : '') +
-        '.';
+        tr('move.forced.status', { n: f.compared }) + (offline ? ' · ' + tr('move.offlineSaved') : '') + '.';
       return;
     }
     const ending = x => x.late || (!x.error && x.here.hours < 2);
@@ -1082,32 +1028,25 @@
       when = 1;
       press('moveWhen', 'when', '1');
       p = compute(1);
-      note = 'La journée touche à sa fin : voici pour demain. ';
+      note = tr('move.switchedTomorrow') + ' ';
     } else if (when === 0 && ending(p)) p.ending = true;
     if (p.error) {
       verdictEl.hidden = true;
       cardsEl.replaceChildren();
-      status.textContent = offline
-        ? 'Pas de réseau et pas de prévision enregistrée ici : impossible de trancher.'
-        : 'Prévision incomplète ici : réessaie dans un instant.';
+      status.textContent = offline ? tr('move.error.offline') : tr('move.error.incomplete');
       return;
     }
     render(p);
     if (p.ending) {
-      status.textContent = 'Envie : ' + WANT_LABEL[want] + ' · aujourd’hui touche à sa fin.';
+      status.textContent = tr('move.want.' + want) + ' · ' + tr('move.todayEnding');
       return;
     }
     status.textContent =
       note +
-      'Envie : ' +
-      WANT_LABEL[want] +
+      tr('move.want.' + want) +
       ' · ' +
-      p.compared +
-      ' spot' +
-      (p.compared > 1 ? 's' : '') +
-      ' comparé' +
-      (p.compared > 1 ? 's' : '') +
-      (offline ? ' · réseau coupé, prévisions enregistrées' : '') +
+      tr('move.compared', { n: p.compared }) +
+      (offline ? ' · ' + tr('move.offlineSaved') : '') +
       '.';
   }
   Charly.move.run = run;
