@@ -1523,17 +1523,6 @@ body[data-sheet='detail'] .sheet {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-.menu-section {
-  margin: 4px 2px 8px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.menu-grid + .menu-section {
-  margin-top: 18px;
-}
 /* #123 : quatre cartes couleur, de la même famille que le bloc « Bouge ! ». */
 .menu-grid .menu-tile {
   position: relative;
@@ -1594,6 +1583,105 @@ body[data-sheet='detail'] .sheet {
 }
 .tile-help {
   background: linear-gradient(140deg, #2b2f7a, #1b1d4f);
+}
+/* #134 : Réglages, pleine largeur et moitié moins haute, sous les quatre cartes. */
+.menu-grid .tile-settings {
+  grid-column: 1 / -1;
+  min-height: 68px;
+  padding: 12px 44px 12px 62px;
+  align-content: center;
+  background: linear-gradient(140deg, #5b7083, #33475b);
+}
+.tile-settings .tile-ic {
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+}
+.tile-settings .tile-ghost {
+  top: -24px;
+  right: 6px;
+}
+.tile-settings::after {
+  content: '›';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 26px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.settings-dialog {
+  background: var(--card);
+  color: var(--ink);
+}
+.settings-group {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--teal-soft);
+}
+.settings-group h3 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.settings-group .theme-options button:not([aria-pressed='true']) {
+  background: var(--card);
+}
+.settings-group select {
+  width: 100%;
+}
+/* Cases à cocher en interrupteurs. */
+.settings-switches .compare-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.settings-switches h3 + .compare-check {
+  border-top: 0;
+}
+.settings-switches .compare-check span {
+  flex: 1;
+  order: -1;
+}
+.settings-switches .compare-check input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  background: #b8c7d4;
+  transition: background 0.2s;
+}
+.settings-switches .compare-check input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0003;
+  transition: left 0.2s;
+}
+.settings-switches .compare-check input:checked {
+  background: #2fae74;
+}
+.settings-switches .compare-check input:checked::after {
+  left: 21px;
+}
+.settings-switches .compare-check input:focus-visible {
+  outline: 3px solid #1678bb;
+  outline-offset: 2px;
 }
 .menu-tile:active {
   transform: scale(0.97);
@@ -3170,9 +3258,6 @@ body.reduce-motion .undo-toast {
 :root[data-theme='dark'] .backup-reminder {
   background: rgba(255, 206, 84, 0.16);
   color: #ffe3a1;
-}
-.text-size-setting h3 {
-  margin-top: 14px;
 }
 
 /* 3.6 — Ciel vivant (sky.js) : lumière du soleil posée sur la carte, vent et pluie animés au-dessus. */
@@ -5363,4 +5448,11 @@ body[data-sheet='immersive'] .sheet {
   100% {
     transform: rotate(var(--b));
   }
+}
+:root[data-theme='dark'] .settings-switches .compare-check input {
+  background: #4a6680;
+  border: 0;
+}
+:root[data-theme='dark'] .settings-switches .compare-check input:checked {
+  background: #2fae74;
 }

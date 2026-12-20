@@ -168,6 +168,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       options: [':Auto (phone language)', 'fr:Français', 'en:English', 'nl:Nederlands']
     });
     await en.page.locator('#menuOpen').click();
+    await en.page.locator('#settingsOpen').click();
     assert.equal(await en.page.locator('#langSetting').isVisible(), true);
     // Forcer le français recharge l'app en français.
     await en.page.locator('#langSelect').selectOption('fr');

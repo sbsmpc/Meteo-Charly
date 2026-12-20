@@ -82,10 +82,6 @@ msgctxt "menu.help.sub"
 msgid "Le mode d’emploi illustré"
 msgstr ""
 
-msgctxt "menu.sections"
-msgid "Rubriques"
-msgstr ""
-
 msgctxt "menu.settings"
 msgid "Réglages"
 msgstr ""
@@ -133,6 +129,15 @@ msgstr ""
 
 msgctxt "settings.allPills"
 msgid "Météo sur toutes les villes (sinon : sur le lieu touché)"
+msgstr ""
+
+msgctxt "settings.mapMotion"
+msgid "Carte et animations"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "settings.textSummary"
+msgid "Texte {size}"
 msgstr ""
 
 msgctxt "settings.reduceMotion"

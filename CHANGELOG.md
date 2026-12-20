@@ -2,6 +2,7 @@
 
 ## 4.8.3 (en préparation)
 - **Plus › Mon véhicule** (#129) : Mes spots avait deux portes (la ★ de la recherche et une carte de Plus), ce qui semait le doute. La carte de Plus devient **Mon véhicule** (bleu, petit van) : elle affiche ta hauteur et ton poids (« 2,90 m · 3,5 t ») et ouvre une fenêtre à part. Les réglages s'allègent d'autant. Mes spots s'ouvre par la ★, et l'aide en ligne le dit.
+- **Écran Réglages** (#134) : Apparence, Taille du texte, Langue et « Carte et animations » quittent le bas de Plus pour un écran à part, rangé par groupes, avec des interrupteurs à la place des cases à cocher. On l'ouvre par une 5e carte gris ardoise, pleine largeur, qui résume tes choix (« Jour · Français · Texte normal »). Plus ne garde que ses cartes et « À propos ».
 - **Barre du bas** : elle ne disparaît plus quand on touche la ★ (elle ne se cache que pendant la saisie d'une recherche).
 
 ## 4.8.2 — Mes spots à portée de pouce
