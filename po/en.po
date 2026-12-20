@@ -116,7 +116,7 @@ msgstr "Living sky · sun, wind, and rain in motion"
 
 msgctxt "settings.allPills"
 msgid "Météo sur toutes les villes (sinon : sur le lieu touché)"
-msgstr "Weather for all cities (or, alternatively: for the affected location)"
+msgstr "Weather for all cities (otherwise: the place you tap)"
 
 msgctxt "settings.reduceMotion"
 msgid "Réduire les animations"
@@ -132,11 +132,11 @@ msgstr "A Normal"
 
 msgctxt "textSize.large"
 msgid "A Grand"
-msgstr "A Big"
+msgstr "A Large"
 
 msgctxt "textSize.xlarge"
 msgid "A Très grand"
-msgstr "A Very Big"
+msgstr "A Extra large"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "ui.map.aria"
@@ -445,7 +445,7 @@ msgstr "Close"
 
 msgctxt "ui.nightPanel.1"
 msgid "CHARLY CHERCHE POUR TOI"
-msgstr "CHARLY IS LOOKING FOR YOU"
+msgstr "CHARLY'S ON IT"
 
 msgctxt "ui.nightTitle"
 msgid "Où dort-on ce soir ?"
@@ -654,7 +654,7 @@ msgstr "Prioritize based on the local weather conditions"
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.discoveryDialog.5"
 msgid "Données © <a href=\"https://www.openstreetmap.org/copyright\">contributeurs OpenStreetMap</a> (ODbL), via OpenFreeMap, et lieux géolocalisés de Wikipédia. Distance à vol d’oiseau depuis le centre de la carte."
-msgstr "Data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a> (ODbL), via OpenFreeMap, and geolocated places from Wikipedia. Straight-line distance from the center of the map."
+msgstr "Data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a> (ODbL), via OpenFreeMap, and geolocated places from Wikipedia. Straight-line distance from the centre of the map."
 
 msgctxt "ui.layerDialog.1"
 msgid "EXPLORER LA CARTE"
@@ -702,12 +702,12 @@ msgstr "Is it raining here? Charly is looking for the sun for you."
 
 msgctxt "ui.moveIntro.2"
 msgid "Chaque kilomètre doit se mériter : Charly ne te dit de bouger que si le soleil gagné vaut la route."
-msgstr "Every kilometer must be earned: Charly only tells you to move if the sunshine you stand to gain is worth the journey."
+msgstr "Every kilometre must be earned: Charly only tells you to move if the sunshine you stand to gain is worth the journey."
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveIntro.3"
 msgid "<b>Ici sert de référence</b> : ta position, ou le centre de la carte."
-msgstr "<b>The reference point here is</b>: your position, or the center of the map."
+msgstr "<b>The reference point here is</b>: your position, or the centre of the map."
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveIntroSpots.1"
@@ -717,12 +717,12 @@ msgstr "<b>Your spots within a 3½-hour drive</b>—for today or tomorrow."
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveIntro.4"
 msgid "<strong>Bouge !</strong>À 35 min, +6 h de soleil"
-msgstr "<strong>Get moving!</strong> At 35 min, +6 hours of sunlight"
+msgstr "<strong>Move on!</strong> At 35 min, +6 hours of sunlight"
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveIntro.5"
 msgid "<strong>Reste.</strong>La route n’apporterait rien"
-msgstr "<strong>Stay.</strong> The road would bring nothing"
+msgstr "<strong>Stay put.</strong> The road would bring nothing"
 
 msgctxt "ui.moveIntroGo"
 msgid "C’est parti !"
@@ -764,7 +764,7 @@ msgstr "💧 Water"
 
 msgctxt "ui.waterNeed.2"
 msgid "♻️ Vidange"
-msgstr "♻️ Greywater"
+msgstr "♻️ Waste dump"
 
 msgctxt "ui.waterFree"
 msgid "Gratuit"
@@ -841,7 +841,7 @@ msgstr "<b>Sleeping</b>: the best places to stay overnight near you."
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.locAsk.5"
 msgid "<b>Eau</b> : le robinet ou la vidange le plus proche."
-msgstr "<b>Water</b>: the nearest tap or drain."
+msgstr "<b>Water</b>: the nearest tap or dump station."
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.locAsk.6"
@@ -933,7 +933,7 @@ msgstr "⛔ To be avoided"
 
 msgctxt "ui.spotManager.3"
 msgid "Favoris seulement"
-msgstr "Favorites only"
+msgstr "Favourites only"
 
 msgctxt "ui.spotManager.4"
 msgid "Appliquer ces filtres à la carte"
@@ -1009,7 +1009,7 @@ msgstr "⛔ Spot to avoid"
 
 msgctxt "ui.spotForm.8"
 msgid "Favori ★"
-msgstr "Favorite ★"
+msgstr "Favourite ★"
 
 msgctxt "ui.spotForm.9"
 msgid "Payant €"
@@ -1033,7 +1033,7 @@ msgstr "🔔 Alerts and offline"
 
 msgctxt "ui.travelDialog.3"
 msgid "Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h."
-msgstr "Alerts are based on forecasts, not official weather warnings. Monitoring of your favorites, watched locations, and selected spots occurs approximately every 3 hours (on Android), provided there is an active connection and notification permissions are granted. During the night (10:00 PM - 7:00 AM), alerts are delivered silently, unless there is a risk of thunderstorms or gusts within the next 6 hours."
+msgstr "Alerts are based on forecasts, not official weather warnings. Monitoring of your favourites, watched locations, and selected spots occurs approximately every 3 hours (on Android), provided there is an active connection and notification permissions are granted. During the night (10:00 PM - 7:00 AM), alerts are delivered silently, unless there is a risk of thunderstorms or gusts within the next 6 hours."
 
 msgctxt "ui.travelDialog.4"
 msgid "Activer les alertes météo"
@@ -1089,7 +1089,7 @@ msgstr "Spots to download"
 
 msgctxt "ui.offlineScope.1"
 msgid "Favoris"
-msgstr "Favorites"
+msgstr "Favourites"
 
 msgctxt "ui.offlineScope.2"
 msgid "Tous mes spots"
@@ -1201,7 +1201,7 @@ msgstr "<strong>Discover</strong> · <a href=\"https://fr.wikipedia.org/\">Wikip
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.about.18"
 msgid "<strong>Moteur de carte</strong> · <a href=\"https://maplibre.org/\">MapLibre GL JS</a> (licence BSD)"
-msgstr "<strong>Map engine</strong> · <a href=\"https://maplibre.org/\">MapLibre GL JS</a> (BSD license)"
+msgstr "<strong>Map engine</strong> · <a href=\"https://maplibre.org/\">MapLibre GL JS</a> (BSD licence)"
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.about.19"
@@ -1234,11 +1234,11 @@ msgstr "❓ Help"
 
 msgctxt "ui.airesKicker"
 msgid "AIRES & VIDANGE"
-msgstr "SERVICE AREAS & DUMPING POINTS"
+msgstr "SERVICE AREAS & DUMP STATIONS"
 
 msgctxt "ui.airesTitle"
 msgid "À proximité"
-msgstr "Near"
+msgstr "Nearby"
 
 msgctxt "ui.waterDialog.1"
 msgid "POINTS D’EAU"
@@ -1246,4 +1246,4 @@ msgstr "WATER POINTS"
 
 msgctxt "ui.waterTitle"
 msgid "À proximité"
-msgstr "Near"
+msgstr "Nearby"
