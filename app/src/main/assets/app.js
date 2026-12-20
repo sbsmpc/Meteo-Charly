@@ -33,6 +33,14 @@ const store = {
   }
 };
 CharlyI18n.start(); // #81 : langue et textes de la page, avant tout rendu
+// Numéro de version : écrit une fois dans index.html (À propos), repris dans les deux textes traduits.
+{
+  const v = (document.getElementById('aboutVersion')?.textContent.match(/\d+\.\d+\.\d+/) || [''])[0];
+  if (v) {
+    document.getElementById('menuAbout').textContent = tr('about.menu', { v });
+    document.getElementById('aboutVersion').textContent = tr('about.version', { v });
+  }
+}
 // L'aiguille de la boussole Bouger tremble à la première ouverture du jour (rien si animations réduites).
 setTimeout(() => {
   const day = new Date().toDateString(),

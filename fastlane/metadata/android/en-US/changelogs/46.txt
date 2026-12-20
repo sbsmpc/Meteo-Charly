@@ -1,0 +1,3 @@
+• The app now speaks English: every text, weather alert notifications included. Follows the phone's language, or choose in More › Appearance.
+• Ready for more languages, translated with Poedit.
+• Move on: a real compass, glow-in-the-dark in the evening, whose needle wobbles on the first launch of the day.

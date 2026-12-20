@@ -958,6 +958,16 @@ msgctxt "ui.aboutTitle"
 msgid "Météo Charly"
 msgstr "Météo Charly"
 
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.menu"
+msgid "ⓘ À propos de Météo Charly {v}"
+msgstr "ⓘ About Météo Charly {v}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "about.version"
+msgid "Version {v} · logiciel libre (MIT)"
+msgstr "Version {v} · free software (MIT)"
+
 msgctxt "ui.about.2"
 msgid "La météo de la route pour la vie en van : où dormir ce soir, où trouver de l’eau, s’il vaut la peine de bouger. Sans pub, sans compte, sans blabla. Le ciel, lui, n’a signé aucun contrat : vérifie toujours sur place."
 msgstr "Road weather for van life: where to sleep tonight, where to find water, and whether it’s worth moving on. No ads, no accounts, no fluff. The sky, however, hasn’t signed any contracts, always double-check on-site."
