@@ -215,11 +215,11 @@ async function shareRaw(title, text) {
     status(tr('app.share.copied'), 3500);
     return 'copied';
   } catch {
-    status('Partage impossible', 2500);
+    status(tr('spots.shareFailed').replace(/\.$/, ''), 2500);
     return 'failed';
   }
 }
-const sharePlace = p => shareRaw(p.name || 'Un lieu', shareText(p));
+const sharePlace = p => shareRaw(p.name || tr('app.share.somePlace'), shareText(p));
 Charly.sharePlace = sharePlace;
 Charly.shareSpots = (spots, title) => shareRaw(title, listShareText(spots, title));
 // Lieu affichable (fiche météo) d'un spot, à partir de son indice dans SPOTS.
@@ -251,7 +251,7 @@ function spotPlace(i) {
 }
 // 3.5 : question dans l'application (remplace confirm(), dont la boîte système détonnait). Promesse de booléen.
 let askResolve = null;
-function ask(text, yes = 'Oui', no = 'Annuler') {
+function ask(text, yes = tr('ui.askYes'), no = tr('ui.askNo')) {
   const dlg = $('askDialog');
   askResolve?.(false);
   $('askText').textContent = text;
@@ -1056,7 +1056,7 @@ function buildDayParts(d) {
         syncControls();
         draw();
       },
-      i + ' heures'
+      tr('app.hours', { n: i })
     );
     b.dataset.h = i;
     b.append(
@@ -1302,9 +1302,7 @@ function selectPlace(p, opt = {}) {
       .catch(() => {
         if (selected === p && !cached.has(key(p)))
           renderPlace(
-            navigator.onLine === false
-              ? 'Hors ligne : pas encore de prévision pour ce lieu'
-              : 'Météo indisponible pour l’instant'
+            navigator.onLine === false ? tr('app.offlineNoForecast') : tr('night.noWeather').replace(/\.$/, '')
           );
       });
 }
@@ -1514,8 +1512,8 @@ function highlightSpot() {
 function applySpotsVisibility() {
   // 4.0.1 : même interrupteur sur la carte, à portée de pouce.
   $('spotsFab').setAttribute('aria-pressed', String(showSpots));
-  $('spotsFab').setAttribute('aria-label', showSpots ? 'Masquer mes spots' : 'Afficher mes spots');
-  $('spotsFab').title = showSpots ? 'Masquer mes spots' : 'Afficher mes spots';
+  $('spotsFab').setAttribute('aria-label', showSpots ? tr('ui.spotsFab') : tr('app.showSpots'));
+  $('spotsFab').title = showSpots ? tr('ui.spotsFab') : tr('app.showSpots');
   if (!map || !map.getStyle()) return;
   for (const id of ['charly-dots', 'charly-icons', 'charly-halo', 'charly-labels'])
     if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showSpots ? 'visible' : 'none');
@@ -1524,7 +1522,7 @@ $('spotsFab').onclick = () => {
   showSpots = !showSpots;
   store.set('charly-show-spots', showSpots);
   applySpotsVisibility();
-  status(showSpots ? '◆ Spots affichés' : 'Spots masqués', 1500);
+  status(showSpots ? tr('app.spotsShown') : tr('app.spotsHidden'), 1500);
 };
 
 /* ---------- Recherche ---------- */
@@ -1568,21 +1566,21 @@ function renderResults(local, remote) {
     gps = Charly.parseCoordinates?.(q);
   if (gps)
     parts.push(
-      h('h3', null, 'COORDONNÉES GPS'),
-      resultButton('⌖', gps.lat.toFixed(5) + ', ' + gps.lon.toFixed(5), 'Afficher sur la carte', () =>
-        selectPlace({ ...gps, name: 'Coordonnées GPS', kind: 'search', sub: 'Position saisie' })
+      h('h3', null, tr('search.gpsTitle')),
+      resultButton('⌖', gps.lat.toFixed(5) + ', ' + gps.lon.toFixed(5), tr('search.showOnMap'), () =>
+        selectPlace({ ...gps, name: tr('search.gps'), kind: 'search', sub: tr('search.typed') })
       )
     );
   const nearby = Charly.searchNearby?.(q) || [];
   if (nearby.length) {
-    parts.push(h('h3', null, 'LIEUX AUTOUR DE LA CARTE'));
+    parts.push(h('h3', null, tr('search.nearby')));
     for (const x of nearby) parts.push(resultButton(x.icon, x.name, x.sub, x.open));
   }
   if (local.length) {
-    parts.push(h('h3', null, 'MES SPOTS'));
+    parts.push(h('h3', null, tr('search.mySpots')));
     for (const { d, i } of local)
       parts.push(
-        resultButton(d.avoid ? '⛔' : '◆', d.name, (d.avoid ? 'À éviter · ' : '') + d.country, () => {
+        resultButton(d.avoid ? '⛔' : '◆', d.name, (d.avoid ? tr('app.avoidShort') + ' · ' : '') + d.country, () => {
           if (!showSpots) {
             showSpots = true;
             applySpotsVisibility();
@@ -1591,13 +1589,13 @@ function renderResults(local, remote) {
         })
       );
   }
-  if (remote === 'loading') parts.push(h('div', 'r-empty', 'Recherche des villes et adresses…'));
-  else if (remote === 'error') parts.push(h('div', 'r-empty', 'Recherche de villes indisponible (connexion ?)'));
+  if (remote === 'loading') parts.push(h('div', 'r-empty', tr('search.loading')));
+  else if (remote === 'error') parts.push(h('div', 'r-empty', tr('search.error')));
   else if (Array.isArray(remote)) {
     // 4.0.1 : villes (Open-Meteo) puis adresses et lieux (Photon, OpenStreetMap).
     const groups = [
-      ['VILLES', remote.filter(x => x.group === 'city')],
-      ['ADRESSES ET LIEUX', remote.filter(x => x.group === 'address')]
+      [tr('search.cities'), remote.filter(x => x.group === 'city')],
+      [tr('search.addresses'), remote.filter(x => x.group === 'address')]
     ];
     for (const [title, list] of groups) {
       if (!list.length) continue;
@@ -1611,9 +1609,9 @@ function renderResults(local, remote) {
         );
     }
     if (!remote.length && !local.length && !gps && !nearby.length)
-      parts.push(h('div', 'r-empty', 'Rien trouvé. Même Charly ne connaît pas ce coin-là.'));
-  } else if (navigator.onLine === false) parts.push(h('div', 'r-empty', 'Hors ligne · recherche limitée à tes spots'));
-  else if (q.length < 3) parts.push(h('div', 'r-empty', 'Encore une lettre pour chercher les villes…'));
+      parts.push(h('div', 'r-empty', tr('search.nothing')));
+  } else if (navigator.onLine === false) parts.push(h('div', 'r-empty', tr('search.offline')));
+  else if (q.length < 3) parts.push(h('div', 'r-empty', tr('search.moreLetters')));
   box.replaceChildren(...parts);
   box.hidden = false;
 }
@@ -1715,11 +1713,11 @@ function showUser(lat, lon) {
         const point = userMarker.getLngLat();
         if (activeUniverse()) Charly.chooseLayer?.('weather');
         selectPlace(
-          { name: 'Ma position', sub: 'Ici et maintenant', lat: point.lat, lon: point.lng, kind: 'me' },
+          { name: tr('ui.locate'), sub: tr('app.hereNow'), lat: point.lat, lon: point.lng, kind: 'me' },
           { fly: false }
         );
       },
-      'Mon camping-car · afficher la météo'
+      tr('app.myVan.aria')
     );
     const image = h('img');
     image.src = './me-van.svg'; // 3.9.1 : médaillon assorti à l'icône de l'app
@@ -1732,10 +1730,10 @@ function showUser(lat, lon) {
   userMarker.setLngLat([lon, lat]).addTo(map);
 }
 $('locate').onclick = async () => {
-  if (!navigator.geolocation) return status('Géolocalisation indisponible', 4000);
+  if (!navigator.geolocation) return status(tr('spots.noGeo').replace(/\.$/, ''), 4000);
   if (await Charly.location?.askAgain()) return; // retours 4.3 : l'explication d'abord, si l'autorisation manque
   $('locate').classList.add('busy');
-  status('Je cherche où tu es garé…');
+  status(tr('app.locating'));
   navigator.geolocation.getCurrentPosition(
     pos => {
       $('locate').classList.remove('busy');
@@ -1747,7 +1745,7 @@ $('locate').onclick = async () => {
       $('locate').classList.remove('busy');
       if (err.code === 1)
         Charly.location.refused(); // #51 : bloquée pour de bon → écran des réglages
-      else status('Position introuvable pour l’instant', 5000);
+      else status(tr('app.positionNotFound'), 5000);
     },
     { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
   );
@@ -1841,7 +1839,7 @@ try {
     initialized = true;
     addSpots();
     if (Charly.installSpotMapActions) Charly.installSpotMapActions();
-    status(offlineMap ? 'Carte simplifiée · fond non disponible' : '');
+    status(offlineMap ? tr('app.map.simple') : '');
     const last = activeUniverse() ? null : store.get('charly-last-place', null);
     if (last && last.kind === 'spot') {
       const i = last.spotId
@@ -1861,7 +1859,7 @@ try {
     if (initialized || offlineMap) return;
     offlineMap = true;
     map.setStyle(bareStyle, { diff: false });
-    status('Fond de carte indisponible · carte simplifiée');
+    status(tr('app.map.fallback'));
   }
   // 2.4 : la 2.3 restait en carte simplifiée jusqu'au redémarrage si elle avait été lancée sans réseau.
   let restoring = false,
@@ -1881,7 +1879,7 @@ try {
       return;
     restoring = true;
     lastRestore = Date.now();
-    status('Réseau retrouvé · chargement de la carte…');
+    status(tr('app.map.restoring'));
     // 3.8.2 : un échec du fond (réseau encore absent) rend tout de suite la carte simplifiée, au lieu de laisser
     // la carte sans style — donc sans spots ni calques — jusqu'à l'abandon au bout de 15 s.
     let arrived = false;
@@ -1889,7 +1887,7 @@ try {
       if (!restoring || arrived) return;
       clearTimeout(giveUp);
       map.off('error', fail);
-      useBare('Fond de carte toujours indisponible · nouvel essai plus tard');
+      useBare(tr('app.map.stillDown'));
     };
     const giveUp = setTimeout(fail, 15000);
     map.on('error', fail);
@@ -1901,7 +1899,7 @@ try {
       restoring = false;
       offlineMap = false;
       addSpotLayers();
-      status('Carte rétablie', 2500);
+      status(tr('app.map.restored'), 2500);
       schedule();
     });
     map.setStyle(STYLE_URL, { diff: false });
@@ -1923,5 +1921,5 @@ try {
     if (!map.isStyleLoaded() && !initialized) fallback();
   });
 } catch (e) {
-  status('Carte indisponible : WebGL ou connexion nécessaire');
+  status(tr('app.map.none'));
 }

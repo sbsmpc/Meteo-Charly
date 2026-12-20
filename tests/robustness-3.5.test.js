@@ -30,7 +30,7 @@ function fakeStorage(initial = {}, quota = Infinity) {
 }
 function spotData(storage) {
   const c = vm.createContext({ localStorage: storage });
-  vm.runInContext(read('spot-data.js') + '\nthis.S=SpotData;', c);
+  vm.runInContext(read('i18n.js') + read('locales/fr.js') + read('spot-data.js') + '\nthis.S=SpotData;', c);
   return c.S;
 }
 const seed = [

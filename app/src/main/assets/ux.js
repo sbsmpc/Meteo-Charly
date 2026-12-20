@@ -63,20 +63,20 @@
     panel.replaceChildren();
     const head = h('div', 'overview-text');
     head.append(
-      h('small', null, (userMarker ? 'PRÈS DE MOI' : 'PRÈS DU CENTRE') + ' · ' + nearest.name),
+      h('small', null, tr(userMarker ? 'ux.nearMe' : 'ux.nearCenter') + ' · ' + nearest.name),
       h('strong', null, Math.round(w.t) + '° · ' + label),
       h(
         'small',
         null,
-        (Number.isFinite(w.wind) ? 'Vent ' + Math.round(w.wind) + ' km/h' : 'Vent non renseigné') +
+        (Number.isFinite(w.wind) ? tr('ux.wind', { n: Math.round(w.wind) }) : tr('ux.noWind')) +
           ' · ' +
-          (Number.isFinite(w.rainP) ? Math.round(w.rainP) + ' % pluie' : 'Pluie non renseignée')
+          (Number.isFinite(w.rainP) ? tr('ux.rain', { n: Math.round(w.rainP) }) : tr('ux.noRain'))
       )
     );
     panel.append(
       h('span', 'overview-ico', ico),
       head,
-      btn('overview-open', '›', () => selectPlace(nearest), 'Voir la météo de ' + nearest.name)
+      btn('overview-open', '›', () => selectPlace(nearest), tr('move.seeWeather.aria', { name: nearest.name }))
     );
   };
   Charly.updateOverview();

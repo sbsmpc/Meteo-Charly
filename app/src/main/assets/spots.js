@@ -346,7 +346,7 @@
       paid: $('spotPaid').checked
     };
     if (!SpotData.valid(d)) {
-      $('spotError').textContent = 'Renseigne un nom et des coordonnées valides (latitude ±90, longitude ±180).';
+      $('spotError').textContent = tr('spots.invalid');
       return;
     }
     if (

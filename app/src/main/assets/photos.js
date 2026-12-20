@@ -100,7 +100,7 @@
         added++;
       } catch {}
     }
-    if (images.length > added) status(added ? MAX + ' photos au plus par spot.' : 'Photo non ajoutée.');
+    if (images.length > added) status(added ? tr('photos.max', { n: MAX }) : tr('photos.notAdded'));
     refresh(spot);
     return added;
   }
@@ -109,7 +109,7 @@
   const native = () => window.CharlyBridge && typeof window.CharlyBridge.pickPhotos === 'function';
   async function pick(spot, source) {
     const room = MAX - (await count(spot));
-    if (room <= 0) return status(MAX + ' photos au plus par spot.');
+    if (room <= 0) return status(tr('photos.max', { n: MAX }));
     if (native()) {
       pending = { spot, got: 0 };
       window.CharlyBridge.pickPhotos(source, room);
@@ -136,7 +136,7 @@
       const spot = pending.spot;
       pending.got += await add(spot, [{ blob: new Blob([bytes], { type: 'image/jpeg' }), w: m.w, h: m.h }]);
     } catch {
-      status('Photo non ajoutée.');
+      status(tr('photos.notAdded'));
     }
   }
   window.charlyPhotoNotice = text => status(text);
@@ -146,7 +146,7 @@
     let box = strips.get(spot);
     if (!box) {
       box = h('section', 'photos');
-      box.setAttribute('aria-label', 'Photos du spot');
+      box.setAttribute('aria-label', tr('photos.aria'));
       box.dataset.spot = spot;
       strips.set(spot, box);
       fill(box, spot);
@@ -158,22 +158,22 @@
     try {
       items = await list(spot);
     } catch {
-      box.replaceChildren(h('small', 'photos-off', 'Photos indisponibles sur cet appareil.'));
+      box.replaceChildren(h('small', 'photos-off', tr('photos.off')));
       return;
     }
     const row = h('div', 'photos-row');
     items.forEach((rec, i) => {
-      const b = btn('photo-thumb', '', () => view(spot, i), 'Voir la photo ' + (i + 1) + ' sur ' + items.length);
+      const b = btn('photo-thumb', '', () => view(spot, i), tr('photos.see', { i: i + 1, n: items.length }));
       b.style.backgroundImage = 'url("' + url(rec) + '")';
       row.append(b);
     });
     if (items.length < MAX) {
-      row.append(btn('photo-add', '📷', () => pick(spot, 'camera'), 'Prendre une photo'));
-      row.append(btn('photo-add', '🖼️', () => pick(spot, 'gallery'), 'Ajouter depuis la galerie'));
+      row.append(btn('photo-add', '📷', () => pick(spot, 'camera'), tr('photos.camera')));
+      row.append(btn('photo-add', '🖼️', () => pick(spot, 'gallery'), tr('photos.gallery')));
     }
     const head = h('div', 'photos-head');
     head.append(
-      h('strong', null, items.length ? 'Mes photos' : 'Ajoute tes photos du spot'),
+      h('strong', null, items.length ? tr('photos.mine') : tr('photos.add')),
       h('small', null, items.length + ' / ' + MAX)
     );
     box.replaceChildren(head, row);
@@ -188,7 +188,7 @@
   /* ---------- Visionneuse ---------- */
   const viewer = document.createElement('dialog');
   viewer.className = 'photo-viewer';
-  viewer.setAttribute('aria-label', 'Photo du spot');
+  viewer.setAttribute('aria-label', tr('photos.viewer'));
   document.body.append(viewer);
   let viewing = null;
   async function view(spot, i) {
@@ -203,10 +203,10 @@
     const rec = items[i],
       img = h('img', 'photo-full');
     img.src = url(rec);
-    img.alt = 'Photo ' + (i + 1) + ' sur ' + items.length;
+    img.alt = tr('photos.alt', { i: i + 1, n: items.length });
     const bar = h('div', 'photo-bar'),
-      prev = btn('photo-nav', '‹', () => view(spot, i - 1), 'Photo précédente'),
-      next = btn('photo-nav', '›', () => view(spot, i + 1), 'Photo suivante');
+      prev = btn('photo-nav', '‹', () => view(spot, i - 1), tr('photos.prev')),
+      next = btn('photo-nav', '›', () => view(spot, i + 1), tr('photos.next'));
     prev.disabled = i === 0;
     next.disabled = i === items.length - 1;
     bar.append(
@@ -217,13 +217,13 @@
         'photo-del',
         '🗑️',
         async () => {
-          if (!(await ask('Supprimer cette photo ?', 'Supprimer'))) return;
+          if (!(await ask(tr('photos.deleteAsk'), tr('photos.deleteOk')))) return;
           await remove(rec.id);
           refresh(spot);
         },
-        'Supprimer la photo'
+        tr('photos.delete')
       ),
-      btn('photo-close', '✕', () => viewer.close(), 'Fermer la photo')
+      btn('photo-close', '✕', () => viewer.close(), tr('photos.close'))
     );
     // Glisser à gauche ou à droite : photo suivante ou précédente.
     let x0 = null;

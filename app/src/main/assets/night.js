@@ -480,7 +480,10 @@
         else if (c.free === true) metaEl.append(h('span', 'night-price free', tr('ui.waterFree')), ' ');
         metaEl.append(meta.join(' · '));
         if (c.side)
-          metaEl.append(' ', h('span', 'night-side ' + c.side, c.side === 'ahead' ? 'dans ton sens' : 'en arrière'));
+          metaEl.append(
+            ' ',
+            h('span', 'night-side ' + c.side, c.side === 'ahead' ? tr('night.ahead') : tr('night.behind'))
+          );
         for (const w of cautions(c))
           metaEl.append(h('span', 'night-caution', '⚠️ ' + w.charAt(0).toUpperCase() + w.slice(1)));
         card.append(head, metaEl, sentence, actions);

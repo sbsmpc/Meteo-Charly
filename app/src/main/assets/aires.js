@@ -348,8 +348,8 @@
   search.onclick = update;
   $('airesListOpen').onclick = () => {
     listOpen = true;
-    $('airesKicker').textContent = 'AIRES & VIDANGE';
-    $('airesTitle').textContent = 'À proximité';
+    $('airesKicker').textContent = tr('ui.airesKicker');
+    $('airesTitle').textContent = tr('common.nearby');
     renderList();
     dlg.showModal();
   };

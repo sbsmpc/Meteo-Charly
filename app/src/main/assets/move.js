@@ -131,7 +131,7 @@
     reduced = !!on;
     dlg.classList.toggle('reduced', reduced);
     grip.setAttribute('aria-expanded', String(!reduced));
-    grip.setAttribute('aria-label', reduced ? 'Agrandir le panneau' : 'Réduire le panneau');
+    grip.setAttribute('aria-label', reduced ? tr('night.expand') : tr('common.collapsePanel'));
     store.set(REDUCED, reduced);
     if (!refit || !dlg.open || !waterPins.length) return;
     requestAnimationFrame(() => (focusedPin >= 0 ? flyToOption(focusedPin) : fitWater()));
@@ -286,11 +286,7 @@
     if (!on) return;
     // Sans spot, Bouger n'a rien à comparer : on dit comment en ajouter.
     if (SPOTS.some(d => !d.avoid)) $('moveIntroSpots').innerHTML = SPOTS_LINE;
-    else
-      $('moveIntroSpots').replaceChildren(
-        h('span', null, '◆'),
-        h('span', null, 'Ajoute d’abord tes spots : appui long sur la carte, ou Plus › Mes spots.')
-      );
+    else $('moveIntroSpots').replaceChildren(h('span', null, '◆'), h('span', null, tr('move.introNoSpot')));
     dlg.scrollTop = 0;
   }
   function dismissIntro() {

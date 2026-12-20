@@ -1,7 +1,11 @@
 const assert = require('node:assert/strict'),
   vm = require('node:vm'),
   fs = require('node:fs');
-const d = vm.runInNewContext(fs.readFileSync('app/src/main/assets/discovery-data.js', 'utf8') + ';DiscoveryData');
+const d = vm.runInNewContext(
+  ['i18n.js', 'locales/fr.js', 'discovery-data.js']
+    .map(f => fs.readFileSync('app/src/main/assets/' + f, 'utf8'))
+    .join('\n') + ';DiscoveryData'
+);
 const p = d.parse({
   elements: [
     { type: 'node', id: 1, lat: 42, lon: 2, tags: { tourism: 'museum', name: 'Musée', fee: 'no' } },

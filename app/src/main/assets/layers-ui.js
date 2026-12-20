@@ -261,7 +261,7 @@
       );
       week.append(b);
     }
-    box.append(week, h('small', null, 'kWh/jour estimés · production réelle variable'));
+    box.append(week, h('small', null, tr('solar.weekNote')));
     return box;
   };
   note();
