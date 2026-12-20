@@ -72,35 +72,36 @@ const CharlyLimits = (() => {
     return out;
   }
   // #81 : format de la langue choisie (français hors de l'app, par exemple dans les tests Node).
-  const locale = () => (typeof CharlyI18n === 'object' ? CharlyI18n.locale : 'fr-FR'),
-    fr = (v, d) => v.toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d });
+  const I = typeof CharlyI18n === 'object' ? CharlyI18n : require('./i18n.js'),
+    t = (k, v) => I.t(k, v),
+    fr = (v, d) => v.toLocaleString(I.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
   const meters = v => fr(v, 2) + ' m',
     tons = v => fr(v, v % 1 ? 1 : 0) + ' t';
   // Ce qui coince pour ce véhicule : [] si tout passe (ou si on ne sait pas).
   function problems(p, v) {
     const out = [];
     if (finite(v?.height) && finite(p?.maxheight) && v.height > p.maxheight)
-      out.push('hauteur limitée à ' + meters(p.maxheight) + ' (ton véhicule : ' + meters(v.height) + ')');
+      out.push(t('limits.height', { max: meters(p.maxheight), mine: meters(v.height) }));
     if (finite(v?.weight) && finite(p?.maxweight) && v.weight > p.maxweight)
-      out.push('poids limité à ' + tons(p.maxweight) + ' (ton véhicule : ' + tons(v.weight) + ')');
+      out.push(t('limits.weight', { max: tons(p.maxweight), mine: tons(v.weight) }));
     return out;
   }
   // #16 : avertissements non bloquants (limite voisine plus basse que le véhicule).
   function warnings(p, v) {
     const out = [];
     if (finite(v?.height) && finite(p?.nearHeight) && v.height > p.nearHeight)
-      out.push('portique de ' + meters(p.nearHeight) + ' à ' + p.nearHeightAt + ' m : vérifie l’entrée');
+      out.push(t('limits.nearHeight', { max: meters(p.nearHeight), m: p.nearHeightAt }));
     if (finite(v?.weight) && finite(p?.nearWeight) && v.weight > p.nearWeight)
-      out.push('limite de ' + tons(p.nearWeight) + ' à ' + p.nearWeightAt + ' m : vérifie l’accès');
+      out.push(t('limits.nearWeight', { max: tons(p.nearWeight), m: p.nearWeightAt }));
     return out;
   }
   // Libellés courts pour les fiches : « ↧ 2,10 m max », « ⚖ 3,5 t max », « portique 2,15 m à 3 m ».
   function labels(p) {
     const out = [];
-    if (finite(p?.maxheight)) out.push('↧ ' + meters(p.maxheight) + ' max');
-    if (finite(p?.maxweight)) out.push('⚖ ' + tons(p.maxweight) + ' max');
-    if (finite(p?.nearHeight)) out.push('portique ' + meters(p.nearHeight) + ' à ' + p.nearHeightAt + ' m');
-    if (finite(p?.nearWeight)) out.push(tons(p.nearWeight) + ' max à ' + p.nearWeightAt + ' m');
+    if (finite(p?.maxheight)) out.push('↧ ' + t('limits.max', { v: meters(p.maxheight) }));
+    if (finite(p?.maxweight)) out.push('⚖ ' + t('limits.max', { v: tons(p.maxweight) }));
+    if (finite(p?.nearHeight)) out.push(t('limits.gantry', { v: meters(p.nearHeight), m: p.nearHeightAt }));
+    if (finite(p?.nearWeight)) out.push(t('limits.maxAt', { v: tons(p.nearWeight), m: p.nearWeightAt }));
     return out;
   }
   // Saisie de l'utilisateur : vide = sans limitation ; valeurs absurdes refusées (null).

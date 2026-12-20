@@ -31,16 +31,16 @@
     : [];
   const pinSet = pinPool();
   const FILTERS = [
-    { id: 'all', label: 'Tout', test: () => true },
+    { id: 'all', label: tr('common.all'), test: () => true },
     ...D.KINDS.map(k => ({ id: k.id, label: k.icon + ' ' + k.label, test: p => p.kind === k.id })),
-    { id: 'water', label: '💧 Eau sur place', test: p => D.has(p, 'water') },
-    { id: 'free', label: 'Gratuit', test: p => D.has(p, 'free') }
+    { id: 'water', label: tr('aires.filter.water'), test: p => D.has(p, 'water') },
+    { id: 'free', label: tr('ui.waterFree'), test: p => D.has(p, 'free') }
   ];
   const origin = () => {
     const v = userMarker?.getLngLat() || map?.getCenter();
     return v ? { lat: v.lat, lon: v.lng } : null;
   };
-  const originLabel = () => (userMarker ? 'à vol d’oiseau depuis ta position' : 'à vol d’oiseau depuis le centre');
+  const originLabel = () => tr(userMarker ? 'aires.fromGps' : 'aires.fromCenter');
   function bounds() {
     if (!map) return null;
     const b = map.getBounds();
@@ -116,14 +116,14 @@
     if (no) b.classList.add('aires-blocked');
     b.append(
       h('strong', null, D.kind(p.kind).icon + ' ' + p.name + (adopted(p) ? ' ✓' : '') + (no || warn ? ' ⚠️' : '')),
-      h('small', null, (no ? 'Pas pour ton gabarit · ' : warn ? 'Vérifie l’entrée · ' : '') + subtitle(p))
+      h('small', null, (no ? tr('aires.tooBig') + ' · ' : warn ? tr('aires.checkEntry') + ' · ' : '') + subtitle(p))
     );
     return b;
   }
   function renderList() {
     content.replaceChildren(h('small', 'muted', originLabel()));
     for (const p of shown.slice(0, 200)) content.append(row(p));
-    if (!shown.length) content.append(h('p', null, 'Aucun lieu dans cette sélection.'));
+    if (!shown.length) content.append(h('p', null, tr('aires.noneSelected')));
   }
   function refresh() {
     if (!active || !map) return;
@@ -132,7 +132,7 @@
       map.on('moveend', refresh);
     }
     if (!bundled) {
-      $('airesSummary').textContent = 'Chargement des aires d’Europe…';
+      $('airesSummary').textContent = tr('aires.loading');
       load();
       return;
     }
@@ -150,22 +150,19 @@
     const n = shown.length;
     $('airesSummary').textContent =
       (failed
-        ? 'Aires intégrées indisponibles · « Mettre à jour cette zone » interroge OpenStreetMap.'
+        ? tr('aires.noBundle')
         : z < MIN_ZOOM
-          ? 'Rapproche-toi pour voir les aires (' + places.length.toLocaleString(CharlyI18n.locale) + ' en Europe).'
+          ? tr('aires.zoomIn', { n: places.length })
           : n
-            ? n + ' lieu' + (n > 1 ? 'x' : '') + ' · ' + originLabel()
-            : 'Aucun lieu connu ici · essaie « Mettre à jour cette zone ».') + (notice ? ' · ' + notice : '');
-    search.textContent = pending
-      ? 'Recherche en cours…'
-      : z < 9
-        ? 'Zoomer pour mettre à jour'
-        : 'Mettre à jour cette zone';
+            ? tr('aires.places', { n }) + ' · ' + originLabel()
+            : tr('aires.noneHere')) + (notice ? ' · ' + notice : '');
+    search.textContent = pending ? tr('aires.searching') : z < 9 ? tr('aires.zoomToUpdate') : tr('ui.airesSearch');
     search.disabled = !!pending;
     $('airesCredit').textContent =
-      '© contributeurs OpenStreetMap (ODbL)' +
-      (generated ? ' · données de ' + dateText(generated) : '') +
-      ' · vérifie la réglementation sur place.';
+      tr('aires.credit') +
+      (generated ? ' · ' + tr('aires.dataOf', { date: dateText(generated) }) : '') +
+      ' · ' +
+      tr('aires.checkRules');
     $('count').textContent = '© OpenStreetMap · ODbL';
     if (dlg.open && listOpen) renderList();
     const c0 = map.getCenter(),
@@ -206,7 +203,7 @@
               multiple ? 'water-pin group-pin' : 'water-pin aires-pin',
               multiple ? String(g.points.length) : k.icon,
               null,
-              multiple ? g.points.length + ' aires et services · zoomer ou afficher la liste' : p.name + ' · ' + k.label
+              multiple ? tr('aires.group', { n: g.points.length }) : p.name + ' · ' + k.label
             );
             el.style.setProperty('--pin', multiple ? '#26286b' : k.color);
             if (!multiple && blocked(p).length) el.classList.add('aires-blocked');
@@ -222,25 +219,25 @@
     if (!active || !map || pending) return;
     if (map.getZoom() < 9) {
       map.easeTo({ zoom: 10 });
-      notice = 'Rapproche-toi puis relance.';
+      notice = tr('aires.notice.closer');
       refresh();
       return;
     }
     const b = bounds();
     if (!b || b[2] - b[0] > 1.2 || b[3] - b[1] > 1.2) {
-      notice = 'Zone trop large : zoome davantage.';
+      notice = tr('aires.notice.tooWide');
       lastDraw = '';
       refresh();
       return;
     }
     if (navigator.onLine === false) {
-      notice = 'Hors connexion · aires intégrées seulement';
+      notice = tr('aires.notice.offline');
       lastDraw = '';
       refresh();
       return;
     }
     if (Date.now() - lastRequest < 30000) {
-      notice = 'Patiente 30 secondes entre deux mises à jour.';
+      notice = tr('aires.notice.wait');
       lastDraw = '';
       refresh();
       return;
@@ -267,9 +264,9 @@
         store.set(CACHE, cache);
       } catch {}
       rebuild();
-      notice = 'Zone à jour (' + found.length + ' lieu' + (found.length > 1 ? 'x' : '') + ')';
+      notice = tr('aires.notice.updated', { n: found.length });
     } catch {
-      if (pending === c) notice = 'OpenStreetMap injoignable · aires intégrées conservées';
+      if (pending === c) notice = tr('aires.notice.down');
     } finally {
       clearTimeout(t);
       if (pending === c) {
@@ -291,28 +288,17 @@
     $('airesKicker').textContent = k.icon + ' ' + k.label.toUpperCase();
     $('airesTitle').textContent = p.name;
     content.replaceChildren(
-      h(
-        'p',
-        null,
-        (f.length ? f.join(' · ') : 'Tarif et services non renseignés') +
-          (km == null ? '' : ' · ' + km.toFixed(1) + ' km')
-      )
+      h('p', null, (f.length ? f.join(' · ') : tr('aires.noInfo')) + (km == null ? '' : ' · ' + km.toFixed(1) + ' km'))
     );
-    if (p.kind === 'parking') content.append(h('p', 'muted', 'Parking signalé comme autorisé aux camping-cars.'));
+    if (p.kind === 'parking') content.append(h('p', 'muted', tr('aires.parkingNote')));
     const no = blocked(p);
-    if (no.length) content.append(h('p', 'aires-warning', '⚠️ Pas pour ton gabarit : ' + no.join(', ') + '.'));
+    if (no.length) content.append(h('p', 'aires-warning', '⚠️ ' + tr('aires.tooBig') + ' : ' + no.join(', ') + '.'));
     else
       for (const w of cautions(p))
         content.append(h('p', 'aires-caution', '⚠️ ' + w.charAt(0).toUpperCase() + w.slice(1) + '.'));
-    if (mine) content.append(h('p', 'aires-adopted', '✓ Déjà dans tes spots : « ' + mine.name + ' »'));
-    content.append(
-      h(
-        'p',
-        'muted',
-        'Source : OpenStreetMap, carte libre et collaborative. Informations non garanties : vérifie la signalisation et la réglementation locale.'
-      )
-    );
-    const a = h('a', null, 'Voir ou corriger sur OpenStreetMap');
+    if (mine) content.append(h('p', 'aires-adopted', tr('aires.adopted', { name: mine.name })));
+    content.append(h('p', 'muted', tr('aires.source')));
+    const a = h('a', null, tr('aires.osmLink'));
     a.href = osmUrl(p);
     a.target = '_blank';
     a.rel = 'noopener';
@@ -320,27 +306,27 @@
     const actions = h('div', 'water-actions');
     actions.append(
       mine
-        ? btn('', '◆ Mon spot', () => {
+        ? btn('', tr('aires.mySpot'), () => {
             dlg.close();
             Charly.editSpot?.(mine.id);
           })
-        : btn('primary', '＋ Adopter', () => {
+        : btn('primary', tr('aires.adopt'), () => {
             dlg.close();
             Charly.addSpotAt(
               p.lat,
               p.lon,
               p.name,
               k.category,
-              [k.label + (f.length ? ' · ' + f.join(' · ') : ''), 'Source : ' + osmUrl(p) + ' · © OpenStreetMap'].join(
+              [k.label + (f.length ? ' · ' + f.join(' · ') : ''), tr('aires.sourceLine', { url: osmUrl(p) })].join(
                 '\n'
               ),
               false,
               D.has(p, 'paid') && !D.has(p, 'free')
             );
           }),
-      btn('', '↗ Naviguer', () => navigateTo(p)),
-      btn('', '📤 Partager', () => sharePlace({ ...p, description: k.label })), // retours 4.3 : à la place de Météo
-      btn('', '📋 Copier GPS', () => copyCoordsWithStatus(p.lat, p.lon))
+      btn('', tr('aires.navigate'), () => navigateTo(p)),
+      btn('', tr('app.share'), () => sharePlace({ ...p, description: k.label })), // retours 4.3 : à la place de Météo
+      btn('', tr('app.copyGps'), () => copyCoordsWithStatus(p.lat, p.lon))
     );
     content.append(actions);
     if (!dlg.open) dlg.showModal();

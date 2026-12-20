@@ -1,11 +1,14 @@
 'use strict';
 const WaterData = (() => {
+  const I = typeof CharlyI18n === 'object' ? CharlyI18n : require('./i18n.js');
   const cats = [
-    { id: 'potable', label: 'Potable indiquée', icon: '💧', color: '#1976d2' },
-    { id: 'fill', label: 'Remplissage', icon: '🚐', color: '#21834a' },
-    { id: 'unknown', label: 'Non renseignée', icon: '?', color: '#b96a11' },
-    { id: 'no', label: 'Non potable', icon: '!', color: '#bf3030' }
+    { id: 'potable', icon: '💧', color: '#1976d2' },
+    { id: 'fill', icon: '🚐', color: '#21834a' },
+    { id: 'unknown', icon: '?', color: '#b96a11' },
+    { id: 'no', icon: '!', color: '#bf3030' }
   ];
+  // #81 : libellé dans la langue de l'app (locales : water.cat.<id>).
+  for (const c of cats) Object.defineProperty(c, 'label', { get: () => I.t('water.cat.' + c.id), enumerable: true });
   const distance = (a, b) => {
     const r = Math.PI / 180,
       d = (b.lat - a.lat) * r,
@@ -49,12 +52,12 @@ const WaterData = (() => {
       name:
         tags.name ||
         (fill
-          ? 'Remplissage de réservoir'
+          ? I.t('water.name.fill')
           : tags.man_made === 'water_tap'
-            ? 'Robinet d’eau'
+            ? I.t('water.name.tap')
             : tags.amenity === 'drinking_water'
-              ? 'Fontaine d’eau potable'
-              : 'Point d’eau')
+              ? I.t('water.name.fountain')
+              : I.t('water.name.point'))
     };
   }
   function tiles(features) {

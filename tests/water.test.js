@@ -4,7 +4,9 @@ const assert = require('node:assert/strict'),
   path = require('path');
 const c = vm.createContext({});
 vm.runInContext(
-  fs.readFileSync(path.join(__dirname, '../app/src/main/assets/water-data.js'), 'utf8') + '\nthis.D=WaterData;',
+  ['i18n.js', 'locales/fr.js', 'water-data.js']
+    .map(f => fs.readFileSync(path.join(__dirname, '../app/src/main/assets', f), 'utf8'))
+    .join('\n') + '\nthis.D=WaterData;',
   c
 );
 const D = c.D;

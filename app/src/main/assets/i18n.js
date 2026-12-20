@@ -158,3 +158,10 @@ const CharlyI18n = (() => {
   };
 })();
 const tr = CharlyI18n.t;
+// Hors navigateur (outils et tests Node, par require) : le français, langue source, est chargé d'office.
+if (typeof module !== 'undefined' && typeof require === 'function') {
+  const fs = require('node:fs'),
+    path = require('node:path');
+  new Function('CharlyI18n', fs.readFileSync(path.join(__dirname, 'locales/fr.js'), 'utf8'))(CharlyI18n);
+  module.exports = CharlyI18n;
+}
