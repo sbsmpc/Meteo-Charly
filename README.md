@@ -5,7 +5,7 @@
 <p align="center"><strong>La météo qui suit ton van.</strong><br />Où dormir ce soir, faut-il bouger demain, et quel ciel t'attend au réveil.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.8.1-26286b" alt="Version 4.8.1" />
+  <img src="https://img.shields.io/badge/version-4.8.2-26286b" alt="Version 4.8.2" />
   <img src="https://img.shields.io/badge/Android-8%2B-3ddc84" alt="Android 8 et plus" />
   <img src="https://img.shields.io/badge/licence-MIT-blue" alt="Licence MIT" />
   <img src="https://img.shields.io/badge/pub-z%C3%A9ro-f2a541" alt="Zéro publicité" />

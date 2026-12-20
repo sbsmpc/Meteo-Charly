@@ -1,0 +1,3 @@
+• Mes spots en un geste : une étoile dans la barre de recherche, et tes favoris proposés dès que tu touches le champ.
+• Plus : quatre cartes couleur, dont une nouvelle carte Aide.
+• Bouger : la boussole tourne quand tu la touches.
