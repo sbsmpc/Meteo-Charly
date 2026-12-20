@@ -1,0 +1,4 @@
+• Alertes précises : quoi, combien, quand (« rafales 85 km/h dès 14 h ») ; toucher la notification ouvre le spot.
+• La nuit (22 h – 7 h), alertes sans son, sauf orage ou rafales imminentes.
+• Alertes aussi là où tu dors : dernière position ou destination, 36 h, sans GPS en arrière-plan.
+• Écran Alertes : il signale des notifications bloquées, date la dernière vérification et propose « Tester une notification ».
