@@ -4,6 +4,8 @@
 - **Plus › Mon véhicule** (#129) : Mes spots avait deux portes (la ★ de la recherche et une carte de Plus), ce qui semait le doute. La carte de Plus devient **Mon véhicule** (bleu, petit van) : elle affiche ta hauteur et ton poids (« 2,90 m · 3,5 t ») et ouvre une fenêtre à part. Les réglages s'allègent d'autant. Mes spots s'ouvre par la ★, et l'aide en ligne le dit.
 - **Écran Réglages** (#134) : Apparence, Taille du texte, Langue et « Carte et animations » quittent le bas de Plus pour un écran à part, rangé par groupes, avec des interrupteurs à la place des cases à cocher. On l'ouvre par une 5e carte gris ardoise, pleine largeur, qui résume tes choix (« Jour · Français · Texte normal »). Plus ne garde que ses cartes et « À propos ».
 - **Barre du bas** : elle ne disparaît plus quand on touche la ★ (elle ne se cache que pendant la saisie d'une recherche).
+- **Barre du bas, encore** : fermer le clavier avec le bouton retour d'Android la laissait cachée sous le panneau (un vide bleu en bas de l'écran). Elle revient dès que le clavier se ferme.
+- **Ajouter un spot** : enregistrer sans nom ni coordonnées ne faisait rien, sans un mot (Android n'affiche pas les bulles du navigateur). Un message rouge s'affiche, et le champ à remplir est entouré et sélectionné.
 
 ## 4.8.2 — Mes spots à portée de pouce
 - **La boussole tourne au toucher** (#122) : un appui sur Bouger lance l'aiguille comme une boussole qu'on fait tourner à la main : deux tours qui ralentissent, un léger dépassement, puis elle se pose sur son cap. Le téléphone vibre par petits crans qui s'espacent. Rien si les animations sont réduites.
