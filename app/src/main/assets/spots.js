@@ -20,7 +20,7 @@
     box.setAttribute('role', 'status');
     box.append(
       label,
-      btn('undo-button', 'Annuler', () => {
+      btn('undo-button', tr('spots.undo'), () => {
         clearTimeout(undoTimer);
         box.remove();
         undo();
@@ -34,7 +34,7 @@
       SpotData.save(next);
       if (!store.get('charly-unsaved-since', 0)) store.set('charly-unsaved-since', Date.now());
     } catch (e) {
-      notice('Stockage indisponible : modification non enregistrée.');
+      notice(tr('spots.storageFailed'));
       return false;
     }
     const old = selected && selected.kind === 'spot' ? selected.spotId : null;
@@ -67,33 +67,32 @@
     if (f.list) return '« ' + f.list + ' »';
     const bits = [
       f.category || null,
-      f.favorite ? 'favoris' : null,
-      f.kind === 'avoid' ? 'à éviter' : null,
+      f.favorite ? tr('spots.favorites') : null,
+      f.kind === 'avoid' ? tr('spots.toAvoid') : null,
       f.country || null
     ].filter(Boolean);
-    return bits.length ? 'Mes spots · ' + bits.join(' · ') : 'Mes spots';
+    return bits.length ? tr('menu.spots') + ' · ' + bits.join(' · ') : tr('menu.spots');
   }
   $('spotShare').onclick = async () => {
     if (!shown.length) return;
-    if (shown.length > 20 && !(await ask('Partager ces ' + shown.length + ' spots en un seul message ?', 'Partager')))
-      return;
+    if (shown.length > 20 && !(await ask(tr('spots.shareMany', { n: shown.length }), tr('spots.shareOk')))) return;
     const r = await Charly.shareSpots(shown, shareTitle());
-    if (r === 'copied') notice('Liste copiée : colle-la dans ta messagerie.');
-    else if (r === 'failed') notice('Partage impossible.');
+    if (r === 'copied') notice(tr('spots.listCopied'));
+    else if (r === 'failed') notice(tr('spots.shareFailed'));
   };
   function render() {
     const countries = [...new Set(SPOTS.map(d => d.country))].sort((a, b) => a.localeCompare(b, 'fr'));
     const select = $('spotCountryFilter'),
       previous = select.value || (!rendered ? savedFilters.country : '');
     const options = [
-      new Option('Tous les pays', ''),
+      new Option(tr('ui.spotCountryFilter.1'), ''),
       ...countries.map(c => new Option(c + ' (' + SPOTS.filter(d => d.country === c).length + ')', c))
     ];
     select.replaceChildren(...options);
     select.value = countries.includes(previous) ? previous : '';
     for (const [id, values, title] of [
-      ['spotCategoryFilter', SPOTS.map(d => d.category), 'Toutes catégories'],
-      ['spotListFilter', SPOTS.flatMap(d => d.lists || []), 'Toutes listes']
+      ['spotCategoryFilter', SPOTS.map(d => d.category), tr('spots.allCategories')],
+      ['spotListFilter', SPOTS.flatMap(d => d.lists || []), tr('spots.allLists')]
     ]) {
       const el = $(id),
         old = el.value || (!rendered ? savedFilters[id === 'spotCategoryFilter' ? 'category' : 'list'] : ''),
@@ -115,25 +114,14 @@
           (!q || norm(d.name + ' ' + d.country + ' ' + d.description).includes(q))
       ).sort((a, b) => a.country.localeCompare(b.country, 'fr') || a.name.localeCompare(b.name, 'fr'));
     $('spotCount').textContent =
-      filtered.length +
-      ' / ' +
-      SPOTS.length +
-      ' spots' +
-      (SPOTS.some(x => x.avoid) ? ' · ' + SPOTS.filter(x => x.avoid).length + ' à éviter' : '');
+      tr('spots.count', { n: filtered.length, total: SPOTS.length }) +
+      (SPOTS.some(x => x.avoid) ? ' · ' + tr('spots.avoidCount', { n: SPOTS.filter(x => x.avoid).length }) : '');
     shown = filtered;
     $('spotShare').disabled = !filtered.length;
     const list = $('spotList');
     list.replaceChildren();
     if (!filtered.length) {
-      list.append(
-        h(
-          'p',
-          'muted',
-          SPOTS.length
-            ? 'Aucun spot trouvé.'
-            : 'Ta liste est vide : « ＋ Spot » (ou un appui long sur la carte) pour en poser un, ou « Importer GPX » pour reprendre ceux d’une autre application.'
-        )
-      );
+      list.append(h('p', 'muted', SPOTS.length ? tr('spots.noneFound') : tr('spots.empty')));
       return;
     }
     let country = null;
@@ -153,14 +141,14 @@
             applySpotsVisibility();
             selectSpot(SPOTS.findIndex(x => x.id === d.id));
           },
-          'Voir la météo de ' + d.name
+          tr('move.seeWeather.aria', { name: d.name })
         );
       const type = SpotTypes.of(d),
         name = h('strong', null, type.emoji + ' ' + d.name);
       if (d.paid && !d.avoid) name.append(h('span', 'paid-tag', '€'));
       if (!d.avoid) row.style.setProperty('--type', type.color); // #36 : liseré de la couleur du type
       main.append(name, h('small', null, d.lat.toFixed(6) + ', ' + d.lon.toFixed(6)));
-      if (d.avoid) main.append(h('small', 'avoid-tag', 'Lieu à éviter'));
+      if (d.avoid) main.append(h('small', 'avoid-tag', tr('spots.avoidTag')));
       if (d.category || d.lists?.length)
         main.append(h('small', null, [d.category, ...(d.lists || [])].filter(Boolean).join(' · ')));
       if (d.description) main.append(h('small', 'spot-desc', d.description));
@@ -170,15 +158,15 @@
           'spot-mini',
           d.favorite ? '★' : '☆',
           () => persist(SPOTS.map(x => (x.id === d.id ? { ...x, favorite: !x.favorite } : x))),
-          'Favori ' + d.name
+          tr('spots.favorite.aria', { name: d.name })
         ),
         btn(
           'spot-mini',
           'GPS',
-          async () => notice((await copyCoords(d.lat, d.lon)) ? 'Coordonnées copiées.' : 'Copie impossible.'),
-          'Copier les coordonnées de ' + d.name
+          async () => notice((await copyCoords(d.lat, d.lon)) ? tr('app.copied') + '.' : tr('app.copyFailed') + '.'),
+          tr('spots.copy.aria', { name: d.name })
         ),
-        btn('spot-mini', '✎', () => openEditor(d, true), 'Modifier ' + d.name),
+        btn('spot-mini', '✎', () => openEditor(d, true), tr('spots.edit.aria', { name: d.name })),
         btn(
           'spot-mini danger',
           '✕',
@@ -186,14 +174,14 @@
             const at = SPOTS.findIndex(x => x.id === d.id);
             if (at < 0 || !persist(SPOTS.filter(x => x.id !== d.id))) return;
             notice('');
-            undoToast('« ' + d.name + ' » supprimé.', () => {
+            undoToast(tr('spots.deleted', { name: d.name }), () => {
               if (SPOTS.some(x => x.id === d.id)) return;
               const next = SPOTS.slice();
               next.splice(Math.min(at, next.length), 0, d);
-              if (persist(next)) notice('Suppression annulée.');
+              if (persist(next)) notice(tr('spots.deleteUndone'));
             });
           },
-          'Supprimer ' + d.name
+          tr('spots.delete.aria', { name: d.name })
         )
       );
       row.append(main, actions);
@@ -287,10 +275,10 @@
     editing = d?.id || null;
     returnToManager = fromManager;
     $('spotEditorTitle').textContent = editing
-      ? 'Modifier le lieu'
+      ? tr('spots.editor.edit')
       : d?.avoid
-        ? 'Ajouter un lieu à éviter'
-        : 'Ajouter un spot';
+        ? tr('spots.editor.addAvoid')
+        : tr('ui.spotEditorTitle');
     $('spotName').value = d?.name || '';
     $('spotCountry').value = d?.country || '';
     $('spotLat').value = d?.lat ?? '';
@@ -366,7 +354,7 @@
         SPOTS.filter(x => x.id !== editing),
         d
       ) &&
-      !(await ask('Un spot existe déjà à ces coordonnées. Enregistrer quand même ?', 'Enregistrer'))
+      !(await ask(tr('spots.duplicate'), tr('common.save')))
     )
       return;
     const n = SpotData.normalize(d, d.id),
@@ -375,18 +363,18 @@
     if (i >= 0) next[i] = n;
     else next.push(n);
     if (!persist(next)) {
-      $('spotError').textContent = 'Impossible de sauvegarder le spot.';
+      $('spotError').textContent = tr('spots.saveFailed');
       return;
     }
     closeEditor();
-    status(n.avoid ? '⛔ Lieu à éviter enregistré' : '◆ Spot enregistré', 2500);
+    status(n.avoid ? tr('spots.savedAvoid') : tr('spots.saved'), 2500);
   };
   $('spotGPS').onclick = () => {
     if (!navigator.geolocation) {
-      $('spotError').textContent = 'Géolocalisation indisponible.';
+      $('spotError').textContent = tr('spots.noGeo');
       return;
     }
-    $('spotError').textContent = 'Recherche de la position…';
+    $('spotError').textContent = tr('spots.locating');
     navigator.geolocation.getCurrentPosition(
       p => {
         $('spotLat').value = p.coords.latitude.toFixed(7);
@@ -394,19 +382,19 @@
         $('spotError').textContent = '';
       },
       () => {
-        $('spotError').textContent = 'Position indisponible ou refusée.';
+        $('spotError').textContent = tr('spots.geoFailed');
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 }
     );
   };
   $('spotMap').onclick = () => {
     if (!map) {
-      $('spotError').textContent = 'Carte indisponible.';
+      $('spotError').textContent = tr('spots.noMap');
       return;
     }
     editor.close();
     picking = true;
-    status('Touche la carte pour choisir le spot. Retour pour annuler.');
+    status(tr('spots.pick'));
   };
   Charly.addSpotAt = (lat, lon, name = '', category = '', description = '', avoid = false, paid = false) =>
     openEditor({ lat, lon, name, category, description, avoid, paid }, false);
@@ -509,11 +497,11 @@
     picking || Date.now() < suppressClickUntil || editor.open || manager.open || $('contextDialog').open;
   $('spotImport').onclick = () => {
     if (window.CharlyBridge?.importGPX) window.CharlyBridge.importGPX();
-    else notice('Import disponible dans l’application Android.');
+    else notice(tr('spots.importAndroid'));
   };
   $('spotExport').onclick = () => {
     if (window.CharlyBridge?.exportGPX) window.CharlyBridge.exportGPX(SpotData.exportGPX(SPOTS));
-    else notice('Export disponible dans l’application Android.');
+    else notice(tr('spots.exportAndroid'));
   };
   window.charlyImportGPX = async text => {
     try {
@@ -525,11 +513,7 @@
       // 3.5 : la question n'est posée que si des spots déjà présents ont des métadonnées à restaurer.
       const restore =
         points.some(d => (d.category || d.favorite || d.avoid || d.lists?.length) && SpotData.duplicate(next, d)) &&
-        (await ask(
-          'Restaurer aussi les catégories, favoris, lieux à éviter et listes des spots déjà présents ?',
-          'Restaurer',
-          'Ignorer'
-        ));
+        (await ask(tr('spots.restore.ask'), tr('spots.restore.ok'), tr('spots.restore.skip')));
       for (const d of points) {
         if (SpotData.duplicate(next, d)) {
           dupes++;
@@ -551,22 +535,17 @@
         added++;
       }
       if (!points.length) {
-        notice('Aucun point GPX valide (waypoint) trouvé.');
+        notice(tr('spots.gpx.none'));
         return;
       }
       if ((added || updated) && !persist(next)) return;
       notice(
-        added +
-          ' ajoutés · ' +
-          dupes +
-          ' doublons · ' +
-          updated +
-          ' métadonnées restaurées' +
-          (invalid ? ' · ' + invalid + ' invalides' : '') +
+        tr('spots.gpx.result', { added, dupes, updated }) +
+          (invalid ? ' · ' + tr('spots.gpx.invalid', { n: invalid }) : '') +
           '.'
       );
     } catch (e) {
-      notice(e.message || 'Import impossible.');
+      notice(e.message || tr('spots.importFailed'));
     }
   };
   window.charlyGPXNotice = notice;
@@ -578,9 +557,7 @@
       days = since ? Math.floor((Date.now() - since) / DAY) : 0,
       show = !!since && days >= 7 && !!window.CharlyBridge?.exportGPX;
     $('backupReminder').hidden = !show;
-    if (show)
-      $('backupReminderText').textContent =
-        '💾 Modifications non exportées depuis ' + days + ' jours. Une désinstallation les effacerait.';
+    if (show) $('backupReminderText').textContent = tr('spots.backup', { n: days });
     return { since, days, show };
   }
   // Appelé par Android quand le fichier GPX est réellement écrit.
@@ -599,7 +576,7 @@
       lastNag = store.get('charly-backup-nag', 0);
     if (r.show && r.days >= 14 && Date.now() - lastNag > 7 * DAY) {
       store.set('charly-backup-nag', Date.now());
-      setTimeout(() => status('💾 Pense à exporter tes spots : Mes spots → Exporter GPX', 8000), 4000);
+      setTimeout(() => status(tr('spots.backupNag'), 8000), 4000);
     }
   }
   render();

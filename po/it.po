@@ -2339,3 +2339,576 @@ msgstr ""
 msgctxt "move.fact.nicer"
 msgid "un peu plus agréable"
 msgstr ""
+
+msgctxt "spots.undo"
+msgid "Annuler"
+msgstr ""
+
+msgctxt "spots.storageFailed"
+msgid "Stockage indisponible : modification non enregistrée."
+msgstr ""
+
+msgctxt "spots.favorites"
+msgid "favoris"
+msgstr ""
+
+msgctxt "spots.toAvoid"
+msgid "à éviter"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.shareMany"
+msgid "Partager ces {n} spots en un seul message ?"
+msgstr ""
+
+msgctxt "spots.shareOk"
+msgid "Partager"
+msgstr ""
+
+msgctxt "spots.listCopied"
+msgid "Liste copiée : colle-la dans ta messagerie."
+msgstr ""
+
+msgctxt "spots.shareFailed"
+msgid "Partage impossible."
+msgstr ""
+
+msgctxt "spots.allCategories"
+msgid "Toutes catégories"
+msgstr ""
+
+msgctxt "spots.allLists"
+msgid "Toutes listes"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.count"
+msgid "{n} / {total} spots"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.avoidCount"
+msgid "{n} à éviter"
+msgstr ""
+
+msgctxt "spots.noneFound"
+msgid "Aucun spot trouvé."
+msgstr ""
+
+msgctxt "spots.empty"
+msgid "Ta liste est vide : « ＋ Spot » (ou un appui long sur la carte) pour en poser un, ou « Importer GPX » pour reprendre ceux d’une autre application."
+msgstr ""
+
+msgctxt "spots.avoidTag"
+msgid "Lieu à éviter"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "spots.favorite.aria"
+msgid "Favori {name}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "spots.copy.aria"
+msgid "Copier les coordonnées de {name}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "spots.edit.aria"
+msgid "Modifier {name}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.deleted"
+msgid "« {name} » supprimé."
+msgstr ""
+
+msgctxt "spots.deleteUndone"
+msgid "Suppression annulée."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "spots.delete.aria"
+msgid "Supprimer {name}"
+msgstr ""
+
+msgctxt "spots.editor.edit"
+msgid "Modifier le lieu"
+msgstr ""
+
+msgctxt "spots.editor.addAvoid"
+msgid "Ajouter un lieu à éviter"
+msgstr ""
+
+msgctxt "spots.duplicate"
+msgid "Un spot existe déjà à ces coordonnées. Enregistrer quand même ?"
+msgstr ""
+
+msgctxt "spots.saveFailed"
+msgid "Impossible de sauvegarder le spot."
+msgstr ""
+
+msgctxt "spots.savedAvoid"
+msgid "⛔ Lieu à éviter enregistré"
+msgstr ""
+
+msgctxt "spots.saved"
+msgid "◆ Spot enregistré"
+msgstr ""
+
+msgctxt "spots.noGeo"
+msgid "Géolocalisation indisponible."
+msgstr ""
+
+msgctxt "spots.locating"
+msgid "Recherche de la position…"
+msgstr ""
+
+msgctxt "spots.geoFailed"
+msgid "Position indisponible ou refusée."
+msgstr ""
+
+msgctxt "spots.noMap"
+msgid "Carte indisponible."
+msgstr ""
+
+msgctxt "spots.pick"
+msgid "Touche la carte pour choisir le spot. Retour pour annuler."
+msgstr ""
+
+msgctxt "spots.importAndroid"
+msgid "Import disponible dans l’application Android."
+msgstr ""
+
+msgctxt "spots.exportAndroid"
+msgid "Export disponible dans l’application Android."
+msgstr ""
+
+msgctxt "spots.restore.ask"
+msgid "Restaurer aussi les catégories, favoris, lieux à éviter et listes des spots déjà présents ?"
+msgstr ""
+
+msgctxt "spots.restore.ok"
+msgid "Restaurer"
+msgstr ""
+
+msgctxt "spots.restore.skip"
+msgid "Ignorer"
+msgstr ""
+
+msgctxt "spots.gpx.none"
+msgid "Aucun point GPX valide (waypoint) trouvé."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.gpx.result"
+msgid "{added} ajoutés · {dupes} doublons · {updated} métadonnées restaurées"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.gpx.invalid"
+msgid "{n} invalides"
+msgstr ""
+
+msgctxt "spots.importFailed"
+msgid "Import impossible."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.backup"
+msgid "💾 Modifications non exportées depuis {n} jours. Une désinstallation les effacerait."
+msgstr ""
+
+msgctxt "spots.backupNag"
+msgid "💾 Pense à exporter tes spots : Mes spots → Exporter GPX"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "limits.height"
+msgid "hauteur limitée à {max} (ton véhicule : {mine})"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "limits.weight"
+msgid "poids limité à {max} (ton véhicule : {mine})"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "limits.nearHeight"
+msgid "portique de {max} à {m} m : vérifie l’entrée"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "limits.nearWeight"
+msgid "limite de {max} à {m} m : vérifie l’accès"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "limits.max"
+msgid "{v} max"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "limits.gantry"
+msgid "portique {v} à {m} m"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "limits.maxAt"
+msgid "{v} max à {m} m"
+msgstr ""
+
+msgctxt "aires.paid"
+msgid "Payant"
+msgstr ""
+
+msgctxt "aires.power"
+msgid "électricité"
+msgstr ""
+
+msgctxt "aires.toilets"
+msgid "WC"
+msgstr ""
+
+msgctxt "aires.customers"
+msgid "clients"
+msgstr ""
+
+msgctxt "aires.kind.aire"
+msgid "Aire camping-car"
+msgstr ""
+
+msgctxt "aires.kind.parking"
+msgid "Parking autorisé"
+msgstr ""
+
+msgctxt "aires.kind.vidange"
+msgid "Vidange"
+msgstr ""
+
+msgctxt "water.cat.potable"
+msgid "Potable indiquée"
+msgstr ""
+
+msgctxt "water.cat.fill"
+msgid "Remplissage"
+msgstr ""
+
+msgctxt "water.cat.unknown"
+msgid "Non renseignée"
+msgstr ""
+
+msgctxt "water.cat.no"
+msgid "Non potable"
+msgstr ""
+
+msgctxt "water.name.fill"
+msgid "Remplissage de réservoir"
+msgstr ""
+
+msgctxt "water.name.tap"
+msgid "Robinet d’eau"
+msgstr ""
+
+msgctxt "water.name.fountain"
+msgid "Fontaine d’eau potable"
+msgstr ""
+
+msgctxt "water.name.point"
+msgid "Point d’eau"
+msgstr ""
+
+msgctxt "common.all"
+msgid "Tout"
+msgstr ""
+
+msgctxt "aires.filter.water"
+msgid "💧 Eau sur place"
+msgstr ""
+
+msgctxt "aires.fromGps"
+msgid "à vol d’oiseau depuis ta position"
+msgstr ""
+
+msgctxt "aires.fromCenter"
+msgid "à vol d’oiseau depuis le centre"
+msgstr ""
+
+msgctxt "aires.tooBig"
+msgid "Pas pour ton gabarit"
+msgstr ""
+
+msgctxt "aires.checkEntry"
+msgid "Vérifie l’entrée"
+msgstr ""
+
+msgctxt "aires.noneSelected"
+msgid "Aucun lieu dans cette sélection."
+msgstr ""
+
+msgctxt "aires.loading"
+msgid "Chargement des aires d’Europe…"
+msgstr ""
+
+msgctxt "aires.noBundle"
+msgid "Aires intégrées indisponibles · « Mettre à jour cette zone » interroge OpenStreetMap."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "aires.zoomIn"
+msgid "Rapproche-toi pour voir les aires ({n} en Europe)."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "aires.places"
+msgid "{n} lieu"
+msgid_plural "{n} lieux"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "aires.noneHere"
+msgid "Aucun lieu connu ici · essaie « Mettre à jour cette zone »."
+msgstr ""
+
+msgctxt "aires.searching"
+msgid "Recherche en cours…"
+msgstr ""
+
+msgctxt "aires.zoomToUpdate"
+msgid "Zoomer pour mettre à jour"
+msgstr ""
+
+msgctxt "aires.credit"
+msgid "© contributeurs OpenStreetMap (ODbL)"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "aires.dataOf"
+msgid "données de {date}"
+msgstr ""
+
+msgctxt "aires.checkRules"
+msgid "vérifie la réglementation sur place."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "aires.group"
+msgid "{n} aires et services · zoomer ou afficher la liste"
+msgstr ""
+
+msgctxt "aires.notice.closer"
+msgid "Rapproche-toi puis relance."
+msgstr ""
+
+msgctxt "aires.notice.tooWide"
+msgid "Zone trop large : zoome davantage."
+msgstr ""
+
+msgctxt "aires.notice.offline"
+msgid "Hors connexion · aires intégrées seulement"
+msgstr ""
+
+msgctxt "aires.notice.wait"
+msgid "Patiente 30 secondes entre deux mises à jour."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "aires.notice.updated"
+msgid "Zone à jour ({n} lieu)"
+msgid_plural "Zone à jour ({n} lieux)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "aires.notice.down"
+msgid "OpenStreetMap injoignable · aires intégrées conservées"
+msgstr ""
+
+msgctxt "aires.noInfo"
+msgid "Tarif et services non renseignés"
+msgstr ""
+
+msgctxt "aires.parkingNote"
+msgid "Parking signalé comme autorisé aux camping-cars."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "aires.adopted"
+msgid "✓ Déjà dans tes spots : « {name} »"
+msgstr ""
+
+msgctxt "aires.source"
+msgid "Source : OpenStreetMap, carte libre et collaborative. Informations non garanties : vérifie la signalisation et la réglementation locale."
+msgstr ""
+
+msgctxt "aires.osmLink"
+msgid "Voir ou corriger sur OpenStreetMap"
+msgstr ""
+
+msgctxt "aires.mySpot"
+msgid "◆ Mon spot"
+msgstr ""
+
+msgctxt "aires.adopt"
+msgid "＋ Adopter"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "aires.sourceLine"
+msgid "Source : {url} · © OpenStreetMap"
+msgstr ""
+
+msgctxt "aires.navigate"
+msgid "↗ Naviguer"
+msgstr ""
+
+msgctxt "water.noneSelected"
+msgid "Aucun résultat dans cette sélection."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.points"
+msgid "{n} point"
+msgid_plural "{n} points"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "water.zoomIn"
+msgid "Zoome pour chercher les points d’eau."
+msgstr ""
+
+msgctxt "water.noneShown"
+msgid "Aucun point affiché · recherche détaillée possible."
+msgstr ""
+
+msgctxt "water.zoomToSearch"
+msgid "Zoomer pour rechercher"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.notice.saved"
+msgid "Eau enregistrée {when}"
+msgstr ""
+
+msgctxt "water.notice.tooWideZoom"
+msgid "Zone trop large : rapproche-toi puis relance."
+msgstr ""
+
+msgctxt "water.notice.recent"
+msgid "Résultats enregistrés récemment"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.notice.offlineSaved"
+msgid "Hors connexion · eau enregistrée {when}"
+msgstr ""
+
+msgctxt "water.notice.offlineNone"
+msgid "Hors connexion · aucune eau enregistrée ici"
+msgstr ""
+
+msgctxt "water.notice.wait"
+msgid "Patiente 30 secondes entre deux recherches."
+msgstr ""
+
+msgctxt "water.notice.limited"
+msgid "Résultats limités · zoome davantage"
+msgstr ""
+
+msgctxt "water.notice.done"
+msgid "Recherche détaillée terminée"
+msgstr ""
+
+msgctxt "water.notice.none"
+msgid "Aucun point public/non privé recensé"
+msgstr ""
+
+msgctxt "water.notice.down"
+msgid "Service détaillé indisponible · points de carte conservés"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.potability"
+msgid "Potabilité : {v}"
+msgstr ""
+
+msgctxt "water.potable.yes"
+msgid "indiquée potable par OSM"
+msgstr ""
+
+msgctxt "water.potable.no"
+msgid "non potable"
+msgstr ""
+
+msgctxt "water.potable.unknown"
+msgid "non renseignée"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.access"
+msgid "Accès : {v}"
+msgstr ""
+
+msgctxt "water.access.public"
+msgid "public"
+msgstr ""
+
+msgctxt "water.access.customers"
+msgid "clients uniquement"
+msgstr ""
+
+msgctxt "water.access.permissive"
+msgid "toléré"
+msgstr ""
+
+msgctxt "water.unknown"
+msgid "non renseigné"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.fee"
+msgid "Tarif : {v}"
+msgstr ""
+
+msgctxt "water.fee.yes"
+msgid "payant"
+msgstr ""
+
+msgctxt "water.fee.no"
+msgid "gratuit"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.hours"
+msgid "Horaires : {v}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.seasonal"
+msgid "Saisonnier : {v}"
+msgstr ""
+
+msgctxt "water.approx"
+msgid "Repère approximatif dans la zone cartographiée."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.source"
+msgid "Source : {source} · © OpenStreetMap. Disponibilité et qualité non garanties. Vérifie la signalisation ; ne bois pas si la potabilité est inconnue."
+msgstr ""
+
+msgctxt "water.osmLink"
+msgid "Voir sur OpenStreetMap"
+msgstr ""
+
+msgctxt "water.addSpot"
+msgid "＋ Mes spots"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "water.sourceLine"
+msgid "Source : {url} · {label} · © OpenStreetMap"
+msgstr ""

@@ -4,12 +4,15 @@
 // pour que le fichier Europe et la recherche en ligne suivent exactement les mêmes règles.
 const AiresData = (() => {
   // Limites de gabarit : global dans l'app (limits.js chargé avant), module dans l'outil de récolte.
-  const L = typeof CharlyLimits === 'object' ? CharlyLimits : require('./limits.js');
+  const L = typeof CharlyLimits === 'object' ? CharlyLimits : require('./limits.js'),
+    I = typeof CharlyI18n === 'object' ? CharlyI18n : require('./i18n.js');
   const KINDS = [
-    { id: 'aire', label: 'Aire camping-car', icon: '🚐', color: '#26286b', category: 'Aire de camping-car' },
-    { id: 'parking', label: 'Parking autorisé', icon: '🅿️', color: '#21834a', category: 'Parking' },
-    { id: 'vidange', label: 'Vidange', icon: '🚽', color: '#b96a11', category: 'Service' }
+    { id: 'aire', icon: '🚐', color: '#26286b', category: 'Aire de camping-car' },
+    { id: 'parking', icon: '🅿️', color: '#21834a', category: 'Parking' },
+    { id: 'vidange', icon: '🚽', color: '#b96a11', category: 'Service' }
   ];
+  // #81 : libellé dans la langue de l'app (locales : aires.kind.<id>).
+  for (const k of KINDS) Object.defineProperty(k, 'label', { get: () => I.t('aires.kind.' + k.id), enumerable: true });
   const kind = id => KINDS.find(k => k.id === id);
   // Services sur place, stockés en bits dans le fichier intégré.
   const FLAGS = {
@@ -183,14 +186,14 @@ const AiresData = (() => {
   // Résumé court : « Gratuit · eau · vidange », « 12 €/nuit · électricité »…
   function facts(p) {
     const out = [];
-    if (has(p, 'free')) out.push('Gratuit');
+    if (has(p, 'free')) out.push(I.t('ui.waterFree'));
     else if (p.price) out.push(p.price);
-    else if (has(p, 'paid')) out.push('Payant');
-    if (has(p, 'water')) out.push('eau');
-    if (has(p, 'dump') && p.kind !== 'vidange') out.push('vidange');
-    if (has(p, 'power')) out.push('électricité');
-    if (has(p, 'toilets')) out.push('WC');
-    if (has(p, 'customers')) out.push('clients');
+    else if (has(p, 'paid')) out.push(I.t('aires.paid'));
+    if (has(p, 'water')) out.push(I.t('move.fact.water'));
+    if (has(p, 'dump') && p.kind !== 'vidange') out.push(I.t('move.fact.dump'));
+    if (has(p, 'power')) out.push(I.t('aires.power'));
+    if (has(p, 'toilets')) out.push(I.t('aires.toilets'));
+    if (has(p, 'customers')) out.push(I.t('aires.customers'));
     return out.concat(L.labels(p));
   }
   return { KINDS, FLAGS, kind, sql, price, place, parse, pack, unpack, dedupe, merge, distance, has, facts };

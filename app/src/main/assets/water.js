@@ -45,7 +45,7 @@
     const v = userMarker?.getLngLat() || map?.getCenter();
     return v ? { lat: v.lat, lon: v.lng } : null;
   };
-  const originLabel = () => (userMarker ? 'à vol d’oiseau depuis ta position' : 'à vol d’oiseau depuis le centre');
+  const originLabel = () => tr(userMarker ? 'aires.fromGps' : 'aires.fromCenter');
   function bounds() {
     if (!map) return null;
     const b = map.getBounds();
@@ -76,7 +76,7 @@
   function renderList() {
     content.replaceChildren(h('small', 'muted', originLabel()));
     for (const p of available().slice(0, 200)) content.append(row(p));
-    if (!available().length) content.append(h('p', null, 'Aucun résultat dans cette sélection.'));
+    if (!available().length) content.append(h('p', null, tr('water.noneSelected')));
   }
   function render() {
     if (!active || !map) return;
@@ -84,16 +84,9 @@
     const n = items.length;
     const z = map.getZoom();
     $('waterSummary').textContent =
-      (n
-        ? n + ' point' + (n > 1 ? 's' : '') + ' · ' + originLabel()
-        : z < 12
-          ? 'Zoome pour chercher les points d’eau.'
-          : 'Aucun point affiché · recherche détaillée possible.') + (notice ? ' · ' + notice : '');
-    search.textContent = pending
-      ? 'Recherche en cours…'
-      : z < 12
-        ? 'Zoomer pour rechercher'
-        : 'Rechercher dans cette zone';
+      (n ? tr('water.points', { n }) + ' · ' + originLabel() : z < 12 ? tr('water.zoomIn') : tr('water.noneShown')) +
+      (notice ? ' · ' + notice : '');
+    search.textContent = pending ? tr('aires.searching') : z < 12 ? tr('water.zoomToSearch') : tr('ui.waterSearch');
     search.disabled = !!pending;
     $('count').textContent = '© OpenStreetMap · ODbL';
     if (dlg.open && listOpen) renderList();
@@ -168,37 +161,37 @@
     const tiles = D.tiles(features).filter(p => within(p, b) && !hits.some(x => within(p, x.box)));
     points = D.merge(detailed, tiles);
     if (hits.length && hits.every(x => Date.now() - x.at >= ttl) && !notice)
-      notice = 'Eau enregistrée ' + ago(W.since(b));
+      notice = tr('water.notice.saved', { when: ago(W.since(b)) });
     render();
   }
   async function load() {
     if (!active || !map || pending) return;
     if (map.getZoom() < 12) {
       map.easeTo({ zoom: 13 });
-      notice = 'Zone trop large : rapproche-toi puis relance.';
+      notice = tr('water.notice.tooWideZoom');
       render();
       return;
     }
     const b = bounds();
     if (!b || b[2] - b[0] > 0.4 || b[3] - b[1] > 0.4) {
-      notice = 'Zone trop large : zoome davantage.';
+      notice = tr('aires.notice.tooWide');
       render();
       return;
     }
     if (W.covered(b, ttl)) {
-      notice = 'Résultats enregistrés récemment';
+      notice = tr('water.notice.recent');
       refresh(true);
       return;
     }
     if (navigator.onLine === false) {
       notice = W.around(b).length
-        ? 'Hors connexion · eau enregistrée ' + ago(W.since(b))
-        : 'Hors connexion · aucune eau enregistrée ici';
+        ? tr('water.notice.offlineSaved', { when: ago(W.since(b)) })
+        : tr('water.notice.offlineNone');
       render();
       return;
     }
     if (Date.now() - lastRequest < 30000) {
-      notice = 'Patiente 30 secondes entre deux recherches.';
+      notice = tr('water.notice.wait');
       render();
       return;
     }
@@ -213,12 +206,12 @@
       if (pending !== c) return;
       notice =
         result.length >= 500
-          ? 'Résultats limités · zoome davantage'
+          ? tr('water.notice.limited')
           : result.length
-            ? 'Recherche détaillée terminée'
-            : 'Aucun point public/non privé recensé';
+            ? tr('water.notice.done')
+            : tr('water.notice.none');
     } catch {
-      if (pending === c) notice = 'Service détaillé indisponible · points de carte conservés';
+      if (pending === c) notice = tr('water.notice.down');
     } finally {
       clearTimeout(t);
       if (pending === c) {
@@ -235,63 +228,52 @@
     content.replaceChildren(
       h('strong', null, c.icon + ' ' + c.label),
       h('p', null, subtitle(p) + ' · ' + originLabel()),
+      h('p', null, tr('water.potability', { v: tr('water.potable.' + p.potable) })),
       h(
         'p',
         null,
-        'Potabilité : ' + { yes: 'indiquée potable par OSM', no: 'non potable', unknown: 'non renseignée' }[p.potable]
+        tr('water.access', {
+          v: ['yes', 'public', 'customers', 'permissive'].includes(t.access)
+            ? tr('water.access.' + (t.access === 'yes' ? 'public' : t.access))
+            : t.access || tr('water.unknown')
+        })
       ),
       h(
         'p',
         null,
-        'Accès : ' +
-          ({ yes: 'public', public: 'public', customers: 'clients uniquement', permissive: 'toléré' }[t.access] ||
-            t.access ||
-            'non renseigné')
-      ),
-      h('p', null, 'Tarif : ' + ({ yes: 'payant', no: 'gratuit' }[t.fee] || t.fee || 'non renseigné'))
-    );
-    if (t.opening_hours) content.append(h('p', null, 'Horaires : ' + t.opening_hours));
-    if (t.seasonal) content.append(h('p', null, 'Saisonnier : ' + t.seasonal));
-    if (p.approx) content.append(h('p', 'muted', 'Repère approximatif dans la zone cartographiée.'));
-    content.append(
-      h(
-        'p',
-        'muted',
-        'Source : ' +
-          p.source +
-          ' · © OpenStreetMap. Disponibilité et qualité non garanties. Vérifie la signalisation ; ne bois pas si la potabilité est inconnue.'
+        tr('water.fee', {
+          v: t.fee === 'yes' ? tr('water.fee.yes') : t.fee === 'no' ? tr('water.fee.no') : t.fee || tr('water.unknown')
+        })
       )
     );
+    if (t.opening_hours) content.append(h('p', null, tr('water.hours', { v: t.opening_hours })));
+    if (t.seasonal) content.append(h('p', null, tr('water.seasonal', { v: t.seasonal })));
+    if (p.approx) content.append(h('p', 'muted', tr('water.approx')));
+    content.append(h('p', 'muted', tr('water.source', { source: p.source })));
     const url =
       p.source === 'Postpass'
         ? 'https://www.openstreetmap.org/' + p.id
         : 'https://www.openstreetmap.org/?mlat=' + p.lat + '&mlon=' + p.lon + '#map=17/' + p.lat + '/' + p.lon;
-    const a = h('a', null, 'Voir sur OpenStreetMap');
+    const a = h('a', null, tr('water.osmLink'));
     a.href = url;
     a.target = '_blank';
     a.rel = 'noopener';
     content.append(a);
     const actions = h('div', 'water-actions');
     actions.append(
-      btn('primary', '📋 Copier GPS', () => copyCoordsWithStatus(p.lat, p.lon)),
-      btn('', '↗ Naviguer', () => navigateTo(p)),
-      btn('', '＋ Mes spots', () => {
+      btn('primary', tr('app.copyGps'), () => copyCoordsWithStatus(p.lat, p.lon)),
+      btn('', tr('aires.navigate'), () => navigateTo(p)),
+      btn('', tr('water.addSpot'), () => {
         dlg.close();
-        Charly.addSpotAt(
-          p.lat,
-          p.lon,
-          p.name,
-          'Point d’eau',
-          'Source : ' + url + ' · ' + c.label + ' · © OpenStreetMap'
-        );
+        Charly.addSpotAt(p.lat, p.lon, p.name, 'Point d’eau', tr('water.sourceLine', { url, label: c.label }));
       }),
-      btn('', '📤 Partager', () => sharePlace({ ...p, description: c.label })) // retours 4.3 : à la place de Météo
+      btn('', tr('app.share'), () => sharePlace({ ...p, description: c.label })) // retours 4.3 : à la place de Météo
     );
     content.append(actions);
     if (!dlg.open) dlg.showModal();
   }
   const filters = $('waterFilters');
-  for (const c of [{ id: 'all', label: 'Tout', icon: '' }, ...D.cats]) {
+  for (const c of [{ id: 'all', label: tr('common.all'), icon: '' }, ...D.cats]) {
     const b = btn('', (c.icon + ' ' + c.label).trim(), () => {
       filter = c.id;
       for (const x of filters.children) x.setAttribute('aria-pressed', String(x.dataset.filter === filter));
