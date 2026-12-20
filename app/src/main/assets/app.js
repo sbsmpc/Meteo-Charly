@@ -37,7 +37,12 @@ CharlyI18n.start(); // #81 : langue et textes de la page, avant tout rendu
 setTimeout(() => {
   const day = new Date().toDateString(),
     c = document.querySelectorAll('.nav-compass'); // boussole du jour et boussole phosphorescente du soir
-  if (!c.length || store.get('charly-compass-day', '') === day || document.body.classList.contains('reduce-motion'))
+  if (
+    !c.length ||
+    store.get('charly-compass-day', '') === day ||
+    store.get('charly-reduce-motion', false) ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
     return;
   store.set('charly-compass-day', day);
   for (const x of [...c].filter(x => x.getClientRects().length)) {
