@@ -393,7 +393,12 @@ CharlyI18n.add('fr', {
   'move.goodHours': { one: '{h} bonne heure', other: '{h} bonnes heures' },
   'move.brief': '{t}° · {sun} h de soleil · pluie {rain} % · rafales {gust} km/h',
   'time.h': '{h} h',
-  'time.hHalf': '{h} h 30',
+  // Heure de la journée (« dès 14 h », « arrivée vers 14 h 30 ») : en anglais 14:00, pas « 14 hr » comme une durée.
+  'time.clock': '{h} h',
+  'time.clockHalf': '{h} h 30',
+  'time.clockHM': '{h} h {m}',
+  // « libellé : valeur » (espace avant les deux-points en français, pas en anglais)
+  'common.colon': '{name} : {text}',
   'move.band.near': 'Tout près',
   'move.band.hour': 'Une heure de route',
   'move.band.far': 'Le grand saut',
@@ -1016,6 +1021,5 @@ CharlyI18n.add('fr', {
   'native.test.text': 'Les alertes météo arrivent bien sur ce téléphone.',
   'native.alerts.title': 'Météo Charly · seuils dépassés',
   'native.alerts.next24': 'Prévisions · prochaines 24 h',
-  'native.alerts.more': { one: '+{n} lieu', other: '+{n} lieux' },
-  'native.alerts.line': '{name} : {text}'
+  'native.alerts.more': { one: '+{n} lieu', other: '+{n} lieux' }
 });

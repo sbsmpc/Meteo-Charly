@@ -34,7 +34,11 @@ const server = http.createServer((req, res) => {
   });
   let failed = false;
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 800 }, timezoneId: 'Europe/Paris' }),
+    const page = await browser.newPage({
+        viewport: { width: 390, height: 800 },
+        locale: 'fr-FR',
+        timezoneId: 'Europe/Paris'
+      }),
       errors = [];
     // 4.2 (#51) : l'écran de localisation du premier lancement est réputé déjà vu.
     await page.addInitScript(() => localStorage.setItem('charly-loc-intro-done', 'true'));

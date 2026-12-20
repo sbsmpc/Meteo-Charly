@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
     args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 800 } }),
+    const page = await browser.newPage({ viewport: { width: 390, height: 800 }, locale: 'fr-FR' }),
       errors = [];
     // 4.2 (#51) : l'écran de localisation du premier lancement est réputé déjà vu.
     await page.addInitScript(() => localStorage.setItem('charly-loc-intro-done', 'true'));

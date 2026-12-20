@@ -433,7 +433,7 @@
     if (t <= now + 1800) return tr('alert.now');
     const d = new Date(t * 1000),
       today = d.toDateString() === new Date(now * 1000).toDateString();
-    return tr(today ? 'alert.from' : 'alert.fromTomorrow', { h: tr('time.h', { h: d.getHours() }) });
+    return tr(today ? 'alert.from' : 'alert.fromTomorrow', { h: tr('time.clock', { h: d.getHours() }) });
   }
   function scan(data, p) {
     const H = data?.hourly;

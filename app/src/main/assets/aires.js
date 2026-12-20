@@ -292,7 +292,10 @@
     );
     if (p.kind === 'parking') content.append(h('p', 'muted', tr('aires.parkingNote')));
     const no = blocked(p);
-    if (no.length) content.append(h('p', 'aires-warning', '⚠️ ' + tr('aires.tooBig') + ' : ' + no.join(', ') + '.'));
+    if (no.length)
+      content.append(
+        h('p', 'aires-warning', '⚠️ ' + tr('common.colon', { name: tr('aires.tooBig'), text: no.join(', ') }) + '.')
+      );
     else
       for (const w of cautions(p))
         content.append(h('p', 'aires-caution', '⚠️ ' + w.charAt(0).toUpperCase() + w.slice(1) + '.'));
