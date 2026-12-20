@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="fr" href="aide.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>
-// Dans l'app, l'aide suit le thème choisi (☰ › Apparence) ; en ligne, celui du téléphone ou de l'ordinateur.
+// Dans l'app, l'aide suit le thème choisi (Plus › Apparence) ; en ligne, celui du téléphone ou de l'ordinateur.
 try {
   const t = JSON.parse(localStorage.getItem('charly-theme') || '"auto"');
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
@@ -55,11 +55,10 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <p>The screen reads from top to bottom:</p>
 <ul>
 <li><strong>The search bar</strong>, at the top: type a town, an address, the name of one of your spots or GPS coordinates.</li>
-<li><strong>The ☰ button</strong>, top right: the menu (your spots, alerts, settings).</li>
 <li><strong>The map</strong>, in the middle: move it with one finger, zoom by spreading two fingers.</li>
 <li><strong>The round buttons</strong> on the right of the map: layers, show or hide your spots, and <strong>◎ My location</strong>.</li>
 <li><strong>The white panel</strong> at the bottom: the forecast or Charly's answers.</li>
-<li><strong>The bottom bar</strong>, always visible: <strong>Météo</strong> (weather), <strong>Dormir</strong> (sleep), <strong>Eau</strong> (water) and <strong>Bouger</strong> (move). Each tab answers one question.</li>
+<li><strong>The bottom bar</strong>, always visible: <strong>Météo</strong> (weather), <strong>Dormir</strong> (sleep), <strong>Bouger</strong> (move, the big round button in the middle), <strong>Eau</strong> (water) and <strong>Plus</strong> (more). Each tab answers one question; the active tab colours its icon (sun, moon, drop). <strong>Plus</strong> opens the menu: your spots, alerts, settings. From 9 pm to 6 am, <strong>Bouger</strong> becomes <strong>Partir</strong> (leave, a van with its headlights on) and suggests a place to sleep straight away.</li>
 </ul>
 <p class="tip">💡 Charly always reopens on the tab you used last.</p>
 </section>
@@ -111,7 +110,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <figure><img src="aide/ajouter-spot.jpg" alt="Adding a spot" loading="lazy" width="390" height="800"></figure>
 <ul>
 <li>Easiest: <strong>long-press the map</strong> where you want it.</li>
-<li>Or open ☰ › <strong>Mes spots</strong> › <strong>＋ Spot</strong>, then tap <strong>🚐 Ma position</strong> (my location) or <strong>⌖ Sur la carte</strong> (on the map). You can also paste coordinates, even a Google Maps link.</li>
+<li>Or open Plus › <strong>Mes spots</strong> › <strong>＋ Spot</strong>, then tap <strong>🚐 Ma position</strong> (my location) or <strong>⌖ Sur la carte</strong> (on the map). You can also paste coordinates, even a Google Maps link.</li>
 </ul>
 <p>Give it a name, a category (nature, area, campsite…), tick <strong>Favori ★</strong> (favourite) or <strong>Payant €</strong> (paid) if needed, then <strong>Enregistrer</strong> (save). Each category has its own icon and colour on the map.</p>
 <p class="tip">💡 A place to avoid (noise, ban, bad experience)? Tick <strong>⛔ Lieu à éviter</strong>: Charly will never suggest it.</p>
@@ -121,7 +120,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <p>On a spot's card, <strong>📷</strong> takes a photo and <strong>🖼️</strong> adds one from the gallery: up to 6 photos per spot, kept on the phone.</p>
 <h3 id="mes-spots">Your list of spots</h3>
 <figure><img src="aide/mes-spots.jpg" alt="The Mes spots list" loading="lazy" width="390" height="800"></figure>
-<p>☰ › <strong>Mes spots</strong> shows your whole list. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick <strong>&quot;Appliquer ces filtres à la carte&quot;</strong> to show only them on the map.</p>
+<p>Plus › <strong>Mes spots</strong> shows your whole list. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick <strong>&quot;Appliquer ces filtres à la carte&quot;</strong> to show only them on the map.</p>
 <p>The buttons at the top also <strong>import</strong> or <strong>export a GPX file</strong> and <strong>share the filtered list</strong>.</p>
 <p class="tip">💡 <strong>Back up!</strong> Your spots live only on this phone. Export them as GPX from time to time (Charly reminds you) and keep the file elsewhere: email, computer, USB stick.</p>
 </section>
@@ -135,7 +134,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <li>Charly favours places in the direction you are travelling.</li>
 <li>Tap a card to see the place on the map, <strong>Y aller</strong> to navigate.</li>
 </ul>
-<p class="tip">💡 Enter your vehicle's height and weight in ☰ › <strong>Mon véhicule</strong>: Charly leaves out places you can't get into.</p>
+<p class="tip">💡 Enter your vehicle's height and weight in Plus › <strong>Mon véhicule</strong>: Charly leaves out places you can't get into.</p>
 </section>
 <section id="eau">
 <h2>💧 Water and dump stations</h2>
@@ -167,7 +166,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <section id="alertes">
 <h2>🔔 Weather alerts and offline use</h2>
 <figure><img src="aide/alertes.jpg" alt="Alerts and offline" loading="lazy" width="390" height="800"></figure>
-<p>☰ › <strong>Alertes &amp; hors connexion</strong>:</p>
+<p>Plus › <strong>Alertes &amp; hors connexion</strong>:</p>
 <ul>
 <li><strong>Weather alerts</strong>: tick &quot;Activer les alertes météo&quot;, set your thresholds (gusts, rain, frost, heat) and tap <strong>Enregistrer les seuils</strong>. Charly checks your favourites about every 3 hours and sends a notification when a threshold is crossed. Android will ask you to allow notifications.</li>
 <li><strong>Offline forecasts</strong>: before heading somewhere without signal, choose &quot;Favoris&quot; or &quot;Tous mes spots&quot; and tap <strong>Télécharger</strong> (download). The forecasts stay readable without Internet. Charly also saves <strong>the water around those spots</strong>.</li>
@@ -178,7 +177,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <section id="reglages">
 <h2>⚙️ Settings</h2>
 <figure><img src="aide/menu.jpg" alt="The menu and settings" loading="lazy" width="390" height="800"></figure>
-<p>The ☰ menu also holds:</p>
+<p>The <strong>Plus</strong> menu also holds:</p>
 <ul>
 <li><strong>Apparence</strong> (appearance): ☀ Jour (day), ☾ Nuit (night) or ◐ Auto (follows your phone).</li>
 <li><strong>Taille du texte</strong> (text size): normal, large or very large.</li>
@@ -197,7 +196,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <h3 id="faq-hors-ligne">Does it work without a network?</h3>
 <p>Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and downloaded forecasts (see <a href="#alertes">Weather alerts and offline use</a>) stay available. The map and fresh forecasts need Internet.</p>
 <h3 id="faq-sauvegarde">How do I keep my spots when I change phone?</h3>
-<p>On the old phone: ☰ › <strong>Mes spots</strong> › <strong>Exporter GPX</strong>, then send yourself the file (email, messenger, USB stick). On the new one: ☰ › <strong>Mes spots</strong> › <strong>Importer GPX</strong> and pick that file.</p>
+<p>On the old phone: Plus › <strong>Mes spots</strong> › <strong>Exporter GPX</strong>, then send yourself the file (email, messenger, USB stick). On the new one: Plus › <strong>Mes spots</strong> › <strong>Importer GPX</strong> and pick that file.</p>
 <h3 id="faq-vie-privee">Is my data sent anywhere?</h3>
 <p>No: no account, no ads, no trackers. Your spots and settings stay on your phone. To show the weather and the map, the app asks open services (Open-Meteo, OpenStreetMap) for the data of the area you look at. Details are in the <a href="https://sbsmpc.github.io/Meteo-Charly/privacy-en.html" target="_blank" rel="noopener">privacy policy</a>.</p>
 <h3 id="faq-contact">A problem, an idea?</h3>

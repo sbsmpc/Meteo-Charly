@@ -86,7 +86,7 @@
   }
   // 4.0 : deux onglets de la barre, « Eau » et « Bouger », ouvrent ce panneau avec l'envie fixée.
   const TITLE = { sun: 'Je bouge ou je reste\u00a0?', water: 'Où trouver de l’eau\u00a0?' };
-  function open(next) {
+  function open(next, night = false) {
     if (next === 'sun' || next === 'water') {
       want = next;
       store.set('charly-move-want', want);
@@ -94,7 +94,7 @@
     $('moveTitle').textContent = TITLE[want];
     dlg.dataset.want = want;
     // 4.0.2 : la première fois, l'accueil illustré ; le calcul tourne déjà derrière.
-    showIntro(want === 'sun' && !store.get(INTRO_SEEN, false));
+    showIntro(want === 'sun' && !night && !store.get(INTRO_SEEN, false)); // la nuit, pas d'accueil : on part
     if (want === 'water') syncNeed();
     stop();
     gpsToken++;
@@ -105,7 +105,7 @@
     press('moveWant', 'want', want);
     press('moveWhen', 'when', String(when));
     setOrigin();
-    forced = false;
+    forced = night && want === 'sun'; // 4.6 : « Partir » (bouton central, la nuit) va droit au départ de nuit
     verdictEl.hidden = true;
     cardsEl.replaceChildren();
     clearWaterPins();
@@ -288,7 +288,7 @@
     else
       $('moveIntroSpots').replaceChildren(
         h('span', null, '◆'),
-        h('span', null, 'Ajoute d’abord tes spots : appui long sur la carte, ou menu ☰ › Mes spots.')
+        h('span', null, 'Ajoute d’abord tes spots : appui long sur la carte, ou Plus › Mes spots.')
       );
     dlg.scrollTop = 0;
   }
@@ -865,7 +865,7 @@
     if (noBundle) out.push('les aires embarquées sont absentes de cette version');
     if (online === 'down') out.push('le serveur OpenStreetMap ne répond pas');
     if (online === 'offline')
-      out.push('pas de réseau, et pas de robinets enregistrés ici (☰ › Alertes & hors connexion › 💧 Eau)');
+      out.push('pas de réseau, et pas de robinets enregistrés ici (Plus › Alertes & hors connexion › 💧 Eau)');
     return out;
   }
   function renderWater(p, briefs, why) {

@@ -598,7 +598,7 @@ function openAbout() {
         [v.height != null && CharlyLimits.meters(v.height), v.weight != null && CharlyLimits.tons(v.weight)]
           .filter(Boolean)
           .join(' · ')
-      : 'Véhicule non renseigné (menu ☰ › Mon véhicule)'
+      : 'Véhicule non renseigné (Plus › Mon véhicule)'
   ];
   list.replaceChildren(...items.map(t => h('li', null, t)));
   // #26 : la trace qui donne le cap du voyage, effaçable.

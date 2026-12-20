@@ -93,7 +93,7 @@ const server = http.createServer((req, res) => {
     });
     await page.goto('http://127.0.0.1:' + server.address().port);
     assert.equal(await page.locator('.tools button').count(), 3); // 4.0.1 : calques, mes spots, ma position
-    assert.equal(await page.locator('.bottom-nav button').count(), 4);
+    assert.equal(await page.locator('.bottom-nav button').count(), 5); // 4.6 : + « Plus »
     await page.evaluate(() => $('sheetImmersive').click());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'immersive');
     await page.locator('#toggleSheet').click();

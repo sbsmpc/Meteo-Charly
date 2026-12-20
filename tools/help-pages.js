@@ -1,6 +1,6 @@
 'use strict';
 // #80 : mode d'emploi illustré, tiré de HELP.md (fr) et HELP.en.md (en). La même page sert à deux endroits :
-//   - dans l'app (app/src/main/assets/aide.html, aide-en.html), consultable hors connexion, ouverte par ☰ › Aide ;
+//   - dans l'app (app/src/main/assets/aide.html, aide-en.html), consultable hors connexion, ouverte par Plus › Aide ;
 //   - en ligne sur GitHub Pages (docs/aide.html, docs/aide-en.html) : https://sbsmpc.github.io/Meteo-Charly/aide.html
 // Les captures (aide/*.jpg) sont faites par tools/help-screenshots.js et copiées aux deux endroits.
 //   node tools/help-pages.js           → écrit les quatre pages
@@ -107,7 +107,7 @@ function page(p) {
 <link rel="alternate" hreflang="${p.lang === 'fr' ? 'en' : 'fr'}" href="${p.other}">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>
-// Dans l'app, l'aide suit le thème choisi (☰ › Apparence) ; en ligne, celui du téléphone ou de l'ordinateur.
+// Dans l'app, l'aide suit le thème choisi (Plus › Apparence) ; en ligne, celui du téléphone ou de l'ordinateur.
 try {
   const t = JSON.parse(localStorage.getItem('charly-theme') || '"auto"');
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;

@@ -32,13 +32,30 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const current = () => page.$eval('.bottom-nav [aria-current=page]', e => e.dataset.tab);
     const navVisible = () => page.locator('.bottom-nav').isVisible();
 
-    // Une seule barre de quatre onglets ; plus d'univers ni de bouton flottant ; ☰ en haut.
+    // 4.6 : une barre de cinq boutons, Bouger au centre, ☰ devenu « Plus » ; plus d'univers ni de bouton flottant.
     assert.deepEqual(await page.$$eval('.bottom-nav button', els => els.map(e => e.innerText.trim())), [
       'Météo',
       'Dormir',
+      'Bouger',
       'Eau',
-      'Bouger'
+      'Plus'
     ]);
+    assert.equal(await page.evaluate(() => $('menuOpen').closest('.bottom-nav') !== null), true);
+    // Bouger ressort : pastille plus grosse que les autres icônes, qui dépasse de la barre.
+    const bubble = await page.$eval('.nav-move-bubble', e => e.getBoundingClientRect()),
+      barTop = await page.$eval('.bottom-nav', e => e.getBoundingClientRect().top);
+    assert.ok(bubble.height >= 60 && bubble.top < barTop, 'pastille Bouger au-dessus de la barre');
+    // Actif : seule l'icône se colore (soleil jaune), le bouton reste sans fond.
+    const sun = await page.$eval('#exploreNav', b => [
+      getComputedStyle(b.querySelector('svg circle')).fill,
+      getComputedStyle(b).backgroundColor
+    ]);
+    assert.deepEqual(sun, ['rgb(255, 210, 63)', 'rgba(0, 0, 0, 0)']);
+    // « Plus » s'allume tant que le menu est ouvert.
+    await page.locator('#menuOpen').click();
+    assert.equal(await page.getAttribute('#menuOpen', 'aria-expanded'), 'true');
+    await page.evaluate(() => $('menuDialog').close());
+    assert.equal(await page.getAttribute('#menuOpen', 'aria-expanded'), 'false');
     assert.equal(await page.locator('.map-modes').isVisible(), false);
     assert.equal(await page.locator('#sheetImmersive').isVisible(), false, 'feuille sans boutons de taille');
     assert.equal(await page.locator('#menuOpen').isVisible(), true);
