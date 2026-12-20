@@ -5043,3 +5043,202 @@ body[data-sheet='immersive'] .sheet {
   max-height: 92px;
   padding-bottom: 34px;
 }
+
+/* ---------- 4.8.1 : refonte de Bouger, la réponse de Charly en héros ---------- */
+/* Verdicts « Bouge ! » et « Reste. » : panneau presque plein écran (la question est la valeur de l'app).
+   Eau, « Je dois partir » et départ de nuit gardent la carte visible : leurs propositions y sont des repères. */
+#compareDialog[open]:not([data-want='water']):has(#moveVerdict:is([data-verdict='move'], [data-verdict='stay'])) {
+  max-height: calc(100dvh - var(--nav-h) - var(--safe-b) - 56px);
+}
+#compareDialog .spot-head {
+  align-items: flex-start;
+  gap: 8px;
+}
+.move-kicker {
+  display: block;
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: 0.12em !important;
+  color: #b9467e !important;
+}
+:root[data-theme='dark'] .move-kicker {
+  color: #ff9fb8 !important;
+}
+#compareDialog .spot-head h2#moveTitle {
+  text-wrap: balance;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 2px 0 4px;
+}
+#compareDialog .spot-head .move-help {
+  align-self: flex-start;
+  margin-top: 0;
+}
+#compareDialog .spot-head #compareClose,
+#compareDialog .spot-head .move-help {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  font-size: 15px;
+}
+.move-options {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.move-options > * {
+  flex: none;
+}
+.move-gps {
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.move-status {
+  margin: 10px 2px 8px;
+  font-size: 12.5px;
+}
+.move-verdict {
+  position: relative;
+  padding: 18px;
+  border-radius: 22px;
+}
+.move-verdict[data-verdict='move'] {
+  background: linear-gradient(150deg, #ff9f5a 0%, #e5577e 55%, #7b3fa0 100%);
+  box-shadow: 0 10px 26px rgba(185, 70, 126, 0.28);
+}
+.move-verdict .move-word {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.move-verdict:has(.move-compass) .move-word {
+  padding-right: 64px;
+}
+.move-verdict .move-sentence {
+  font-size: 15.5px;
+}
+/* La meilleure destination, intégrée au verdict. */
+.move-card.move-hero-card {
+  margin-top: 14px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+}
+.move-hero-card .move-band,
+.move-hero-card .move-meta {
+  color: rgba(255, 255, 255, 0.88);
+}
+.move-hero-card .move-name {
+  font-size: 21px;
+}
+.move-hero-card .move-facts,
+.move-hero-card .move-stats {
+  display: none;
+}
+.move-bars {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 7px 10px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.move-bars-head {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.move-bar {
+  position: relative;
+  display: block;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.move-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.move-bar small {
+  position: relative;
+  padding-left: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 18px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.move-hero-card .move-actions button.primary,
+:root[data-theme='dark'] .move-hero-card .move-actions button.primary {
+  color: #b9467e;
+  background: #fff;
+}
+.move-hero-card .move-actions button:not(.primary) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.move-verdict .move-here {
+  margin-top: 12px;
+}
+.move-others {
+  margin: 4px 2px 0;
+}
+/* Petite boussole : l'aiguille cherche, puis pointe vers la destination. */
+.move-compass {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(80, 20, 60, 0.3);
+}
+.move-compass svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.move-compass .needle {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transform: rotate(var(--b));
+  animation: move-needle 1.8s cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+@keyframes move-needle {
+  0% {
+    transform: rotate(calc(var(--b) - 140deg));
+  }
+  30% {
+    transform: rotate(calc(var(--b) + 45deg));
+  }
+  52% {
+    transform: rotate(calc(var(--b) - 22deg));
+  }
+  70% {
+    transform: rotate(calc(var(--b) + 10deg));
+  }
+  85% {
+    transform: rotate(calc(var(--b) - 4deg));
+  }
+  100% {
+    transform: rotate(var(--b));
+  }
+}

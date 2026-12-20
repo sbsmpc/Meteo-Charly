@@ -113,6 +113,19 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       'lieu à éviter et spot à 300 km exclus'
     );
     assert.match(await page.locator('.move-card').first().innerText(), /arrivée vers 11 h/);
+    // Refonte : le meilleur spot est dans le bloc « Bouge ! », avec ici / là-bas et une boussole qui pointe vers lui.
+    assert.equal(await page.locator('#moveVerdict .move-card.best .move-name').innerText(), 'Plage proche');
+    assert.equal(await page.locator('#moveVerdict .move-bars .move-bar').count(), 6);
+    assert.deepEqual(await page.$$eval('#moveVerdict .move-bar small', els => els.map(e => e.textContent)), [
+      '0 h',
+      '9 h',
+      '90 %',
+      '5 %',
+      '18 km/h',
+      '18 km/h'
+    ]);
+    assert.equal(await page.getAttribute('.move-compass', 'aria-label'), 'Cap est vers Plage proche');
+    assert.equal(await page.locator('#moveCards .move-others').innerText(), 'AUTRES BONS PLANS');
 
     // Envie et jour changent le verdict sans autre clic.
     await page.locator('#waterTab').click();
