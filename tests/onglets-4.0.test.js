@@ -45,6 +45,17 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const bubble = await page.$eval('.nav-move-bubble', e => e.getBoundingClientRect()),
       barTop = await page.$eval('.bottom-nav', e => e.getBoundingClientRect().top);
     assert.ok(bubble.height >= 60 && bubble.top < barTop, 'pastille Bouger au-dessus de la barre');
+    // Une vraie boussole (cadran blanc, aiguille rouge ; phosphorescente le soir).
+    assert.deepEqual(
+      await page.$eval('.nav-compass', s => [
+        s.querySelector('circle').getAttribute('fill'),
+        s.querySelectorAll('.needle path').length
+      ]),
+      ['#fff', 2]
+    );
+    // Animations réduites (forcées ici) : l'aiguille ne tremble pas.
+    await page.waitForTimeout(900);
+    assert.equal(await page.evaluate(() => localStorage.getItem('charly-compass-day')), null);
     // Actif : seule l'icône se colore (soleil jaune), le bouton reste sans fond.
     const sun = await page.$eval('#exploreNav', b => [
       getComputedStyle(b.querySelector('svg circle')).fill,

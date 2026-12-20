@@ -4963,6 +4963,46 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   stroke: #fff;
   stroke-width: 2.2;
 }
+/* Bouger : une vraie boussole (cadran blanc, aiguille rouge et bleu nuit) qu'on reconnaît d'un coup d'œil.
+   À l'ouverture, une fois par jour, l'aiguille tremble avant de se poser, comme une boussole qui cherche. */
+.bottom-nav.tabs .nav-move svg.nav-compass {
+  width: 46px;
+  height: 46px;
+}
+.nav-compass .needle {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+/* La nuit, cadran sombre et aiguille phosphorescente. */
+.nav-compass .glow {
+  filter: drop-shadow(0 0 1.2px #f6e39a);
+}
+.nav-compass.wobble .needle {
+  animation: compass-wobble 1.6s cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+@keyframes compass-wobble {
+  0% {
+    transform: rotate(-70deg);
+  }
+  25% {
+    transform: rotate(40deg);
+  }
+  45% {
+    transform: rotate(-22deg);
+  }
+  62% {
+    transform: rotate(12deg);
+  }
+  78% {
+    transform: rotate(-5deg);
+  }
+  90% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
 .bottom-nav.tabs .nav-move[aria-current='page'] .nav-move-bubble {
   transform: scale(1.06);
   box-shadow:
