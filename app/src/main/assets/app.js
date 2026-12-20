@@ -1772,7 +1772,7 @@ function renderQuickSpots() {
   $('results').replaceChildren(...parts);
   $('results').hidden = false;
 }
-$('spotsQuick').onclick = openSpotList;
+$('manageSpots').addEventListener('click', hideResults); // la ★ ouvre Mes spots (spots.js)
 // 3.3 : les villes sont cherchées automatiquement après une courte pause de frappe (plus besoin d'Entrée).
 const geoCache = new Map();
 let geoTimer = null,

@@ -51,8 +51,8 @@ msgstr "More"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "nav.more.aria"
-msgid "Plus : mes spots, alertes, véhicule, réglages, aide"
-msgstr "More: my spots, alerts, my van, settings, help"
+msgid "Plus : véhicule, alertes, solaire, aide, réglages"
+msgstr "More: my van, alerts, solar, help, settings"
 
 msgctxt "menu.title"
 msgid "Menu"
@@ -61,10 +61,6 @@ msgstr "Menu"
 msgctxt "menu.spots"
 msgid "Mes spots"
 msgstr "My spots"
-
-msgctxt "menu.spots.sub"
-msgid "Ajouter, trier, importer"
-msgstr "Add, sort, import"
 
 msgctxt "menu.alerts"
 msgid "Alertes & hors connexion"
@@ -94,12 +90,9 @@ msgctxt "menu.settings"
 msgid "Réglages"
 msgstr "Settings"
 
-#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
-msgctxt "menu.spots.favs"
-msgid "{n} favori"
-msgid_plural "{n} favoris"
-msgstr[0] "{n} favourite"
-msgstr[1] "{n} favourites"
+msgctxt "menu.vehicle.none"
+msgid "Non renseigné"
+msgstr "Not set"
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "menu.solar.today"

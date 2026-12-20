@@ -431,8 +431,8 @@ body.collapsed .sheet h2 {
 body.has-place .explore {
   display: none;
 }
-.top:has(.searchbar:focus-within) ~ .sheet,
-.top:has(.searchbar:focus-within) ~ .tools {
+.top:has(#query:focus) ~ .sheet,
+.top:has(#query:focus) ~ .tools {
   visibility: hidden;
 }
 /* ---------- Fiche lieu ---------- */
@@ -1167,7 +1167,7 @@ body.sheet-hidden .maplibregl-ctrl-bottom-right {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.top:has(.searchbar:focus-within) ~ #layerLegend {
+.top:has(#query:focus) ~ #layerLegend {
   visibility: hidden;
 }
 .layer-choices {
@@ -1582,8 +1582,8 @@ body[data-sheet='detail'] .sheet {
   font-size: 12px;
   font-weight: 600;
 }
-.tile-spots {
-  background: linear-gradient(140deg, #2fae74, #17795a);
+.tile-vehicle {
+  background: linear-gradient(140deg, #1d8fd6, #105282);
 }
 .tile-alerts {
   background: linear-gradient(140deg, #e0457b, #f08a4b);
@@ -1638,7 +1638,7 @@ body[data-sheet='detail'] .sheet {
 .context-actions strong {
   font-size: 14px;
 }
-.top:has(.searchbar:focus-within) ~ .bottom-nav {
+.top:has(#query:focus) ~ .bottom-nav {
   visibility: hidden;
 }
 @media (min-width: 760px) {
@@ -1935,8 +1935,8 @@ body[data-sheet='immersive'] .sheet-grip {
   text-overflow: ellipsis;
   max-width: 45%;
 }
-.top:has(.searchbar:focus-within) ~ .map-modes,
-.top:has(.searchbar:focus-within) ~ #activityToolbar {
+.top:has(#query:focus) ~ .map-modes,
+.top:has(#query:focus) ~ #activityToolbar {
   visibility: hidden;
 }
 #activityToolbar {
@@ -3222,7 +3222,7 @@ body.reduce-motion .undo-toast {
       0 0 0 6px rgba(255, 178, 94, 0.25);
   }
 }
-.top:has(.searchbar:focus-within) ~ .night-open,
+.top:has(#query:focus) ~ .night-open,
 body.night-no-room .night-open,
 body[data-night] :is(.night-open, .sheet, .bottom-nav, .tools, .map-modes, .immersive-label) {
   display: none;

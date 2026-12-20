@@ -38,7 +38,25 @@ const Vehicle = (() => {
     $(id).onchange = () => save();
     $(id).oninput = () => save(true);
   }
-  $('menuDialog').addEventListener('close', () => save(true));
+  // #129 : carte « Mon véhicule » de Plus → fenêtre à part ; la carte résume le réglage.
+  const dlg = $('vehicleDialog');
+  $('vehicleOpen').onclick = () => {
+    $('menuDialog').close();
+    dlg.showModal();
+  };
+  $('vehicleClose').onclick = () => dlg.close();
+  dlg.addEventListener('close', () => save(true));
+  $('menuOpen').addEventListener('click', () => {
+    const parts = [];
+    if (value.height != null) parts.push(CharlyLimits.meters(value.height));
+    if (value.weight != null) parts.push(CharlyLimits.tons(value.weight));
+    $('vehicleSummary').textContent = parts.length ? parts.join(' · ') : tr('menu.vehicle.none');
+  });
+  onBack(36, () => {
+    if (!dlg.open) return false;
+    dlg.close();
+    return true;
+  });
   addEventListener('pagehide', () => save(true));
   note();
   return {

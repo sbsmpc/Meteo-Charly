@@ -71,7 +71,7 @@ Tes spots sont tes lieux à toi : aires, criques, parkings, maisons d'amis. Ils 
 ![Ajouter un spot](aide/ajouter-spot.jpg)
 
 - Le plus simple : **appuie longuement sur la carte** à l'endroit voulu.
-- Ou ouvre Plus › **Mes spots** › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte**. Tu peux aussi coller des coordonnées, même un lien Google Maps.
+- Ou touche la **★** de la barre de recherche › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte**. Tu peux aussi coller des coordonnées, même un lien Google Maps.
 
 Donne-lui un nom, une catégorie (nature, aire, camping…), coche **Favori ★** ou **Payant €** si besoin, puis **Enregistrer**. Chaque catégorie a son icône et sa couleur sur la carte.
 
@@ -89,7 +89,7 @@ Sur la fiche d'un spot, **📷** prend une photo et **🖼️** en ajoute depuis
 
 ![La liste Mes spots](aide/mes-spots.jpg)
 
-Plus › **Mes spots** montre toute ta liste. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche **« Appliquer ces filtres à la carte »** pour ne voir qu'eux sur la carte.
+La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. Touche le champ de recherche vide : tes favoris les plus proches et tes spots vus récemment s'affichent, prêts à ouvrir. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche **« Appliquer ces filtres à la carte »** pour ne voir qu'eux sur la carte.
 
 Les boutons du haut permettent aussi d'**importer** ou d'**exporter un fichier GPX** et de **partager la liste** filtrée.
 
@@ -183,7 +183,7 @@ En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà che
 
 ### Comment garder mes spots si je change de téléphone ? {#faq-sauvegarde}
 
-Sur l'ancien téléphone : Plus › **Mes spots** › **Exporter GPX**, puis envoie-toi le fichier (e-mail, messagerie, clé USB). Sur le nouveau : Plus › **Mes spots** › **Importer GPX** et choisis ce fichier.
+Sur l'ancien téléphone : **★** (barre de recherche) › **Exporter GPX**, puis envoie-toi le fichier (e-mail, messagerie, clé USB). Sur le nouveau : **★** › **Importer GPX** et choisis ce fichier.
 
 ### Mes données sont-elles envoyées quelque part ? {#faq-vie-privee}
 

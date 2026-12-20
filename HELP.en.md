@@ -73,7 +73,7 @@ Your spots are your own places: motorhome areas, coves, car parks, friends' hous
 ![Adding a spot](aide/ajouter-spot.jpg)
 
 - Easiest: **long-press the map** where you want it.
-- Or open Plus › **Mes spots** › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map). You can also paste coordinates, even a Google Maps link.
+- Or tap the **★** in the search bar › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map). You can also paste coordinates, even a Google Maps link.
 
 Give it a name, a category (nature, area, campsite…), tick **Favori ★** (favourite) or **Payant €** (paid) if needed, then **Enregistrer** (save). Each category has its own icon and colour on the map.
 
@@ -91,7 +91,7 @@ On a spot's card, **📷** takes a photo and **🖼️** adds one from the galle
 
 ![The Mes spots list](aide/mes-spots.jpg)
 
-Plus › **Mes spots** shows your whole list. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick **"Appliquer ces filtres à la carte"** to show only them on the map.
+The green **★** in the search bar opens **Mes spots** (my spots), your whole list. Tap the empty search field: your nearest favourites and recently viewed spots show up, ready to open. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick **"Appliquer ces filtres à la carte"** to show only them on the map.
 
 The buttons at the top also **import** or **export a GPX file** and **share the filtered list**.
 
@@ -185,7 +185,7 @@ Partly. Your spots, the built-in motorhome areas and dump stations, the water ta
 
 ### How do I keep my spots when I change phone? {#faq-sauvegarde}
 
-On the old phone: Plus › **Mes spots** › **Exporter GPX**, then send yourself the file (email, messenger, USB stick). On the new one: Plus › **Mes spots** › **Importer GPX** and pick that file.
+On the old phone: **★** (search bar) › **Exporter GPX**, then send yourself the file (email, messenger, USB stick). On the new one: **★** › **Importer GPX** and pick that file.
 
 ### Is my data sent anywhere? {#faq-vie-privee}
 
