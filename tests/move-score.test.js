@@ -7,7 +7,14 @@ const assert = require('node:assert/strict'),
 const read = f => fs.readFileSync(path.join(__dirname, '../app/src/main/assets', f), 'utf8');
 const ctx = {};
 vm.runInNewContext(
-  read('forecast-time.js') + '\n' + read('move-score.js') + ';this.M = CharlyMove;this.F = ForecastTime;',
+  read('i18n.js') +
+    '\n' +
+    read('locales/fr.js') +
+    '\n' +
+    read('forecast-time.js') +
+    '\n' +
+    read('move-score.js') +
+    ';this.M = CharlyMove;this.F = ForecastTime;',
   ctx
 );
 const M = ctx.M,

@@ -10,7 +10,14 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 const load = (file, name) => {
   const ctx = {};
   require('node:vm').runInNewContext(
-    require('node:fs').readFileSync(path.join(root, file), 'utf8') + ';this.' + name + ' = ' + name + ';',
+    ['i18n.js', 'locales/fr.js', file]
+      .map(f => require('node:fs').readFileSync(path.join(root, f), 'utf8'))
+      .join('\n') +
+      ';this.' +
+      name +
+      ' = ' +
+      name +
+      ';',
     ctx
   );
   return ctx[name];

@@ -114,7 +114,14 @@ assert.equal(F.hourIndex({ offset: 0, hourly: { time: times } }, '2026-12-16', 0
 // 6. « Je bouge ou je reste ? » (3.8, remplace l'indice 3.4) : la fenêtre de la journée suit l'heure du téléphone.
 const sc = vm.createContext({});
 vm.runInContext(
-  read('forecast-time.js') + '\n' + read('move-score.js') + '\nthis.M=CharlyMove;this.F=ForecastTime;',
+  read('i18n.js') +
+    '\n' +
+    read('locales/fr.js') +
+    '\n' +
+    read('forecast-time.js') +
+    '\n' +
+    read('move-score.js') +
+    '\nthis.M=CharlyMove;this.F=ForecastTime;',
   sc
 );
 const day = '2026-12-16',
