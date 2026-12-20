@@ -78,11 +78,14 @@ const CharlyHeading = (() => {
   const trail = () => (hasStore() ? store.get(KEY, []) : []);
   function record(lat, lon, kind = 'gps') {
     if (hasStore()) store.set(KEY, add(trail(), lat, lon, Date.now(), kind));
+    // 4.7 : les alertes surveillent aussi ce dernier point (« là où je dors »).
+    if (typeof Charly === 'object') Charly.syncAlerts?.();
   }
   const current = () => compute(trail(), Date.now());
   const enabled = () => !hasStore() || store.get('charly-heading-use', true) !== false;
   function clear() {
     if (hasStore()) store.set(KEY, []);
+    if (typeof Charly === 'object') Charly.syncAlerts?.();
   }
   return { add, compute, bias, bearing, distance, gap, record, trail, current, enabled, clear, NAMES, ARROWS };
 })();

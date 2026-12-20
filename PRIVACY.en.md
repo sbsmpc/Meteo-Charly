@@ -1,6 +1,6 @@
 # Privacy
 
-_Last updated: version 4.6.0. The French version ([PRIVACY.md](PRIVACY.md)) is the reference._
+_Last updated: version 4.7.0. The French version ([PRIVACY.md](PRIVACY.md)) is the reference._
 
 Météo Charly requires no account and contains no advertising, no audience analytics and no tracker. There is no Météo Charly server: the app talks directly to the public services listed below, only to show what you ask for.
 
@@ -12,7 +12,7 @@ Spots (names, descriptions, coordinates, categories, lists, favourites, places t
 GPX import and export go through the Android file picker: nothing is sent elsewhere. Uninstalling the app or clearing its data erases this information; a GPX export lets you back it up. The full list of spots is never synchronised or sent as a whole.
 
 ## Location
-On first launch, a screen explains what the location is used for before Android asks; you can answer "Later". After that, Android is asked for the GPS position only when you use a feature that needs it ("Locate me", "Where do we sleep tonight?", "Water", "Move", adding a spot at your position). It is never used in the background. If you have already allowed it, opening the app (to centre the map on you) and opening "Where do we sleep tonight?" read it quietly, without storing anything online.
+On first launch, a screen explains what the location is used for before Android asks; you can answer "Later". After that, Android is asked for the GPS position only when you use a feature that needs it ("Locate me", "Where do we sleep tonight?", "Water", "Move", adding a spot at your position). It is never read in the background. If you have already allowed it, opening the app (to centre the map on you) and opening "Where do we sleep tonight?" read it quietly, without storing anything online.
 
 **Recent trip (travel heading).** To suggest places in the direction you are travelling first, the app keeps **on the phone only** the positions obtained by these features and the "Go there" destinations: a few points rounded to about ten metres, for 14 days at most. This trace is never sent. You can turn the heading off (the "🧭 Cap" chip in the Dormir (sleep) tab) and erase the trace (À propos › Effacer, i.e. About › Erase). Coordinates may be sent to the services below to get the weather or nearby places.
 
@@ -27,7 +27,7 @@ On first launch, a screen explains what the location is used for before Android 
 | [Wikipedia](https://www.wikipedia.org/) | Coordinates of the centre of the area explored | Places to discover (Discover universe) |
 | Chosen navigation app, or [Google Maps](https://maps.google.com/) in the browser otherwise | Chosen destination | "Go there" button |
 
-**Weather alerts (optional).** If you turn them on, Android runs a check about every three hours that sends Open-Meteo the coordinates of the watched places (your favourites and those you chose to watch), then shows a local notification if a threshold is exceeded. This check does not use your GPS position. Turning alerts off in the ☰ menu stops it.
+**Weather alerts (optional).** If you turn them on, Android runs a check about every three hours that sends Open-Meteo the coordinates of the watched places (your favourites and those you chose to watch), then shows a local notification if a threshold is exceeded. If the option "Surveiller aussi là où je dors" (also watch where I sleep) is ticked (it is by default), it also sends the last point already kept on the phone for the travel heading — the last position obtained by the app or the "Y aller" destination — if it is less than 36 hours old, **rounded to about 1 km**. This check never reads your GPS position: without a new position, that point stops being sent after 36 hours. Unticking the option or clearing the trail (About › Clear) stops it. Turning alerts off (Plus › Alertes) stops everything.
 
 As with any network request, these providers receive the IP address and the usual technical metadata. Their terms apply: [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/geofabrik/imprint.html), [Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
 

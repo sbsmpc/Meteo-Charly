@@ -793,6 +793,11 @@
         notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h.
       </p>
       <label class="compare-check"><input id="alertEnabled" type="checkbox" /> Activer les alertes météo</label>
+      <label class="compare-check"
+        ><input id="alertHere" type="checkbox" /> Surveiller aussi là où je dors (dernière position ou destination « Y
+        aller », moins de 36 h)</label
+      >
+      <p id="alertWatch" class="alert-state"></p>
       <div class="compare-grid">
         <label>Rafales (km/h)<input id="alertWind" type="number" min="20" max="150" /></label
         ><label>Pluie (%)<input id="alertRain" type="number" min="10" max="100" /></label
