@@ -1,6 +1,6 @@
 {
   "name": "meteo-charly",
-  "version": "4.8.1",
+  "version": "4.8.2",
   "private": true,
   "description": "Météo Charly — la météo des voyageurs en van (Android, WebView + MapLibre)",
   "license": "MIT",
