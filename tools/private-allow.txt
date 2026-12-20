@@ -20,3 +20,8 @@ app/src/main/assets/public-spots.json d963b69f68d36b54d5308e8f # aire publique O
 app/src/main/assets/public-spots.json de7f03bb97c813fe2286d52d # aire publique OSM
 app/src/main/assets/public-spots.json fda4bd9fc7f9a1a2b82566ed # aire publique OSM
 app/src/main/assets/public-spots.json 93213d460d0b56026f52561b # aire publique OSM
+# 4.8.3 : spots repris de l'export GPX à jour (186), à moins de 100 m d'une aire publique OpenStreetMap.
+app/src/main/assets/public-spots.json c1d87dbb11293b58ffebe313 # aire publique OSM
+app/src/main/assets/public-spots.json 12c8dc227ac672a76d11779f # aire publique OSM
+app/src/main/assets/public-spots.json 1a9fa4fc638be3d89af48de8 # aire publique OSM
+app/src/main/assets/public-spots.json 38caf31368de0981465e6a2d # aire publique OSM
