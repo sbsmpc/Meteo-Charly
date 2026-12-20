@@ -1,0 +1,3 @@
+• L'app parle anglais : tous les textes, notifications d'alerte comprises. Langue du téléphone, ou au choix dans Plus › Apparence.
+• Prête pour d'autres langues, traduites avec Poedit.
+• Bouger : une vraie boussole, phosphorescente le soir, dont l'aiguille tremble à la première ouverture du jour.

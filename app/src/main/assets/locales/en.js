@@ -225,6 +225,8 @@ CharlyI18n.add('en', {
   "ui.askNo": "Cancel",
   "ui.askYes": "Yes",
   "ui.aboutTitle": "Météo Charly",
+  "about.menu": "ⓘ About Météo Charly {v}",
+  "about.version": "Version {v} · free software (MIT)",
   "ui.about.2": "Road weather for van life: where to sleep tonight, where to find water, and whether it’s worth moving on. No ads, no accounts, no fluff. The sky, however, hasn’t signed any contracts, always double-check on-site.",
   "ui.about.3": "On this smartphone",
   "ui.about.4": "Your privacy",

@@ -243,6 +243,9 @@ CharlyI18n.add('fr', {
   'ui.askNo': 'Annuler',
   'ui.askYes': 'Oui',
   'ui.aboutTitle': 'Météo Charly',
+  // {v} : numéro de version, rempli par l'app (index.html le porte, mis à jour à chaque version).
+  'about.menu': 'ⓘ À propos de Météo Charly {v}',
+  'about.version': 'Version {v} · logiciel libre (MIT)',
   'ui.about.2':
     'La météo de la route pour la vie en van : où dormir ce soir, où trouver de l’eau, s’il vaut la peine de bouger. Sans pub, sans compte, sans blabla. Le ciel, lui, n’a signé aucun contrat : vérifie toujours sur place.',
   'ui.about.3': 'Sur ce téléphone',
