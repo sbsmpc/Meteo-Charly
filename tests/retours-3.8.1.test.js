@@ -29,7 +29,7 @@ const shots = process.env.CHARLY_SHOTS;
     await page.waitForFunction(() => window.map && map.getStyle());
 
     // 4.0 : le menu est le bouton ☰ en haut ; « Plus » a quitté la barre des onglets.
-    assert.match(await page.locator('#menuOpen').getAttribute('aria-label'), /^Menu/);
+    assert.match(await page.locator('#menuOpen').getAttribute('aria-label'), /^Plus/); // 4.6 : « Plus » dans la barre
 
     // Bouger ? après 17 h : ouvre sur demain, mais « Aujourd'hui » reste choisi quand on le touche.
     await page.locator('#compareOpen').click();

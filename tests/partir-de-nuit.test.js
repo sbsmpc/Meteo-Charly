@@ -63,10 +63,20 @@ const BUNDLE = {
       );
     const names = () => page.$$eval('.move-card .move-name', els => els.map(e => e.textContent));
 
-    // De nuit, Bouger propose de partir en un geste.
+    // 4.6 : de nuit, le bouton central de la barre devient « Partir » (van phares allumés) et va droit au départ.
+    assert.equal(await page.locator('#compareOpen .nav-night').first().isVisible(), true);
+    assert.equal(await page.locator('#compareOpen').innerText(), 'Partir');
     await page.locator('#compareOpen').click();
+    await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'night');
+    assert.equal(await page.textContent('#moveTitle'), '🌙 Partir de nuit');
+    assert.equal(await page.locator('#moveIntro').isVisible(), false);
+    // Revenir au verdict météo : le bouton « Délogé ? Partir maintenant » reste à portée.
+    await page.waitForFunction(() => /à portée\.$/.test($('moveStatus').textContent), null, { timeout: 15000 });
+    await page.locator('.move-verdict .move-force').click();
     await settle();
     assert.equal(await page.locator('#moveNightGo').isVisible(), true);
+    // La nuit de l'aire n'est pas encore connue (on oublie sa prévision pour la suite).
+    await page.evaluate(() => cached.delete(key({ lat: 43, lon: 3 + 8 / 81.3 })));
 
     // Un geste : sans attendre le réseau (coupé), le lieu de nuit le plus proche à plus de 3 km.
     await page.evaluate(() => {
@@ -81,16 +91,16 @@ const BUNDLE = {
     assert.equal(await page.locator('#moveNightGo').isVisible(), false);
     assert.equal(await page.locator('.move-word').innerText(), '🌙 Aire du lac');
     assert.match(await page.locator('.move-sentence').innerText(), /^À \d+ min · aire camping-car\.$/);
-    // Le bivouac (rafales à 68 km/h prévues cette nuit) passe derrière le parking.
+    // Bivouac et parking ont tous deux une nuit agitée prévue (rafales à 68 km/h) : le bivouac, plus près en coût, passe devant.
     // Ni le point de vue, ni la vidange seule, ni l'aire à 1 km, ni le lieu à éviter ; le favori loin passe après.
-    assert.deepEqual(await names(), ['Aire du lac', 'Parking du stade', 'Bivouac du col']);
+    assert.deepEqual(await names(), ['Aire du lac', 'Bivouac du col', 'Parking du stade']);
     assert.match(
       await page.locator('#moveStatus').innerText(),
       /Partir de nuit · 4 lieux de nuit à portée · sans réseau/
     );
     // La nuit du bivouac est connue (prévision enregistrée par le premier calcul) ; pas celle de l'aire.
     const stats = await page.$$eval('.move-card .move-stats', els => els.map(e => e.textContent));
-    assert.match(stats[2], /^🌬️ rafales 68 km\/h · .* · 🌡️ \d+°$/);
+    assert.match(stats[1], /^🌬️ rafales 68 km\/h · .* · 🌡️ \d+°$/);
     assert.equal(stats[0], 'Pas de prévision enregistrée pour cette nuit');
     // « Y aller » en gros, directement dans le verdict ; repères 🌙 numérotés sur la carte.
     const go = await page.locator('.move-verdict .move-night-go').boundingBox();
@@ -142,6 +152,9 @@ const BUNDLE = {
     // De jour : pas de bouton de nuit, « Je dois partir » garde le classement météo.
     await page.locator('#compareClose').click();
     await page.clock.setFixedTime(new Date('2026-07-14T15:00:00+02:00'));
+    await page.reload();
+    await page.waitForFunction(() => window.map && map.getStyle());
+    assert.equal(await page.locator('#compareOpen').innerText(), 'Bouger');
     await page.locator('#compareOpen').click();
     await settle();
     assert.equal(await page.locator('#moveNightGo').isVisible(), false);

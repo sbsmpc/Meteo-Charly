@@ -121,7 +121,7 @@ const tap = (id, km, name) => ({
     await page.locator('#compareOpen').click();
     await page.locator('#waterTab').click();
     await settle();
-    assert.match(await page.locator('#compareDialog').innerText(), /☰ › Alertes & hors connexion/);
+    assert.match(await page.locator('#compareDialog').innerText(), /Plus › Alertes & hors connexion/);
 
     // Menu : état, « Enregistrer l'eau autour de moi » (4 cadres), puis Effacer.
     await page.keyboard.press('Escape');

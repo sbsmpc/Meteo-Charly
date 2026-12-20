@@ -11,11 +11,10 @@ Au premier lancement, Charly te demande ta position. Touche **« Autoriser la lo
 L'écran se lit de haut en bas :
 
 - **La barre de recherche**, en haut : tape une ville, une adresse, le nom d'un de tes spots ou des coordonnées GPS.
-- **Le bouton ☰**, en haut à droite : le menu (tes spots, les alertes, les réglages).
 - **La carte**, au milieu : déplace-la avec un doigt, zoome en écartant deux doigts.
 - **Les boutons ronds** à droite de la carte : les calques, afficher ou masquer tes spots, et **◎ Ma position**.
 - **Le panneau** blanc, en bas : les prévisions ou les réponses de Charly.
-- **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Eau** et **Bouger**. Chaque onglet répond à une question.
+- **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Bouger** (la grosse pastille au centre), **Eau** et **Plus**. Chaque onglet répond à une question ; l'onglet actif colore son icône (soleil, lune, goutte). **Plus** ouvre le menu : tes spots, les alertes, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** (un van phares allumés) et propose tout de suite un lieu de nuit.
 
 > 💡 Charly rouvre toujours sur l'onglet que tu utilisais la dernière fois.
 
@@ -72,7 +71,7 @@ Tes spots sont tes lieux à toi : aires, criques, parkings, maisons d'amis. Ils 
 ![Ajouter un spot](aide/ajouter-spot.jpg)
 
 - Le plus simple : **appuie longuement sur la carte** à l'endroit voulu.
-- Ou ouvre ☰ › **Mes spots** › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte**. Tu peux aussi coller des coordonnées, même un lien Google Maps.
+- Ou ouvre Plus › **Mes spots** › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte**. Tu peux aussi coller des coordonnées, même un lien Google Maps.
 
 Donne-lui un nom, une catégorie (nature, aire, camping…), coche **Favori ★** ou **Payant €** si besoin, puis **Enregistrer**. Chaque catégorie a son icône et sa couleur sur la carte.
 
@@ -90,7 +89,7 @@ Sur la fiche d'un spot, **📷** prend une photo et **🖼️** en ajoute depuis
 
 ![La liste Mes spots](aide/mes-spots.jpg)
 
-☰ › **Mes spots** montre toute ta liste. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche **« Appliquer ces filtres à la carte »** pour ne voir qu'eux sur la carte.
+Plus › **Mes spots** montre toute ta liste. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche **« Appliquer ces filtres à la carte »** pour ne voir qu'eux sur la carte.
 
 Les boutons du haut permettent aussi d'**importer** ou d'**exporter un fichier GPX** et de **partager la liste** filtrée.
 
@@ -107,7 +106,7 @@ Touche **Dormir** dans la barre du bas. Charly cherche les aires, campings et pa
 - Charly favorise les lieux dans la direction de ton voyage.
 - Touche une carte pour voir le lieu sur la carte, **Y aller** pour la navigation.
 
-> 💡 Renseigne la hauteur et le poids de ton véhicule dans ☰ › **Mon véhicule** : Charly écarte les lieux où tu ne passes pas.
+> 💡 Renseigne la hauteur et le poids de ton véhicule dans Plus › **Mon véhicule** : Charly écarte les lieux où tu ne passes pas.
 
 ## 💧 Eau et vidange {#eau}
 
@@ -147,7 +146,7 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 
 ![Alertes et hors connexion](aide/alertes.jpg)
 
-☰ › **Alertes & hors connexion** :
+Plus › **Alertes & hors connexion** :
 
 - **Alertes météo** : coche « Activer les alertes météo », règle tes seuils (rafales, pluie, gel, chaleur) et **Enregistrer les seuils**. Charly surveille tes favoris environ toutes les 3 heures et t'envoie une notification si un seuil est dépassé. Android te demandera d'autoriser les notifications.
 - **Prévisions hors connexion** : avant de partir dans un coin sans réseau, choisis « Favoris » ou « Tous mes spots » et touche **Télécharger**. Les prévisions restent consultables sans Internet. Charly enregistre aussi **l'eau autour de ces spots**.
@@ -159,7 +158,7 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 
 ![Le menu et les réglages](aide/menu.jpg)
 
-Dans ☰, tu trouves aussi :
+Dans **Plus**, tu trouves aussi :
 
 - **Apparence** : ☀ Jour, ☾ Nuit, ou ◐ Auto (suit ton téléphone).
 - **Taille du texte** : Normal, Grand ou Très grand.
@@ -183,7 +182,7 @@ En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà che
 
 ### Comment garder mes spots si je change de téléphone ? {#faq-sauvegarde}
 
-Sur l'ancien téléphone : ☰ › **Mes spots** › **Exporter GPX**, puis envoie-toi le fichier (e-mail, messagerie, clé USB). Sur le nouveau : ☰ › **Mes spots** › **Importer GPX** et choisis ce fichier.
+Sur l'ancien téléphone : Plus › **Mes spots** › **Exporter GPX**, puis envoie-toi le fichier (e-mail, messagerie, clé USB). Sur le nouveau : Plus › **Mes spots** › **Importer GPX** et choisis ce fichier.
 
 ### Mes données sont-elles envoyées quelque part ? {#faq-vie-privee}
 

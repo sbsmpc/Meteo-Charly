@@ -41,7 +41,8 @@
         const want = next === 'water' ? 'water' : 'sun';
         // Toucher de nouveau l'onglet relance le calcul (la météo a pu changer) et, #55, déplie le panneau réduit.
         if (tab === next && Charly.move.isOpen && Charly.move.reduced) Charly.move.setReduced(false, false);
-        Charly.move.open(want);
+        // 4.6 : de 21 h à 6 h, le bouton central « Partir » ouvre directement le départ de nuit (#93).
+        Charly.move.open(want, next === 'move' && nightHours());
       }
     } finally {
       switching = false;
@@ -54,6 +55,24 @@
       show(b.dataset.tab);
     };
   Charly.showTab = show;
+
+  // 4.6 : la nuit, Bouger devient « Partir » (van phares allumés) ; vérifié chaque minute.
+  const nightHours = (d = new Date()) => d.getHours() >= 21 || d.getHours() < 6;
+  function syncHours() {
+    const on = nightHours();
+    document.body.classList.toggle('night-hours', on);
+    $('compareOpen').setAttribute(
+      'aria-label',
+      on ? 'Partir : le lieu de nuit le plus proche' : 'Bouger : je bouge ou je reste ?'
+    );
+  }
+  syncHours();
+  setInterval(syncHours, 60e3);
+  // « Plus » s'allume tant que le menu est ouvert.
+  new MutationObserver(() => $('menuOpen').setAttribute('aria-expanded', String(menu.open))).observe(menu, {
+    attributes: true,
+    attributeFilter: ['open']
+  });
 
   // Fermer un panneau (✕, retour Android) ramène sur Météo : on suit l'état réel plutôt que les clics.
   new MutationObserver(mark).observe($('nightPanel'), { attributes: true, attributeFilter: ['hidden'] });

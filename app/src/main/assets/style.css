@@ -1304,8 +1304,8 @@ body {
   height: calc(var(--nav-h) + var(--safe-b));
   padding: 5px 10px calc(5px + var(--safe-b));
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
   background: var(--card);
   border-top: 1px solid var(--line);
   box-shadow: 0-4px 16px rgba(22, 62, 101, 0.07);
@@ -3859,8 +3859,8 @@ body.reduce-motion .map-modes {
 }
 .top {
   display: grid;
-  /* minmax(0, …) : sur un téléphone de 360 px, la recherche rétrécit au lieu de pousser ☰ hors de l'écran. */
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* 4.6 : ☰ est descendu dans la barre (« Plus ») : la recherche prend toute la largeur. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   align-items: center;
 }
@@ -3871,25 +3871,6 @@ body.reduce-motion .map-modes {
 .top .results {
   grid-column: 1 / -1;
   margin-top: 0;
-}
-.menu-open {
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--card);
-  color: var(--ink, #183b3d);
-  box-shadow: var(--shadow);
-}
-.menu-open svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
 }
 .tools {
   gap: 10px;
@@ -3911,50 +3892,6 @@ body.reduce-motion .map-modes {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linejoin: round;
-}
-/* La barre : quatre onglets, l'actif souligné et coloré. */
-.bottom-nav.tabs button {
-  position: relative;
-  border-radius: 14px;
-}
-.bottom-nav.tabs button svg {
-  opacity: 0.75;
-}
-.bottom-nav.tabs button[aria-current='page'] {
-  background: transparent;
-  color: var(--teal);
-}
-.bottom-nav.tabs button[aria-current='page'] svg {
-  opacity: 1;
-  stroke-width: 2.2;
-}
-.bottom-nav.tabs button[aria-current='page']::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 40px;
-  height: 3px;
-  margin-left: -20px;
-  border-radius: 0 0 3px 3px;
-  background: var(--teal);
-}
-.bottom-nav.tabs #nightOpen[aria-current='page'] {
-  color: #6a3a8c;
-}
-:root[data-theme='dark'] .bottom-nav.tabs button[aria-current='page'] {
-  background: transparent;
-  box-shadow: none;
-  color: #7dd3fc;
-}
-:root[data-theme='dark'] .bottom-nav.tabs button[aria-current='page']::before {
-  background: #7dd3fc;
-}
-.bottom-nav.tabs #nightOpen[aria-current='page']::before {
-  background: linear-gradient(90deg, #26286b, #b9467e);
-}
-:root[data-theme='dark'] .bottom-nav.tabs #nightOpen[aria-current='page'] {
-  color: #d8b4fe;
 }
 /* Dormir, Eau, Bouger : un panneau posé au-dessus de la barre, qui reste toujours visible. */
 #compareDialog[data-want='water'] #moveWhen {
@@ -4925,4 +4862,139 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 }
 #compareDialog.move-night .move-rank {
   color: #fde68a;
+}
+
+/* ---------- 4.6 : barre à cinq boutons ---------- */
+/* Actif : seule l'icône se colore (soleil jaune soleil, lune jaune lune, goutte bleu eau) ; le nom passe en gras. */
+.bottom-nav.tabs {
+  z-index: 7; /* au-dessus des panneaux : la pastille Bouger dépasse sur eux */
+  overflow: visible;
+}
+.bottom-nav.tabs button {
+  position: relative;
+  border-radius: 14px;
+}
+.bottom-nav.tabs button svg {
+  opacity: 0.8;
+}
+.bottom-nav.tabs button:is([aria-current='page'], [aria-expanded='true']),
+:root[data-theme='dark'] .bottom-nav.tabs button:is([aria-current='page'], [aria-expanded='true']) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink, #183b3d);
+  font-weight: 800;
+}
+:root[data-theme='dark'] .bottom-nav.tabs button:is([aria-current='page'], [aria-expanded='true']) {
+  color: #f1f5f9;
+}
+.bottom-nav.tabs button:is([aria-current='page'], [aria-expanded='true']) svg {
+  opacity: 1;
+  stroke-width: 2.2;
+}
+#exploreNav[aria-current='page'] svg {
+  stroke: #e0a100;
+}
+#exploreNav[aria-current='page'] svg circle {
+  fill: #ffd23f;
+}
+#nightOpen[aria-current='page'] svg {
+  stroke: #c9a227;
+  fill: #f6e39a;
+}
+#waterTab[aria-current='page'] svg {
+  stroke: #1e88d2;
+  fill: #8fd0f7;
+}
+#menuOpen[aria-expanded='true'] svg {
+  stroke: #b9467e;
+}
+:root[data-theme='dark'] #exploreNav[aria-current='page'] svg {
+  stroke: #ffd23f;
+}
+:root[data-theme='dark'] #nightOpen[aria-current='page'] svg {
+  stroke: #f6e39a;
+}
+:root[data-theme='dark'] #waterTab[aria-current='page'] svg {
+  stroke: #5bb8f5;
+  fill: #2a6f9e;
+}
+:root[data-theme='dark'] #menuOpen[aria-expanded='true'] svg {
+  stroke: #ff9fb8;
+}
+/* Bouger : pastille ronde qui dépasse de la barre, aux couleurs du coucher de soleil de l'icône. */
+.bottom-nav.tabs .nav-move,
+:root[data-theme='dark'] .bottom-nav.tabs .nav-move {
+  justify-content: flex-end;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #b9467e;
+  font-weight: 800;
+}
+:root[data-theme='dark'] .bottom-nav.tabs .nav-move {
+  color: #ff9fb8;
+}
+.nav-move-bubble {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #b9467e, #ff8f5a);
+  border: 4px solid var(--card);
+  box-shadow: 0 6px 16px rgba(185, 70, 126, 0.35);
+  transition: transform 0.15s;
+}
+.bottom-nav.tabs .nav-move svg,
+.bottom-nav.tabs .nav-move[aria-current='page'] svg {
+  width: 32px;
+  height: 32px;
+  opacity: 1;
+  stroke: #fff;
+  stroke-width: 2.2;
+}
+.bottom-nav.tabs .nav-move[aria-current='page'] .nav-move-bubble {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 3px rgba(185, 70, 126, 0.25),
+    0 6px 16px rgba(185, 70, 126, 0.4);
+}
+.nav-move .nav-night,
+body.night-hours .nav-move .nav-day {
+  display: none;
+}
+body.night-hours .nav-move .nav-night {
+  display: inline;
+}
+body.night-hours .nav-move-bubble {
+  background: linear-gradient(135deg, #26286b, #b9467e);
+}
+body.night-hours .bottom-nav.tabs .nav-move svg {
+  stroke: #f6e39a;
+}
+/* Les panneaux posés sur la barre gardent de la place sous la pastille. */
+.sheet,
+.night-panel,
+#compareDialog[open] {
+  padding-bottom: 40px;
+}
+/* « Bouge ! » prend la même couleur que le bouton Bouger. */
+.move-verdict[data-verdict='move'] {
+  background: linear-gradient(135deg, #b9467e, #ff8f5a);
+}
+/* Thème sombre : « Y aller » de nuit garde son jaune (la règle générale des boutons .primary le passait en bleu). */
+:root[data-theme='dark'] .move-verdict .move-night-go,
+:root[data-theme='dark'] #compareDialog.move-night .move-actions button.primary {
+  color: #0b1220;
+  background: #fde68a;
+}
+/* Feuille en mode carte : le libellé « Afficher les prévisions » reste au-dessus de la pastille Bouger. */
+body[data-sheet='immersive'] .sheet {
+  max-height: 92px;
+  padding-bottom: 34px;
 }

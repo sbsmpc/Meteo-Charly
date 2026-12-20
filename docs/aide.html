@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="en" href="aide-en.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>
-// Dans l'app, l'aide suit le thème choisi (☰ › Apparence) ; en ligne, celui du téléphone ou de l'ordinateur.
+// Dans l'app, l'aide suit le thème choisi (Plus › Apparence) ; en ligne, celui du téléphone ou de l'ordinateur.
 try {
   const t = JSON.parse(localStorage.getItem('charly-theme') || '"auto"');
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
@@ -54,11 +54,10 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <p>L'écran se lit de haut en bas :</p>
 <ul>
 <li><strong>La barre de recherche</strong>, en haut : tape une ville, une adresse, le nom d'un de tes spots ou des coordonnées GPS.</li>
-<li><strong>Le bouton ☰</strong>, en haut à droite : le menu (tes spots, les alertes, les réglages).</li>
 <li><strong>La carte</strong>, au milieu : déplace-la avec un doigt, zoome en écartant deux doigts.</li>
 <li><strong>Les boutons ronds</strong> à droite de la carte : les calques, afficher ou masquer tes spots, et <strong>◎ Ma position</strong>.</li>
 <li><strong>Le panneau</strong> blanc, en bas : les prévisions ou les réponses de Charly.</li>
-<li><strong>La barre du bas</strong>, toujours visible : <strong>Météo</strong>, <strong>Dormir</strong>, <strong>Eau</strong> et <strong>Bouger</strong>. Chaque onglet répond à une question.</li>
+<li><strong>La barre du bas</strong>, toujours visible : <strong>Météo</strong>, <strong>Dormir</strong>, <strong>Bouger</strong> (la grosse pastille au centre), <strong>Eau</strong> et <strong>Plus</strong>. Chaque onglet répond à une question ; l'onglet actif colore son icône (soleil, lune, goutte). <strong>Plus</strong> ouvre le menu : tes spots, les alertes, les réglages. De 21 h à 6 h, <strong>Bouger</strong> devient <strong>Partir</strong> (un van phares allumés) et propose tout de suite un lieu de nuit.</li>
 </ul>
 <p class="tip">💡 Charly rouvre toujours sur l'onglet que tu utilisais la dernière fois.</p>
 </section>
@@ -110,7 +109,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <figure><img src="aide/ajouter-spot.jpg" alt="Ajouter un spot" loading="lazy" width="390" height="800"></figure>
 <ul>
 <li>Le plus simple : <strong>appuie longuement sur la carte</strong> à l'endroit voulu.</li>
-<li>Ou ouvre ☰ › <strong>Mes spots</strong> › <strong>＋ Spot</strong>, puis touche <strong>🚐 Ma position</strong> ou <strong>⌖ Sur la carte</strong>. Tu peux aussi coller des coordonnées, même un lien Google Maps.</li>
+<li>Ou ouvre Plus › <strong>Mes spots</strong> › <strong>＋ Spot</strong>, puis touche <strong>🚐 Ma position</strong> ou <strong>⌖ Sur la carte</strong>. Tu peux aussi coller des coordonnées, même un lien Google Maps.</li>
 </ul>
 <p>Donne-lui un nom, une catégorie (nature, aire, camping…), coche <strong>Favori ★</strong> ou <strong>Payant €</strong> si besoin, puis <strong>Enregistrer</strong>. Chaque catégorie a son icône et sa couleur sur la carte.</p>
 <p class="tip">💡 Un lieu à fuir (bruit, interdiction, mauvaise rencontre) ? Coche <strong>⛔ Lieu à éviter</strong> : Charly ne te le proposera jamais.</p>
@@ -120,7 +119,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <p>Sur la fiche d'un spot, <strong>📷</strong> prend une photo et <strong>🖼️</strong> en ajoute depuis la galerie : jusqu'à 6 photos par spot, gardées sur le téléphone.</p>
 <h3 id="mes-spots">La liste de tes spots</h3>
 <figure><img src="aide/mes-spots.jpg" alt="La liste Mes spots" loading="lazy" width="390" height="800"></figure>
-<p>☰ › <strong>Mes spots</strong> montre toute ta liste. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche <strong>« Appliquer ces filtres à la carte »</strong> pour ne voir qu'eux sur la carte.</p>
+<p>Plus › <strong>Mes spots</strong> montre toute ta liste. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche <strong>« Appliquer ces filtres à la carte »</strong> pour ne voir qu'eux sur la carte.</p>
 <p>Les boutons du haut permettent aussi d'<strong>importer</strong> ou d'<strong>exporter un fichier GPX</strong> et de <strong>partager la liste</strong> filtrée.</p>
 <p class="tip">💡 <strong>Sauvegarde !</strong> Tes spots ne vivent que sur ce téléphone. Exporte-les en GPX de temps en temps (Charly te le rappelle) et garde le fichier ailleurs : e-mail, ordinateur, clé USB.</p>
 </section>
@@ -134,7 +133,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <li>Charly favorise les lieux dans la direction de ton voyage.</li>
 <li>Touche une carte pour voir le lieu sur la carte, <strong>Y aller</strong> pour la navigation.</li>
 </ul>
-<p class="tip">💡 Renseigne la hauteur et le poids de ton véhicule dans ☰ › <strong>Mon véhicule</strong> : Charly écarte les lieux où tu ne passes pas.</p>
+<p class="tip">💡 Renseigne la hauteur et le poids de ton véhicule dans Plus › <strong>Mon véhicule</strong> : Charly écarte les lieux où tu ne passes pas.</p>
 </section>
 <section id="eau">
 <h2>💧 Eau et vidange</h2>
@@ -166,7 +165,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <section id="alertes">
 <h2>🔔 Alertes météo et hors connexion</h2>
 <figure><img src="aide/alertes.jpg" alt="Alertes et hors connexion" loading="lazy" width="390" height="800"></figure>
-<p>☰ › <strong>Alertes &amp; hors connexion</strong> :</p>
+<p>Plus › <strong>Alertes &amp; hors connexion</strong> :</p>
 <ul>
 <li><strong>Alertes météo</strong> : coche « Activer les alertes météo », règle tes seuils (rafales, pluie, gel, chaleur) et <strong>Enregistrer les seuils</strong>. Charly surveille tes favoris environ toutes les 3 heures et t'envoie une notification si un seuil est dépassé. Android te demandera d'autoriser les notifications.</li>
 <li><strong>Prévisions hors connexion</strong> : avant de partir dans un coin sans réseau, choisis « Favoris » ou « Tous mes spots » et touche <strong>Télécharger</strong>. Les prévisions restent consultables sans Internet. Charly enregistre aussi <strong>l'eau autour de ces spots</strong>.</li>
@@ -177,7 +176,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <section id="reglages">
 <h2>⚙️ Réglages</h2>
 <figure><img src="aide/menu.jpg" alt="Le menu et les réglages" loading="lazy" width="390" height="800"></figure>
-<p>Dans ☰, tu trouves aussi :</p>
+<p>Dans <strong>Plus</strong>, tu trouves aussi :</p>
 <ul>
 <li><strong>Apparence</strong> : ☀ Jour, ☾ Nuit, ou ◐ Auto (suit ton téléphone).</li>
 <li><strong>Taille du texte</strong> : Normal, Grand ou Très grand.</li>
@@ -196,7 +195,7 @@ figure img{display:block;width:100%;height:auto;border-radius:22px;border:1px so
 <h3 id="faq-hors-ligne">Ça marche sans réseau ?</h3>
 <p>En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date) et les prévisions téléchargées (voir <a href="#alertes">Alertes et hors connexion</a>) restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.</p>
 <h3 id="faq-sauvegarde">Comment garder mes spots si je change de téléphone ?</h3>
-<p>Sur l'ancien téléphone : ☰ › <strong>Mes spots</strong> › <strong>Exporter GPX</strong>, puis envoie-toi le fichier (e-mail, messagerie, clé USB). Sur le nouveau : ☰ › <strong>Mes spots</strong> › <strong>Importer GPX</strong> et choisis ce fichier.</p>
+<p>Sur l'ancien téléphone : Plus › <strong>Mes spots</strong> › <strong>Exporter GPX</strong>, puis envoie-toi le fichier (e-mail, messagerie, clé USB). Sur le nouveau : Plus › <strong>Mes spots</strong> › <strong>Importer GPX</strong> et choisis ce fichier.</p>
 <h3 id="faq-vie-privee">Mes données sont-elles envoyées quelque part ?</h3>
 <p>Non : ni compte, ni publicité, ni pisteur. Tes spots et réglages restent sur ton téléphone. Pour afficher la météo et la carte, l'app demande aux services ouverts (Open-Meteo, OpenStreetMap) les données de la zone regardée. Le détail est dans la <a href="https://sbsmpc.github.io/Meteo-Charly/privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
 <h3 id="faq-contact">Un problème, une idée ?</h3>

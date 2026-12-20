@@ -13,11 +13,10 @@ On first launch, Charly asks for your location. Tap **« Autoriser la localisati
 The screen reads from top to bottom:
 
 - **The search bar**, at the top: type a town, an address, the name of one of your spots or GPS coordinates.
-- **The ☰ button**, top right: the menu (your spots, alerts, settings).
 - **The map**, in the middle: move it with one finger, zoom by spreading two fingers.
 - **The round buttons** on the right of the map: layers, show or hide your spots, and **◎ My location**.
 - **The white panel** at the bottom: the forecast or Charly's answers.
-- **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Eau** (water) and **Bouger** (move). Each tab answers one question.
+- **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Bouger** (move, the big round button in the middle), **Eau** (water) and **Plus** (more). Each tab answers one question; the active tab colours its icon (sun, moon, drop). **Plus** opens the menu: your spots, alerts, settings. From 9 pm to 6 am, **Bouger** becomes **Partir** (leave, a van with its headlights on) and suggests a place to sleep straight away.
 
 > 💡 Charly always reopens on the tab you used last.
 
@@ -74,7 +73,7 @@ Your spots are your own places: motorhome areas, coves, car parks, friends' hous
 ![Adding a spot](aide/ajouter-spot.jpg)
 
 - Easiest: **long-press the map** where you want it.
-- Or open ☰ › **Mes spots** › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map). You can also paste coordinates, even a Google Maps link.
+- Or open Plus › **Mes spots** › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map). You can also paste coordinates, even a Google Maps link.
 
 Give it a name, a category (nature, area, campsite…), tick **Favori ★** (favourite) or **Payant €** (paid) if needed, then **Enregistrer** (save). Each category has its own icon and colour on the map.
 
@@ -92,7 +91,7 @@ On a spot's card, **📷** takes a photo and **🖼️** adds one from the galle
 
 ![The Mes spots list](aide/mes-spots.jpg)
 
-☰ › **Mes spots** shows your whole list. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick **"Appliquer ces filtres à la carte"** to show only them on the map.
+Plus › **Mes spots** shows your whole list. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick **"Appliquer ces filtres à la carte"** to show only them on the map.
 
 The buttons at the top also **import** or **export a GPX file** and **share the filtered list**.
 
@@ -109,7 +108,7 @@ Tap **Dormir** in the bottom bar. Charly looks for motorhome areas, campsites an
 - Charly favours places in the direction you are travelling.
 - Tap a card to see the place on the map, **Y aller** to navigate.
 
-> 💡 Enter your vehicle's height and weight in ☰ › **Mon véhicule**: Charly leaves out places you can't get into.
+> 💡 Enter your vehicle's height and weight in Plus › **Mon véhicule**: Charly leaves out places you can't get into.
 
 ## 💧 Water and dump stations {#eau}
 
@@ -149,7 +148,7 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 
 ![Alerts and offline](aide/alertes.jpg)
 
-☰ › **Alertes & hors connexion**:
+Plus › **Alertes & hors connexion**:
 
 - **Weather alerts**: tick "Activer les alertes météo", set your thresholds (gusts, rain, frost, heat) and tap **Enregistrer les seuils**. Charly checks your favourites about every 3 hours and sends a notification when a threshold is crossed. Android will ask you to allow notifications.
 - **Offline forecasts**: before heading somewhere without signal, choose "Favoris" or "Tous mes spots" and tap **Télécharger** (download). The forecasts stay readable without Internet. Charly also saves **the water around those spots**.
@@ -161,7 +160,7 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 
 ![The menu and settings](aide/menu.jpg)
 
-The ☰ menu also holds:
+The **Plus** menu also holds:
 
 - **Apparence** (appearance): ☀ Jour (day), ☾ Nuit (night) or ◐ Auto (follows your phone).
 - **Taille du texte** (text size): normal, large or very large.
@@ -185,7 +184,7 @@ Partly. Your spots, the built-in motorhome areas and dump stations, the water ta
 
 ### How do I keep my spots when I change phone? {#faq-sauvegarde}
 
-On the old phone: ☰ › **Mes spots** › **Exporter GPX**, then send yourself the file (email, messenger, USB stick). On the new one: ☰ › **Mes spots** › **Importer GPX** and pick that file.
+On the old phone: Plus › **Mes spots** › **Exporter GPX**, then send yourself the file (email, messenger, USB stick). On the new one: Plus › **Mes spots** › **Importer GPX** and pick that file.
 
 ### Is my data sent anywhere? {#faq-vie-privee}
 
