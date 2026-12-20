@@ -34,6 +34,39 @@ try {
     for (const [, k] of fs.readFileSync(path.join(assets, f), 'utf8').matchAll(/\btr\('([\w.]+)'[,)]/g))
       if (!(k in fr)) unknown.push(f + ' : ' + k);
   assert.deepEqual(unknown, [], 'clé absente de locales/fr.js');
+  // Textes de Java : chaque clé envoyée par NATIVE_TEXTS (app.js) existe, et le français de secours écrit en Java
+  // est celui de fr.js (minuscule pour les phénomènes, « rafales 70 km/h »). Rien d'oublié dans un sens ni l'autre.
+  const nat = {};
+  for (const [, k, v] of fs
+    .readFileSync(path.join(assets, 'app.js'), 'utf8')
+    .match(/const NATIVE_TEXTS = \{([^}]+)\}/)[1]
+    .matchAll(/'?([\w.]+)'?: '([\w.]+)'/g))
+    nat[k] = v;
+  const javaDir = path.join(ROOT, 'app/src/main/java/fr/meteoch/charly'),
+    used = new Set(),
+    wrong = [];
+  const lower = v => v.charAt(0).toLowerCase() + v.slice(1);
+  for (const f of fs.readdirSync(javaDir)) {
+    const src = fs.readFileSync(path.join(javaDir, f), 'utf8');
+    for (const [, kind, k, rest] of src.matchAll(
+      /Texts\.(get|plural)\(\w+(?:\.this)?, ?"([\w.]+)", ?((?:"(?:[^"\\]|\\.)*"|\([^()]*\)|[^()"])*)\)/g
+    )) {
+      used.add(k);
+      const lits = [...rest.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(m => m[1]),
+        v = fr[nat[k]],
+        want = kind === 'plural' ? [v?.one, v?.other] : [k.startsWith('kind.') ? lower(String(v)) : v],
+        got = lits.slice(0, want.length);
+      if (!nat[k] || !(nat[k] in fr)) wrong.push(f + ' : ' + k + ' absente de NATIVE_TEXTS ou de fr.js');
+      else if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push(f + ' : ' + k + ' ' + got + ' ≠ ' + want);
+    }
+    assert.doesNotMatch(
+      src.replace(/Texts\.(get|plural)\([^;]*/g, '').replace(/\/\/.*|\/\*[\s\S]*?\*\//g, ''),
+      /"[^"]*[éèàù«»’][^"]*"/,
+      f + ' : texte français hors de Texts.get'
+    );
+  }
+  for (const k of Object.keys(nat)) if (!used.has(k)) wrong.push('NATIVE_TEXTS : ' + k + ' inutilisée en Java');
+  assert.deepEqual(wrong, [], 'textes de Java');
 
   // Le dépôt est à jour : réexporter et réimporter ne change rien.
   const before = [

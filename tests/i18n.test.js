@@ -65,6 +65,19 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const de = await open('de-DE');
     assert.equal(await state(de.page), 'en,en-GB,en');
     assert.equal(await de.page.locator('#exploreNav span').innerText(), 'Weather');
+    // Textes envoyés à Java (notifications, messages) : ceux de la langue de l'appli, phénomènes en minuscule.
+    const nat = p => p.evaluate(() => nativeTexts());
+    const frNat = await nat(page),
+      enNat = await nat(de.page);
+    assert.equal(frNat['kind.wind'], 'rafales');
+    assert.equal(frNat['when.today'], 'dès {h}');
+    assert.deepEqual(frNat['photos.unreadable'], {
+      one: 'Une photo n’a pas pu être lue.',
+      other: '{n} photos n’ont pas pu être lues.'
+    });
+    assert.deepEqual(Object.keys(enNat), Object.keys(frNat));
+    assert.equal(enNat['when.today'], await de.page.evaluate(() => CharlyI18n.raw('alert.from')));
+    assert.notEqual(enNat['when.today'], 'dès {h}');
 
     // 2. Rendu identique : chaque texte balisé de index.html est exactement celui de locales/fr.js.
     // Espaces de mise en forme du HTML ignorés : le navigateur les fond à l'affichage.

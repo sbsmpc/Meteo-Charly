@@ -85,6 +85,12 @@ public class MainActivity extends Activity {
       });
     }
     /** 4.7 (#99) : état réel des alertes (notifications permises, dernière vérification, dernière alerte). */
+    /** #81 : textes de Java dans la langue de l'appli (voir Texts). */
+    @JavascriptInterface public void texts(String json) {
+      if (json == null || json.length() > 100000) return;
+      Texts.save(MainActivity.this, json);
+      WeatherAlertJob.renameChannels(MainActivity.this);
+    }
     @JavascriptInterface public String alertState() { return WeatherAlertJob.state(MainActivity.this); }
     /** Envoie une notification d'essai ; sans autorisation (Android 13+), la demande d'abord. */
     @JavascriptInterface public boolean testAlert() {
@@ -113,18 +119,18 @@ public class MainActivity extends Activity {
         try {
           Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
           startActivityForResult(i, REQ_IMPORT);
-        } catch (Exception e) { notice("Impossible d’ouvrir le sélecteur de fichiers."); }
+        } catch (Exception e) { notice(Texts.get(MainActivity.this, "files.pickerFailed", "Impossible d’ouvrir le sélecteur de fichiers.")); }
       });
     }
     @JavascriptInterface public void exportGPX(String xml) {
       runOnUiThread(() -> {
-        if (xml == null || xml.getBytes(StandardCharsets.UTF_8).length > MAX_GPX) { notice("Fichier GPX trop volumineux."); return; }
+        if (xml == null || xml.getBytes(StandardCharsets.UTF_8).length > MAX_GPX) { notice(Texts.get(MainActivity.this, "gpx.tooBig", "Fichier GPX trop volumineux.")); return; }
         pendingExport = xml;
         try {
           Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
             .setType("application/gpx+xml").putExtra(Intent.EXTRA_TITLE, "Meteo-Charly-spots.gpx");
           startActivityForResult(i, REQ_EXPORT);
-        } catch (Exception e) { pendingExport = null; notice("Impossible d’ouvrir le sélecteur de fichiers."); }
+        } catch (Exception e) { pendingExport = null; notice(Texts.get(MainActivity.this, "files.pickerFailed", "Impossible d’ouvrir le sélecteur de fichiers.")); }
       });
     }
     /** #35, #36 : partage d'un spot ou d'une liste (WhatsApp, Signal, SMS…) par la feuille de partage d'Android. */
@@ -134,8 +140,8 @@ public class MainActivity extends Activity {
       runOnUiThread(() -> {
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
           .putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, subject);
-        try { startActivity(Intent.createChooser(send, "Partager « " + subject + " »")); }
-        catch (Exception e) { notice("Aucune application pour partager."); }
+        try { startActivity(Intent.createChooser(send, Texts.get(MainActivity.this, "share.chooser", "Partager « {title} »", "title", subject))); }
+        catch (Exception e) { notice(Texts.get(MainActivity.this, "share.none", "Aucune application pour partager.")); }
       });
     }
     /** #34 : photo d'un spot, prise à l'appareil photo ou choisie dans la galerie (sans permission). */
@@ -158,10 +164,10 @@ public class MainActivity extends Activity {
           } else {
             Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*")
               .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, room > 1);
-            startActivityForResult(Intent.createChooser(i, "Choisir des photos"), REQ_GALLERY);
+            startActivityForResult(Intent.createChooser(i, Texts.get(MainActivity.this, "photos.choose", "Choisir des photos")), REQ_GALLERY);
           }
         } catch (Exception e) {
-          photoNotice("camera".equals(source) ? "Aucune application d’appareil photo." : "Impossible d’ouvrir la galerie.");
+          photoNotice("camera".equals(source) ? Texts.get(MainActivity.this, "photos.noCamera", "Aucune application d’appareil photo.") : Texts.get(MainActivity.this, "photos.noGallery", "Impossible d’ouvrir la galerie."));
         }
       });
     }
@@ -169,7 +175,7 @@ public class MainActivity extends Activity {
       if (value == null || value.length() > 60 || !value.matches("-?[0-9]{1,3}(\\.[0-9]{1,8})?, -?[0-9]{1,3}(\\.[0-9]{1,8})?")) return false;
       runOnUiThread(() -> {
         ClipboardManager cb = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        if (cb != null) cb.setPrimaryClip(ClipData.newPlainText("Coordonnées GPS", value));
+        if (cb != null) cb.setPrimaryClip(ClipData.newPlainText(Texts.get(MainActivity.this, "clip.coords", "Coordonnées GPS"), value));
       });
       return true;
     }
@@ -361,21 +367,21 @@ public class MainActivity extends Activity {
             if (in == null) throw new java.io.IOException();
             byte[] buf = new byte[8192]; int n;
             while ((n = in.read(buf)) != -1) {
-              if (out.size() + n > MAX_GPX) { notice("Fichier GPX trop volumineux (10 Mo maximum)."); return; }
+              if (out.size() + n > MAX_GPX) { notice(Texts.get(MainActivity.this, "gpx.tooBigMax", "Fichier GPX trop volumineux (10 Mo maximum).")); return; }
               out.write(buf, 0, n);
             }
             callback("charlyImportGPX", new String(out.toByteArray(), StandardCharsets.UTF_8));
           }
         } else {
-          if (xml == null) { notice("Export interrompu, réessayez."); return; }
+          if (xml == null) { notice(Texts.get(MainActivity.this, "gpx.interrupted", "Export interrompu, réessayez.")); return; }
           try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
             if (out == null) throw new java.io.IOException();
             out.write(xml.getBytes(StandardCharsets.UTF_8));
           }
           callback("charlyGPXExported", "");   // 3.5 : remet à zéro le rappel de sauvegarde
-          notice("Export GPX terminé.");
+          notice(Texts.get(MainActivity.this, "gpx.exported", "Export GPX terminé."));
         }
-      } catch (Exception e) { notice("Erreur de lecture ou d’écriture du fichier GPX."); }
+      } catch (Exception e) { notice(Texts.get(MainActivity.this, "gpx.ioError", "Erreur de lecture ou d’écriture du fichier GPX.")); }
     }).start();
   }
 
@@ -402,8 +408,8 @@ public class MainActivity extends Activity {
         } catch (Throwable e) { failed++; }
       }
       if (request == REQ_CAMERA) CameraProvider.file(this).delete();
-      if (failed > 0) photoNotice(failed == 1 ? "Une photo n’a pas pu être lue." : failed + " photos n’ont pas pu être lues.");
-      else if (uris.size() > room) photoNotice("6 photos au plus par spot.");
+      if (failed > 0) photoNotice(Texts.plural(MainActivity.this, "photos.unreadable", failed, "Une photo n’a pas pu être lue.", "{n} photos n’ont pas pu être lues."));
+      else if (uris.size() > room) photoNotice(Texts.get(MainActivity.this, "photos.max", "6 photos au plus par spot."));
     }).start();
   }
   /** Réduit l'image (1600 px au plus, orientation appliquée) et la réencode en JPEG : sans métadonnées EXIF. */
