@@ -40,7 +40,7 @@
     const spot = SPOTS.find(x => CharlyHeading.distance(x, p) < 0.3);
     return {
       id: spot?.id,
-      name: spot ? spot.name : p.kind === 'goal' ? '🧭 Ma destination' : '📍 Ma dernière position',
+      name: spot ? spot.name : p.kind === 'goal' ? tr('alert.goal') : tr('alert.lastPosition'),
       lat: Math.round(p.lat * 100) / 100,
       lon: Math.round(p.lon * 100) / 100,
       at: p.t,
@@ -65,10 +65,8 @@
     const a = targets(),
       here = a.find(x => x.here);
     $('alertWatch').textContent = !a.length
-      ? 'Aucun lieu surveillé : ajoute des favoris ou va quelque part avec l’app.'
-      : 'Surveillés : ' +
-        (a.length - (here ? 1 : 0)) +
-        (a.length - (here ? 1 : 0) > 1 ? ' lieux' : ' lieu') +
+      ? tr('alert.watchNone')
+      : tr('alert.watch', { n: a.length - (here ? 1 : 0) }) +
         (here ? ' + ' + here.name + ' (' + ago(here.at) + ')' : '') +
         '.';
   }
@@ -88,28 +86,24 @@
     $('alertTest').hidden = box.hidden = !s;
     if (!s) return;
     if (!s.notifications) {
-      box.textContent = '⚠️ Android bloque les notifications de Météo Charly : aucune alerte ne peut s’afficher.';
+      box.textContent = tr('alert.blocked');
       return;
     }
     if (!prefs.enabled) {
-      box.textContent = 'Notifications permises. Active les alertes puis enregistre les seuils.';
+      box.textContent = tr('alert.allowed');
       return;
     }
     box.textContent =
-      (s.lastCheck
-        ? 'Dernière vérification ' + ago(s.lastCheck * 1000)
-        : 'Pas encore de vérification : Android la lance quand il peut, avec du réseau') +
+      (s.lastCheck ? tr('alert.lastCheck', { when: ago(s.lastCheck * 1000) }) : tr('alert.noCheck')) +
       ' · ' +
       (s.lastSent
-        ? 'dernière alerte ' + ago(s.lastSent * 1000) + (s.lastText ? ' (' + s.lastText + ')' : '')
-        : 'aucune alerte envoyée') +
+        ? tr('alert.lastSent', { when: ago(s.lastSent * 1000) }) + (s.lastText ? ' (' + s.lastText + ')' : '')
+        : tr('alert.noneSent')) +
       '.';
   }
   $('alertTest').onclick = () => {
     const ok = window.CharlyBridge?.testAlert?.();
-    $('travelStatus').textContent = ok
-      ? 'Notification de test envoyée : regarde en haut de l’écran.'
-      : 'Autorise les notifications pour recevoir les alertes.';
+    $('travelStatus').textContent = ok ? tr('alert.testSent') : tr('alert.allowPlease');
     renderAlertState();
   };
   $('alertSettings').onclick = () => window.CharlyBridge?.openNotificationSettings?.();
@@ -133,11 +127,11 @@
     if (i >= 0) selectSpot(i);
     else
       selectPlace({
-        name: String(p.name || 'Lieu surveillé').slice(0, 80),
+        name: String(p.name || tr('alert.watchedPlace')).slice(0, 80),
         lat,
         lon,
         kind: 'search',
-        sub: 'Alerte météo'
+        sub: tr('alert.weatherAlert')
       });
     return true;
   }
@@ -171,7 +165,7 @@
     store.set('charly-alerts', prefs);
     init();
     syncNative(prefs.enabled);
-    $('travelStatus').textContent = prefs.enabled ? 'Alertes activées.' : 'Alertes désactivées.';
+    $('travelStatus').textContent = (prefs.enabled ? tr('alert.on') : tr('alert.off')) + '.';
     renderAlertState();
     renderWatch();
     summary();
@@ -248,10 +242,7 @@
       return r && Date.now() - r.at < KEEP;
     }).length;
     $('travelOpen').querySelector('small').textContent =
-      (prefs.enabled ? 'Alertes activées' : 'Alertes désactivées') +
-      ' · ' +
-      offline +
-      (offline > 1 ? ' spots enregistrés' : ' spot enregistré');
+      (prefs.enabled ? tr('alert.on') : tr('alert.off')) + ' · ' + tr('offline.spots', { n: offline });
   }
   $('menuOpen').addEventListener('click', summary);
   function renderOffline() {
@@ -262,7 +253,7 @@
       const r = cached.get(key(x));
       return r && Date.now() - r.at < KEEP;
     });
-    $('offlineStatus').textContent = a.length + ' / ' + SPOTS.length + ' spots avec prévisions enregistrées';
+    $('offlineStatus').textContent = tr('offline.count', { n: a.length, total: SPOTS.length });
     for (const d of a.sort((a, b) => a.name.localeCompare(b.name, 'fr'))) {
       const rec = cached.get(key(d));
       const b = btn('spot-main', null, () => {
@@ -271,7 +262,7 @@
       });
       b.append(
         h('strong', null, (d.favorite ? '★ ' : '') + d.name),
-        h('small', null, 'Enregistré ' + new Date(rec.at).toLocaleString(CharlyI18n.locale))
+        h('small', null, tr('offline.savedOn', { date: new Date(rec.at).toLocaleString(CharlyI18n.locale) }))
       );
       const row = h('div', 'spot-row');
       row.append(b);
@@ -282,11 +273,11 @@
     if (running) return;
     const list = $('offlineScope').value === 'all' ? SPOTS.slice() : SPOTS.filter(x => x.favorite);
     if (!list.length) {
-      $('offlineStatus').textContent = 'Aucun spot dans cette sélection.';
+      $('offlineStatus').textContent = tr('offline.emptySelection');
       return;
     }
     if (!db) {
-      $('offlineStatus').textContent = 'Stockage local indisponible.';
+      $('offlineStatus').textContent = tr('offline.noStorage');
       return;
     }
     running = true;
@@ -312,17 +303,17 @@
           if (controller.signal.aborted) break;
           failed += batch.length;
         }
-        $('offlineStatus').textContent = done + ' enregistrés · ' + failed + ' échecs / ' + list.length;
+        $('offlineStatus').textContent = tr('offline.progress', { done, failed, total: list.length });
       }
       // #91 : puis l'eau autour de ces spots (cases de la grille, celles de moins de 7 jours sont sautées).
       if (!controller.signal.aborted && W.available() && navigator.onLine !== false) {
         const w = await getWater(W.cells(list), controller.signal, (i, n) =>
-          waterSummary('💧 Eau autour des spots : zone ' + i + ' / ' + n + '…')
+          waterSummary(tr('offline.water.spotsZone', { i, n }))
         );
         water =
-          (w.ok ? w.ok + ' zone' + (w.ok > 1 ? 's' : '') + ' d’eau enregistrée' + (w.ok > 1 ? 's' : '') : '') +
-          (w.ko ? (w.ok ? ', ' : '') + w.ko + ' injoignable' + (w.ko > 1 ? 's' : '') : '') +
-          (w.capped ? ' (' + MAX_CELLS + ' zones au plus par téléchargement)' : '');
+          (w.ok ? tr('offline.water.zones', { n: w.ok }) : '') +
+          (w.ko ? (w.ok ? ', ' : '') + tr('offline.water.unreachable', { n: w.ko }) : '') +
+          (w.capped ? ' ' + tr('offline.water.capped', { n: MAX_CELLS }) : '');
       }
     } finally {
       running = false;
@@ -330,7 +321,7 @@
       $('offlineGet').disabled = false;
       $('offlineStop').hidden = true;
       renderOffline();
-      $('offlineStatus').textContent += ' · ' + done + ' téléchargés, ' + failed + ' échecs.';
+      $('offlineStatus').textContent += ' · ' + tr('offline.done', { done, failed });
       waterSummary(water ? '💧 ' + water + '.' : '');
     }
   };
@@ -349,26 +340,24 @@
     const s = W.summary(),
       A = Charly.aires,
       aires =
-        'Aires et vidanges d’Europe intégrées' +
-        (A?.generated ? ' (données du ' + new Date(A.generated).toLocaleDateString(CharlyI18n.locale) + ')' : '') +
+        tr('offline.aires') +
+        (A?.generated
+          ? ' ' + tr('offline.airesDate', { date: new Date(A.generated).toLocaleDateString(CharlyI18n.locale) })
+          : '') +
         '. ';
     $('waterOfflineStatus').textContent =
       (extra ? extra + ' ' : '') +
       aires +
       (!W.available()
-        ? 'Stockage local indisponible : l’eau n’est pas gardée.'
+        ? tr('offline.water.noStorage')
         : s.zones
-          ? s.points +
-            ' point' +
-            (s.points > 1 ? 's' : '') +
-            ' d’eau dans ' +
-            s.zones +
-            ' zone' +
-            (s.zones > 1 ? 's' : '') +
-            ' · la plus ancienne ' +
-            ago(s.oldest) +
+          ? tr('offline.water.points', { n: s.points }) +
+            ' ' +
+            tr('offline.water.inZones', { n: s.zones }) +
+            ' · ' +
+            tr('offline.water.oldest', { when: ago(s.oldest) }) +
             '.'
-          : 'Aucune eau enregistrée pour l’instant.');
+          : tr('offline.water.none'));
     $('waterOfflineClear').disabled = !s.zones;
   }
   W.onChange(() => {
@@ -398,9 +387,9 @@
     if (running) return;
     await W.ready;
     if (!W.available()) return waterSummary();
-    if (navigator.onLine === false) return waterSummary('Pas de réseau pour l’instant.');
+    if (navigator.onLine === false) return waterSummary(tr('offline.noNetwork'));
     const v = userMarker?.getLngLat() || map?.getCenter();
-    if (!v) return waterSummary('Position inconnue : ouvre la carte ou active le GPS.');
+    if (!v) return waterSummary(tr('move.noOriginHelp'));
     // ≈ 100 km × 100 km en 4 cadres, pour rester sous la limite de 500 points par requête.
     const big = W.boxAround({ lat: v.lat, lon: v.lng }, 100),
       mx = (big[0] + big[2]) / 2,
@@ -416,22 +405,16 @@
     $('waterOfflineGet').disabled = $('offlineGet').disabled = true;
     $('offlineStop').hidden = false;
     try {
-      const r = await getWater(boxes, controller.signal, (i, n) => waterSummary('💧 Zone ' + i + ' / ' + n + '…'));
+      const r = await getWater(boxes, controller.signal, (i, n) => waterSummary(tr('offline.water.zone', { i, n })));
       running = false;
       waterSummary(
         controller.signal.aborted
-          ? 'Arrêté.'
+          ? tr('offline.stopped')
           : r.ko
-            ? 'Eau enregistrée en partie (' +
-              r.ko +
-              ' zone' +
-              (r.ko > 1 ? 's' : '') +
-              ' injoignable' +
-              (r.ko > 1 ? 's' : '') +
-              ').'
+            ? tr('offline.water.partial', { n: r.ko })
             : r.ok
-              ? '💧 Eau enregistrée autour de toi.'
-              : '💧 Déjà à jour autour de toi.'
+              ? tr('offline.water.saved')
+              : tr('offline.water.upToDate')
       );
     } finally {
       running = false;
@@ -442,15 +425,15 @@
   };
   $('waterOfflineClear').onclick = async () => {
     await W.clear();
-    waterSummary('Eau enregistrée effacée.');
+    waterSummary(tr('offline.water.cleared'));
   };
   Charly.offlineWater = { getWater, MAX_CELLS };
   // 4.7 (#99) : même détail que la notification Android : quoi, combien (pic sur 24 h), à partir de quand.
   function when(t, now) {
-    if (t <= now + 1800) return 'maintenant';
+    if (t <= now + 1800) return tr('alert.now');
     const d = new Date(t * 1000),
       today = d.toDateString() === new Date(now * 1000).toDateString();
-    return 'dès ' + (today ? '' : 'demain ') + d.getHours() + ' h';
+    return tr(today ? 'alert.from' : 'alert.fromTomorrow', { h: tr('time.h', { h: d.getHours() }) });
   }
   function scan(data, p) {
     const H = data?.hourly;
@@ -474,7 +457,13 @@
       if (Number.isFinite(temp) && temp >= p.heat) hit('heat', t, temp);
       if (n('weather_code') >= 95) hit('storm', t, 0);
     }
-    const label = { wind: 'Rafales', rain: 'Pluie', cold: 'Froid', heat: 'Chaleur', storm: 'Orages' },
+    const label = {
+        wind: tr('alert.gusts'),
+        rain: tr('wx.rain'),
+        cold: tr('alert.cold'),
+        heat: tr('alert.heat'),
+        storm: tr('wx.storms')
+      },
       unit = { wind: ' km/h', rain: ' %', cold: ' °C', heat: ' °C' };
     return [...hits].map(
       ([k, x]) => label[k] + (k in unit ? ' ' + Math.round(x.v) + unit[k] : '') + ' ' + when(x.t, now)
@@ -485,7 +474,7 @@
       box = $('alertResults');
     box.replaceChildren();
     if (!places.length) {
-      $('travelStatus').textContent = 'Ajoute des favoris ou sélectionne un lieu.';
+      $('travelStatus').textContent = tr('alert.noPlace');
       return;
     }
     $('alertCheck').disabled = true;
@@ -522,7 +511,8 @@
           errors += a.length;
         }
       }
-      $('travelStatus').textContent = found + ' lieu(x) avec seuil dépassé · ' + errors + ' indisponible(s).';
+      $('travelStatus').textContent =
+        tr('alert.found', { n: found }) + ' · ' + tr('alert.unavailable', { n: errors }) + '.';
     } finally {
       $('alertCheck').disabled = false;
     }

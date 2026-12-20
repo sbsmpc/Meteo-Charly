@@ -2064,3 +2064,278 @@ msgid "{n} spot comparé"
 msgid_plural "{n} spots comparés"
 msgstr[0] ""
 msgstr[1] ""
+
+msgctxt "alert.goal"
+msgid "🧭 Ma destination"
+msgstr ""
+
+msgctxt "alert.lastPosition"
+msgid "📍 Ma dernière position"
+msgstr ""
+
+msgctxt "alert.watchNone"
+msgid "Aucun lieu surveillé : ajoute des favoris ou va quelque part avec l’app."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alert.watch"
+msgid "Surveillés : {n} lieu"
+msgid_plural "Surveillés : {n} lieux"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "alert.blocked"
+msgid "⚠️ Android bloque les notifications de Météo Charly : aucune alerte ne peut s’afficher."
+msgstr ""
+
+msgctxt "alert.allowed"
+msgid "Notifications permises. Active les alertes puis enregistre les seuils."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alert.lastCheck"
+msgid "Dernière vérification {when}"
+msgstr ""
+
+msgctxt "alert.noCheck"
+msgid "Pas encore de vérification : Android la lance quand il peut, avec du réseau"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alert.lastSent"
+msgid "dernière alerte {when}"
+msgstr ""
+
+msgctxt "alert.noneSent"
+msgid "aucune alerte envoyée"
+msgstr ""
+
+msgctxt "alert.testSent"
+msgid "Notification de test envoyée : regarde en haut de l’écran."
+msgstr ""
+
+msgctxt "alert.allowPlease"
+msgid "Autorise les notifications pour recevoir les alertes."
+msgstr ""
+
+msgctxt "alert.watchedPlace"
+msgid "Lieu surveillé"
+msgstr ""
+
+msgctxt "alert.weatherAlert"
+msgid "Alerte météo"
+msgstr ""
+
+msgctxt "alert.on"
+msgid "Alertes activées"
+msgstr ""
+
+msgctxt "alert.off"
+msgid "Alertes désactivées"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.spots"
+msgid "{n} spot enregistré"
+msgid_plural "{n} spots enregistrés"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.count"
+msgid "{n} / {total} spot avec prévisions enregistrées"
+msgid_plural "{n} / {total} spots avec prévisions enregistrées"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.savedOn"
+msgid "Enregistré {date}"
+msgstr ""
+
+msgctxt "offline.emptySelection"
+msgid "Aucun spot dans cette sélection."
+msgstr ""
+
+msgctxt "offline.noStorage"
+msgid "Stockage local indisponible."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.progress"
+msgid "{done} enregistrés · {failed} échecs / {total}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.spotsZone"
+msgid "💧 Eau autour des spots : zone {i} / {n}…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.zones"
+msgid "{n} zone d’eau enregistrée"
+msgid_plural "{n} zones d’eau enregistrées"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.unreachable"
+msgid "{n} injoignable"
+msgid_plural "{n} injoignables"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.capped"
+msgid "({n} zones au plus par téléchargement)"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.done"
+msgid "{done} téléchargés, {failed} échecs."
+msgstr ""
+
+msgctxt "offline.aires"
+msgid "Aires et vidanges d’Europe intégrées"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.airesDate"
+msgid "(données du {date})"
+msgstr ""
+
+msgctxt "offline.water.noStorage"
+msgid "Stockage local indisponible : l’eau n’est pas gardée."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.points"
+msgid "{n} point d’eau dans"
+msgid_plural "{n} points d’eau dans"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.inZones"
+msgid "{n} zone"
+msgid_plural "{n} zones"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.oldest"
+msgid "la plus ancienne {when}"
+msgstr ""
+
+msgctxt "offline.water.none"
+msgid "Aucune eau enregistrée pour l’instant."
+msgstr ""
+
+msgctxt "offline.noNetwork"
+msgid "Pas de réseau pour l’instant."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.zone"
+msgid "💧 Zone {i} / {n}…"
+msgstr ""
+
+msgctxt "offline.stopped"
+msgid "Arrêté."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "offline.water.partial"
+msgid "Eau enregistrée en partie ({n} zone injoignable)."
+msgid_plural "Eau enregistrée en partie ({n} zones injoignables)."
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "offline.water.saved"
+msgid "💧 Eau enregistrée autour de toi."
+msgstr ""
+
+msgctxt "offline.water.upToDate"
+msgid "💧 Déjà à jour autour de toi."
+msgstr ""
+
+msgctxt "offline.water.cleared"
+msgid "Eau enregistrée effacée."
+msgstr ""
+
+msgctxt "alert.now"
+msgid "maintenant"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alert.from"
+msgid "dès {h}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alert.fromTomorrow"
+msgid "dès demain {h}"
+msgstr ""
+
+msgctxt "alert.gusts"
+msgid "Rafales"
+msgstr ""
+
+msgctxt "alert.cold"
+msgid "Froid"
+msgstr ""
+
+msgctxt "alert.heat"
+msgid "Chaleur"
+msgstr ""
+
+msgctxt "alert.noPlace"
+msgid "Ajoute des favoris ou sélectionne un lieu."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alert.found"
+msgid "{n} lieu avec seuil dépassé"
+msgid_plural "{n} lieux avec seuil dépassé"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alert.unavailable"
+msgid "{n} indisponible"
+msgid_plural "{n} indisponibles"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.min"
+msgid "{n} min"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "time.hm"
+msgid "{h} h {m}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.fact.sun"
+msgid "+{n} h de soleil"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.fact.rain"
+msgid "pluie {there} % au lieu de {here} %"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.fact.gust"
+msgid "rafales {there} au lieu de {here} km/h"
+msgstr ""
+
+msgctxt "move.fact.calmer"
+msgid "un peu plus calme"
+msgstr ""
+
+msgctxt "move.fact.nicer"
+msgid "un peu plus agréable"
+msgstr ""

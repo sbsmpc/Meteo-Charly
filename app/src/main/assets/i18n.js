@@ -43,7 +43,8 @@ const CharlyI18n = (() => {
   const ready = () => SUPPORTED.filter(l => dicts[l] && share(l) >= READY);
   function current() {
     if (!lang) {
-      const prefs = navigator.languages?.length ? navigator.languages : [navigator.language],
+      const nav = typeof navigator === 'object' ? navigator : {}, // hors navigateur (tests Node) : français
+        prefs = nav.languages?.length ? nav.languages : [nav.language],
         f = available().includes(forced()) ? forced() : null;
       lang = pick(prefs, f ? [...ready(), f] : ready(), f);
     }

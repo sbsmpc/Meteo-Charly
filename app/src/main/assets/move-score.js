@@ -12,9 +12,9 @@ const CharlyMove = (() => {
     SPEED = 65; // km/h moyens en van, pauses comprises
   const MAX_DRIVE = 3.5; // au-delà, ce n'est plus « bouger », c'est un voyage
   const BANDS = [
-    { id: 'near', label: 'Tout près', max: 0.75, min: 1 },
-    { id: 'hour', label: 'Une heure de route', max: 1.5, min: 1.5 },
-    { id: 'far', label: 'Le grand saut', max: MAX_DRIVE, min: 3 }
+    { id: 'near', max: 0.75, min: 1 }, // libellés : move.band.<id> (locales)
+    { id: 'hour', max: 1.5, min: 1.5 },
+    { id: 'far', max: MAX_DRIVE, min: 3 }
   ];
   // Poids par envie : soleil, sec, calme, douceur.
   const WANTS = {
@@ -35,7 +35,11 @@ const CharlyMove = (() => {
   const drive = km => (km * ROAD) / SPEED; // heures
   function duration(h) {
     const m = Math.max(5, Math.round((h * 60) / 5) * 5);
-    return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+    return m < 60
+      ? tr('time.min', { n: m })
+      : m % 60
+        ? tr('time.hm', { h: Math.floor(m / 60), m: String(m % 60).padStart(2, '0') })
+        : tr('time.h', { h: m / 60 });
   }
 
   // Une heure notée selon l'envie ; null si une donnée manque.
@@ -91,15 +95,15 @@ const CharlyMove = (() => {
   function facts(here, there, want, ideal) {
     const out = [];
     const sun = Math.round(there.sunHours - here.sunHours);
-    if (sun >= 1) out.push('+' + sun + ' h de soleil');
+    if (sun >= 1) out.push(tr('move.fact.sun', { n: sun }));
     if (here.probMax - there.probMax >= 25)
-      out.push('pluie ' + Math.round(there.probMax) + ' % au lieu de ' + Math.round(here.probMax) + ' %');
+      out.push(tr('move.fact.rain', { there: Math.round(there.probMax), here: Math.round(here.probMax) }));
     if (here.gustMax - there.gustMax >= 15)
-      out.push('rafales ' + Math.round(there.gustMax) + ' au lieu de ' + Math.round(here.gustMax) + ' km/h');
+      out.push(tr('move.fact.gust', { there: Math.round(there.gustMax), here: Math.round(here.gustMax) }));
     const dt = Math.round(there.tMax - here.tMax);
     if (Math.abs(dt) >= 3 && Math.abs(there.tMax - ideal) < Math.abs(here.tMax - ideal))
       out.push((dt > 0 ? '+' : '−') + Math.abs(dt) + '°');
-    if (!out.length) out.push(want === 'calm' ? 'un peu plus calme' : 'un peu plus agréable');
+    if (!out.length) out.push(tr(want === 'calm' ? 'move.fact.calmer' : 'move.fact.nicer'));
     return out;
   }
 
