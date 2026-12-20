@@ -33,6 +33,59 @@ const store = {
   }
 };
 CharlyI18n.start(); // #81 : langue et textes de la page, avant tout rendu
+/* #81 : textes affichés par Java (notifications, messages, sélecteurs), dans la langue de l'appli. Java garde
+   son français en secours. Clé côté Java → clé du dictionnaire (plusieurs reprennent des textes de l'appli). */
+const NATIVE_TEXTS = {
+  'files.pickerFailed': 'native.files.pickerFailed',
+  'gpx.tooBig': 'native.gpx.tooBig',
+  'gpx.tooBigMax': 'native.gpx.tooBigMax',
+  'gpx.interrupted': 'native.gpx.interrupted',
+  'gpx.exported': 'native.gpx.exported',
+  'gpx.ioError': 'native.gpx.ioError',
+  'share.none': 'native.share.none',
+  'share.chooser': 'native.share.chooser',
+  'clip.coords': 'search.gps',
+  'photos.choose': 'native.photos.choose',
+  'photos.noCamera': 'native.photos.noCamera',
+  'photos.noGallery': 'native.photos.noGallery',
+  'photos.unreadable': 'native.photos.unreadable',
+  'photos.max': 'native.photos.max',
+  'channel.alerts': 'native.channel.alerts',
+  'channel.alertsDesc': 'native.channel.alertsDesc',
+  'channel.night': 'native.channel.night',
+  'channel.nightDesc': 'native.channel.nightDesc',
+  'test.title': 'native.test.title',
+  'test.text': 'native.test.text',
+  'alerts.title': 'native.alerts.title',
+  'alerts.next24': 'native.alerts.next24',
+  'alerts.more': 'native.alerts.more',
+  'alerts.line': 'native.alerts.line',
+  spot: 'app.spot',
+  hour: 'time.h',
+  'when.now': 'alert.now',
+  'when.today': 'alert.from',
+  'when.tomorrow': 'alert.fromTomorrow',
+  'kind.wind': 'alert.gusts',
+  'kind.rain': 'wx.rain',
+  'kind.cold': 'alert.cold',
+  'kind.heat': 'alert.heat',
+  'kind.storm': 'wx.storms'
+};
+function nativeTexts() {
+  // Dans la notification, « rafales 70 km/h, pluie 80 % » : minuscule, sauf en allemand (noms communs).
+  const lower = v => (CharlyI18n.lang === 'de' ? v : v.charAt(0).toLocaleLowerCase(CharlyI18n.locale) + v.slice(1));
+  return Object.fromEntries(
+    Object.entries(NATIVE_TEXTS).map(([k, key]) => {
+      const v = CharlyI18n.raw(key);
+      return [k, k.startsWith('kind.') ? lower(v) : v];
+    })
+  );
+}
+try {
+  window.CharlyBridge?.texts?.(JSON.stringify(nativeTexts()));
+} catch (e) {
+  /* ancienne appli sans ce pont */
+}
 try {
   localStorage.removeItem('weather-cache');
 } catch (e) {

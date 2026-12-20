@@ -3967,3 +3967,103 @@ msgstr ""
 msgctxt "spotData.imported"
 msgid "Spot importé"
 msgstr ""
+
+msgctxt "native.files.pickerFailed"
+msgid "Impossible d’ouvrir le sélecteur de fichiers."
+msgstr ""
+
+msgctxt "native.gpx.tooBig"
+msgid "Fichier GPX trop volumineux."
+msgstr ""
+
+msgctxt "native.gpx.tooBigMax"
+msgid "Fichier GPX trop volumineux (10 Mo maximum)."
+msgstr ""
+
+msgctxt "native.gpx.interrupted"
+msgid "Export interrompu, réessayez."
+msgstr ""
+
+msgctxt "native.gpx.exported"
+msgid "Export GPX terminé."
+msgstr ""
+
+msgctxt "native.gpx.ioError"
+msgid "Erreur de lecture ou d’écriture du fichier GPX."
+msgstr ""
+
+msgctxt "native.share.none"
+msgid "Aucune application pour partager."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "native.share.chooser"
+msgid "Partager « {title} »"
+msgstr ""
+
+msgctxt "native.photos.choose"
+msgid "Choisir des photos"
+msgstr ""
+
+msgctxt "native.photos.noCamera"
+msgid "Aucune application d’appareil photo."
+msgstr ""
+
+msgctxt "native.photos.noGallery"
+msgid "Impossible d’ouvrir la galerie."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "native.photos.unreadable"
+msgid "Une photo n’a pas pu être lue."
+msgid_plural "{n} photos n’ont pas pu être lues."
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "native.photos.max"
+msgid "6 photos au plus par spot."
+msgstr ""
+
+msgctxt "native.channel.alerts"
+msgid "Alertes météo"
+msgstr ""
+
+msgctxt "native.channel.alertsDesc"
+msgid "Seuils dépassés sur tes spots, et alertes imminentes la nuit."
+msgstr ""
+
+msgctxt "native.channel.night"
+msgid "Alertes météo de nuit (silencieuses)"
+msgstr ""
+
+msgctxt "native.channel.nightDesc"
+msgid "Entre 22 h et 7 h, sans son ni vibration, sauf alerte imminente."
+msgstr ""
+
+msgctxt "native.test.title"
+msgid "Météo Charly · test"
+msgstr ""
+
+msgctxt "native.test.text"
+msgid "Les alertes météo arrivent bien sur ce téléphone."
+msgstr ""
+
+msgctxt "native.alerts.title"
+msgid "Météo Charly · seuils dépassés"
+msgstr ""
+
+msgctxt "native.alerts.next24"
+msgid "Prévisions · prochaines 24 h"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "native.alerts.more"
+msgid "+{n} lieu"
+msgid_plural "+{n} lieux"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "native.alerts.line"
+msgid "{name} : {text}"
+msgstr ""

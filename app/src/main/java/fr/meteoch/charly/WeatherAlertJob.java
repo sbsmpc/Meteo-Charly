@@ -67,31 +67,36 @@ public class WeatherAlertJob extends JobService {
     else if(low?v<x.peak:v>x.peak)x.peak=v;
   }
   /** « dès 14 h », « dès demain 3 h » ou « maintenant », en heure du téléphone. */
-  static String when(long t,long now){
-    if(t<=now+1800)return "maintenant";
+  static String when(Context x,long t,long now){
+    if(t<=now+1800)return Texts.get(x,"when.now","maintenant");
     Calendar c=Calendar.getInstance(),n=Calendar.getInstance();c.setTimeInMillis(t*1000);n.setTimeInMillis(now*1000);
     boolean today=c.get(Calendar.DAY_OF_YEAR)==n.get(Calendar.DAY_OF_YEAR)&&c.get(Calendar.YEAR)==n.get(Calendar.YEAR);
-    return "dès "+(today?"":"demain ")+c.get(Calendar.HOUR_OF_DAY)+" h";
+    String h=Texts.get(x,"hour","{h} h","h",c.get(Calendar.HOUR_OF_DAY));
+    return today?Texts.get(x,"when.today","dès {h}","h",h):Texts.get(x,"when.tomorrow","dès demain {h}","h",h);
   }
-  private static String text(Hit x,long now){
-    String w=when(x.first,now);
+  private static String text(Context c,Hit x,long now){
+    String w=when(c,x.first,now),v=" "+Math.round(x.peak);
     switch(x.type){
-      case "wind":return "rafales "+Math.round(x.peak)+" km/h "+w;
-      case "rain":return "pluie "+Math.round(x.peak)+" % "+w;
-      case "cold":return "froid "+Math.round(x.peak)+" °C "+w;
-      case "heat":return "chaleur "+Math.round(x.peak)+" °C "+w;
-      default:return "orages "+w;
+      case "wind":return Texts.get(c,"kind.wind","rafales")+v+" km/h "+w;
+      case "rain":return Texts.get(c,"kind.rain","pluie")+v+" % "+w;
+      case "cold":return Texts.get(c,"kind.cold","froid")+v+" °C "+w;
+      case "heat":return Texts.get(c,"kind.heat","chaleur")+v+" °C "+w;
+      default:return Texts.get(c,"kind.storm","orages")+" "+w;
     }
   }
   /** 4.7 (#99) : la nuit (22 h – 7 h), seule une alerte imminente (orage ou rafales dans les 6 h) fait du bruit. */
   static boolean quietHours(long now){Calendar c=Calendar.getInstance();c.setTimeInMillis(now*1000);int h=c.get(Calendar.HOUR_OF_DAY);return h>=22||h<7;}
   private static boolean urgent(Hit x,long now){return ("storm".equals(x.type)||"wind".equals(x.type))&&x.first<=now+6*3600;}
-  static void channels(NotificationManager nm){
-    NotificationChannel loud=new NotificationChannel(CHANNEL,"Alertes météo",NotificationManager.IMPORTANCE_DEFAULT);
-    loud.setDescription("Seuils dépassés sur tes spots, et alertes imminentes la nuit.");
-    NotificationChannel quiet=new NotificationChannel(CHANNEL_QUIET,"Alertes météo de nuit (silencieuses)",NotificationManager.IMPORTANCE_LOW);
-    quiet.setDescription("Entre 22 h et 7 h, sans son ni vibration, sauf alerte imminente.");
+  static void channels(Context c,NotificationManager nm){
+    NotificationChannel loud=new NotificationChannel(CHANNEL,Texts.get(c,"channel.alerts","Alertes météo"),NotificationManager.IMPORTANCE_DEFAULT);
+    loud.setDescription(Texts.get(c,"channel.alertsDesc","Seuils dépassés sur tes spots, et alertes imminentes la nuit."));
+    NotificationChannel quiet=new NotificationChannel(CHANNEL_QUIET,Texts.get(c,"channel.night","Alertes météo de nuit (silencieuses)"),NotificationManager.IMPORTANCE_LOW);
+    quiet.setDescription(Texts.get(c,"channel.nightDesc","Entre 22 h et 7 h, sans son ni vibration, sauf alerte imminente."));
     nm.createNotificationChannel(loud);nm.createNotificationChannel(quiet);
+  }
+  /** #81 : canaux déjà créés renommés dans la langue de l'appli (Android garde leurs réglages). */
+  static void renameChannels(Context c){
+    try{NotificationManager nm=c.getSystemService(NotificationManager.class);if(nm.getNotificationChannel(CHANNEL)!=null)channels(c,nm);}catch(Exception ignored){}
   }
   private static int icon(Context c){int i=c.getResources().getIdentifier("ic_notify","drawable",c.getPackageName());return i!=0?i:android.R.drawable.ic_dialog_info;}
   /** Toucher la notification rouvre l'app existante et lui confie le lieu (lu par takeAlertSpot). */
@@ -104,9 +109,9 @@ public class WeatherAlertJob extends JobService {
   static boolean test(Context c){
     NotificationManager nm=c.getSystemService(NotificationManager.class);
     if(!nm.areNotificationsEnabled())return false;
-    channels(nm);
-    nm.notify(ID+1,new Notification.Builder(c,CHANNEL).setSmallIcon(icon(c)).setContentTitle("Météo Charly · test")
-      .setContentText("Les alertes météo arrivent bien sur ce téléphone.").setContentIntent(open(c,ID+1,null)).setAutoCancel(true).build());
+    channels(c,nm);
+    nm.notify(ID+1,new Notification.Builder(c,CHANNEL).setSmallIcon(icon(c)).setContentTitle(Texts.get(c,"test.title","Météo Charly · test"))
+      .setContentText(Texts.get(c,"test.text","Les alertes météo arrivent bien sur ce téléphone.")).setContentIntent(open(c,ID+1,null)).setAutoCancel(true).build());
     return true;
   }
   /** État lu par l'écran Alertes : notifications permises, vérification planifiée, dernières vérification et alerte. */
@@ -118,6 +123,9 @@ public class WeatherAlertJob extends JobService {
         .put("lastCheck",p.getLong("lastCheck",0)).put("lastSent",p.getLong("lastSent",0)).put("lastText",p.getString("lastText","")).toString();
     }catch(Exception e){return "{}";}
   }
+  private String name(JSONObject place){return place.optString("name",Texts.get(this,"spot","Spot"));}
+  /** « Spot : rafales 70 km/h dès 14 h » */
+  private String line(JSONObject place,String text){return Texts.get(this,"alerts.line","{name} : {text}","name",name(place),"text",text);}
   private void check() throws Exception{
     JSONObject cfg=new JSONObject(prefs(this).getString("config","{}"));
     if(!cfg.optBoolean("enabled"))return;
@@ -163,7 +171,7 @@ public class WeatherAlertJob extends JobService {
           for(Hit x:hits.values()){
             String key="seen:"+place.optString("lat")+","+place.optString("lon")+":"+x.type;
             if(now-prefs(this).getLong(key,0)<12*3600)continue;
-            fresh.add(text(x,now));if(urgent(x,now))loud=true;
+            fresh.add(text(this,x,now));if(urgent(x,now))loud=true;
             if(seen==null)seen=prefs(this).edit();seen.putLong(key,now);
           }
           if(fresh.length()>0){hitPlaces.add(place);lines.add(fresh.toString());}
@@ -172,25 +180,25 @@ public class WeatherAlertJob extends JobService {
     }
     SharedPreferences.Editor e=seen!=null?seen:prefs(this).edit();
     if(checked)e.putLong("lastCheck",now);
-    if(!lines.isEmpty()){e.putLong("lastSent",now);e.putString("lastText",hitPlaces.get(0).optString("name","Spot")+" : "+lines.get(0)+(lines.size()>1?" (+"+(lines.size()-1)+")":""));}
+    if(!lines.isEmpty()){e.putLong("lastSent",now);e.putString("lastText",line(hitPlaces.get(0),lines.get(0))+(lines.size()>1?" (+"+(lines.size()-1)+")":""));}
     e.apply();
     if(cancelled||lines.isEmpty()||!new JSONObject(prefs(this).getString("config","{}")).optBoolean("enabled"))return;
-    channels(nm);
+    channels(this,nm);
     String channel=loud?CHANNEL:CHANNEL_QUIET;
     // 4.7 (#99) : une notification par lieu (toucher ouvre ce spot), regroupées sous un résumé.
     int shown=Math.min(lines.size(),6);
-    Notification.InboxStyle style=new Notification.InboxStyle().setBigContentTitle("Prévisions · prochaines 24 h");
+    Notification.InboxStyle style=new Notification.InboxStyle().setBigContentTitle(Texts.get(this,"alerts.next24","Prévisions · prochaines 24 h"));
     for(int i=0;i<shown;i++){
-      JSONObject place=hitPlaces.get(i);String name=place.optString("name","Spot");
+      JSONObject place=hitPlaces.get(i);String name=name(place);
       int id=2000+Math.floorMod((place.optString("lat")+","+place.optString("lon")).hashCode(),100000);
       nm.notify(id,new Notification.Builder(this,channel).setSmallIcon(icon(this)).setContentTitle(name)
         .setContentText(lines.get(i)).setStyle(new Notification.BigTextStyle().bigText(lines.get(i)))
         .setGroup(GROUP).setContentIntent(open(this,id,place)).setAutoCancel(true).setWhen(now*1000).setShowWhen(true).build());
-      style.addLine(name+" : "+lines.get(i));
+      style.addLine(line(place,lines.get(i)));
     }
-    if(lines.size()>shown)style.setSummaryText("+"+(lines.size()-shown)+" lieux");
-    nm.notify(ID,new Notification.Builder(this,channel).setSmallIcon(icon(this)).setContentTitle("Météo Charly · seuils dépassés")
-      .setContentText(hitPlaces.get(0).optString("name","Spot")+" : "+lines.get(0)).setStyle(style).setGroup(GROUP).setGroupSummary(true)
+    if(lines.size()>shown)style.setSummaryText(Texts.plural(this,"alerts.more",lines.size()-shown,"+{n} lieu","+{n} lieux"));
+    nm.notify(ID,new Notification.Builder(this,channel).setSmallIcon(icon(this)).setContentTitle(Texts.get(this,"alerts.title","Météo Charly · seuils dépassés"))
+      .setContentText(line(hitPlaces.get(0),lines.get(0))).setStyle(style).setGroup(GROUP).setGroupSummary(true)
       .setContentIntent(open(this,ID,lines.size()==1?hitPlaces.get(0):null)).setAutoCancel(true).build());
   }
 }
