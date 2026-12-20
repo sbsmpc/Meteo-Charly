@@ -32,6 +32,7 @@ const store = {
     }
   }
 };
+CharlyI18n.start(); // #81 : langue et textes de la page, avant tout rendu
 try {
   localStorage.removeItem('weather-cache');
 } catch (e) {
@@ -112,7 +113,7 @@ const isoDay = d => {
   const x = dateFor(d);
   return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
 };
-const fmt = (o, d) => new Intl.DateTimeFormat('fr-FR', o).format(d);
+const fmt = (o, d) => new Intl.DateTimeFormat(CharlyI18n.locale, o).format(d);
 const key = c => c.lat.toFixed(3) + ',' + c.lon.toFixed(3);
 const norm = s =>
   String(s)
@@ -120,7 +121,7 @@ const norm = s =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const mm = v => (Math.round(v * 10) / 10).toLocaleString('fr-FR') + ' mm';
+const mm = v => (Math.round(v * 10) / 10).toLocaleString(CharlyI18n.locale) + ' mm';
 // 3.3 : une requête réseau ne reste plus suspendue indéfiniment (réseau de camping, 4G faible…).
 function withTimeout(signal, ms) {
   const t = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : null;
@@ -134,7 +135,13 @@ function ago(t) {
   if (m < 60) return 'il y a ' + m + ' min';
   if (m < 24 * 60) return 'il y a ' + Math.round(m / 60) + ' h';
   return (
-    'le ' + new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+    'le ' +
+    new Date(t).toLocaleString(CharlyI18n.locale, {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
   );
 }
 // Copie « lat, lon » (6 décimales) : pont Android, sinon presse-papiers du navigateur. Renvoie true si réussi.
@@ -588,7 +595,7 @@ function openAbout() {
     v = typeof Vehicle === 'object' ? Vehicle.get() : {};
   const items = [
     mine
-      ? mine.toLocaleString('fr-FR') +
+      ? mine.toLocaleString(CharlyI18n.locale) +
         ' spot' +
         (mine > 1 ? 's' : '') +
         (avoid ? ' et ' + avoid + ' lieu' + (avoid > 1 ? 'x' : '') + ' à éviter' : '')
@@ -632,11 +639,11 @@ function openAbout() {
     aires.textContent =
       !A || A.failed
         ? 'Aires embarquées indisponibles dans cette version'
-        : A.places.length.toLocaleString('fr-FR') +
+        : A.places.length.toLocaleString(CharlyI18n.locale) +
           ' aires, parkings et vidanges embarqués' +
           (A.generated
             ? ' (OpenStreetMap du ' +
-              new Date(A.generated + 'T12:00:00').toLocaleDateString('fr-FR', {
+              new Date(A.generated + 'T12:00:00').toLocaleDateString(CharlyI18n.locale, {
                 day: 'numeric',
                 month: 'long',
                 year: 'numeric'

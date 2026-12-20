@@ -343,7 +343,7 @@
 
   const fmtHours = v => {
     const r = Math.round(v * 2) / 2;
-    return r.toLocaleString('fr-FR') + ' bonne' + (r > 1 ? 's' : '') + ' heure' + (r > 1 ? 's' : '');
+    return r.toLocaleString(CharlyI18n.locale) + ' bonne' + (r > 1 ? 's' : '') + ' heure' + (r > 1 ? 's' : '');
   };
   function skyOf(s) {
     if (s.probMax >= 60 && s.rain >= 1) return '🌧️';

@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.8 (en préparation)
+- **Traductions, fondation** (#81) : l'app sait choisir sa langue (celle du téléphone, sinon l'anglais, sinon le français) et formater dates et nombres selon elle. Rien ne change encore à l'écran : seul le français existe. Le réglage « Langue » apparaîtra dans Plus › Apparence avec la deuxième langue.
+
 ## 4.7.0 — Alertes météo fiables, même là où l’on dort
 - **Alertes météo fiables et lisibles** (#99) : la notification dit quoi, combien et quand (« Col venteux : rafales 85 km/h dès 14 h »), une par lieu, et la toucher ouvre le spot. La nuit (22 h – 7 h), elle arrive sans son, sauf orage ou rafales dans les 6 h. Une alerte déjà signalée ne revient pas quand une autre s'y ajoute. L'écran Alertes dit si Android bloque les notifications (bouton vers les réglages), quand a eu lieu la dernière vérification et la dernière alerte, et propose **🔔 Tester une notification**.
 - **Alertes là où je dors** (#88) : la dernière position connue ou la destination « Y aller » est surveillée 36 h, même hors favoris, arrondie à ~1 km et sans GPS en arrière-plan (option cochée par défaut, confidentialité mise à jour).

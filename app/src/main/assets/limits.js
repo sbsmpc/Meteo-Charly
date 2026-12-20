@@ -71,7 +71,9 @@ const CharlyLimits = (() => {
     }
     return out;
   }
-  const fr = (v, d) => v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  // #81 : format de la langue choisie (français hors de l'app, par exemple dans les tests Node).
+  const locale = () => (typeof CharlyI18n === 'object' ? CharlyI18n.locale : 'fr-FR'),
+    fr = (v, d) => v.toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d });
   const meters = v => fr(v, 2) + ' m',
     tons = v => fr(v, v % 1 ? 1 : 0) + ' t';
   // Ce qui coince pour ce véhicule : [] si tout passe (ou si on ne sait pas).
