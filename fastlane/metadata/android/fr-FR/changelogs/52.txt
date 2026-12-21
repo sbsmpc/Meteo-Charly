@@ -1,0 +1,4 @@
+• Mes spots, nouvel écran : les spots les plus proches d'abord, numérotés, avec distance, météo de l'heure et mini-carte.
+• Tri et filtres en pastilles (Près de moi, A → Z, Favoris, À éviter) ; GPX et partage dans le menu ⋯.
+• Fermer Réglages, Mon véhicule ou Mon solaire ramène à Plus.
+• Bouger : un glissé horizontal entre les propositions n'agrandit plus le panneau.
