@@ -309,7 +309,11 @@
   }
   function closeEditor() {
     editor.close();
-    picking = false;
+    if (picking) {
+      picking = false;
+      document.body.classList.remove('spot-picking');
+      picker.hidden = true;
+    }
     if (returnToManager) openManager();
   }
   $('manageSpots').onclick = openManager;
@@ -401,9 +405,36 @@
       return;
     }
     editor.close();
-    picking = true;
-    status(tr('spots.pick'));
+    startPicking();
   };
+  // #143 : choisir sur la carte se voit : une cible au centre de la carte (panneaux rangés), la carte glisse
+  // dessous, « Placer ici » valide. Un toucher sur la carte place toujours le spot directement.
+  const picker = $('spotPicker');
+  function startPicking() {
+    picking = true;
+    document.body.classList.add('spot-picking');
+    picker.hidden = false;
+    const coord = id => parseFloat($(id).value.trim().replace(',', '.')),
+      lat = coord('spotLat'),
+      lon = coord('spotLon');
+    if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180)
+      map.jumpTo({ center: [lon, lat] });
+    requestAnimationFrame(() => map.resize());
+  }
+  function stopPicking(ll) {
+    picking = false;
+    document.body.classList.remove('spot-picking');
+    picker.hidden = true;
+    status('');
+    if (ll) {
+      $('spotLat').value = ll.lat.toFixed(7);
+      $('spotLon').value = ll.lng.toFixed(7);
+    }
+    requestAnimationFrame(() => map?.resize());
+    editor.showModal();
+  }
+  $('spotPickOk').onclick = () => stopPicking(map.getCenter());
+  $('spotPickCancel').onclick = () => stopPicking();
   Charly.addSpotAt = (lat, lon, name = '', category = '', description = '', avoid = false, paid = false) =>
     openEditor({ lat, lon, name, category, description, avoid, paid }, false);
   Charly.toggleFavorite = id => persist(SPOTS.map(x => (x.id === id ? { ...x, favorite: !x.favorite } : x)));
@@ -413,9 +444,7 @@
   };
   onBack(70, () => {
     if (picking) {
-      picking = false;
-      status('');
-      editor.showModal();
+      stopPicking();
       return true;
     }
     if (editor.open) {
@@ -484,12 +513,8 @@
     map.on('zoomstart', cancel);
     map.on('click', e => {
       if (!picking) return;
-      picking = false;
       suppressClickUntil = Date.now() + 300;
-      $('spotLat').value = e.lngLat.lat.toFixed(7);
-      $('spotLon').value = e.lngLat.lng.toFixed(7);
-      status('');
-      editor.showModal();
+      stopPicking(e.lngLat);
     });
     el.addEventListener('contextmenu', e => {
       e.preventDefault();

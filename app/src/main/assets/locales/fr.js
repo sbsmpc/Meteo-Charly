@@ -134,7 +134,6 @@ CharlyI18n.add('fr', {
   'ui.layerDialog.1': 'EXPLORER LA CARTE',
   'ui.layerDialog.3':
     'Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte.',
-  'ui.solarSettings.1': '☀️ Mon installation solaire',
   'ui.solarSettings.2':
     'Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre.',
   'ui.solarSettings.3': 'Puissance des panneaux (Wc)',
@@ -637,7 +636,8 @@ CharlyI18n.add('fr', {
   'spots.locating': 'Recherche de la position…',
   'spots.geoFailed': 'Position indisponible ou refusée.',
   'spots.noMap': 'Carte indisponible.',
-  'spots.pick': 'Touche la carte pour choisir le spot. Retour pour annuler.',
+  'spots.pick': 'Fais glisser la carte pour placer le spot sous la cible, ou touche l’endroit voulu.',
+  'spots.pickHere': 'Placer ici',
   'spots.importAndroid': 'Import disponible dans l’application Android.',
   'spots.exportAndroid': 'Export disponible dans l’application Android.',
   'spots.restore.ask': 'Restaurer aussi les catégories, favoris, lieux à éviter et listes des spots déjà présents ?',

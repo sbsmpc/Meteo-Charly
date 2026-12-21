@@ -89,23 +89,44 @@
     grip = document.querySelector('.sheet-grip');
   let start = null,
     suppress = false;
+  // #135 : le geste agit dès 24 px parcourus, sans attendre le lâcher, que la WebView d'Android annule parfois
+  // (pointercancel) : le panneau ne s'agrandissait pas. Au-delà de 180 px, il passe un second cran.
+  let base = null,
+    done = 0;
   grip.addEventListener('pointerdown', e => {
     if (e.button !== 0 || e.target.closest('.sheet-levels')) return;
     start = e.clientY;
-    grip.setPointerCapture(e.pointerId);
+    base = sheetMode;
+    done = 0;
+    try {
+      grip.setPointerCapture(e.pointerId);
+    } catch {
+      /* pointeur déjà relâché */
+    }
   });
-  grip.addEventListener('pointerup', e => {
+  const follow = e => {
     if (start === null) return;
-    const dy = e.clientY - start;
-    start = null;
-    if (Math.abs(dy) < 24) return;
+    const dy = e.clientY - start,
+      steps = Math.abs(dy) > 180 ? 2 : Math.abs(dy) >= 24 ? 1 : 0;
+    if (steps <= done) return;
+    done = steps;
     suppress = true;
     const modes = ['immersive', 'compact', 'detail'],
-      steps = Math.abs(dy) > 180 ? 2 : 1;
-    setSheetMode(modes[Math.max(0, Math.min(2, modes.indexOf(sheetMode) + (dy < 0 ? steps : -steps)))]);
-    setTimeout(() => (suppress = false), 300);
+      target = modes[Math.max(0, Math.min(2, modes.indexOf(base) + (dy < 0 ? steps : -steps)))];
+    if (target !== sheetMode) setSheetMode(target);
+  };
+  grip.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && !e.buttons) return;
+    follow(e);
   });
-  grip.addEventListener('pointercancel', () => (start = null));
+  // pointercancel ne donne pas de position fiable : on garde ce qui a déjà été fait.
+  const release = e => {
+    if (e.type === 'pointerup') follow(e);
+    if (start !== null && done) setTimeout(() => (suppress = false), 300);
+    start = null;
+  };
+  grip.addEventListener('pointerup', release);
+  grip.addEventListener('pointercancel', release);
   handle.addEventListener(
     'click',
     e => {

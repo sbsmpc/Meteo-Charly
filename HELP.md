@@ -46,7 +46,7 @@ Le bouton rond aux deux losanges, à droite de la carte, choisit ce que la carte
 
 - 🌤️ **Météo** : le pictogramme du ciel et la température.
 - 🌡️ **Températures**, 💧 **Pluie** (probabilité en %), ↑ **Vent** (la flèche montre où il souffle), 💨 **Rafales**, ☁️ **Nuages**.
-- ☀️ **Ensoleillement** et ⚡ **Production solaire** (pour tes panneaux : renseigne leur puissance dans « Mon installation solaire »).
+- ☀️ **Ensoleillement** et ⚡ **Production solaire** (pour tes panneaux : renseigne leur puissance dans **Plus › Mon solaire**).
 - 🧭 **Découverte** : activités, patrimoine et loisirs autour de la carte.
 - 🚰 **Points d'eau** et 🚐 **Aires & vidange**.
 
@@ -71,7 +71,7 @@ Tes spots sont tes lieux à toi : aires, criques, parkings, maisons d'amis. Ils 
 ![Ajouter un spot](aide/ajouter-spot.jpg)
 
 - Le plus simple : **appuie longuement sur la carte** à l'endroit voulu.
-- Ou touche la **★** de la barre de recherche › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte**. Tu peux aussi coller des coordonnées, même un lien Google Maps.
+- Ou touche la **★** de la barre de recherche › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte** : fais glisser la carte sous la cible rouge et touche **Placer ici** (ou touche directement l'endroit voulu). Tu peux aussi coller des coordonnées, même un lien Google Maps.
 
 Donne-lui un nom, une catégorie (nature, aire, camping…), coche **Favori ★** ou **Payant €** si besoin, puis **Enregistrer**. Chaque catégorie a son icône et sa couleur sur la carte.
 

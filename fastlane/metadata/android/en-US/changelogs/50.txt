@@ -1,0 +1,4 @@
+• Move on: the medium panel fits Charly's answer, no inner scrolling, and the whole panel can be dragged.
+• Add a spot › On the map: a target in the centre and a “Put it here” button.
+• My solar has its own window (More › My solar); the Map layers screen is lighter.
+• The panel grows more reliably when you drag it.

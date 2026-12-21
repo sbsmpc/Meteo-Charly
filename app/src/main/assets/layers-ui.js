@@ -139,19 +139,30 @@
     return true;
   });
   syncFold();
-  function open(solar = false) {
+  function open() {
     if ($('menuDialog').open) $('menuDialog').close();
-    $('solarWp').value = settings.wp;
-    $('solarEfficiency').value = settings.efficiency;
-    note();
-    $('solarSettings').open = solar;
     dlg.showModal();
   }
   function close() {
     dlg.close();
   }
+  // #146 : les réglages solaires ont leur propre fenêtre (carte Mon solaire de Plus, ⚙ de la carte soleil).
+  const solarDlg = $('solarDialog');
+  function openSolar() {
+    if ($('menuDialog').open) $('menuDialog').close();
+    $('solarWp').value = settings.wp;
+    $('solarEfficiency').value = settings.efficiency;
+    note();
+    solarDlg.showModal();
+  }
+  $('solarClose').onclick = () => solarDlg.close();
+  onBack(37, () => {
+    if (!solarDlg.open) return false;
+    solarDlg.close();
+    return true;
+  });
   $('layersFab').onclick = () => open();
-  $('solarOpen').onclick = () => open(true);
+  $('solarOpen').onclick = openSolar;
   legend.onclick = () => open();
   $('layerClose').onclick = close;
   dlg.addEventListener('cancel', e => {
@@ -213,10 +224,7 @@
   Charly.solarCard = data => {
     const box = h('section', 'solar-card');
     const header = h('div', 'solar-head');
-    header.append(
-      h('strong', null, tr('solar.title')),
-      btn('solar-config', '⚙', () => open(true), tr('menu.solar.sub'))
-    );
+    header.append(h('strong', null, tr('solar.title')), btn('solar-config', '⚙', openSolar, tr('menu.solar.sub')));
     const d = dayOf(data, day),
       v = WeatherLayers.energy(d?.radiation, settings.wp, settings.efficiency);
     const label = h(

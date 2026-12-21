@@ -561,10 +561,6 @@ msgctxt "ui.layerDialog.3"
 msgid "Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte."
 msgstr ""
 
-msgctxt "ui.solarSettings.1"
-msgid "☀️ Mon installation solaire"
-msgstr ""
-
 msgctxt "ui.solarSettings.2"
 msgid "Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre."
 msgstr ""
@@ -2559,7 +2555,11 @@ msgid "Carte indisponible."
 msgstr ""
 
 msgctxt "spots.pick"
-msgid "Touche la carte pour choisir le spot. Retour pour annuler."
+msgid "Fais glisser la carte pour placer le spot sous la cible, ou touche l’endroit voulu."
+msgstr ""
+
+msgctxt "spots.pickHere"
+msgid "Placer ici"
 msgstr ""
 
 msgctxt "spots.importAndroid"
