@@ -40,6 +40,7 @@ const tap = (id, km, name) => ({
       });
     });
     await page.addInitScript(() => {
+      localStorage.setItem('charly-alerts-preview', 'true'); // #165 : écran Alertes en pause dans l'app
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 9 }));
       localStorage.setItem('charly-reduce-motion', 'true');
       localStorage.setItem('charly-welcome-done', 'true');

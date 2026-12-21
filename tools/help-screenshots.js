@@ -132,6 +132,7 @@ const SHOTS = {
         });
         await page.addInitScript(() => {
           localStorage.setItem('charly-alerts', JSON.stringify({ enabled: true }));
+          localStorage.setItem('charly-alerts-preview', 'true'); // #165 : écran en pause dans l'app
           localStorage.setItem('charly-watched-spots', JSON.stringify(['exemple-2', 'exemple-4']));
         });
       }

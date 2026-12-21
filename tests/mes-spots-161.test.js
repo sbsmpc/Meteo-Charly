@@ -19,6 +19,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     page.on('pageerror', e => errors.push(e.message));
     await mockNetwork(page);
     await page.addInitScript(() => {
+      localStorage.setItem('charly-alerts-preview', 'true'); // #165 : écran Alertes en pause dans l'app
       if (sessionStorage.getItem('seeded')) return;
       sessionStorage.setItem('seeded', '1');
       localStorage.setItem('charly-reduce-motion', 'true');

@@ -15,6 +15,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await mockNetwork(page);
+    await page.addInitScript(() => localStorage.setItem('charly-alerts-preview', 'true')); // #165 : en pause dans l'app
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.waitForFunction(() => window.map && map.getStyle());
     const isOpen = id => page.evaluate(id => $(id).open, id);

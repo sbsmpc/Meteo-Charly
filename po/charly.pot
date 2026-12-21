@@ -873,6 +873,10 @@ msgctxt "ui.alertSettings"
 msgid "Ouvrir les réglages de notification"
 msgstr ""
 
+msgctxt "alerts.soon"
+msgid "Bientôt disponible"
+msgstr ""
+
 msgctxt "alerts.title"
 msgid "🔔 Alertes"
 msgstr ""
@@ -2047,6 +2051,10 @@ msgstr ""
 
 msgctxt "move.why.down"
 msgid "le serveur OpenStreetMap ne répond pas"
+msgstr ""
+
+msgctxt "move.why.offlineSoon"
+msgid "pas de réseau, et pas de robinets enregistrés ici"
 msgstr ""
 
 msgctxt "move.why.offline"

@@ -100,7 +100,7 @@ The green **★** in the search bar opens **Mes spots** (my spots), your whole l
 
 The chips sort (**Near me**, **A → Z** by country then name) or filter in one tap (**★ Favourites**, **⛔ To be avoided**). **Search and filter** unfolds the name search and the country, category and list filters; it shows how many filters are on. A spot's **⋮** shows its actions: favourite, open in the GPS app, edit, delete.
 
-The **⋯** at the top holds the rest: **import** or **export a GPX file**, **share the list** shown, **alerts and offline**, **add a place to avoid**, and **"Apply filters to the map too"** to show only the selection on the map. **＋ Add a spot** stays at the bottom of the screen.
+The **⋯** at the top holds the rest: **import** or **export a GPX file**, **share the list** shown, **add a place to avoid**, and **"Apply filters to the map too"** to show only the selection on the map. **＋ Add a spot** stays at the bottom of the screen.
 
 > 💡 **Back up!** Your spots live only on this phone. Export them as GPX from time to time (Charly reminds you) and keep the file elsewhere: email, computer, USB stick.
 
@@ -166,6 +166,8 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 
 ## 🔔 Weather alerts and offline use {#alertes}
 
+> ⏸️ **Paused.** Alerts are not active for now: in More, the **Alerts & offline** tile is greyed out. This section describes the screen as it will come back.
+
 ![Alerts and offline](aide/alertes.jpg)
 
 Plus › **Alerts & offline**. The screen has two tabs.
@@ -211,7 +213,7 @@ Tap **◎ My location**. If Charly explains that it needs your location, tap **�
 
 ### Does it work without a network? {#faq-hors-ligne}
 
-Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and downloaded forecasts (see [Weather alerts and offline use](#alertes)) stay available. The map and fresh forecasts need Internet.
+Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and the forecasts of your spots you have already viewed stay available. The map and fresh forecasts need Internet.
 
 ### How do I keep my spots when I change phone? {#faq-sauvegarde}
 

@@ -958,7 +958,8 @@
     const out = [];
     if (noBundle) out.push(tr('move.why.noBundle'));
     if (online === 'down') out.push(tr('move.why.down'));
-    if (online === 'offline') out.push(tr('move.why.offline'));
+    // #165 : alertes en pause, l'écran « Hors connexion » n'est pas joignable : pas de renvoi vers lui.
+    if (online === 'offline') out.push(tr(Charly.alertsPaused ? 'move.why.offlineSoon' : 'move.why.offline'));
     return out;
   }
   function renderWater(p, briefs, why) {

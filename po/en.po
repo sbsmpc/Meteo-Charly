@@ -873,6 +873,10 @@ msgctxt "ui.alertSettings"
 msgid "Ouvrir les réglages de notification"
 msgstr "Open notification settings"
 
+msgctxt "alerts.soon"
+msgid "Bientôt disponible"
+msgstr "Coming soon"
+
 msgctxt "alerts.title"
 msgid "🔔 Alertes"
 msgstr "🔔 Alerts"
@@ -2050,6 +2054,10 @@ msgstr "built-in service areas are missing from this version"
 msgctxt "move.why.down"
 msgid "le serveur OpenStreetMap ne répond pas"
 msgstr "OpenStreetMap server isn't responding"
+
+msgctxt "move.why.offlineSoon"
+msgid "pas de réseau, et pas de robinets enregistrés ici"
+msgstr "no network, and no taps saved here"
 
 msgctxt "move.why.offline"
 msgid "pas de réseau, et pas de robinets enregistrés ici (Plus › Alertes & hors connexion › 💧 Eau)"

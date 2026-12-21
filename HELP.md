@@ -98,7 +98,7 @@ La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. E
 
 Les pastilles trient (**Près de moi**, **A → Z** par pays puis par nom) ou filtrent d'un toucher (**★ Favoris**, **⛔ À éviter**). **Rechercher et filtrer** déplie la recherche par nom et les filtres par pays, catégorie ou liste ; le nombre de filtres actifs s'y affiche. Le **⋮** d'un spot montre ses actions : favori, ouvrir dans le GPS, modifier, supprimer.
 
-Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX**, **partager la liste** affichée, les **alertes et le hors ligne**, **ajouter un lieu à éviter**, et **« Filtres aussi sur la carte »** pour ne voir que la sélection sur la carte. **＋ Ajouter un spot** reste en bas de l'écran.
+Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX**, **partager la liste** affichée, **ajouter un lieu à éviter**, et **« Filtres aussi sur la carte »** pour ne voir que la sélection sur la carte. **＋ Ajouter un spot** reste en bas de l'écran.
 
 > 💡 **Sauvegarde !** Tes spots ne vivent que sur ce téléphone. Exporte-les en GPX de temps en temps (Charly te le rappelle) et garde le fichier ailleurs : e-mail, ordinateur, clé USB.
 
@@ -164,6 +164,8 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 
 ## 🔔 Alertes météo et hors connexion {#alertes}
 
+> ⏸️ **En pause.** Les alertes ne sont pas actives pour le moment : dans Plus, la tuile **Alertes & hors connexion** est grisée. Cette section décrit l'écran tel qu'il reviendra.
+
 ![Alertes et hors connexion](aide/alertes.jpg)
 
 Plus › **Alertes & hors connexion**. L'écran a deux onglets.
@@ -209,7 +211,7 @@ Touche **◎ Ma position**. Si Charly t'explique qu'il a besoin de ta position, 
 
 ### Ça marche sans réseau ? {#faq-hors-ligne}
 
-En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date) et les prévisions téléchargées (voir [Alertes et hors connexion](#alertes)) restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
+En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date) et les prévisions déjà consultées de tes spots restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
 
 ### Comment garder mes spots si je change de téléphone ? {#faq-sauvegarde}
 

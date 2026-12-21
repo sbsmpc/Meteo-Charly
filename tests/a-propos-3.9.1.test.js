@@ -104,12 +104,19 @@ const BUNDLE = {
       ),
       [
         ['vehicleOpen', 'Mon véhicule', '2,90 m'],
-        ['travelOpen', 'Alertes & hors connexion', 'Alertes désactivées · 0 spot enregistré'],
+        ['travelOpen', 'Alertes & hors connexion', 'Bientôt disponible'], // #165 : en pause
         ['solarOpen', 'Mon solaire', 'Configurer mes panneaux'],
         ['helpOpen', 'Aide', 'Le mode d’emploi illustré'],
         ['settingsOpen', 'Réglages', 'Auto · Français']
       ]
     );
+    // #165 : seule la tuile Alertes est inactive, et la toucher n'ouvre rien.
+    assert.equal(await page.getAttribute('#travelOpen', 'aria-disabled'), 'true');
+    assert.deepEqual(await page.$$eval('.menu-grid .menu-tile[aria-disabled]', els => els.map(e => e.id)), [
+      'travelOpen'
+    ]);
+    await page.click('#travelOpen', { force: true });
+    assert.equal(await page.evaluate(() => $('travelDialog').open || !$('menuDialog').open), false);
     assert.deepEqual(
       await page.$$eval('.menu-tile', els => els.map(e => e.querySelectorAll('svg').length)),
       [2, 2, 2, 2, 2],

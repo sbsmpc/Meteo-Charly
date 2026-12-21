@@ -84,6 +84,7 @@ const server = http.createServer((req, res) => {
       });
     });
     await page.addInitScript(() => {
+      localStorage.setItem('charly-alerts-preview', 'true'); // #165 : écran Alertes en pause dans l'app
       window.CharlyBridge = {
         configureAlerts: (cfg, ask) => {
           window.lastAlertConfig = JSON.parse(cfg);

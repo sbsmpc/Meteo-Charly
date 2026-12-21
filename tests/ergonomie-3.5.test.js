@@ -21,6 +21,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
     await mockNetwork(page);
     await page.addInitScript(() => {
+      localStorage.setItem('charly-alerts-preview', 'true'); // #165 : écran Alertes en pause dans l'app
       window.exported = [];
       window.zoomed = [];
       window.CharlyBridge = {
