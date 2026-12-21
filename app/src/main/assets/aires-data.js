@@ -52,6 +52,8 @@ const AiresData = (() => {
     if (!m) return null;
     const v = parseFloat((m[1] || m[2]).replace(',', '.'));
     if (!finite(v)) return null;
+    // Au-delà de 100 €, ce n'est pas une nuit (abonnement à l'année, coquille OSM) : payant, tarif inconnu.
+    if (v > 100) return { value: v, text: null };
     const unit = /night|nuit|noche|nacht|24\s*h|day|jour|d[ií]a|tag/i.test(charge) ? '/nuit' : '';
     return { value: v, text: String(v).replace('.', ',') + ' €' + unit };
   }

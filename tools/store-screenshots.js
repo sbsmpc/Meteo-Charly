@@ -2,6 +2,8 @@
 // Captures des stores (Fastlane : IzzyOnDroid, F-Droid, Google Play), 1080 × 1920, avec de VRAIES données réseau
 // (fond OpenFreeMap, météo Open-Meteo, lieux Postpass) et des spots d'EXEMPLE fictifs : jamais de vrais spots.
 //   node tools/store-screenshots.js            → fastlane/metadata/android/fr-FR/images/phoneScreenshots/1.png…
+//   node tools/store-screenshots.js --foldable → store/google-play/foldable/*.png (#78 : section « Pliable »
+//     de la Play Console, obligatoire dès avril 2027 ; formats acceptés 1:1, 4:3, 10:16, 16:10)
 // Chromium : variable CHROMIUM, sinon celui de Playwright.
 const { chromium } = require('playwright'),
   path = require('node:path'),
@@ -10,7 +12,9 @@ const { serve, launchArgs } = require('../tests/mock-network');
 const root = path.resolve(__dirname, '../app/src/main/assets'),
   out = path.resolve(__dirname, '../fastlane/metadata/android/fr-FR/images/phoneScreenshots'),
   // #44 : l'app n'existe qu'en français ; la fiche anglaise reprend les mêmes captures.
-  outEn = path.resolve(__dirname, '../fastlane/metadata/android/en-US/images/phoneScreenshots');
+  outEn = path.resolve(__dirname, '../fastlane/metadata/android/en-US/images/phoneScreenshots'),
+  outFold = path.resolve(__dirname, '../store/google-play/foldable'),
+  foldable = process.argv.includes('--foldable');
 
 // Spots fictifs autour de l'étang de Thau et des Cévennes, pour l'exemple.
 // 4.2 : chacun a sa catégorie (icône et couleur du type), deux sont payants (badge €).
@@ -36,17 +40,17 @@ const SAMPLE = [
 module.exports = { SAMPLE };
 if (require.main === module)
   (async () => {
-    fs.mkdirSync(out, { recursive: true });
-    fs.mkdirSync(outEn, { recursive: true });
+    fs.mkdirSync(foldable ? outFold : out, { recursive: true });
+    if (!foldable) fs.mkdirSync(outEn, { recursive: true });
     const server = await serve(root),
       browser = await chromium.launch({
         executablePath: process.env.CHROMIUM || chromium.executablePath(),
         args: launchArgs
       });
     const url = 'http://127.0.0.1:' + server.address().port;
-    async function shoot(n, { dark = false, steps, ready, reduce = false }) {
+    async function shoot(n, { dark = false, steps, ready, reduce = false, viewport = { width: 360, height: 640 } }) {
       const page = await browser.newPage({
-        viewport: { width: 360, height: 640 },
+        viewport,
         deviceScaleFactor: 3,
         timezoneId: 'Europe/Paris',
         locale: 'fr-FR',
@@ -79,11 +83,50 @@ if (require.main === module)
           .forEach(e => e.classList.remove('maplibregl-compact-show'))
       );
       await page.waitForTimeout(3500); // animations et tuiles
-      await page.screenshot({ path: path.join(out, n + '.png') });
-      fs.copyFileSync(path.join(out, n + '.png'), path.join(outEn, n + '.png'));
+      if (foldable) await page.screenshot({ path: path.join(outFold, n + '.png') });
+      else {
+        await page.screenshot({ path: path.join(out, n + '.png') });
+        fs.copyFileSync(path.join(out, n + '.png'), path.join(outEn, n + '.png'));
+      }
       console.log('✓ ' + n + '.png');
       await page.close();
     }
+    // #78 : pliables. Écran intérieur carré (1:1, 2106 px comme le profil foldable_1_1 de Google),
+    // intérieur 4:3 à plat, écran extérieur 10:16. Au moins trois, dont un 1:1.
+    const SQUARE = { width: 702, height: 702 },
+      WIDE = { width: 800, height: 600 },
+      OUTER = { width: 360, height: 576 };
+    if (foldable)
+      try {
+        await shoot('1-interieur-1x1-meteo', {
+          viewport: SQUARE,
+          steps: p => p.evaluate(() => selectSpot(0)),
+          ready: () =>
+            !document.querySelector('#place')?.hidden && /°/.test(document.querySelector('#place').textContent)
+        });
+        await shoot('2-interieur-1x1-bouger', {
+          viewport: SQUARE,
+          steps: p => p.click('#compareOpen'),
+          ready: () => !document.querySelector('#moveVerdict').hidden
+        });
+        await shoot('3-interieur-4x3-dormir', {
+          viewport: WIDE,
+          steps: p => p.click('#locate').then(() => p.click('#nightOpen')),
+          ready: () =>
+            document.querySelectorAll('.night-card').length >= 2 && document.querySelectorAll('.night-pin').length >= 2
+        });
+        await shoot('4-exterieur-10x16-eau', {
+          viewport: OUTER,
+          reduce: true,
+          steps: p => p.click('#waterTab'),
+          ready: () =>
+            !document.querySelector('#moveVerdict').hidden && document.querySelectorAll('.water-pin').length >= 2
+        });
+        return;
+      } finally {
+        await browser.close();
+        server.close();
+      }
     try {
       // 1. Météo : la fiche d'un spot, carte vivante.
       await shoot(1, {
