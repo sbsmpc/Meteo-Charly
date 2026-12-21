@@ -1,6 +1,7 @@
 # Historique des versions publiques
 
 ## 4.8.6 (en préparation)
+- **Mes spots, nouvel écran** (#161) : la liste suit le style des autres écrans (en-tête vert, cartes, bouton en bas). Elle s'ouvre sur ce qui t'entoure : les spots **les plus proches** d'abord, numérotés, avec la distance et la météo de l'heure quand la prévision est déjà là, et une **mini-carte** des six premiers (un toucher sur un numéro retrouve le spot). Des pastilles trient (**Près de moi**, **A → Z**) ou filtrent (**★ Favoris**, **⛔ À éviter**) ; recherche et filtres détaillés se replient sous **Rechercher et filtrer**. Import, export, partage, alertes, lieu à éviter et filtre de la carte passent dans le menu **⋯** ; les actions d'un spot derrière son **⋮**. **＋ Ajouter un spot** reste toujours visible.
 - **Bouger, panneau moyen qui grandissait tout seul** (#157) : dans « Je dois partir », passer d'une proposition à l'autre d'un glissé horizontal agrandissait le panneau. Le téléphone annule le geste pour faire défiler les cartes, et cette annulation était prise pour un glissé vers le haut. Seul un vrai glissé vertical change maintenant la taille du panneau.
 
 ## 4.8.5 — Bouger suit ta route et ton calque, nouveaux écrans Spot et Calques

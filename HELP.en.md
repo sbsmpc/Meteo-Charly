@@ -96,9 +96,11 @@ On a spot's card, **📷** takes a photo and **🖼️** adds one from the galle
 
 ![The Mes spots list](aide/mes-spots.jpg)
 
-The green **★** in the search bar opens **Mes spots** (my spots), your whole list. Tap the empty search field: your nearest favourites and recently viewed spots show up, ready to open. Search by name, filter by country, category or list, show only favourites or places to avoid. Tick **"Appliquer ces filtres à la carte"** to show only them on the map.
+The green **★** in the search bar opens **Mes spots** (my spots), your whole list. It starts with what is around you: the spots **nearest** to your position (otherwise to the chosen place or the map centre), numbered, with their distance and, when the forecast is already loaded, the weather for this hour. The **mini-map** at the top places the first six around you: tap a number to find that spot in the list. Tap the empty search field on the map: your nearest favourites and recently viewed spots show up too, ready to open.
 
-The buttons at the top also **import** or **export a GPX file** and **share the filtered list**.
+The chips sort (**Near me**, **A → Z** by country then name) or filter in one tap (**★ Favourites**, **⛔ To be avoided**). **Search and filter** unfolds the name search and the country, category and list filters; it shows how many filters are on. A spot's **⋮** shows its actions: favourite, open in the GPS app, edit, delete.
+
+The **⋯** at the top holds the rest: **import** or **export a GPX file**, **share the list** shown, **alerts and offline**, **add a place to avoid**, and **"Apply filters to the map too"** to show only the selection on the map. **＋ Add a spot** stays at the bottom of the screen.
 
 > 💡 **Back up!** Your spots live only on this phone. Export them as GPX from time to time (Charly reminds you) and keep the file elsewhere: email, computer, USB stick.
 

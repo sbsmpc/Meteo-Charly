@@ -94,9 +94,11 @@ Sur la fiche d'un spot, **📷** prend une photo et **🖼️** en ajoute depuis
 
 ![La liste Mes spots](aide/mes-spots.jpg)
 
-La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. Touche le champ de recherche vide : tes favoris les plus proches et tes spots vus récemment s'affichent, prêts à ouvrir. Tu peux chercher par nom, filtrer par pays, catégorie ou liste, n'afficher que tes favoris ou tes lieux à éviter. Coche **« Appliquer ces filtres à la carte »** pour ne voir qu'eux sur la carte.
+La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. Elle commence par ce qui t'entoure : les spots **les plus proches** de ta position (à défaut, du lieu choisi ou du centre de la carte), numérotés, avec leur distance et, si la prévision est déjà là, la météo de l'heure. La **mini-carte** du haut place les six premiers autour de toi : touche un numéro pour retrouver le spot dans la liste. Touche le champ de recherche vide de la carte : tes favoris les plus proches et tes spots vus récemment s'affichent aussi, prêts à ouvrir.
 
-Les boutons du haut permettent aussi d'**importer** ou d'**exporter un fichier GPX** et de **partager la liste** filtrée.
+Les pastilles trient (**Près de moi**, **A → Z** par pays puis par nom) ou filtrent d'un toucher (**★ Favoris**, **⛔ À éviter**). **Rechercher et filtrer** déplie la recherche par nom et les filtres par pays, catégorie ou liste ; le nombre de filtres actifs s'y affiche. Le **⋮** d'un spot montre ses actions : favori, ouvrir dans le GPS, modifier, supprimer.
+
+Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX**, **partager la liste** affichée, les **alertes et le hors ligne**, **ajouter un lieu à éviter**, et **« Filtres aussi sur la carte »** pour ne voir que la sélection sur la carte. **＋ Ajouter un spot** reste en bas de l'écran.
 
 > 💡 **Sauvegarde !** Tes spots ne vivent que sur ce téléphone. Exporte-les en GPX de temps en temps (Charly te le rappelle) et garde le fichier ailleurs : e-mail, ordinateur, clé USB.
 

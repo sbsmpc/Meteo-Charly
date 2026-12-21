@@ -1017,57 +1017,91 @@
         </button>
       </section>
     </dialog>
-    <dialog id="spotManager" class="spot-dialog">
-      <div class="spot-head">
+    <!-- #161 : Mes spots « autour de moi » : mini-carte, liste triée par distance avec la météo de chaque spot,
+         filtres en pastilles, GPX / partage / alertes dans le menu ⋯. -->
+    <dialog id="spotManager" class="spot-dialog spots-dialog">
+      <div class="spot-head add-head spots-head">
         <div>
+          <small data-i18n="app.nameCaps">MÉTÉO CHARLY</small>
           <h2 data-i18n="menu.spots">Mes spots</h2>
-          <small id="spotCount"></small>
+          <small id="spotCount" class="spots-count"></small>
         </div>
+        <button
+          id="spotMore"
+          type="button"
+          class="spots-more"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="spotMenu"
+          aria-label="Plus d’actions"
+          data-i18n-aria="spots.more.aria"
+        >
+          ⋯
+        </button>
         <button id="spotClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
-      <div class="spot-filters">
-        <input
-          id="spotSearch"
-          type="search"
-          placeholder="Rechercher un spot…"
-          aria-label="Rechercher un spot"
-          data-i18n-aria="ui.spotSearch.aria"
-          data-i18n-placeholder="ui.spotSearch.placeholder"
-        /><select id="spotCountryFilter" aria-label="Filtrer par pays" data-i18n-aria="ui.spotCountryFilter.aria">
-          <option value="" data-i18n="ui.spotCountryFilter.1">Tous les pays</option>
-        </select>
+      <div id="spotMenu" class="spots-menu" role="menu" hidden>
+        <button id="spotImport" type="button" role="menuitem" data-i18n="spots.menu.import">📥 Importer un GPX</button>
+        <button id="spotExport" type="button" role="menuitem" data-i18n="spots.menu.export">💾 Exporter un GPX</button>
+        <button id="spotShare" type="button" role="menuitem" data-i18n="ui.spotShare">📤 Partager la liste</button>
+        <button id="spotTravel" type="button" role="menuitem" data-i18n="ui.spotTravel">🔔 Alertes · hors ligne</button>
+        <button id="spotAddAvoid" type="button" role="menuitem" data-i18n="spots.menu.addAvoid">
+          ⛔ Ajouter un lieu à éviter
+        </button>
+        <label class="spots-menu-check"
+          ><input type="checkbox" id="spotMapFilter" />
+          <span data-i18n="spots.menu.mapFilter">🗺️ Filtres aussi sur la carte</span></label
+        >
       </div>
-      <div class="spot-filters">
-        <select id="spotCategoryFilter" aria-label="Catégorie" data-i18n-aria="common.category"></select
-        ><select id="spotListFilter" aria-label="Liste" data-i18n-aria="ui.spotListFilter.aria"></select>
+      <div class="spots-body">
+        <div id="backupReminder" class="backup-reminder" role="status" hidden>
+          <span id="backupReminderText"></span>
+          <button id="backupNow" type="button" class="primary" data-i18n="ui.backupNow">💾 Exporter maintenant</button>
+        </div>
+        <div id="spotMiniMap" class="spots-map" hidden></div>
+        <div class="spots-chips" role="group" aria-label="Trier et filtrer" data-i18n-aria="spots.chips.aria">
+          <button id="spotSortNear" type="button" class="spots-chip" aria-pressed="true" data-i18n="spots.sort.near">
+            Près de moi</button
+          ><button id="spotSortName" type="button" class="spots-chip" aria-pressed="false" data-i18n="spots.sort.name">
+            A → Z</button
+          ><button id="spotFavChip" type="button" class="spots-chip" aria-pressed="false" data-i18n="spots.chip.favorites">
+            ★ Favoris</button
+          ><button id="spotAvoidChip" type="button" class="spots-chip" aria-pressed="false" data-i18n="app.avoid">
+            ⛔ À éviter
+          </button>
+        </div>
+        <details id="spotFilterBox" class="spots-filters">
+          <summary><span data-i18n="spots.filters">🔍 Rechercher et filtrer</span><b id="spotFilterCount"></b></summary>
+          <input
+            id="spotSearch"
+            type="search"
+            placeholder="Rechercher un spot…"
+            aria-label="Rechercher un spot"
+            data-i18n-aria="ui.spotSearch.aria"
+            data-i18n-placeholder="ui.spotSearch.placeholder"
+          />
+          <div class="spot-filters">
+            <select id="spotCountryFilter" aria-label="Filtrer par pays" data-i18n-aria="ui.spotCountryFilter.aria">
+              <option value="" data-i18n="ui.spotCountryFilter.1">Tous les pays</option></select
+            ><select id="spotCategoryFilter" aria-label="Catégorie" data-i18n-aria="common.category"></select
+            ><select id="spotListFilter" aria-label="Liste" data-i18n-aria="ui.spotListFilter.aria"></select>
+          </div>
+          <div class="spot-kind-tabs" role="group" aria-label="Type de lieu" data-i18n-aria="ui.spotManager.1.aria">
+            <button id="spotKindAll" type="button" aria-pressed="true" data-i18n="ui.spotKindAll">Tous</button
+            ><button id="spotKindGood" type="button" aria-pressed="false" data-i18n="menu.spots">Mes spots</button
+            ><button id="spotKindAvoid" type="button" aria-pressed="false" data-i18n="app.avoid">⛔ À éviter</button>
+          </div>
+          <label class="compare-check"
+            ><input type="checkbox" id="spotFavoriteFilter" />
+            <span data-i18n="ui.spotManager.3">Favoris seulement</span></label
+          >
+        </details>
+        <div id="spotNotice" role="status" aria-live="polite"></div>
+        <div id="spotList" class="spot-list"></div>
       </div>
-      <div class="spot-kind-tabs" role="group" aria-label="Type de lieu" data-i18n-aria="ui.spotManager.1.aria">
-        <button id="spotKindAll" type="button" aria-pressed="true" data-i18n="ui.spotKindAll">Tous</button
-        ><button id="spotKindGood" type="button" aria-pressed="false" data-i18n="menu.spots">Mes spots</button
-        ><button id="spotKindAvoid" type="button" aria-pressed="false" data-i18n="app.avoid">⛔ À éviter</button>
+      <div class="spots-foot">
+        <button id="spotAdd" type="button" class="primary" data-i18n="spots.addSpot">＋ Ajouter un spot</button>
       </div>
-      <label class="compare-check"
-        ><input type="checkbox" id="spotFavoriteFilter" />
-        <span data-i18n="ui.spotManager.3">Favoris seulement</span></label
-      >
-      <label class="compare-check"
-        ><input type="checkbox" id="spotMapFilter" />
-        <span data-i18n="ui.spotManager.4">Appliquer ces filtres à la carte</span></label
-      >
-      <div class="spot-actions">
-        <button id="spotAdd" type="button" class="primary" data-i18n="ui.spotAdd">＋ Spot</button
-        ><button id="spotAddAvoid" class="avoid-button" type="button" data-i18n="ui.spotAddAvoid">＋ À éviter</button
-        ><button id="spotImport" type="button" data-i18n="ui.spotImport">Importer GPX</button
-        ><button id="spotExport" type="button" data-i18n="ui.spotExport">Exporter GPX</button
-        ><button id="spotShare" type="button" data-i18n="ui.spotShare">📤 Partager la liste</button
-        ><button id="spotTravel" type="button" data-i18n="ui.spotTravel">🔔 Alertes · hors ligne</button>
-      </div>
-      <div id="backupReminder" class="backup-reminder" role="status" hidden>
-        <span id="backupReminderText"></span>
-        <button id="backupNow" type="button" class="primary" data-i18n="ui.backupNow">💾 Exporter maintenant</button>
-      </div>
-      <div id="spotNotice" role="status" aria-live="polite"></div>
-      <div id="spotList" class="spot-list"></div>
     </dialog>
     <dialog id="spotEditor" class="spot-dialog spot-editor" aria-labelledby="spotEditorTitle">
       <div class="spot-head add-head">

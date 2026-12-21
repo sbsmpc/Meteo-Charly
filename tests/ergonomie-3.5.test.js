@@ -110,6 +110,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.waitForFunction(() => /1 métadonnées restaurées/.test($('spotNotice').textContent));
 
     // Raccourci alertes depuis Mes spots ; état réel dans le menu.
+    await page.locator('#spotMore').click(); // #161 : menu ⋯
     await page.locator('#spotTravel').click();
     assert(await page.evaluate(() => $('travelDialog').open && !$('spotManager').open));
     await page.locator('#travelClose').click();

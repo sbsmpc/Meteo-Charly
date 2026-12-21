@@ -222,6 +222,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#layerDone').click();
     await page.evaluate(() => $('manageSpots').click());
     assert.match(await page.locator('#spotCount').innerText(), /24/);
+    await page.locator('#spotMore').click(); // #161 : actions rangées dans le menu ⋯
     await page.locator('#spotAddAvoid').click();
     assert(await page.locator('#spotAvoid').isChecked());
     await page.locator('#spotName').fill('Test lieu à éviter');
@@ -230,7 +231,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#spotLon').fill('4.12345');
     await page.locator('#spotDescription').fill('Bruit nocturne');
     await page.locator('#spotForm button[type=submit]').click();
-    await page.locator('#spotKindAvoid').click();
+    await page.locator('#spotAvoidChip').click(); // #161 : pastille « À éviter »
     assert.match(await page.locator('#spotCount').innerText(), /^1 \/ 25/);
     assert.match(await page.locator('#spotList').innerText(), /Bruit nocturne/);
     assert(
@@ -250,30 +251,37 @@ const server = http.createServer((req, res) => {
     await page.reload();
     await page.evaluate(() => $('manageSpots').click());
     assert.match(await page.locator('#spotCount').innerText(), /^1 \/ 25/);
+    await page.locator('.spot-dots').first().click(); // #161 : actions derrière ⋮
     await page.locator('.spot-row-actions button').nth(2).click();
     assert(await page.locator('#spotAvoid').isChecked());
     await page.locator('#spotAvoid').uncheck();
     await page.locator('#spotForm button[type=submit]').click();
     assert.match(await page.locator('#spotCount').innerText(), /^0 \/ 25/);
-    await page.locator('#spotKindAll').click();
+    await page.locator('#spotAvoidChip').click();
+    await page.locator('#spotFilterBox summary').click(); // #161 : recherche et filtres repliés
     await page.locator('#spotSearch').fill('Test lieu à éviter');
+    await page.locator('.spot-dots').first().click(); // #161 : actions derrière ⋮
     await page.locator('.spot-row-actions button').nth(3).click();
     assert.match(await page.locator('#spotCount').innerText(), /^0 \/ 24/);
     await page.locator('.undo-toast button', { hasText: 'Annuler' }).click();
     assert.match(await page.locator('#spotCount').innerText(), /^1 \/ 25/);
+    await page.locator('.spot-dots').first().click(); // #161 : actions derrière ⋮
     await page.locator('.spot-row-actions button').nth(3).click();
     assert.equal(await page.locator('.undo-toast').count(), 1);
     await page.locator('#spotSearch').fill('');
     assert.match(await page.locator('#spotCount').innerText(), /^24 \/ 24/);
 
+    await page.locator('.spot-dots').first().click(); // #161 : actions derrière ⋮
     await page.locator('.spot-row-actions button').nth(2).click();
     await page.locator('#spotCategory').fill('Nature');
     await page.evaluate(() => ($('spotMoreBox').open = true)); // #142 : pays, listes, description repliés
     await page.locator('#spotLists').fill('Hiver, Week-end');
     await page.locator('#spotFavorite').check();
     await page.locator('#spotForm button[type=submit]').click();
-    await page.locator('#spotFavoriteFilter').check();
+    await page.locator('#spotFavChip').click();
+    assert(await page.locator('#spotFavoriteFilter').isChecked());
     assert.match(await page.locator('#spotCount').innerText(), /^1 \/ 24/);
+    await page.locator('#spotMore').click();
     await page.locator('#spotMapFilter').check();
     await page.locator('#spotClose').click();
     await page.locator('#menuOpen').click();

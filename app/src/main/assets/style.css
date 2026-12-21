@@ -6031,3 +6031,334 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
   font-weight: 600;
   text-align: center;
 }
+
+/* ---------- #161 : Mes spots « autour de moi » ---------- */
+#spotManager.spots-dialog {
+  display: none;
+  padding: 0;
+  overflow: hidden;
+}
+#spotManager.spots-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.spots-dialog .spots-head {
+  position: relative;
+  flex: none;
+}
+.spots-dialog .spots-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.spots-dialog .spots-head .spots-count {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.spots-dialog .spots-more {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+.spots-menu {
+  position: absolute;
+  z-index: 5;
+  top: 70px;
+  right: 14px;
+  width: min(270px, calc(100% - 28px));
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--card, #fff);
+  box-shadow: 0 12px 32px rgba(11, 31, 58, 0.28);
+}
+.spots-menu[hidden] {
+  display: none;
+}
+.spot-dialog .spots-menu button,
+.spots-menu-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+.spot-dialog .spots-menu button:hover,
+.spots-menu-check:hover {
+  background: var(--teal-soft);
+}
+.spots-menu-check input {
+  width: auto;
+  min-width: 18px;
+  accent-color: #17784f;
+}
+.spots-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.spots-map {
+  position: relative;
+  aspect-ratio: 2.2;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.08) 0 22%, transparent 23%),
+    linear-gradient(160deg, #dbe9d3, #cfe2ef 60%, #a9cbea);
+}
+.spots-map[hidden] {
+  display: none;
+}
+.spots-map .spots-me,
+.spot-dialog .spots-map .spots-pin {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+.spots-me {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #2563eb;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.22);
+}
+.spot-dialog .spots-pin {
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--type, #2f9e5b);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.spots-body > * {
+  flex: none;
+}
+.spots-body > #spotNotice:empty {
+  display: none;
+}
+.spots-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.spot-dialog .spots-chip {
+  flex: none;
+  width: auto;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1.5px solid #cfe0d6;
+  border-radius: 999px;
+  background: var(--card, #fff);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.spot-dialog .spots-chip[aria-pressed='true'] {
+  border-color: #17784f;
+  background: #17784f;
+  color: #fff;
+}
+.spots-filters {
+  border-radius: 14px;
+  background: var(--teal-soft);
+  padding: 0 12px;
+}
+.spots-filters[open] {
+  padding-bottom: 10px;
+}
+.spots-filters summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.spots-filters summary b:not(:empty) {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #17784f;
+  color: #fff;
+  font-size: 12px;
+}
+.spots-filters > * + * {
+  margin-top: 8px;
+}
+.spots-filters #spotSearch {
+  width: 100%;
+}
+.spots-dialog .spot-list {
+  max-height: none;
+  overflow: visible;
+  display: grid;
+  gap: 8px;
+}
+.spots-dialog .spot-group {
+  margin: 6px 0 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.spots-dialog .spot-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 4px;
+  padding: 4px 6px 4px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--teal-soft);
+}
+.spots-dialog .spot-row.flash {
+  animation: spot-flash 1.2s ease;
+}
+@keyframes spot-flash {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px #17784f inset;
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+.spots-dialog .spot-row:not(.avoid-row) .spot-main {
+  border-left: 0;
+  padding-left: 0;
+}
+.spots-dialog .spot-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.spot-ic {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 20px;
+  background: color-mix(in srgb, var(--type, #94a3b8) 18%, white);
+}
+.avoid-row .spot-ic {
+  background: #fde7ea;
+}
+.spot-ic .paid-tag {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 10px;
+}
+.spot-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.spot-km {
+  color: #17784f;
+}
+.spot-wx {
+  flex: none;
+  padding: 3px 8px;
+  border: 1px solid #dbe6ee;
+  border-radius: 999px;
+  background: var(--card, #fff);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.spot-dialog .spot-dots {
+  min-width: 34px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5b6f86;
+  font-size: 20px;
+  font-weight: 900;
+}
+.spots-dialog .spot-row-actions {
+  display: none;
+  grid-column: 1 / -1;
+  gap: 6px;
+  padding: 2px 0 8px;
+}
+.spots-dialog .spot-row.open .spot-row-actions {
+  display: flex;
+}
+.spots-dialog .spot-row-actions .spot-mini {
+  flex: 1;
+  width: auto;
+  min-height: 38px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #183b3d;
+  font-weight: 800;
+}
+:root[data-theme='dark'] .spots-dialog .spot-row-actions .spot-mini {
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+.spots-foot {
+  flex: none;
+  padding: 10px 14px 14px;
+  background: var(--card, #fff);
+  box-shadow: 0 -6px 16px rgba(22, 62, 101, 0.08);
+}
+.spot-dialog .spots-foot #spotAdd {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #2fae74, #17784f);
+}
+:root[data-theme='dark'] .spots-map {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.12) 0 22%, transparent 23%),
+    linear-gradient(160deg, #1f3a2e, #1c3346 60%, #173554);
+}
+:root[data-theme='dark'] .spot-ic {
+  background: color-mix(in srgb, var(--type, #94a3b8) 30%, #0f172a);
+}
+:root[data-theme='dark'] .spot-dialog .spots-chip:not([aria-pressed='true']) {
+  border-color: #334155;
+}
+:root[data-theme='dark'] .spot-wx {
+  border-color: #334155;
+}
+:root[data-theme='dark'] .spots-dialog .spot-row {
+  background: rgba(255, 255, 255, 0.06);
+}

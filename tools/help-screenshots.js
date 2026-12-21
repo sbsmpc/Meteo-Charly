@@ -43,8 +43,9 @@ const SHOTS = {
     ready: () => $('contextDialog').open
   },
   'mes-spots': {
-    steps: p => p.click('#manageSpots'), // #129 : la ★ de la barre de recherche
-    ready: () => $('spotManager').open && document.querySelectorAll('#spotList > *').length >= 3
+    // #129 : la ★ de la barre de recherche ; #161 : météo de l'heure à droite de chaque spot.
+    steps: p => p.evaluate(() => fetchMany(SPOTS).catch(() => {})).then(() => p.click('#manageSpots')),
+    ready: () => $('spotManager').open && document.querySelectorAll('#spotList .spot-row').length >= 3
   },
   dormir: {
     steps: p => p.click('#locate').then(() => p.click('#nightOpen')),
