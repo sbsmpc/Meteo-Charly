@@ -1,0 +1,4 @@
+• My spots, new screen: nearest spots first, numbered, with distance, current weather and a mini-map.
+• Sort and filter chips (Near me, A → Z, Favourites, To be avoided); GPX and sharing in the ⋯ menu.
+• Closing Settings, My campervan or My solar brings you back to More.
+• Move on: swiping sideways between suggestions no longer enlarges the panel.
