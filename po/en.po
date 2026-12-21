@@ -797,25 +797,9 @@ msgctxt "ui.spotManager.3"
 msgid "Favoris seulement"
 msgstr "Favourites only"
 
-msgctxt "ui.spotManager.4"
-msgid "Appliquer ces filtres à la carte"
-msgstr "Apply these filters to the map"
-
 msgctxt "ui.spotAdd"
 msgid "＋ Spot"
 msgstr "＋ Spot"
-
-msgctxt "ui.spotAddAvoid"
-msgid "＋ À éviter"
-msgstr "＋ To be avoided"
-
-msgctxt "ui.spotImport"
-msgid "Importer GPX"
-msgstr "Import GPX"
-
-msgctxt "ui.spotExport"
-msgid "Exporter GPX"
-msgstr "Export GPX"
 
 msgctxt "ui.spotShare"
 msgid "📤 Partager la liste"
@@ -2494,6 +2478,58 @@ msgstr "All lists"
 msgctxt "spots.count"
 msgid "{n} / {total} spots"
 msgstr "{n} / {total} spots"
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "spots.more.aria"
+msgid "Plus d’actions"
+msgstr "More actions"
+
+msgctxt "spots.menu.import"
+msgid "📥 Importer un GPX"
+msgstr "📥 Import a GPX"
+
+msgctxt "spots.menu.export"
+msgid "💾 Exporter un GPX"
+msgstr "💾 Export a GPX"
+
+msgctxt "spots.menu.addAvoid"
+msgid "⛔ Ajouter un lieu à éviter"
+msgstr "⛔ Add a place to avoid"
+
+msgctxt "spots.menu.mapFilter"
+msgid "🗺️ Filtres aussi sur la carte"
+msgstr "🗺️ Apply filters to the map too"
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "spots.chips.aria"
+msgid "Trier et filtrer"
+msgstr "Sort and filter"
+
+msgctxt "spots.sort.near"
+msgid "Près de moi"
+msgstr "Near me"
+
+msgctxt "spots.sort.name"
+msgid "A → Z"
+msgstr "A → Z"
+
+msgctxt "spots.chip.favorites"
+msgid "★ Favoris"
+msgstr "★ Favourites"
+
+msgctxt "spots.filters"
+msgid "🔍 Rechercher et filtrer"
+msgstr "🔍 Search and filter"
+
+msgctxt "spots.addSpot"
+msgid "＋ Ajouter un spot"
+msgstr "＋ Add a spot"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "spots.actions.aria"
+msgid "Actions pour {name}"
+msgstr "Actions for {name}"
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "spots.avoidCount"

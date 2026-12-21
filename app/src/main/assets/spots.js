@@ -112,7 +112,15 @@
           matches(d, f) &&
           (!f.country || d.country === f.country) &&
           (!q || norm(d.name + ' ' + d.country + ' ' + d.description).includes(q))
-      ).sort((a, b) => a.country.localeCompare(b.country, 'fr') || a.name.localeCompare(b.name, 'fr'));
+      );
+    // #161 : « Près de moi » (par défaut) trie par distance depuis ta position, le lieu choisi ou le centre de la
+    // carte ; « A → Z » garde le classement par pays puis par nom.
+    const from = sortMode === 'near' ? origin() : null;
+    if (from) {
+      for (const d of filtered) d._km = CharlyHeading.distance(from, d);
+      filtered.sort((a, b) => a._km - b._km);
+    } else filtered.sort((a, b) => a.country.localeCompare(b.country, 'fr') || a.name.localeCompare(b.name, 'fr'));
+    syncListChips();
     $('spotCount').textContent =
       tr('spots.count', { n: filtered.length, total: SPOTS.length }) +
       (SPOTS.some(x => x.avoid) ? ' · ' + tr('spots.avoidCount', { n: SPOTS.filter(x => x.avoid).length }) : '');
@@ -120,13 +128,14 @@
     $('spotShare').disabled = !filtered.length;
     const list = $('spotList');
     list.replaceChildren();
+    miniMap(from ? filtered.slice(0, PINS) : [], from);
     if (!filtered.length) {
       list.append(h('p', 'muted', SPOTS.length ? tr('spots.noneFound') : tr('spots.empty')));
       return;
     }
     let country = null;
-    for (const d of filtered) {
-      if (country !== d.country) {
+    filtered.forEach((d, n) => {
+      if (!from && country !== d.country) {
         country = d.country;
         list.append(h('h3', 'spot-group', country));
       }
@@ -144,14 +153,34 @@
           tr('move.seeWeather.aria', { name: d.name })
         );
       const type = SpotTypes.of(d),
-        name = h('strong', null, type.emoji + ' ' + d.name);
-      if (d.paid && !d.avoid) name.append(h('span', 'paid-tag', '€'));
-      if (!d.avoid) row.style.setProperty('--type', type.color); // #36 : liseré de la couleur du type
-      main.append(name, h('small', null, d.lat.toFixed(6) + ', ' + d.lon.toFixed(6)));
-      if (d.avoid) main.append(h('small', 'avoid-tag', tr('spots.avoidTag')));
-      if (d.category || d.lists?.length)
-        main.append(h('small', null, [d.category, ...(d.lists || [])].filter(Boolean).join(' · ')));
-      if (d.description) main.append(h('small', 'spot-desc', d.description));
+        ic = h('span', 'spot-ic', d.avoid ? '⛔' : type.emoji),
+        text = h('span', 'spot-text'),
+        name = h('strong', null, (from && n < PINS ? n + 1 + ' · ' : '') + (d.favorite ? '★ ' : '') + d.name);
+      if (d.paid && !d.avoid) ic.append(h('span', 'paid-tag', '€'));
+      if (!d.avoid) row.style.setProperty('--type', type.color); // #36 : couleur du type
+      row.dataset.id = d.id;
+      const meta = h('small', 'spot-meta');
+      if (from) meta.append(h('b', 'spot-km', km(d._km)), ' · ');
+      meta.append([d.category, ...(d.lists || [])].filter(Boolean).join(' · ') || d.country);
+      text.append(name, meta);
+      if (d.avoid) text.append(h('small', 'avoid-tag', tr('spots.avoidTag')));
+      if (d.description) text.append(h('small', 'spot-desc', d.description));
+      main.append(ic, text);
+      const wx = weatherNow(d);
+      if (wx) main.append(h('span', 'spot-wx', wx));
+      // Les actions (favori, GPS, modifier, supprimer) se déplient par ⋮ : la liste reste lisible.
+      const more = btn(
+        'spot-dots',
+        '⋮',
+        () => {
+          const open = !row.classList.contains('open');
+          for (const r of list.querySelectorAll('.spot-row.open')) r.classList.remove('open');
+          row.classList.toggle('open', open);
+          more.setAttribute('aria-expanded', String(open));
+        },
+        tr('spots.actions.aria', { name: d.name })
+      );
+      more.setAttribute('aria-expanded', 'false');
       const actions = h('div', 'spot-row-actions');
       actions.append(
         btn(
@@ -184,9 +213,89 @@
           tr('spots.delete.aria', { name: d.name })
         )
       );
-      row.append(main, actions);
+      row.append(main, more, actions);
       list.append(row);
+    });
+  }
+  /* ---------- #161 : autour de moi ---------- */
+  const PINS = 6; // numérotés sur la mini-carte et dans la liste
+  // Lu dès ici : le premier rendu peut précéder la lecture des autres filtres plus bas.
+  let sortMode = (store.get('charly-spot-filters', {}) || {}).sort === 'name' ? 'name' : 'near';
+  function origin() {
+    if (typeof userMarker !== 'undefined' && userMarker) {
+      const p = userMarker.getLngLat();
+      return { lat: p.lat, lon: p.lng, kind: 'gps' };
     }
+    if (selected && selected.kind !== 'me') return { lat: selected.lat, lon: selected.lon, kind: 'place' };
+    const c = typeof map !== 'undefined' ? map?.getCenter?.() : null;
+    return c ? { lat: c.lat, lon: c.lng, kind: 'map' } : null;
+  }
+  const km = v =>
+    v < 10 ? CharlyI18n.num(v, { maximumFractionDigits: 1 }) + ' km' : CharlyI18n.num(Math.round(v)) + ' km';
+  // Météo de l'heure, si la prévision du spot est déjà là (hors ligne compris) : pas de requête ici.
+  function weatherNow(d) {
+    const rec = cached.get(key(d));
+    if (!rec?.data) return '';
+    try {
+      const w = at(rec.data, 0, new Date().getHours());
+      return w ? sky(w.code, w.night)[0] + ' ' + Math.round(w.t) + '°' : '';
+    } catch {
+      return '';
+    }
+  }
+  // Mini-carte schématique (sans tuiles, donc aussi hors ligne) : toi au centre, les spots les plus proches numérotés.
+  function miniMap(spots, from) {
+    const box = $('spotMiniMap');
+    box.hidden = !spots.length;
+    box.replaceChildren();
+    if (!spots.length) return;
+    const RATIO = 2.2,
+      k = Math.cos((from.lat * Math.PI) / 180),
+      pts = [from, ...spots].map(p => ({ x: p.lon * k, y: -p.lat }));
+    const xs = pts.map(p => p.x),
+      ys = pts.map(p => p.y),
+      cx = (Math.min(...xs) + Math.max(...xs)) / 2,
+      cy = (Math.min(...ys) + Math.max(...ys)) / 2,
+      sx = Math.max(...xs) - Math.min(...xs) || 1e-3,
+      sy = Math.max(...ys) - Math.min(...ys) || 1e-3,
+      sc = Math.min((RATIO * 0.84) / sx, 0.72 / sy);
+    const place = (el, p) => {
+      el.style.left = 50 + ((p.x - cx) * sc * 100) / RATIO + '%';
+      el.style.top = 50 + (p.y - cy) * sc * 100 + '%';
+    };
+    const me = h('span', 'spots-me');
+    me.title = tr('move.from.' + from.kind);
+    place(me, pts[0]);
+    box.append(me);
+    spots.forEach((d, i) => {
+      const pin = btn('spots-pin', String(i + 1), () => flash(d.id), d.name);
+      pin.style.setProperty('--type', d.avoid ? '#b3263a' : SpotTypes.of(d).color);
+      place(pin, pts[i + 1]);
+      box.append(pin);
+    });
+  }
+  function flash(id) {
+    const row = $('spotList').querySelector(`.spot-row[data-id="${CSS.escape(id)}"]`);
+    if (!row) return;
+    row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    row.classList.remove('flash');
+    void row.offsetWidth;
+    row.classList.add('flash');
+  }
+  function syncListChips() {
+    $('spotSortNear').setAttribute('aria-pressed', String(sortMode === 'near'));
+    $('spotSortName').setAttribute('aria-pressed', String(sortMode === 'name'));
+    $('spotFavChip').setAttribute('aria-pressed', String($('spotFavoriteFilter').checked));
+    $('spotAvoidChip').setAttribute('aria-pressed', String(kindFilter === 'avoid'));
+    const n = [
+      $('spotSearch').value.trim(),
+      $('spotCountryFilter').value,
+      $('spotCategoryFilter').value,
+      $('spotListFilter').value,
+      kindFilter !== 'all',
+      $('spotFavoriteFilter').checked
+    ].filter(Boolean).length;
+    $('spotFilterCount').textContent = n ? String(n) : '';
   }
   // 3.3 : l'état des filtres est lu une fois par lot (microtâche) et non plus 4 fois par spot dans le DOM.
   let filterMemo = null;
@@ -251,9 +360,35 @@
       map: $('spotMapFilter').checked,
       category: $('spotCategoryFilter').value,
       list: $('spotListFilter').value,
-      country: $('spotCountryFilter').value
+      country: $('spotCountryFilter').value,
+      sort: sortMode
     });
   }
+  // #161 : pastilles de tri et de filtre rapide ; les autres filtres sont repliés sous « Rechercher et filtrer ».
+  const setSort = m => {
+    sortMode = m;
+    render();
+    saveFilters();
+  };
+  $('spotSortNear').onclick = () => setSort('near');
+  $('spotSortName').onclick = () => setSort('name');
+  $('spotFavChip').onclick = () => {
+    $('spotFavoriteFilter').checked = !$('spotFavoriteFilter').checked;
+    $('spotFavoriteFilter').dispatchEvent(new Event('change'));
+  };
+  $('spotAvoidChip').onclick = () => chooseKind(kindFilter === 'avoid' ? 'all' : 'avoid');
+  // Menu ⋯ : GPX, partage, alertes, lieu à éviter, filtres sur la carte. Un choix le referme (sauf la case).
+  const menuEl = $('spotMenu');
+  function setMenu(open) {
+    menuEl.hidden = !open;
+    $('spotMore').setAttribute('aria-expanded', String(open));
+  }
+  $('spotMore').onclick = () => setMenu(menuEl.hidden);
+  menuEl.addEventListener('click', e => e.target.closest('button') && setMenu(false));
+  manager.addEventListener('click', e => {
+    if (!menuEl.hidden && !menuEl.contains(e.target) && !e.target.closest('#spotMore')) setMenu(false);
+  });
+  manager.addEventListener('close', () => setMenu(false));
   Charly.spotMapMatch = d => {
     const f = filterState();
     return !f.map || (matches(d, f) && (!f.country || d.country === f.country));
