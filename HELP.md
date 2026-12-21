@@ -42,13 +42,15 @@ Dans les prévisions détaillées :
 
 ![Le choix des calques](aide/calques.jpg)
 
-Le bouton rond aux deux losanges, à droite de la carte, choisit ce que la carte affiche sur les villes :
+Le bouton rond aux deux losanges, à droite de la carte, ouvre les calques : ce que la carte affiche sur les villes.
+
+En haut, un **aperçu** montre le calque sur le lieu que tu regardes, avec la même étiquette que sur la carte (sans lieu choisi, un exemple). En dessous, huit pastilles :
 
 - 🌤️ **Météo** : le pictogramme du ciel et la température.
-- 🌡️ **Températures**, 💧 **Pluie** (probabilité en %), ↑ **Vent** (la flèche montre où il souffle), 💨 **Rafales**, ☁️ **Nuages**.
-- ☀️ **Ensoleillement** et ⚡ **Production solaire** (pour tes panneaux : renseigne leur puissance dans **Plus › Mon solaire**).
-- 🧭 **Découverte** : activités, patrimoine et loisirs autour de la carte.
-- 🚰 **Points d'eau** et 🚐 **Aires & vidange**.
+- 🌡️ **Temp.**, 💧 **Pluie** (probabilité en %), ↑ **Vent** (la flèche montre où il souffle), 💨 **Rafales**, ☁️ **Nuages** : à l'heure choisie sur la carte.
+- ☀️ **Soleil** (heures d'ensoleillement) et ⚡ **Solaire** (production de tes panneaux : renseigne leur puissance dans **Plus › Mon solaire**) : sur la journée.
+
+Touche une pastille : la carte change tout de suite derrière, et l'aperçu aussi. **Voir la carte** referme.
 
 La pastille au-dessus des prévisions rappelle toujours le calque affiché ; touche-la pour en changer.
 

@@ -557,10 +557,6 @@ msgctxt "ui.layerDialog.1"
 msgid "EXPLORER LA CARTE"
 msgstr "EXPLORE THE MAP"
 
-msgctxt "ui.layerDialog.3"
-msgid "Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte."
-msgstr "Choose the information displayed directly on the cities. The hourly values ​​correspond to the day and time shown on the map."
-
 msgctxt "ui.solarSettings.2"
 msgid "Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre."
 msgstr "Enter the total nominal power of your panels. The estimate assumes the panels are laid flat and are free from shade."
@@ -3699,6 +3695,26 @@ msgstr "Coordinates out of range: latitude between −90 and 90, longitude betwe
 msgctxt "spots.err.name"
 msgid "Donne un nom à ce spot."
 msgstr "Give this spot a name."
+
+msgctxt "layer.short.temperature"
+msgid "Temp."
+msgstr "Temp."
+
+msgctxt "layer.short.solar"
+msgid "Solaire"
+msgstr "Solar"
+
+msgctxt "layers.note"
+msgid "Météo à l’heure choisie sur la carte · soleil et solaire sur la journée."
+msgstr "Weather at the time chosen on the map · sunshine and solar over the whole day."
+
+msgctxt "layers.done"
+msgid "Voir la carte"
+msgstr "Show the map"
+
+msgctxt "layers.example"
+msgid "exemple"
+msgstr "example"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "tabs.leave.aria"

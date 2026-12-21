@@ -1,6 +1,7 @@
 # Historique des versions publiques
 
 ## 4.8.5 (en préparation)
+- **Écran Calques, aperçu d'abord** (#144) : en haut, un aperçu montre le calque sur le lieu que tu regardes, avec la même étiquette que sur la carte (sans lieu choisi, trois villes d'exemple). Huit pastilles rondes, une couleur chacune, remplacent les cartes pâles et le paragraphe d'explication. Un toucher applique le calque tout de suite, sans fermer : la carte change derrière, l'aperçu aussi, et **Voir la carte** referme. L'aide décrivait encore Découverte et les points d'eau comme des calques ; elle est à jour.
 - **Ajouter un spot, nouvel écran** (#142) : trois étapes en cartes, aux couleurs de Plus. **Où ?** : deux gros boutons (Ma position, Sur la carte), puis la position choisie s'affiche en vert, avec sa précision ; la saisie des coordonnées se déplie à la demande. **Quoi ?** : le nom et des pastilles de catégorie (🌲 Nature, 🚐 Aire, ⛺ Camping, 🅿️ Parking, 🏛️ Visite, 🔧 Service), la saisie libre restant possible. **Options** : trois tuiles, ★ Favori, € Payant, ⛔ À éviter (les cases Favori et Payant étaient de travers). Pays, listes et description sont repliés, et « Enregistrer le spot » reste toujours visible. Chaque oubli a son message (« Donne un nom à ce spot. ») et le curseur se place dessus ; tout se remplit au clavier.
 
 ## 4.8.4 — Panneaux mieux calés, spot posé à la cible

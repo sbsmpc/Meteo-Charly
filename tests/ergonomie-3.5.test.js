@@ -51,12 +51,10 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Calques : pastille explicite, fenêtre rangée par univers.
     assert.match(await page.locator('#layerLegend').innerText(), /Météo/);
     await page.evaluate(() => $('layerLegend').click());
-    assert.deepEqual(
-      await page.locator('.layer-group').allInnerTexts(),
-      ['MÉTÉO', 'ÉNERGIE'] /* 4.0 : l'eau a son onglet */
-    );
+    assert.equal(await page.locator('.layer-dot').count(), 8, '#144 : huit pastilles, météo et énergie');
     await page.locator('[data-mode=gust]').click();
     assert.match(await page.locator('#layerLegend').innerText(), /Rafales/);
+    await page.locator('#layerDone').click(); // #144 : la fenêtre reste ouverte, « Voir la carte » la ferme
     await page.evaluate(() => $('weatherMode').click());
 
     // Rappel de sauvegarde : modifications non exportées depuis 8 jours.
