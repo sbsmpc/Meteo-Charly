@@ -5846,3 +5846,143 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
   color: #fff;
   background: linear-gradient(135deg, #2fae74, #17784f);
 }
+
+/* ---------- #144 : Calques, aperçu d'abord, huit pastilles couleur ---------- */
+.spot-dialog.layer-dialog {
+  padding: 0;
+}
+.spot-dialog .spot-head.layer-head {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 16px 16px 14px 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #1d8fd6, #105282);
+}
+.layer-head small {
+  display: block;
+  color: #fff;
+  opacity: 0.85;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.layer-head h2 {
+  color: #fff;
+}
+.spot-dialog .layer-head > button {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+.layer-body {
+  display: grid;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+.layer-preview {
+  position: relative;
+  margin: 0;
+  height: 196px;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 30%, #a9c9f2 0 34%, transparent 35%),
+    linear-gradient(160deg, #d6ead8, #eef3e6 46%, #a8c8f0 47%, #9cbdec);
+}
+:root[data-theme='dark'] .layer-preview {
+  background:
+    radial-gradient(circle at 78% 30%, #1d3b63 0 34%, transparent 35%),
+    linear-gradient(160deg, #24413a, #2c3d36 46%, #1b3556 47%, #18304f);
+}
+.layer-preview .wx {
+  position: absolute;
+  z-index: 1;
+  transform: translateX(-50%); /* centrée sur sa position, comme sur la carte */
+}
+.layer-preview figcaption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  z-index: 2;
+  padding: 5px 9px;
+  border-radius: 10px;
+  color: #163e65;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 700;
+}
+.layer-dots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 6px;
+}
+.spot-dialog .layer-dot {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+.layer-dot-ic {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 19px;
+  color: #fff;
+  font-size: 25px;
+  box-shadow: 0 4px 10px rgba(22, 62, 101, 0.18);
+}
+.spot-dialog .layer-dot[aria-pressed='true'] {
+  font-weight: 850;
+}
+.layer-dot[aria-pressed='true'] .layer-dot-ic {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 6px var(--ink);
+}
+.layer-dot[data-mode='weather'] .layer-dot-ic {
+  background: linear-gradient(135deg, #3aa0e8, #1b5fa8);
+}
+.layer-dot[data-mode='temperature'] .layer-dot-ic {
+  background: linear-gradient(135deg, #f08a4b, #e0457b);
+}
+.layer-dot[data-mode='rain'] .layer-dot-ic {
+  background: linear-gradient(135deg, #4f8fe0, #2b3f9e);
+}
+.layer-dot[data-mode='wind'] .layer-dot-ic {
+  background: linear-gradient(135deg, #2bb3a3, #137a70);
+}
+.layer-dot[data-mode='gust'] .layer-dot-ic {
+  background: linear-gradient(135deg, #8a6cff, #4b3bb5);
+}
+.layer-dot[data-mode='cloud'] .layer-dot-ic {
+  background: linear-gradient(135deg, #8aa1b5, #5b7083);
+}
+.layer-dot[data-mode='sun'] .layer-dot-ic {
+  background: linear-gradient(135deg, #ffc93c, #f39a1d);
+}
+.layer-dot[data-mode='solar'] .layer-dot-ic {
+  background: linear-gradient(135deg, #ffb02e, #d9650f);
+}
+.layer-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+.spot-dialog .layer-done {
+  min-height: 48px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1d8fd6, #105282);
+}

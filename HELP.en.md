@@ -44,13 +44,15 @@ In the detailed forecast:
 
 ![Choosing a layer](aide/calques.jpg)
 
-The round button with two diamonds, on the right of the map, chooses what the map shows on towns:
+The round button with two diamonds, on the right of the map, opens the layers: what the map shows on towns.
 
-- 🌤️ **Météo**: sky pictogram and temperature.
-- 🌡️ **Températures**, 💧 **Pluie** (chance of rain in %), ↑ **Vent** (the arrow shows where the wind blows), 💨 **Rafales** (gusts), ☁️ **Nuages** (clouds).
-- ☀️ **Ensoleillement** (sunshine) and ⚡ **Production solaire** (for your solar panels: enter their power in **Plus › Mon solaire**).
-- 🧭 **Découverte**: activities, heritage and leisure around the map.
-- 🚰 **Points d'eau** (water points) and 🚐 **Aires & vidange** (motorhome areas and dump stations).
+At the top, a **preview** shows the layer on the place you are looking at, with the same label as on the map (an example when no place is chosen). Below, eight round buttons:
+
+- 🌤️ **Weather**: sky pictogram and temperature.
+- 🌡️ **Temp.**, 💧 **Rain** (chance in %), ↑ **Wind** (the arrow shows where it blows), 💨 **Gusts**, ☁️ **Clouds**: at the time chosen on the map.
+- ☀️ **Sunshine** (hours of sun) and ⚡ **Solar** (what your panels produce: enter their power in **More › My solar**): over the whole day.
+
+Tap one: the map changes right away behind it, and so does the preview. **Show the map** closes.
 
 The label above the forecast always tells you which layer is shown; tap it to change.
 

@@ -635,19 +635,24 @@
       <div id="activityDetails"></div>
       <div id="activityActions" class="spot-actions"></div>
     </dialog>
-    <dialog id="layerDialog" class="spot-dialog layer-dialog">
-      <div class="spot-head">
+    <dialog id="layerDialog" class="spot-dialog layer-dialog" aria-labelledby="layerTitle">
+      <div class="spot-head layer-head">
         <div>
           <small data-i18n="ui.layerDialog.1">EXPLORER LA CARTE</small>
-          <h2 data-i18n="common.mapLayers">Calques de la carte</h2>
+          <h2 id="layerTitle" data-i18n="common.mapLayers">Calques de la carte</h2>
         </div>
         <button id="layerClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
-      <p class="compare-intro" data-i18n="ui.layerDialog.3">
-        Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure
-        de la carte.
-      </p>
-      <div id="layerChoices" class="layer-choices"></div>
+      <!-- #144 : l'aperçu montre le calque sur tes vraies villes (ou un exemple), huit pastilles le changent. -->
+      <div class="layer-body">
+        <figure id="layerPreview" class="layer-preview">
+          <div id="layerPreviewPills" class="layer-preview-pills" aria-hidden="true"></div>
+          <figcaption id="layerPreviewCaption" aria-live="polite"></figcaption>
+        </figure>
+        <div id="layerChoices" class="layer-dots"></div>
+        <p class="layer-note" data-i18n="layers.note">Météo à l’heure choisie sur la carte · soleil et solaire sur la journée.</p>
+        <button id="layerDone" class="primary layer-done" type="button" data-i18n="layers.done">Voir la carte</button>
+      </div>
     </dialog>
     <dialog id="compareDialog" class="spot-dialog move-dialog">
       <!-- 4.0.2 : accueil illustré de Bouger, à la première utilisation (puis via « ? »). -->

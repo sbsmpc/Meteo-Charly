@@ -132,8 +132,6 @@ CharlyI18n.add('fr', {
   'ui.discoveryDialog.5':
     'Données © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a> (ODbL), via OpenFreeMap, et lieux géolocalisés de Wikipédia. Distance à vol d’oiseau depuis le centre de la carte.',
   'ui.layerDialog.1': 'EXPLORER LA CARTE',
-  'ui.layerDialog.3':
-    'Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte.',
   'ui.solarSettings.2':
     'Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre.',
   'ui.solarSettings.3': 'Puissance des panneaux (Wc)',
@@ -920,6 +918,12 @@ CharlyI18n.add('fr', {
   'spots.err.where': 'Place le spot : Ma position, Sur la carte ou les coordonnées.',
   'spots.err.coords': 'Coordonnées hors limites : latitude entre −90 et 90, longitude entre −180 et 180.',
   'spots.err.name': 'Donne un nom à ce spot.',
+  // #144 : écran Calques en aperçu et pastilles.
+  'layer.short.temperature': 'Temp.',
+  'layer.short.solar': 'Solaire',
+  'layers.note': 'Météo à l’heure choisie sur la carte · soleil et solaire sur la journée.',
+  'layers.done': 'Voir la carte',
+  'layers.example': 'exemple',
   // #81 : textes de tabs.js
   'tabs.leave.aria': 'Partir : le lieu de nuit le plus proche',
   'tabs.move.aria': 'Bouger : je bouge ou je reste ?',

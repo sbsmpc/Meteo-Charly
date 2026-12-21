@@ -219,6 +219,7 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => $('weatherMode').click());
     await page.evaluate(() => $('layerLegend').click());
     await page.locator('[data-mode=wind]').click();
+    await page.locator('#layerDone').click();
     await page.evaluate(() => $('manageSpots').click());
     assert.match(await page.locator('#spotCount').innerText(), /24/);
     await page.locator('#spotAddAvoid').click();

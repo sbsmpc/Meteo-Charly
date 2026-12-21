@@ -557,10 +557,6 @@ msgctxt "ui.layerDialog.1"
 msgid "EXPLORER LA CARTE"
 msgstr ""
 
-msgctxt "ui.layerDialog.3"
-msgid "Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte."
-msgstr ""
-
 msgctxt "ui.solarSettings.2"
 msgid "Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre."
 msgstr ""
@@ -3698,6 +3694,26 @@ msgstr ""
 
 msgctxt "spots.err.name"
 msgid "Donne un nom à ce spot."
+msgstr ""
+
+msgctxt "layer.short.temperature"
+msgid "Temp."
+msgstr ""
+
+msgctxt "layer.short.solar"
+msgid "Solaire"
+msgstr ""
+
+msgctxt "layers.note"
+msgid "Météo à l’heure choisie sur la carte · soleil et solaire sur la journée."
+msgstr ""
+
+msgctxt "layers.done"
+msgid "Voir la carte"
+msgstr ""
+
+msgctxt "layers.example"
+msgid "exemple"
 msgstr ""
 
 #. Lu par le lecteur d’écran (aria-label), invisible.

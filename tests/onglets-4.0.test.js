@@ -104,7 +104,16 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // Calques : bouton sur la carte, seulement Météo et Énergie.
     await page.locator('#layersFab').click();
-    assert.deepEqual(await page.locator('.layer-group').allInnerTexts(), ['MÉTÉO', 'ÉNERGIE']);
+    assert.deepEqual(await page.locator('.layer-dot > span').allInnerTexts(), [
+      'Météo',
+      'Temp.',
+      'Pluie',
+      'Vent',
+      'Rafales',
+      'Nuages',
+      'Soleil',
+      'Solaire'
+    ]);
     await page.locator('#layerClose').click();
 
     // Dormir : la recherche part toute seule, la barre reste là.

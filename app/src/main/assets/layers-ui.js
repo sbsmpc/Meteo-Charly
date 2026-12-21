@@ -73,7 +73,7 @@
     for (const el of choices.querySelectorAll('[data-mode]'))
       el.setAttribute('aria-pressed', String(el.dataset.mode === mode));
   }
-  function choose(next) {
+  function choose(next, keep = false) {
     if (!WeatherLayers.modes.some(x => x.id === next)) return;
     if (getGroup(next) !== getGroup(mode)) {
       mode = next;
@@ -86,9 +86,10 @@
     const g = getGroup(mode);
     if (g in defaults) store.set('charly-ux-' + g, (defaults[g] = mode));
     update();
-    if (dlg.open) close();
+    if (dlg.open && !keep) close();
     draw();
     schedule();
+    if (dlg.open) preview();
   }
   $('weatherMode').onclick = () => choose(defaults.weather);
   $('activityMode').onclick = () => choose('discovery');
@@ -141,6 +142,7 @@
   syncFold();
   function open() {
     if ($('menuDialog').open) $('menuDialog').close();
+    preview();
     dlg.showModal();
   }
   function close() {
@@ -176,20 +178,80 @@
     }
     return false;
   });
-  // 3.5 : calques rangés sous les quatre univers des boutons du haut (un seul modèle : univers › calque).
-  for (const [group, ids] of Object.entries(groups)) {
-    // 4.0 : Découvrir et Services quittent les calques (l'eau a son onglet) ; restent la météo et le soleil.
-    if (group === 'discover' || group === 'water') continue;
-    choices.append(h('h3', 'layer-group', headings[group][0]));
-    for (const id of ids) {
-      const m = WeatherLayers.modes.find(x => x.id === id);
-      const b = btn('layer-option', null, () => {
-        choose(m.id);
-      });
-      b.dataset.mode = m.id;
-      b.append(h('span', 'layer-icon', m.icon), h('span', 'layer-name', m.name), h('small', null, m.desc));
-      choices.append(b);
+  /* #144 : huit pastilles rondes (une couleur par calque). Un toucher applique le calque sans fermer :
+     l'aperçu et la carte derrière changent ; « Voir la carte » referme. */
+  const SHORT = {
+    weather: 'nav.weather',
+    temperature: 'layer.short.temperature',
+    rain: 'wx.rain',
+    wind: 'app.wind',
+    gust: 'alert.gusts',
+    cloud: 'app.clouds',
+    sun: 'app.sun',
+    solar: 'layer.short.solar'
+  };
+  for (const id of [...groups.weather, ...groups.energy]) {
+    const m = WeatherLayers.modes.find(x => x.id === id);
+    const b = btn('layer-dot', null, () => choose(id, true), m.name + ' · ' + m.desc);
+    b.dataset.mode = id;
+    b.append(h('b', 'layer-dot-ic', m.icon), h('span', null, tr(SHORT[id])));
+    choices.append(b);
+  }
+  $('layerDone').onclick = close;
+  // Aperçu : jusqu'à trois lieux en cache (le lieu choisi d'abord), placés comme sur la carte ; sinon un exemple.
+  const SAMPLE = [
+    ['Collioure', 0.3, 0.1, { t: 19, rainP: 10, wind: 18, direction: 300, gust: 34, cloud: 20, code: 1 }],
+    ['Banyuls', 0.7, 0.3, { t: 17, rainP: 40, wind: 32, direction: 320, gust: 52, cloud: 60, code: 3 }],
+    ['Céret', 0.36, 0.5, { t: 15, rainP: 70, wind: 9, direction: 270, gust: 21, cloud: 90, code: 61 }]
+  ].map(([name, x, y, w], i) => ({ name, x, y, w, d: { sunshine: (7 - i * 2) * 3600, radiation: 19 - i * 5 } }));
+  function places() {
+    const out = [],
+      seen = new Set();
+    for (const c of [selected, store.get('charly-last-place', null), ...visible]) {
+      if (!c || c.kind === 'me' || out.length >= 3) continue;
+      const k = key(c),
+        rec = cached.get(k);
+      if (seen.has(k) || !rec || Date.now() - rec.at > KEEP) continue;
+      const w = at(rec.data, day, hour);
+      if (!w) continue;
+      seen.add(k);
+      out.push({ name: c.kind === 'spot' ? spotPillName(c) : c.name, c, w, d: dayOf(rec.data, day) });
     }
+    if (!out.length || !map) return null;
+    const pts = out.map(p => map.project([p.c.lon, p.c.lat])),
+      xs = pts.map(q => q.x),
+      ys = pts.map(q => q.y),
+      span = (v, lo, hi) => (hi - lo < 1 ? 0.5 : (v - lo) / (hi - lo));
+    out.forEach((p, i) => {
+      p.x = 0.3 + 0.4 * span(xs[i], Math.min(...xs), Math.max(...xs));
+      p.y = 0.1 + 0.4 * span(ys[i], Math.min(...ys), Math.max(...ys));
+    });
+    return out;
+  }
+  function pill(p) {
+    const mk = WeatherLayers.marker(mode, p.w, p.d, settings);
+    if (mode === 'temperature' && mk && WeatherLayers.finite(p.w.t)) mk.color = tempColor(p.w.t);
+    const el = h('span', 'wx'),
+      ico = h('span', 'wx-ico', mk?.icon ?? sky(p.w.code, p.w.night)[0]),
+      val = h('span', 'wx-temp', mk?.value ?? Math.round(p.w.t) + '°');
+    if (mk?.angle != null) {
+      ico.classList.add('wind-arrow');
+      ico.style.display = 'inline-block';
+      ico.style.transform = 'rotate(' + mk.angle + 'deg)';
+    }
+    val.style.background = mk?.color ?? tempColor(p.w.t);
+    el.append(ico, val, h('span', 'wx-name', p.name));
+    el.style.left = p.x * 100 + '%';
+    el.style.top = p.y * 100 + '%';
+    return el;
+  }
+  function preview() {
+    const real = places(),
+      m = WeatherLayers.modes.find(x => x.id === mode);
+    $('layerPreviewPills').replaceChildren(...(real || SAMPLE).map(pill));
+    $('layerPreview').dataset.layer = mode;
+    $('layerPreviewCaption').textContent =
+      m.icon + ' ' + m.name + ' · ' + m.desc + (real ? '' : ' · ' + tr('layers.example'));
   }
   $('solarSave').onclick = () => {
     const wp = +$('solarWp').value,
