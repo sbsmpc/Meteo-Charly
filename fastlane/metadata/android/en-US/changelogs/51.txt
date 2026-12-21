@@ -1,0 +1,5 @@
+• Move on follows the layer: Rain → dry, Wind → sheltered, Temp. → mild.
+• Move on looks ahead: spots in your direction of travel come first.
+• Add a spot: new three-step screen (Where, What, Options).
+• Map layers: a preview on your places and eight dots that apply at once.
+• An odd fee (yearly pass) is no longer shown as the price of a night.
