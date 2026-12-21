@@ -40,6 +40,7 @@ const shots = process.env.CHARLY_SHOTS;
     assert.equal(await page.locator('#welcome').isVisible(), false);
     assert.equal(await page.locator('#spotEditor').isVisible(), true);
     await page.locator('#spotName').fill('Mon premier spot');
+    await page.evaluate(() => ($('spotCoordsBox').open = true)); // #142 : coordonnées repliées
     await page.locator('#spotLat').fill('43.5');
     await page.locator('#spotLon').fill('3.5');
     await page.locator('#spotForm button[type=submit]').click();

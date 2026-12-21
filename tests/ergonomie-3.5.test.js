@@ -73,6 +73,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const addDuplicate = async () => {
       await page.locator('#spotAdd').click();
       await page.locator('#spotName').fill('Doublon');
+      await page.evaluate(() => ($('spotCoordsBox').open = true)); // #142 : coordonnées repliées
       await page.locator('#spotLat').fill(String(d.lat));
       await page.locator('#spotLon').fill(String(d.lon));
       await page.locator('#spotForm button[type=submit]').click();

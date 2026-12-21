@@ -5570,3 +5570,279 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
   min-height: 46px;
   font-weight: 700;
 }
+
+/* ---------- #142 : Ajouter un spot en trois étapes (Où ? Quoi ? Options), couleurs de Plus ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.spot-dialog.spot-editor {
+  padding: 0;
+}
+.spot-dialog .spot-head.add-head {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 16px 16px 14px 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #2fae74, #17784f);
+}
+.add-head small {
+  display: block;
+  color: #fff;
+  opacity: 0.85;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.add-head h2 {
+  color: #fff;
+}
+.spot-dialog .add-head > button {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+.spot-editor #spotForm {
+  padding: 14px 16px 0;
+  gap: 12px;
+}
+.add-step {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--teal-soft);
+}
+.add-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.add-num {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  color: #fff;
+  background: #2fae74;
+  font-size: 11.5px;
+  letter-spacing: 0;
+}
+.add-step .spot-actions {
+  margin: 0;
+}
+.add-step .spot-actions button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+}
+#spotGPS {
+  background: linear-gradient(135deg, #1d8fd6, #105282);
+}
+#spotMap {
+  background: linear-gradient(135deg, #e0457b, #f08a4b);
+}
+.add-where {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px dashed #9fc2dc;
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 13px;
+}
+.add-where > span {
+  font-size: 21px;
+}
+.add-where strong,
+.add-where small {
+  display: block;
+}
+.add-where small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.add-where.ok {
+  border: 1px solid #2fae74;
+  background: #eefaf3;
+}
+.add-where.bad {
+  border: 2px solid #d93025;
+}
+.add-coords summary,
+.add-more summary {
+  cursor: pointer;
+  font-weight: 750;
+  font-size: 13px;
+  color: #105282;
+}
+.add-coords summary {
+  text-align: right;
+  list-style: none;
+}
+.add-coords summary::-webkit-details-marker {
+  display: none;
+}
+.add-coords summary::after {
+  content: ' ›';
+}
+.add-coords[open] summary::after {
+  content: ' ⌄';
+}
+.add-coords .spot-coords {
+  margin-top: 8px;
+}
+.spot-editor .add-name {
+  font-size: 16px;
+  font-weight: 650;
+  background: var(--card);
+}
+.add-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.spot-dialog .add-chip {
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid #cfe0ee;
+  color: var(--ink);
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 650;
+}
+.spot-dialog .add-chip[aria-pressed='true'] {
+  color: #fff;
+  border-color: #163e65;
+  background: #163e65;
+}
+.add-toggles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+#spotForm label.add-tog {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border: 1px solid #dbe7f1;
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 12.5px;
+  font-weight: 750;
+  text-align: center;
+  cursor: pointer;
+}
+.add-tog b {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.spot-dialog .add-tog input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#spotForm label.add-tog:has(input:focus-visible) {
+  outline: 3px solid #1d8fd6;
+  outline-offset: 2px;
+}
+#spotForm label.tog-fav:has(input:checked) {
+  border-color: transparent;
+  color: #3b2400;
+  background: linear-gradient(135deg, #ffc93c, #f39a1d);
+}
+#spotForm label.tog-paid:has(input:checked) {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #1d8fd6, #105282);
+}
+#spotForm label.tog-avoid:has(input:checked) {
+  border-color: #e8a29b;
+  color: #b3261e;
+  background: #fce9e7;
+}
+.add-more {
+  border-radius: 14px;
+  background: #e3f0fa;
+}
+.add-more summary {
+  padding: 13px 14px;
+}
+.add-more[open] {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.add-more > label {
+  margin: 0 14px;
+}
+.add-foot {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -16px;
+  padding: 8px 16px 16px;
+  background: var(--card);
+  box-shadow: 0 -6px 16px rgba(22, 62, 101, 0.08);
+}
+.add-foot #spotError {
+  margin: 0 0 8px;
+  min-height: 0;
+}
+.add-foot button[type='submit'] {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #2fae74, #17784f);
+}
+:root[data-theme='dark'] .add-where.ok {
+  background: #173d33;
+}
+:root[data-theme='dark'] .add-more {
+  background: var(--teal-soft);
+}
+:root[data-theme='dark'] :is(.add-coords summary, .add-more summary) {
+  color: var(--teal-2);
+}
+:root[data-theme='dark'] :is(.spot-dialog .add-chip, #spotForm label.add-tog) {
+  border-color: var(--line);
+}
+.spot-dialog .add-chips .add-chip {
+  width: auto;
+  flex: none;
+  min-width: 0;
+}
+:root[data-theme='dark'] .spot-dialog .add-chip[aria-pressed='true'] {
+  color: #0b1f33;
+  border-color: var(--teal-2);
+  background: var(--teal-2);
+}
+:root[data-theme='dark'] .add-foot button[type='submit'] {
+  color: #fff;
+  background: linear-gradient(135deg, #2fae74, #17784f);
+}

@@ -3611,6 +3611,95 @@ msgctxt "spots.invalid"
 msgid "Renseigne un nom et des coordonnées valides (latitude ±90, longitude ±180)."
 msgstr "Enter a valid name and coordinates (latitude ±90, longitude ±180)."
 
+msgctxt "spots.step.where"
+msgid "Où ?"
+msgstr "Where?"
+
+msgctxt "spots.step.what"
+msgid "Quoi ?"
+msgstr "What?"
+
+msgctxt "spots.step.options"
+msgid "Options"
+msgstr "Options"
+
+msgctxt "spots.coords.manual"
+msgid "Saisir les coordonnées"
+msgstr "Enter coordinates"
+
+msgctxt "spots.category.other"
+msgid "Autre catégorie…"
+msgstr "Other category…"
+
+msgctxt "spots.cat.aire"
+msgid "Aire"
+msgstr "Motorhome area"
+
+msgctxt "spots.cat.parking"
+msgid "Parking"
+msgstr "Car park"
+
+msgctxt "spots.cat.visit"
+msgid "Visite"
+msgstr "Sightseeing"
+
+msgctxt "spots.cat.service"
+msgid "Service"
+msgstr "Services"
+
+msgctxt "spots.opt.favorite"
+msgid "Favori"
+msgstr "Favourite"
+
+msgctxt "spots.more"
+msgid "Pays, listes, description"
+msgstr "Country, lists, description"
+
+msgctxt "spots.saveSpot"
+msgid "Enregistrer le spot"
+msgstr "Save spot"
+
+msgctxt "spots.where.none"
+msgid "Pas encore placé"
+msgstr "Not placed yet"
+
+msgctxt "spots.where.hint"
+msgid "Ta position, un point sur la carte ou des coordonnées."
+msgstr "Your location, a point on the map, or coordinates."
+
+msgctxt "spots.where.gps"
+msgid "Ta position"
+msgstr "Your location"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.where.gpsAccuracy"
+msgid "Ta position · précision {m} m"
+msgstr "Your location · accurate to {m} m"
+
+msgctxt "spots.where.map"
+msgid "Choisi sur la carte"
+msgstr "Picked on the map"
+
+msgctxt "spots.where.typed"
+msgid "Coordonnées saisies"
+msgstr "Coordinates entered"
+
+msgctxt "spots.where.saved"
+msgid "Position enregistrée"
+msgstr "Saved location"
+
+msgctxt "spots.err.where"
+msgid "Place le spot : Ma position, Sur la carte ou les coordonnées."
+msgstr "Place the spot: My location, On the map, or coordinates."
+
+msgctxt "spots.err.coords"
+msgid "Coordonnées hors limites : latitude entre −90 et 90, longitude entre −180 et 180."
+msgstr "Coordinates out of range: latitude between −90 and 90, longitude between −180 and 180."
+
+msgctxt "spots.err.name"
+msgid "Donne un nom à ce spot."
+msgstr "Give this spot a name."
+
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "tabs.leave.aria"
 msgid "Partir : le lieu de nuit le plus proche"

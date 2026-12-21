@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.8.5 (en préparation)
+- **Ajouter un spot, nouvel écran** (#142) : trois étapes en cartes, aux couleurs de Plus. **Où ?** : deux gros boutons (Ma position, Sur la carte), puis la position choisie s'affiche en vert, avec sa précision ; la saisie des coordonnées se déplie à la demande. **Quoi ?** : le nom et des pastilles de catégorie (🌲 Nature, 🚐 Aire, ⛺ Camping, 🅿️ Parking, 🏛️ Visite, 🔧 Service), la saisie libre restant possible. **Options** : trois tuiles, ★ Favori, € Payant, ⛔ À éviter (les cases Favori et Payant étaient de travers). Pays, listes et description sont repliés, et « Enregistrer le spot » reste toujours visible. Chaque oubli a son message (« Donne un nom à ce spot. ») et le curseur se place dessus ; tout se remplit au clavier.
+
 ## 4.8.4 — Panneaux mieux calés, spot posé à la cible
 - **Bouger, panneau moyen** (#148) : réduit, le panneau gardait presque toute la hauteur et son contenu défilait sous le doigt, sans que le panneau bouge. Il se cale maintenant sur la réponse de Charly (« Bouge ! », destination, « Y aller ») sans défiler, et tout le panneau se glisse : vers le haut, il s'agrandit. « Reste. », « Je dois partir » et Eau tiennent aussi sans défilement.
 - **Ajouter un spot › Sur la carte** (#143) : le choix semblait ne rien faire. Une cible rouge s'affiche au centre de la carte, les panneaux se rangent, on fait glisser la carte dessous et **Placer ici** valide (la carte s'ouvre sur les coordonnées déjà saisies). Toucher directement un endroit marche toujours ; retour ou **Annuler** revient au formulaire.
