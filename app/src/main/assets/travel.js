@@ -244,7 +244,7 @@
     $('travelOpen').querySelector('small').textContent =
       (prefs.enabled ? tr('alert.on') : tr('alert.off')) + ' · ' + tr('offline.spots', { n: offline });
   }
-  $('menuOpen').addEventListener('click', summary);
+  document.addEventListener('charly:menu', summary);
   function renderOffline() {
     summary();
     const list = $('offlineList');
@@ -258,6 +258,7 @@
       const rec = cached.get(key(d));
       const b = btn('spot-main', null, () => {
         dialog.close();
+        $('menuDialog').close(); // #160 : on part sur la carte, Plus (resté dessous) se ferme aussi
         selectSpot(SPOTS.findIndex(x => x.id === d.id));
       });
       b.append(
@@ -518,7 +519,7 @@
     }
   };
   $('travelOpen').onclick = () => {
-    if ($('menuDialog').open) $('menuDialog').close();
+    // #160 : par-dessus Plus, le refermer y ramène.
     init();
     renderAlertState();
     renderWatch();

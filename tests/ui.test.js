@@ -138,6 +138,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#reduceMotion').check();
     assert(await page.locator('body').evaluate(e => e.classList.contains('reduce-motion')));
     assert.equal(await page.evaluate(() => charlyBack() && !$('settingsDialog').open), true, 'retour Android');
+    assert.equal(await page.evaluate(() => charlyBack() && !$('menuDialog').open), true, '#160 : puis Plus');
     await page.evaluate(() => $('weatherMode').click());
     assert.equal(await page.evaluate(() => window.charlyLayerMode), 'rain');
     await page.locator('#query').fill('42.267, 2.96');
@@ -324,6 +325,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#settingsOpen').click();
     await page.locator('[data-theme-choice=light]').click();
     await page.locator('#settingsClose').click();
+    await page.locator('#menuClose').click(); // #160 : fermer Réglages ramène à Plus
     await page.screenshot({ path: '/tmp/charly-2-preview.png' });
     await page.evaluate(() => $('sheetImmersive').click());
     await page.evaluate(() => {

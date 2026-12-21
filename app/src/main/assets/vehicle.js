@@ -40,13 +40,10 @@ const Vehicle = (() => {
   }
   // #129 : carte « Mon véhicule » de Plus → fenêtre à part ; la carte résume le réglage.
   const dlg = $('vehicleDialog');
-  $('vehicleOpen').onclick = () => {
-    $('menuDialog').close();
-    dlg.showModal();
-  };
+  $('vehicleOpen').onclick = () => dlg.showModal(); // par-dessus Plus (#160)
   $('vehicleClose').onclick = () => dlg.close();
   dlg.addEventListener('close', () => save(true));
-  $('menuOpen').addEventListener('click', () => {
+  document.addEventListener('charly:menu', () => {
     const parts = [];
     if (value.height != null) parts.push(CharlyLimits.meters(value.height));
     if (value.weight != null) parts.push(CharlyLimits.tons(value.weight));
