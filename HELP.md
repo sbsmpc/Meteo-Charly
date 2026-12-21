@@ -108,7 +108,7 @@ Touche **Dormir** dans la barre du bas. Charly cherche les aires, campings et pa
 
 - Choisis **Ce soir** ou **Demain soir**, et la distance : **30**, **60** ou **120 km**.
 - **Gratuit seulement** écarte les lieux payants.
-- Charly favorise les lieux dans la direction de ton voyage.
+- Charly favorise les lieux dans la direction de ton voyage : il la lit dans tes positions des 7 derniers jours (au moins 60 km dans un même sens). La puce **🧭 Cap** l'affiche ; touche-la pour ne plus en tenir compte, ici comme dans Bouger.
 - Touche une carte pour voir le lieu sur la carte, **Y aller** pour la navigation.
 
 > 💡 Renseigne la hauteur et le poids de ton véhicule dans Plus › **Mon véhicule** : Charly écarte les lieux où tu ne passes pas.
@@ -147,6 +147,8 @@ Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 | Pluie | **au sec** |
 | Vent, Rafales | **à l'abri du vent** |
 | Temp. | la **douceur** (proche de ta température idéale, 22° par défaut) |
+
+**Cap du voyage** : comme Dormir, Bouger, « Je dois partir » et le départ de nuit font passer devant les spots **dans ton sens** ; un spot **en arrière** doit rapporter une demi-bonne heure de plus. Le statut l'indique (« 🧭 Cap sud ↓ »).
 
 La phrase du verdict met en premier ce qui compte pour ce critère (« rafales 25 au lieu de 60 km/h »). « Je dois partir », Eau et le départ de nuit ne dépendent pas du calque.
 

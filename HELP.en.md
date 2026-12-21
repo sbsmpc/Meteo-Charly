@@ -110,7 +110,7 @@ Tap **Dormir** in the bottom bar. Charly looks for motorhome areas, campsites an
 
 - Choose **Ce soir** (tonight) or **Demain soir** (tomorrow night), and the distance: **30**, **60** or **120 km**.
 - **Gratuit seulement** keeps free places only.
-- Charly favours places in the direction you are travelling.
+- Charly favours places in the direction you are travelling: it reads it from your positions over the last 7 days (at least 60 km in one direction). The **🧭 Cap** chip shows it; tap it to ignore it, here and in Bouger.
 - Tap a card to see the place on the map, **Y aller** to navigate.
 
 > 💡 Enter your vehicle's height and weight in Plus › **Mon véhicule**: Charly leaves out places you can't get into.
@@ -149,6 +149,8 @@ Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explai
 | Rain | **staying dry** |
 | Wind, Gusts | **shelter from the wind** |
 | Temp. | **mild temperatures** (close to your ideal temperature, 22° by default) |
+
+**Travel direction**: like Dormir, Bouger, "Je dois partir" and the night departure put spots **dans ton sens** (ahead of you) first; a spot **en arrière** (behind you) must bring half a good hour more. The status line shows it ("🧭 Cap sud ↓").
 
 The verdict sentence puts first what matters for that criterion ("gusts 25 instead of 60 km/h"). "Je dois partir", Water and the night departure do not depend on the layer.
 

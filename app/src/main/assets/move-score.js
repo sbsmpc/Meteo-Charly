@@ -129,7 +129,11 @@ const CharlyMove = (() => {
 
   /* here : { data } ; spots : [{ d, data, km }] ; when : { date, today, now } (now = heure décimale du téléphone).
      Renvoie le bilan d'ici, les options par rayon d'action et le verdict. */
-  function plan({ here, spots, date, today, now, want = 'sun', ideal = 22, hourIndex }) {
+  /* #151 : `bias(place)` → { points, side } (CharlyHeading.bias, cap du voyage). Devant : +8 / +4 points,
+     derrière : −4 / −8. Bouger : 16 points = une demi-bonne heure, un spot derrière doit donc gagner plus. */
+  const NO_BIAS = { points: 0, side: null };
+  const sideOf = (bias, d) => (bias ? bias(d) || NO_BIAS : NO_BIAS);
+  function plan({ here, spots, date, today, now, want = 'sun', ideal = 22, hourIndex, bias = null }) {
     const depart = today ? Math.max(8, now) : 9;
     const late = today && END - Math.ceil(depart) < 3;
     const H = stats(here.data, date, depart, want, ideal, hourIndex);
@@ -142,13 +146,15 @@ const CharlyMove = (() => {
       if (END - arrive < 2) continue;
       const S = stats(x.data, date, arrive, want, ideal, hourIndex);
       if (!S || !S.hours) continue;
-      const band = BANDS.find(b => hours <= b.max);
-      rows.push({ ...x, band, drive: hours, arrive, stats: S, gain: S.value - H.value });
+      const band = BANDS.find(b => hours <= b.max),
+        gain = S.value - H.value,
+        { points, side } = sideOf(bias, x.d);
+      rows.push({ ...x, band, drive: hours, arrive, stats: S, gain, side, score: gain + points / 16 });
     }
-    rows.sort((a, b) => b.gain - a.gain || a.km - b.km);
+    rows.sort((a, b) => b.score - a.score || a.km - b.km);
     const options = [];
     for (const b of BANDS) {
-      const best = rows.find(r => r.band === b && r.gain >= b.min);
+      const best = rows.find(r => r.band === b && r.score >= b.min && r.gain > 0);
       if (best) options.push({ ...best, facts: facts(H, best.stats, want, ideal) });
     }
     const top = rows[0] || null;
@@ -158,7 +164,7 @@ const CharlyMove = (() => {
       here: H,
       options,
       verdict: options.length ? 'move' : 'stay',
-      best: options.length ? options.reduce((a, b) => (b.gain > a.gain ? b : a)) : null,
+      best: options.length ? options.reduce((a, b) => (b.score > a.score ? b : a)) : null,
       runnerUp: top,
       compared: rows.length
     };
@@ -170,7 +176,18 @@ const CharlyMove = (() => {
      sert à classer, sinon le plus près d'abord. Chaque option dit si c'est mieux, pareil ou moins bien qu'ici. */
   const PER_HOUR = 10,
     SAME = 8; // écart de qualité (sur 100) en dessous duquel c'est « comme ici »
-  function escape({ here, spots, date, today, now, want = 'sun', ideal = 22, hourIndex, tomorrow = null }) {
+  function escape({
+    here,
+    spots,
+    date,
+    today,
+    now,
+    want = 'sun',
+    ideal = 22,
+    hourIndex,
+    tomorrow = null,
+    bias = null
+  }) {
     const depart = today ? Math.max(8, now) : 9;
     const H = stats(here.data, date, depart, want, ideal, hourIndex) || { hours: 0, quality: null };
     const rows = [];
@@ -185,9 +202,10 @@ const CharlyMove = (() => {
         nextDay = !!S?.hours;
       }
       if (S && !S.hours) S = null;
-      const band = BANDS.find(b => hours <= b.max);
-      const score = S ? S.quality - PER_HOUR * hours : null;
-      rows.push({ ...x, band, drive: hours, arrive, stats: S, nextDay, score });
+      const band = BANDS.find(b => hours <= b.max),
+        { points, side } = sideOf(bias, x.d);
+      const score = S ? S.quality - PER_HOUR * hours + points : null;
+      rows.push({ ...x, band, drive: hours, arrive, stats: S, nextDay, score, side });
     }
     rows.sort((a, b) =>
       a.score == null || b.score == null
@@ -240,7 +258,7 @@ const CharlyMove = (() => {
      jusqu'à MAX_KM seulement si rien de plus près. candidates : [{ lat, lon, name, kind, favorite, night }]. */
   const NIGHT_PENALTY = { spot: 0, aire: 8, parking: 12 };
   const roughNight = n => !!n && ((n.gust ?? 0) > 50 || (n.rain ?? 0) > 4);
-  function nightEscape({ origin, candidates, limit = 3 }) {
+  function nightEscape({ origin, candidates, limit = 3, bias = null }) {
     const rows = [];
     for (const c of candidates || []) {
       if (!Number.isFinite(c?.lat) || !Number.isFinite(c?.lon)) continue;
@@ -248,8 +266,9 @@ const CharlyMove = (() => {
       if (km < 3 || km > MAX_KM) continue;
       const hours = drive(km),
         rough = roughNight(c.night);
-      const cost = hours * 60 + (NIGHT_PENALTY[c.kind] ?? 10) + (rough ? 15 : 0) - (c.favorite ? 5 : 0);
-      rows.push({ d: c, km, drive: hours, cost, rough, band: BANDS.find(b => hours <= b.max) });
+      const { points, side } = sideOf(bias, c); // #151 : en minutes, devant −8, derrière +8
+      const cost = hours * 60 + (NIGHT_PENALTY[c.kind] ?? 10) + (rough ? 15 : 0) - (c.favorite ? 5 : 0) - points;
+      rows.push({ d: c, km, drive: hours, cost, rough, side, band: BANDS.find(b => hours <= b.max) });
     }
     rows.sort((a, b) => a.cost - b.cost || a.km - b.km);
     const pick = list => {

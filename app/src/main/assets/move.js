@@ -41,6 +41,16 @@
   $('layerDialog').addEventListener('close', () => {
     if (dlg.open && want === 'sun' && criterion() !== lastCrit) run();
   });
+  // #151 : comme Dormir (#26), le cap du voyage fait passer devant les spots dans ton sens.
+  // Même réglage que la puce 🧭 de Dormir (charly-heading-use).
+  const heading = () => (CharlyHeading.enabled() ? CharlyHeading.current() : null);
+  const biasFrom = cap => (cap && origin ? p => CharlyHeading.bias(cap, origin, p) : null);
+  const capNote = cap => (cap ? ' · ' + tr('night.heading', { dir: cap.name, arrow: cap.arrow }) : '');
+  function metaLine(text, o) {
+    const el = h('small', 'move-meta', text);
+    if (o.side) el.append(' ', h('span', 'night-side ' + o.side, tr('night.' + o.side)));
+    return el;
+  }
   const ideal = () => {
     const t = +store.get('charly-compare-prefs', {})?.temp; // température idéale réglée en 3.4, gardée
     return Number.isFinite(t) && t >= 5 && t <= 35 ? t : 22;
@@ -672,7 +682,7 @@
     status.textContent = tr('move.night.searching');
     if (Charly.aires) await Charly.aires.load();
     if (id !== runId) return;
-    let f = M.nightEscape({ origin, candidates: nightCandidates() });
+    let f = M.nightEscape({ origin, candidates: nightCandidates(), bias: biasFrom(heading()) });
     renderNight(f);
     const say = extra =>
       (status.textContent =
@@ -695,7 +705,7 @@
     }
     if (id !== runId) return;
     controller = null;
-    f = M.nightEscape({ origin, candidates: nightCandidates() });
+    f = M.nightEscape({ origin, candidates: nightCandidates(), bias: biasFrom(heading()) });
     renderNight(f);
     say('');
   }
@@ -756,10 +766,9 @@
       card.append(
         head,
         h('strong', 'move-name', o.d.name),
-        h(
-          'small',
-          'move-meta',
-          nightKind(o.d.kind) + (o.d.favorite ? ' ★' : '') + ' · ' + tr('move.crowFlies', { km: Math.round(o.km) })
+        metaLine(
+          nightKind(o.d.kind) + (o.d.favorite ? ' ★' : '') + ' · ' + tr('move.crowFlies', { km: Math.round(o.km) }),
+          o
         ),
         h('small', 'move-stats', nightLine(o.d.night) || tr('move.night.noForecast'))
       );
@@ -801,13 +810,12 @@
       card.append(
         head,
         h('strong', 'move-name', o.d.name),
-        h(
-          'small',
-          'move-meta',
+        metaLine(
           (o.d.country ? o.d.country + ' · ' : '') +
             tr('move.crowFlies', { km: Math.round(o.km) }) +
             ' · ' +
-            tr('move.arrival', { h: hourLabel(o.arrive) })
+            tr('move.arrival', { h: hourLabel(o.arrive) }),
+          o
         ),
         facts,
         h('small', 'move-stats', onSite),
@@ -1113,7 +1121,9 @@
     dlg.classList.remove('move-busy');
     controller = null;
     const now = new Date();
-    const crit = (lastCrit = syncCrit());
+    const crit = (lastCrit = syncCrit()),
+      cap = heading(),
+      bias = biasFrom(cap);
     const compute = w =>
       M.plan({
         here: { data: cached.get(key(here))?.data },
@@ -1123,7 +1133,8 @@
         now: now.getHours() + now.getMinutes() / 60,
         want: crit,
         ideal: ideal(),
-        hourIndex: ForecastTime.hourIndex
+        hourIndex: ForecastTime.hourIndex,
+        bias
       });
     let p = compute(when),
       note = '';
@@ -1139,11 +1150,15 @@
         now: now.getHours() + now.getMinutes() / 60,
         want, // « Je dois partir » garde « meilleur temps », quel que soit le calque
         ideal: ideal(),
-        hourIndex: ForecastTime.hourIndex
+        hourIndex: ForecastTime.hourIndex,
+        bias
       });
       renderForced(f);
       status.textContent =
-        tr('move.forced.status', { n: f.compared }) + (offline ? ' · ' + tr('move.offlineSaved') : '') + '.';
+        tr('move.forced.status', { n: f.compared }) +
+        capNote(cap) +
+        (offline ? ' · ' + tr('move.offlineSaved') : '') +
+        '.';
       return;
     }
     const ending = x => x.late || (!x.error && x.here.hours < 2);
@@ -1169,6 +1184,7 @@
       critStatus(crit) +
       ' · ' +
       tr('move.compared', { n: p.compared }) +
+      capNote(cap) +
       (offline ? ' · ' + tr('move.offlineSaved') : '') +
       '.';
   }
