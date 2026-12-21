@@ -1,6 +1,7 @@
 # Historique des versions publiques
 
 ## 4.8.6 (en préparation)
+- **Retour à Plus** (#160) : comme l'Aide, Réglages, Mon véhicule, Mon solaire et Alertes s'ouvrent par-dessus Plus ; les fermer (✕ ou retour) y ramène, avec des résumés à jour. Mon solaire ouvert depuis le ⚙ de la carte solaire se referme sur la carte.
 - **Bouger, panneau moyen qui grandissait tout seul** (#157) : dans « Je dois partir », passer d'une proposition à l'autre d'un glissé horizontal agrandissait le panneau. Le téléphone annule le geste pour faire défiler les cartes, et cette annulation était prise pour un glissé vers le haut. Seul un vrai glissé vertical change maintenant la taille du panneau.
 
 ## 4.8.5 — Bouger suit ta route et ton calque, nouveaux écrans Spot et Calques

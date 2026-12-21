@@ -202,7 +202,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.locator('#menuOpen').click();
     await page.locator('#solarOpen').click();
     assert.equal(await page.locator('#solarDialog').isVisible(), true);
-    assert.equal(await page.locator('#menuDialog').isVisible(), false);
+    assert.equal(await page.evaluate(() => $('menuDialog').open), true, '#160 : Plus reste dessous');
     await page.locator('#solarWp').fill('400');
     await page.locator('#solarSave').click();
     assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('charly-solar-settings'))), {
@@ -211,6 +211,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
     assert.equal(await page.evaluate(() => window.charlyBack()), true);
     assert.equal(await page.locator('#solarDialog').isVisible(), false);
+    assert.equal(await page.evaluate(() => window.charlyBack() && !$('menuDialog').open), true, 'puis Plus');
 
     // #143 : « Sur la carte » montre une cible au centre ; « Placer ici » reprend le centre de la carte.
     await page.evaluate(() => Charly.addSpotAt(43.1, 3.2));
