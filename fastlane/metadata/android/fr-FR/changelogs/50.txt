@@ -1,0 +1,4 @@
+• Bouger : le panneau moyen se cale sur la réponse de Charly, sans défiler, et se glisse en entier.
+• Ajouter un spot › Sur la carte : une cible au centre et un bouton « Placer ici ».
+• Mon solaire a sa propre fenêtre (Plus › Mon solaire) ; l'écran Calques s'allège.
+• Le panneau s'agrandit plus sûrement quand on le fait glisser.

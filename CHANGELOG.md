@@ -1,5 +1,11 @@
 # Historique des versions publiques
 
+## 4.8.4 — Panneaux mieux calés, spot posé à la cible
+- **Bouger, panneau moyen** (#148) : réduit, le panneau gardait presque toute la hauteur et son contenu défilait sous le doigt, sans que le panneau bouge. Il se cale maintenant sur la réponse de Charly (« Bouge ! », destination, « Y aller ») sans défiler, et tout le panneau se glisse : vers le haut, il s'agrandit. « Reste. », « Je dois partir » et Eau tiennent aussi sans défilement.
+- **Ajouter un spot › Sur la carte** (#143) : le choix semblait ne rien faire. Une cible rouge s'affiche au centre de la carte, les panneaux se rangent, on fait glisser la carte dessous et **Placer ici** valide (la carte s'ouvre sur les coordonnées déjà saisies). Toucher directement un endroit marche toujours ; retour ou **Annuler** revient au formulaire.
+- **Mon solaire, sa propre fenêtre** (#146) : la puissance et le rendement des panneaux quittent l'écran Calques. On les règle par **Plus › Mon solaire** ou le ⚙ de la carte solaire.
+- **Panneau qui s'agrandit** (#135) : le glissé sur la barre du panneau agit dès 24 px parcourus, sans attendre que le doigt se lève. Android annule parfois la fin du geste, et le panneau d'un spot restait alors petit, sans accès à « Modifier » ni aux photos.
+
 ## 4.8.3 — Réglages rangés, barre du bas fiable
 - **Plus › Mon véhicule** (#129) : Mes spots avait deux portes (la ★ de la recherche et une carte de Plus), ce qui semait le doute. La carte de Plus devient **Mon véhicule** (bleu, petit van) : elle affiche ta hauteur et ton poids (« 2,90 m · 3,5 t ») et ouvre une fenêtre à part. Les réglages s'allègent d'autant. Mes spots s'ouvre par la ★, et l'aide en ligne le dit.
 - **Écran Réglages** (#134) : Apparence, Taille du texte, Langue et « Carte et animations » quittent le bas de Plus pour un écran à part, rangé par groupes, avec des interrupteurs à la place des cases à cocher. On l'ouvre par une 5e carte gris ardoise, pleine largeur, qui résume tes choix (« Jour · Français · Texte normal »). Plus ne garde que ses cartes et « À propos ».

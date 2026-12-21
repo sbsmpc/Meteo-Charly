@@ -139,10 +139,18 @@
   let dragY = null,
     draggedAt = 0;
   grip.onclick = () => {
-    if (Date.now() - draggedAt > 400) setReduced(!reduced);
+    if (performance.now() - draggedAt > 400) setReduced(!reduced);
   };
-  for (const el of [grip, dlg.querySelector('.spot-head')]) {
+  const head = dlg.querySelector('.spot-head');
+  for (const el of [grip, head, dlg]) {
     el.addEventListener('pointerdown', e => {
+      // #148 : réduit, tout le panneau se glisse (boutons compris, sans capture pour garder leurs touchers) ;
+      // grand, seuls la poignée et l'en-tête le font, le reste défile.
+      if (el === dlg) {
+        if (!reduced || grip.contains(e.target) || head.contains(e.target)) return;
+        dragY = e.clientY;
+        return;
+      }
       if (e.target.closest('button:not(#moveGrip)')) return;
       dragY = e.clientY;
       try {
@@ -155,16 +163,30 @@
     // annule parfois) ; un toucher sur l'en-tête d'un panneau réduit l'agrandit.
     const end = e => {
       if (dragY == null) return;
+      // Un survol sans appui (souris) ne termine pas un geste resté en suspens.
+      if (e.type === 'pointermove' && !e.buttons) {
+        dragY = null;
+        return;
+      }
       const dy = e.clientY - dragY;
       if (Math.abs(dy) < 30) return false;
       dragY = null;
-      draggedAt = Date.now();
+      draggedAt = performance.now();
       if (dy > 0 !== reduced) setReduced(dy > 0);
       return true;
     };
-    el.addEventListener('pointermove', end);
+    el.addEventListener('pointermove', e => {
+      if (el === dlg && (grip.contains(e.target) || head.contains(e.target))) return;
+      end(e);
+    });
     el.addEventListener('pointerup', e => {
       if (dragY == null) return;
+      if (el === dlg) {
+        if (grip.contains(e.target) || head.contains(e.target)) return;
+        end(e);
+        dragY = null;
+        return;
+      }
       if (end(e) === false && el !== grip && reduced) setReduced(false);
       dragY = null;
     });
@@ -173,6 +195,18 @@
       dragY = null;
     });
   }
+
+  // #148 : le toucher qui termine un glissé n'active pas le bouton sous le doigt.
+  dlg.addEventListener(
+    'click',
+    e => {
+      if (performance.now() - draggedAt < 400 && e.target !== grip) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    },
+    true
+  );
 
   /* ---------- #53 : les trois suggestions d'eau sur la carte (💧 ou ♻️, numérotées) ---------- */
   let waterPins = [],

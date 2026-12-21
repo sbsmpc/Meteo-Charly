@@ -207,22 +207,34 @@
         <i class="nav-move-bubble" aria-hidden="true"
           ><svg class="nav-day nav-compass" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="10.5" fill="#fff" stroke="none" />
-            <path d="M12 2.6v1.8M12 19.6v1.8M2.6 12h1.8M19.6 12h1.8" stroke="#b9467e" stroke-width="1.4" stroke-linecap="round" />
+            <path
+              d="M12 2.6v1.8M12 19.6v1.8M2.6 12h1.8M19.6 12h1.8"
+              stroke="#b9467e"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
             <g transform="rotate(35 12 12)">
               <g class="needle" stroke="none">
                 <path d="M12 4.2 15.6 12H8.4z" fill="#e0342f" />
                 <path d="M12 19.8 8.4 12h7.2z" fill="#26286b" />
                 <circle cx="12" cy="12" r="1.3" fill="#fff" />
-              </g></g></svg
+              </g>
+            </g></svg
           ><svg class="nav-night nav-compass" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="10.5" fill="#1b1d4f" stroke="#f6e39a" stroke-opacity=".5" stroke-width=".8" />
-            <path d="M12 2.6v1.8M12 19.6v1.8M2.6 12h1.8M19.6 12h1.8" stroke="#f6e39a" stroke-width="1.4" stroke-linecap="round" />
+            <path
+              d="M12 2.6v1.8M12 19.6v1.8M2.6 12h1.8M19.6 12h1.8"
+              stroke="#f6e39a"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
             <g transform="rotate(35 12 12)">
               <g class="needle glow" stroke="none">
                 <path d="M12 4.2 15.6 12H8.4z" fill="#f6e39a" />
                 <path d="M12 19.8 8.4 12h7.2z" fill="#fff" fill-opacity=".35" />
                 <circle cx="12" cy="12" r="1.3" fill="#1b1d4f" />
-              </g></g></svg></i
+              </g>
+            </g></svg></i
         ><span class="nav-day" data-i18n="nav.move">Bouger</span
         ><span class="nav-night" data-i18n="nav.leave">Partir</span>
       </button>
@@ -246,6 +258,19 @@
       </button>
     </nav>
     <div id="status" role="status" aria-live="polite" data-i18n="ui.status">Chargement de la carte…</div>
+    <!-- #143 : « Sur la carte » depuis Ajouter un spot : une cible au centre, la carte glisse dessous. -->
+    <div id="spotPicker" class="spot-picker" hidden>
+      <div class="spot-picker-target" aria-hidden="true"></div>
+      <div class="spot-picker-bar" role="group" aria-labelledby="spotPickerHint">
+        <p id="spotPickerHint" data-i18n="spots.pick">
+          Fais glisser la carte pour placer le spot sous la cible, ou touche l’endroit voulu.
+        </p>
+        <div class="spot-picker-actions">
+          <button id="spotPickCancel" type="button" data-i18n="ui.askNo">Annuler</button
+          ><button id="spotPickOk" type="button" class="primary" data-i18n="spots.pickHere">Placer ici</button>
+        </div>
+      </div>
+    </div>
 
     <section id="sheet" class="sheet" aria-label="Prévisions" data-i18n-aria="ui.sheet.aria">
       <div class="sheet-grip">
@@ -394,38 +419,69 @@
       </div>
       <div class="menu-grid">
         <button id="vehicleOpen" type="button" class="menu-tile tile-vehicle">
-          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5V8.5a2 2 0 0 1 2-2h10l3.5 4h1.5a2 2 0 0 1 2 2v4z" /><path d="M14.5 6.5v4h3.5M2.5 11h8" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg
-          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16.5V8.5a2 2 0 0 1 2-2h10l3.5 4h1.5a2 2 0 0 1 2 2v4z" /><path d="M14.5 6.5v4h3.5M2.5 11h8" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></svg
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.5 16.5V8.5a2 2 0 0 1 2-2h10l3.5 4h1.5a2 2 0 0 1 2 2v4z" />
+            <path d="M14.5 6.5v4h3.5M2.5 11h8" />
+            <circle cx="7" cy="17" r="2" />
+            <circle cx="17" cy="17" r="2" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.5 16.5V8.5a2 2 0 0 1 2-2h10l3.5 4h1.5a2 2 0 0 1 2 2v4z" />
+            <path d="M14.5 6.5v4h3.5M2.5 11h8" />
+            <circle cx="7" cy="17" r="2" />
+            <circle cx="17" cy="17" r="2" /></svg
           ><strong data-i18n="ui.menuDialog.1">Mon véhicule</strong
           ><small id="vehicleSummary" data-i18n="menu.vehicle.none">Non renseigné</small>
         </button>
         <button id="travelOpen" type="button" class="menu-tile tile-alerts">
-          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2.2H4.4z" /><path d="M10 21a2.1 2.1 0 0 0 4 0" /></svg
-          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2.2H4.4z" /><path d="M10 21a2.1 2.1 0 0 0 4 0" /></svg
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2.2H4.4z" />
+            <path d="M10 21a2.1 2.1 0 0 0 4 0" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2.2H4.4z" />
+            <path d="M10 21a2.1 2.1 0 0 0 4 0" /></svg
           ><strong data-i18n="menu.alerts">Alertes &amp; hors connexion</strong
           ><small data-i18n="ui.travelOpen.1">Notifications et prévisions enregistrées</small>
         </button>
         <button id="solarOpen" type="button" class="menu-tile tile-solar">
-          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.3" /><path d="M3.5 20 6 11h10.5L19 20z" /><path d="M4.6 15.5h13.3M9.6 11l-.9 9M13 11l.9 9" /></svg
-          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.3" /><path d="M3.5 20 6 11h10.5L19 20z" /><path d="M4.6 15.5h13.3M9.6 11l-.9 9M13 11l.9 9" /></svg
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="17.5" cy="5.5" r="2.3" />
+            <path d="M3.5 20 6 11h10.5L19 20z" />
+            <path d="M4.6 15.5h13.3M9.6 11l-.9 9M13 11l.9 9" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="17.5" cy="5.5" r="2.3" />
+            <path d="M3.5 20 6 11h10.5L19 20z" />
+            <path d="M4.6 15.5h13.3M9.6 11l-.9 9M13 11l.9 9" /></svg
           ><strong data-i18n="menu.solar">Mon solaire</strong
           ><small data-i18n="menu.solar.sub">Configurer mes panneaux</small>
         </button>
         <button id="helpOpen" type="button" class="menu-tile tile-help">
-          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.8" /><path d="m5.6 5.6 3.7 3.7m5.4 5.4 3.7 3.7m0-12.8-3.7 3.7m-5.4 5.4-3.7 3.7" /></svg
-          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.8" /><path d="m5.6 5.6 3.7 3.7m5.4 5.4 3.7 3.7m0-12.8-3.7 3.7m-5.4 5.4-3.7 3.7" /></svg
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3.8" />
+            <path d="m5.6 5.6 3.7 3.7m5.4 5.4 3.7 3.7m0-12.8-3.7 3.7m-5.4 5.4-3.7 3.7" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3.8" />
+            <path d="m5.6 5.6 3.7 3.7m5.4 5.4 3.7 3.7m0-12.8-3.7 3.7m-5.4 5.4-3.7 3.7" /></svg
           ><strong data-i18n="menu.help.title">Aide</strong
           ><small data-i18n="menu.help.sub">Le mode d’emploi illustré</small>
         </button>
         <!-- #134 : tous les réglages dans leur propre écran. -->
         <button id="settingsOpen" type="button" class="menu-tile tile-settings">
-          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h5M13 12h7" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /><circle cx="11" cy="12" r="2.2" /></svg
-          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h5M13 12h7" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /><circle cx="11" cy="12" r="2.2" /></svg
-          ><strong data-i18n="menu.settings">Réglages</strong
-          ><small id="settingsSummary"></small>
+          <svg class="tile-ghost" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h5M13 12h7" />
+            <circle cx="15" cy="7" r="2.2" />
+            <circle cx="9" cy="17" r="2.2" />
+            <circle cx="11" cy="12" r="2.2" /></svg
+          ><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h5M13 12h7" />
+            <circle cx="15" cy="7" r="2.2" />
+            <circle cx="9" cy="17" r="2.2" />
+            <circle cx="11" cy="12" r="2.2" /></svg
+          ><strong data-i18n="menu.settings">Réglages</strong><small id="settingsSummary"></small>
         </button>
       </div>
-      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.8.3</button>
+      <button id="menuAbout" type="button" class="menu-about">ⓘ À propos de Météo Charly 4.8.4</button>
     </dialog>
     <dialog id="settingsDialog" class="spot-dialog settings-dialog">
       <div class="spot-head">
@@ -507,6 +563,35 @@
         <p id="vehicleNote" class="muted" role="status"></p>
       </div>
     </dialog>
+    <!-- #146 : Mon solaire quitte l'écran Calques pour sa propre fenêtre, comme Mon véhicule. -->
+    <dialog id="solarDialog" class="spot-dialog vehicle-dialog solar-dialog">
+      <div class="spot-head">
+        <div>
+          <small data-i18n="app.nameCaps">MÉTÉO CHARLY</small>
+          <h2 data-i18n="menu.solar">Mon solaire</h2>
+        </div>
+        <button id="solarClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div id="solarSettings" class="shortcut-settings vehicle-settings">
+        <p class="compare-intro" data-i18n="ui.solarSettings.2">
+          Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre.
+        </p>
+        <label
+          ><span data-i18n="ui.solarSettings.3">Puissance des panneaux (Wc)</span
+          ><input id="solarWp" type="number" min="10" max="10000" step="10" inputmode="numeric"
+        /></label>
+        <label
+          ><span data-i18n="ui.solarSettings.4">Rendement global estimé (%)</span
+          ><input id="solarEfficiency" type="number" min="10" max="100" step="1" inputmode="numeric"
+        /></label>
+        <p id="solarSettingsNote" class="compare-intro"></p>
+        <button id="solarSave" class="primary" type="button" data-i18n="common.save">Enregistrer</button>
+        <p class="compare-intro" data-i18n="ui.solarSettings.5">
+          Estimation = énergie solaire horizontale × puissance nominale × rendement global. Ombrage, inclinaison,
+          température, batterie pleine et matériel peuvent réduire la production réelle.
+        </p>
+      </div>
+    </dialog>
     <dialog id="contextDialog" class="spot-dialog context-dialog">
       <div class="spot-head">
         <div>
@@ -563,26 +648,6 @@
         de la carte.
       </p>
       <div id="layerChoices" class="layer-choices"></div>
-      <details class="compare-prefs" id="solarSettings">
-        <summary data-i18n="ui.solarSettings.1">☀️ Mon installation solaire</summary>
-        <p class="compare-intro" data-i18n="ui.solarSettings.2">
-          Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre.
-        </p>
-        <label
-          ><span data-i18n="ui.solarSettings.3">Puissance des panneaux (Wc)</span
-          ><input id="solarWp" type="number" min="10" max="10000" step="10" inputmode="numeric"
-        /></label>
-        <label
-          ><span data-i18n="ui.solarSettings.4">Rendement global estimé (%)</span
-          ><input id="solarEfficiency" type="number" min="10" max="100" step="1" inputmode="numeric"
-        /></label>
-        <p id="solarSettingsNote" class="compare-intro"></p>
-        <button id="solarSave" class="primary" type="button" data-i18n="common.save">Enregistrer</button>
-        <p class="compare-intro" data-i18n="ui.solarSettings.5">
-          Estimation = énergie solaire horizontale × puissance nominale × rendement global. Ombrage, inclinaison,
-          température, batterie pleine et matériel peuvent réduire la production réelle.
-        </p>
-      </details>
     </dialog>
     <dialog id="compareDialog" class="spot-dialog move-dialog">
       <!-- 4.0.2 : accueil illustré de Bouger, à la première utilisation (puis via « ? »). -->
@@ -1144,7 +1209,7 @@
         <img src="./icon.svg" alt="" width="56" height="56" />
         <div>
           <h2 id="aboutTitle" data-i18n="ui.aboutTitle">Météo Charly</h2>
-          <small id="aboutVersion">Version 4.8.3 · logiciel libre (MIT)</small>
+          <small id="aboutVersion">Version 4.8.4 · logiciel libre (MIT)</small>
         </div>
       </header>
       <p class="about-pitch" data-i18n="ui.about.2">
@@ -1178,7 +1243,9 @@
           <li>
             <strong data-i18n="ui.about.10">Carte</strong> ·
             <a href="https://openfreemap.org/" data-i18n="ui.about.11">OpenFreeMap</a>, ©
-            <a href="https://www.openstreetmap.org/copyright" data-i18n="common.osmContributors">contributeurs OpenStreetMap</a>
+            <a href="https://www.openstreetmap.org/copyright" data-i18n="common.osmContributors"
+              >contributeurs OpenStreetMap</a
+            >
           </li>
           <li data-i18n-html="ui.about.13">
             <strong>Aires, eau, lieux</strong> · ©
@@ -1189,7 +1256,9 @@
           <li>
             <strong data-i18n="ui.about.14">Recherche d’adresses</strong> ·
             <a href="https://photon.komoot.io/" data-i18n="ui.about.15">Photon (komoot)</a>, ©
-            <a href="https://www.openstreetmap.org/copyright" data-i18n="common.osmContributors">contributeurs OpenStreetMap</a>
+            <a href="https://www.openstreetmap.org/copyright" data-i18n="common.osmContributors"
+              >contributeurs OpenStreetMap</a
+            >
           </li>
           <li data-i18n-html="ui.about.17">
             <strong>Découvrir</strong> · <a href="https://fr.wikipedia.org/">Wikipédia</a>, textes

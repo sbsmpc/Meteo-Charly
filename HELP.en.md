@@ -48,7 +48,7 @@ The round button with two diamonds, on the right of the map, chooses what the ma
 
 - 🌤️ **Météo**: sky pictogram and temperature.
 - 🌡️ **Températures**, 💧 **Pluie** (chance of rain in %), ↑ **Vent** (the arrow shows where the wind blows), 💨 **Rafales** (gusts), ☁️ **Nuages** (clouds).
-- ☀️ **Ensoleillement** (sunshine) and ⚡ **Production solaire** (for your solar panels: enter their power in "Mon installation solaire").
+- ☀️ **Ensoleillement** (sunshine) and ⚡ **Production solaire** (for your solar panels: enter their power in **Plus › Mon solaire**).
 - 🧭 **Découverte**: activities, heritage and leisure around the map.
 - 🚰 **Points d'eau** (water points) and 🚐 **Aires & vidange** (motorhome areas and dump stations).
 
@@ -73,7 +73,7 @@ Your spots are your own places: motorhome areas, coves, car parks, friends' hous
 ![Adding a spot](aide/ajouter-spot.jpg)
 
 - Easiest: **long-press the map** where you want it.
-- Or tap the **★** in the search bar › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map). You can also paste coordinates, even a Google Maps link.
+- Or tap the **★** in the search bar › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map): drag the map under the red target and tap **Placer ici** (put it here), or tap the place you want directly. You can also paste coordinates, even a Google Maps link.
 
 Give it a name, a category (nature, area, campsite…), tick **Favori ★** (favourite) or **Payant €** (paid) if needed, then **Enregistrer** (save). Each category has its own icon and colour on the map.
 

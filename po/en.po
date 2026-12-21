@@ -561,10 +561,6 @@ msgctxt "ui.layerDialog.3"
 msgid "Choisis les informations affichées directement sur les villes. Les valeurs horaires suivent le jour et l’heure de la carte."
 msgstr "Choose the information displayed directly on the cities. The hourly values ​​correspond to the day and time shown on the map."
 
-msgctxt "ui.solarSettings.1"
-msgid "☀️ Mon installation solaire"
-msgstr "☀️ My solar installation"
-
 msgctxt "ui.solarSettings.2"
 msgid "Saisis la puissance totale nominale de tes panneaux. L’estimation suppose des panneaux à plat, sans ombre."
 msgstr "Enter the total nominal power of your panels. The estimate assumes the panels are laid flat and are free from shade."
@@ -2559,8 +2555,12 @@ msgid "Carte indisponible."
 msgstr "Map unavailable."
 
 msgctxt "spots.pick"
-msgid "Touche la carte pour choisir le spot. Retour pour annuler."
-msgstr "Tap the map to choose the spot. Back to cancel."
+msgid "Fais glisser la carte pour placer le spot sous la cible, ou touche l’endroit voulu."
+msgstr "Drag the map to put the spot under the target, or tap the place you want."
+
+msgctxt "spots.pickHere"
+msgid "Placer ici"
+msgstr "Put it here"
 
 msgctxt "spots.importAndroid"
 msgid "Import disponible dans l’application Android."

@@ -102,6 +102,21 @@ jobs:
           # Une clé inattendue est refusée, et le fichier signé supprimé.
           if METEO_APP_SHA256=0000 bash tools/sign.sh -f build/meteo-charly-non-signe.apk; then exit 1; fi
           test ! -e build/meteo-charly.apk
+      # Fichiers à signer par le propriétaire avec tools/sign.sh : APK et bundle non signés, et leurs sommes.
+      - name: Fichiers non signés de la version
+        run: |
+          VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml)
+          mkdir -p build/a-signer
+          cp build/meteo-charly-non-signe.apk "build/a-signer/Meteo-Charly-$VERSION-non-signe.apk"
+          cp build/meteo-charly-non-signe.aab "build/a-signer/Meteo-Charly-$VERSION-non-signe.aab"
+          cp tools/sign.sh build/a-signer/sign.sh
+          (cd build/a-signer && sha256sum Meteo-Charly-*-non-signe.* > SHA256SUMS-non-signes.txt && cat SHA256SUMS-non-signes.txt)
+      - name: À signer
+        uses: actions/upload-artifact@v6
+        with:
+          name: a-signer
+          path: build/a-signer/
+          retention-days: 14
       # APK d'essai « Charly test » : autre identifiant, il s'installe à côté de l'app officielle sans la toucher.
       # Signé avec la clé éphémère : à installer pour essayer, jamais à publier.
       - name: Compilation de la variante d'essai
