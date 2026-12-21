@@ -141,6 +141,17 @@ Tap **Bouger**. Charly compares the weather here with your spots up to 3 h 30 aw
 
 Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explains it again.
 
+**The layer decides what Charly looks for.** Under the title, the **🧭 Critère** (criterion) line reminds you; tap it to switch layers.
+
+| Layer shown | Bouger looks for |
+|---|---|
+| Weather, Clouds, Sun, Solar | the **best weather** (mostly sunshine) |
+| Rain | **staying dry** |
+| Wind, Gusts | **shelter from the wind** |
+| Temp. | **mild temperatures** (close to your ideal temperature, 22° by default) |
+
+The verdict sentence puts first what matters for that criterion ("gusts 25 instead of 60 km/h"). "Je dois partir", Water and the night departure do not depend on the layer.
+
 ![Je dois partir: the suggestions on the map](aide/partir.jpg)
 
 Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggests the best spots elsewhere, numbered on the map, and says frankly whether the weather there will be better, the same or worse than here. **← Revenir au verdict** goes back.

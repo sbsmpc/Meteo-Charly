@@ -148,6 +148,7 @@
   function close() {
     dlg.close();
   }
+  Charly.openLayers = open; // #147 : la ligne « Critère » de Bouger ouvre cet écran
   // #146 : les réglages solaires ont leur propre fenêtre (carte Mon solaire de Plus, ⚙ de la carte soleil).
   const solarDlg = $('solarDialog');
   function openSolar() {
@@ -190,6 +191,7 @@
     sun: 'app.sun',
     solar: 'layer.short.solar'
   };
+  Charly.layerShort = id => (SHORT[id] ? tr(SHORT[id]) : ''); // #147 : nom court, dans le statut de Bouger
   for (const id of [...groups.weather, ...groups.energy]) {
     const m = WeatherLayers.modes.find(x => x.id === id);
     const b = btn('layer-dot', null, () => choose(id, true), m.name + ' · ' + m.desc);
@@ -252,6 +254,11 @@
     $('layerPreview').dataset.layer = mode;
     $('layerPreviewCaption').textContent =
       m.icon + ' ' + m.name + ' · ' + m.desc + (real ? '' : ' · ' + tr('layers.example'));
+    // #147 : quand le calque change le critère de Bouger, on le dit (rien pour le critère par défaut).
+    const M = typeof CharlyMove === 'undefined' ? null : CharlyMove, // chargé après ce fichier
+      crit = M?.layerWant(mode) || 'sun';
+    $('layerMoveCrit').hidden = crit === 'sun';
+    if (M) $('layerMoveCrit').textContent = tr('layers.moveCrit', { crit: M.critName(crit) });
   }
   $('solarSave').onclick = () => {
     const wp = +$('solarWp').value,

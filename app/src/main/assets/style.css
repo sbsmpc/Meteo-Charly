@@ -4671,7 +4671,17 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   max-height: 40dvh;
 }
 #compareDialog.reduced
-  :is(.compare-method, .move-sentence, .move-here, .move-help, .move-facts, .move-stats, .move-meta, #moveFrom) {
+  :is(
+    .compare-method,
+    .move-sentence,
+    .move-here,
+    .move-help,
+    .move-facts,
+    .move-stats,
+    .move-meta,
+    #moveFrom,
+    .move-crit
+  ) {
   display: none;
 }
 #compareDialog.reduced .spot-head {
@@ -5985,4 +5995,39 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
   font-size: 15.5px;
   font-weight: 800;
   background: linear-gradient(135deg, #1d8fd6, #105282);
+}
+
+/* #147 : le critère de Bouger suit le calque ; un toucher ouvre Calques pour en changer. */
+.spot-dialog .move-crit {
+  max-width: 100%;
+  display: block;
+  margin: 4px 0 0;
+  padding: 3px 10px;
+  min-height: 0;
+  border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
+  color: var(--teal);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  width: auto;
+}
+.spot-dialog .move-crit[hidden],
+.layer-move-crit[hidden] {
+  display: none;
+}
+#compareDialog.move-night .move-crit {
+  display: none;
+}
+.layer-move-crit {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
 }

@@ -170,4 +170,35 @@ assert.deepEqual(
   assert.equal(g.best.stats, null);
 }
 
+// #147 : le calque choisit le critère ; le fait qui compte passe en premier.
+{
+  assert.equal(M.layerWant('rain'), 'dry');
+  assert.equal(M.layerWant('wind'), 'calm');
+  assert.equal(M.layerWant('gust'), 'calm');
+  assert.equal(M.layerWant('temperature'), 'mild');
+  for (const m of ['weather', 'cloud', 'sun', 'solar', 'discovery']) assert.equal(M.layerWant(m), 'sun');
+  assert.equal(M.critName('dry'), 'au sec');
+  assert.equal(M.critName('calm'), 'à l’abri du vent');
+  const here = { sunHours: 2, probMax: 80, gustMax: 60, tMax: 14 },
+    there = { sunHours: 6, probMax: 20, gustMax: 25, tMax: 19 };
+  assert.match(M.facts(here, there, 'sun', 22)[0], /soleil/);
+  assert.match(M.facts(here, there, 'dry', 22)[0], /^pluie/);
+  assert.match(M.facts(here, there, 'calm', 22)[0], /^rafales/);
+  assert.equal(M.facts(here, there, 'mild', 22)[0], '+5°');
+  // Seuil plus fin pour le critère : 12 km/h de rafales en moins comptent à l'abri du vent, pas en meilleur temps.
+  const a = { sunHours: 4, probMax: 10, gustMax: 40, tMax: 20 },
+    b = { sunHours: 4, probMax: 10, gustMax: 28, tMax: 20 };
+  assert.deepEqual(plain(M.facts(a, b, 'calm', 22)), ['rafales 28 au lieu de 40 km/h']);
+  assert.deepEqual(plain(M.facts(a, b, 'sun', 22)), ['un peu plus agréable']);
+  assert.deepEqual(plain(M.facts(a, a, 'dry', 22)), ['un peu plus sec']);
+  assert.deepEqual(plain(M.facts(a, a, 'mild', 22)), ['un peu plus doux']);
+  // Vent ici, calme mais gris là-bas : à l'abri du vent, ça vaut la route ; en meilleur temps, non.
+  const windy = day('wind', { t: 18 }),
+    grey = day('cloud', { t: 18 });
+  const go = w =>
+    M.plan({ ...base, want: w, today: false, here: { data: windy }, spots: [spot('Abri', 30, grey)] }).verdict;
+  assert.equal(go('calm'), 'move');
+  assert.equal(go('sun'), 'stay');
+}
+
 console.log('move-score: ok');
