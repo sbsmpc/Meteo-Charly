@@ -131,6 +131,42 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.waitForTimeout(400);
     b = await box('#compareDialog');
     assert.ok(b.sh <= b.h + 1, 'Je dois partir sans défilement : ' + JSON.stringify(b));
+    // #157 : passer de la 1re à la 2e proposition (glissé horizontal qui dérive vers le haut, puis Android
+    // annule le geste pour faire défiler les cartes) laisse le panneau moyen.
+    const swipe = (dx, dy, cancel) =>
+      page.evaluate(
+        ([dx, dy, cancel]) => {
+          const c = document.querySelector('#moveCards .move-card'),
+            r = c.getBoundingClientRect(),
+            x = r.left + r.width / 2,
+            y = r.top + 30,
+            at = (type, px, py) =>
+              c.dispatchEvent(
+                new PointerEvent(type, {
+                  bubbles: true,
+                  pointerId: 9,
+                  pointerType: 'touch',
+                  isPrimary: true,
+                  button: 0,
+                  buttons: type === 'pointercancel' || type === 'pointerup' ? 0 : 1,
+                  clientX: px,
+                  clientY: py
+                })
+              );
+          at('pointerdown', x, y);
+          at('pointermove', x - dx / 2, y + dy / 2);
+          at('pointermove', x - dx, y + dy);
+          if (cancel) at('pointercancel', 0, 0);
+          else at('pointerup', x - dx, y + dy);
+          return $('compareDialog').classList.contains('reduced');
+        },
+        [dx, dy, cancel]
+      );
+    assert.equal(await swipe(140, -40, true), true, 'glissé horizontal + annulation : reste moyen');
+    assert.equal(await swipe(140, -40, false), true, 'glissé horizontal qui dérive : reste moyen');
+    assert.equal(await swipe(0, -70, false), false, 'un vrai glissé vers le haut agrandit toujours');
+    await page.evaluate(() => Charly.move.setReduced(true));
+    await page.waitForTimeout(400);
     await page.evaluate(() => Charly.move.setReduced(false));
     await page.locator('#compareDialog .spot-head button', { hasText: '✕' }).click();
 

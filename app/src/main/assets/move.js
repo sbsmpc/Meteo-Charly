@@ -170,6 +170,7 @@
     requestAnimationFrame(() => (focusedPin >= 0 ? flyToOption(focusedPin) : fitWater()));
   }
   let dragY = null,
+    dragX = 0,
     draggedAt = 0;
   grip.onclick = () => {
     if (performance.now() - draggedAt > 400) setReduced(!reduced);
@@ -182,6 +183,7 @@
       if (el === dlg) {
         if (!reduced || grip.contains(e.target) || head.contains(e.target)) return;
         dragY = e.clientY;
+        dragX = e.clientX;
         return;
       }
       if (e.target.closest('button:not(#moveGrip)')) return;
@@ -202,6 +204,11 @@
         return;
       }
       const dy = e.clientY - dragY;
+      // #157 : passer d'une carte à l'autre (glissé horizontal qui dérive un peu) n'agrandit pas le panneau.
+      if (el === dlg && Math.abs(e.clientX - dragX) > Math.abs(dy)) {
+        if (Math.abs(e.clientX - dragX) >= 15) dragY = null;
+        return false;
+      }
       if (Math.abs(dy) < 30) return false;
       dragY = null;
       draggedAt = performance.now();
@@ -224,7 +231,9 @@
       dragY = null;
     });
     el.addEventListener('pointercancel', e => {
-      end(e);
+      // #157 : sur le corps du panneau, l'annulation vient du défilement horizontal des cartes, et sa position
+      // n'est pas fiable (souvent 0) : ce n'est pas un glissé vertical.
+      if (el !== dlg) end(e);
       dragY = null;
     });
   }
