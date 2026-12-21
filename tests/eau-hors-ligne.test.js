@@ -132,6 +132,7 @@ const tap = (id, km, name) => ({
       await page.textContent('#waterOfflineStatus'),
       /Aires et vidanges d’Europe intégrées \(données du 18\/12\/2026\)/
     );
+    await page.click('#alertsTabOffline'); // #159 : onglet Hors connexion
     await page.click('#waterOfflineGet');
     await page.waitForFunction(() => /Eau enregistrée autour de toi/.test($('waterOfflineStatus').textContent), null, {
       timeout: 15000

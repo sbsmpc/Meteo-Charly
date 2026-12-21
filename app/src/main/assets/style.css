@@ -1872,7 +1872,7 @@ body.typing .bottom-nav {
 :root[data-theme='dark'] .theme-options button[aria-pressed='true'] {
   color: white;
 }
-:root[data-theme='dark'] #travelDialog :is(input, select) {
+:root[data-theme='dark'] #travelDialog :is(input:not([type='checkbox'], [type='range']), select) {
   background: var(--card);
   color: var(--ink);
 }
@@ -6361,4 +6361,418 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
 }
 :root[data-theme='dark'] .spots-dialog .spot-row {
   background: rgba(255, 255, 255, 0.06);
+}
+/* ---------- #159 : Alertes, les 24 h d'abord ---------- */
+#travelDialog.alerts-dialog {
+  display: none;
+  padding: 0;
+  overflow: hidden;
+}
+#travelDialog.alerts-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  height: min(780px, 90dvh); /* même hauteur d'un onglet à l'autre */
+}
+.spot-dialog .spot-head.alerts-head {
+  position: relative;
+  top: 0;
+  flex: none;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 16px 16px 0 18px;
+  color: #fff;
+  background: linear-gradient(140deg, #e0457b, #f08a4b);
+}
+.alerts-head > div:first-child {
+  flex: 1;
+}
+.alerts-head small {
+  display: block;
+  color: #fff;
+  opacity: 0.9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.alerts-head h2 {
+  color: #fff;
+}
+.spot-dialog .alerts-head > button {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+}
+.alerts-head .alerts-tabs {
+  display: flex;
+  flex: 1 0 100%;
+  margin: 12px -16px 0 -18px;
+}
+.spot-dialog .alerts-tabs button {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.spot-dialog .alerts-tabs button[aria-selected='true'] {
+  background: var(--card, #fff);
+  color: #b8325f;
+}
+.alerts-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 16px;
+}
+.alerts-body[hidden],
+.alerts-foot[hidden],
+.alerts-sheet[hidden] {
+  display: none;
+}
+.alerts-body > * {
+  flex: none;
+}
+.alerts-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #eef5fb;
+}
+.alerts-card h3 {
+  margin: 0;
+  color: #5b6f86;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.alerts-note {
+  margin: 0;
+  color: #5b6f86;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.alerts-note:empty {
+  display: none;
+}
+.alerts-strong {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+#alertResults {
+  display: grid;
+  gap: 7px;
+}
+.spot-dialog .alerts-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 12px;
+  border: 0;
+  border-left: 5px solid #f0a32b;
+  border-radius: 14px;
+  background: var(--card, #fff);
+  color: inherit;
+  text-align: left;
+}
+.spot-dialog .alerts-row.severe {
+  border-left-color: #e0457b;
+}
+.alerts-row-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.alerts-row-text strong {
+  font-size: 14.5px;
+}
+.alerts-row-text small {
+  color: #5b6f86;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.alerts-ic {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #fff1f4;
+  font-size: 18px;
+}
+.alerts-ok {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #e7f7ee;
+  color: #17784f;
+  font-size: 13.5px;
+  font-weight: 750;
+}
+.alerts-warn {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff4e0;
+  color: #8a5a00;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+:root[data-theme='dark'] .alerts-warn {
+  background: rgba(240, 163, 43, 0.16);
+  color: #ffd38a;
+}
+.alerts-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  color: #5b6f86;
+  font-size: 12.5px;
+}
+.spot-dialog .alerts-link {
+  width: auto;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: #17784f;
+  font-size: 13px;
+  font-weight: 800;
+}
+.alerts-pills {
+  display: flex;
+  gap: 6px;
+}
+.spot-dialog .alerts-pill {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  padding: 6px 2px;
+  border: 1.5px solid #d6e2ec;
+  border-radius: 14px;
+  background: var(--card, #fff);
+  color: inherit;
+}
+.alerts-pill b {
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.alerts-pill small {
+  color: #5b6f86;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.alerts-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.spot-dialog .alerts-chip {
+  width: auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1.5px solid #d6e2ec;
+  border-radius: 999px;
+  background: var(--card, #fff);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 750;
+}
+.spot-dialog .alerts-chip[aria-pressed='true'] {
+  border-color: #e0457b;
+  background: #fff1f4;
+  color: #b8325f;
+}
+.alerts-card.settings-switches .compare-check {
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+}
+.alerts-card .compare-check span {
+  display: grid;
+  gap: 2px;
+}
+.alerts-card .compare-check small {
+  color: #5b6f86;
+  font-size: 12px;
+  font-weight: 500;
+}
+.alerts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.spot-dialog .alerts-actions button {
+  flex: 1;
+  width: auto;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.spot-dialog .alerts-actions button[hidden] {
+  display: none;
+}
+.spot-dialog .alerts-actions .alerts-danger {
+  flex: none;
+  color: #b3263a;
+}
+.alerts-how summary {
+  cursor: pointer;
+  color: #5b6f86;
+  font-size: 13px;
+  font-weight: 750;
+}
+.alerts-how p {
+  margin: 6px 0 0;
+  color: #5b6f86;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.alerts-how[hidden] {
+  display: none;
+}
+.alerts-seg {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--card, #fff);
+}
+.spot-dialog .alerts-seg button {
+  flex: 1;
+  width: auto;
+  min-height: 38px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 750;
+}
+.spot-dialog .alerts-seg button[aria-pressed='true'] {
+  background: #183b3d;
+  color: #fff;
+}
+.alerts-foot {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  box-shadow: 0 -6px 16px rgba(22, 62, 101, 0.08);
+}
+.spot-dialog .alerts-foot #offlineGet {
+  flex: 1;
+  min-height: 50px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #2fae74, #17784f);
+}
+.spot-dialog .alerts-foot #offlineStop {
+  width: auto;
+  border-radius: 16px;
+}
+.alerts-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  background: rgba(10, 25, 40, 0.35);
+}
+.alerts-sheet-box {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--card, #fff);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+}
+.alerts-sheet-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.alerts-sheet-top b {
+  flex: 1;
+  font-size: 17px;
+}
+.alerts-sheet-top output {
+  color: #b8325f;
+  font-size: 20px;
+  font-weight: 850;
+}
+.spot-dialog #alertSheetRange {
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: #e0457b;
+}
+.spot-dialog #alertSheetOk {
+  min-height: 46px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 800;
+  background: linear-gradient(135deg, #e0457b, #f08a4b);
+}
+:root[data-theme='dark'] .alerts-card {
+  background: rgba(255, 255, 255, 0.06);
+}
+:root[data-theme='dark'] .alerts-card h3,
+:root[data-theme='dark'] .alerts-note,
+:root[data-theme='dark'] .alerts-meta,
+:root[data-theme='dark'] .alerts-row-text small,
+:root[data-theme='dark'] .alerts-pill small,
+:root[data-theme='dark'] .alerts-how summary,
+:root[data-theme='dark'] .alerts-how p,
+:root[data-theme='dark'] .alerts-card .compare-check small {
+  color: #a9bccd;
+}
+:root[data-theme='dark'] .spot-dialog .alerts-pill,
+:root[data-theme='dark'] .spot-dialog .alerts-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+:root[data-theme='dark'] .spot-dialog .alerts-chip[aria-pressed='true'] {
+  background: rgba(224, 69, 123, 0.2);
+  color: #ffb3c9;
+}
+:root[data-theme='dark'] .alerts-ic {
+  background: rgba(224, 69, 123, 0.18);
+}
+:root[data-theme='dark'] .alerts-ok {
+  background: rgba(47, 174, 116, 0.16);
+  color: #7fe0b0;
+}
+:root[data-theme='dark'] .spot-dialog .alerts-seg button[aria-pressed='true'] {
+  background: #e9f1f8;
+  color: #183b3d;
+}
+:root[data-theme='dark'] .spot-dialog .alerts-tabs button[aria-selected='true'] {
+  color: #ff8fb0;
 }

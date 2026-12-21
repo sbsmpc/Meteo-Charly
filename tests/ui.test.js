@@ -287,12 +287,12 @@ const server = http.createServer((req, res) => {
     await page.locator('#spotClose').click();
     await page.locator('#menuOpen').click();
     await page.locator('#travelOpen').click();
-    await page.locator('#alertEnabled').check();
-    await page.locator('#alertSave').click();
+    await page.locator('#alertEnabled').check(); // #159 : enregistré tout de suite
     assert.equal(await page.evaluate(() => window.lastAlertConfig.places.length), 1);
     assert.equal(await page.evaluate(() => window.lastAlertAsk), true);
     await page.locator('#alertCheck').click();
     await page.waitForFunction(() => document.querySelector('#alertResults').textContent.includes('Rafales'));
+    await page.locator('#alertsTabOffline').click();
     await page.locator('#offlineGet').click();
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.includes('1 téléchargés'));
     await page.locator('#travelClose').click();
@@ -300,11 +300,14 @@ const server = http.createServer((req, res) => {
     await page.locator('#menuOpen').click();
     await page.locator('#travelOpen').click();
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.startsWith('1 / 24'));
+    await page.locator('#alertsTabOffline').click();
+    await page.locator('#offlineBox summary').click();
     await page.locator('#offlineList button').click();
     await page.waitForFunction(() => document.querySelector('#place').textContent.includes('Prévision enregistrée'));
     await page.locator('#menuOpen').click();
     await page.locator('#travelOpen').click();
-    await page.locator('#offlineScope').selectOption('all');
+    await page.locator('#alertsTabOffline').click();
+    await page.locator('#offlineScopeAll').click();
     await page.locator('#offlineGet').click();
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.includes('24 téléchargés'));
     await page.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
@@ -312,6 +315,8 @@ const server = http.createServer((req, res) => {
     await page.locator('#menuOpen').click();
     await page.locator('#travelOpen').click();
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.startsWith('24 / 24'));
+    await page.locator('#alertsTabOffline').click();
+    await page.locator('#offlineBox summary').click();
     await page.locator('#offlineList button').last().click();
     await page.waitForFunction(() => document.querySelector('#place').textContent.includes('Prévision enregistrée'));
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
