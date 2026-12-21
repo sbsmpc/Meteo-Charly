@@ -149,13 +149,23 @@ const BUNDLE = {
     // l'annule avant le lâcher (pointercancel).
     await page.locator('#compareDialog .spot-head h2').click();
     assert.equal(await page.evaluate(() => Charly.move.reduced), false, 'toucher l’en-tête : agrandit');
-    await page.locator('#moveGrip').click();
+    // Réduit sans passer par la poignée : un toucher moins de 400 ms après un glissé est ignoré (anti-rebond),
+    // ce qui rendait ce test dépendant de la vitesse de la machine (#157).
+    await page.evaluate(() => Charly.move.setReduced(true));
+    assert.equal(await page.evaluate(() => Charly.move.reduced), true);
     await page.evaluate(() => {
       const el = $('moveGrip'),
         r = el.getBoundingClientRect(),
         ev = (type, y) =>
           el.dispatchEvent(
-            new PointerEvent(type, { bubbles: true, pointerId: 7, button: 0, clientX: r.x + 20, clientY: y })
+            new PointerEvent(type, {
+              bubbles: true,
+              pointerId: 7,
+              button: 0,
+              buttons: type === 'pointercancel' ? 0 : 1, // doigt posé pendant le glissé, comme sur téléphone
+              clientX: r.x + 20,
+              clientY: y
+            })
           );
       ev('pointerdown', r.y + 10);
       ev('pointermove', r.y - 50);

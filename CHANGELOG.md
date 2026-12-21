@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.8.6 (en préparation)
+- **Bouger, panneau moyen qui grandissait tout seul** (#157) : dans « Je dois partir », passer d'une proposition à l'autre d'un glissé horizontal agrandissait le panneau. Le téléphone annule le geste pour faire défiler les cartes, et cette annulation était prise pour un glissé vers le haut. Seul un vrai glissé vertical change maintenant la taille du panneau.
+
 ## 4.8.5 — Bouger suit ta route et ton calque, nouveaux écrans Spot et Calques
 - **Tarif farfelu** : un tarif OpenStreetMap de plus de 100 € (« 282 € » pour une aire, sans doute un abonnement à l'année) s'affichait comme le prix de la nuit dans Dormir et les aires. Il est ignoré : le lieu reste « € payant ».
 - **Bouger regarde devant** (#151) : les nomades suivent une direction et reviennent rarement en arrière. Comme Dormir, Bouger, « Je dois partir » et le départ de nuit lisent le cap de tes positions des 7 derniers jours : les spots **dans ton sens** passent devant et sont marqués comme tels, un spot **en arrière** doit rapporter une demi-bonne heure de plus. Le statut rappelle le cap (« 🧭 Cap sud ↓ ») ; la puce 🧭 de Dormir coupe ce réglage partout.
