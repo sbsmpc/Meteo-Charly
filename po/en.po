@@ -595,6 +595,11 @@ msgid "<b>Ici sert de référence</b> : ta position, ou le centre de la carte."
 msgstr "<b>The reference point here is</b>: your position, or the centre of the map."
 
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "ui.moveIntroCrit"
+msgid "<b>Le calque choisit le critère</b> : Pluie → au sec, Vent → à l’abri, Temp. → douceur."
+msgstr "<b>The layer picks the criterion</b>: Rain → dry, Wind → sheltered, Temp. → mild."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveIntroSpots.1"
 msgid "<b>Tes spots jusqu’à 3 h 30</b> de route, aujourd’hui ou demain."
 msgstr "<b>Your spots within a 3½-hour drive</b>—for today or tomorrow."
@@ -653,8 +658,8 @@ msgid "Comment Charly décide ?"
 msgstr "How does Charly decide?"
 
 msgctxt "ui.compareDialog.2"
-msgid "Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon ton envie (soleil, pluie, rafales, température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3 h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont exclus. Consulte les alertes officielles avant de prendre la route."
-msgstr "Each hour of the day, up until 8 p.m., is assigned a score from 0 to 1 based on your preferences (sunshine, rain, wind gusts, and how close the temperature is to your ideal). Staying put means enjoying your current location right away; leaving means spending time packing up camp and driving, only to then enjoy a new spot upon arrival. Charly compares these \"good hours\" and will only suggest moving if the benefit justifies the journey: at least 1 better hour close by, 1.5 hours when it is an hour’s drive away, 3 hours for the big leap. Travel time is estimated based on \"as-the-crow-flies\" distance multiplied by 1.3, assuming an average speed of 65 km/h—with a maximum travel time of 3.5 hours. Locations you’ve marked to avoid are excluded. Always check official alerts before hitting the road."
+msgid "Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon le critère du calque (soleil, pluie, rafales, température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3 h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont exclus. Consulte les alertes officielles avant de prendre la route."
+msgstr "Each hour of the day, up until 8 p.m., is assigned a score from 0 to 1 based on the layer’s criterion (sunshine, rain, wind gusts, and how close the temperature is to your ideal). Staying put means enjoying your current location right away; leaving means spending time packing up camp and driving, only to then enjoy a new spot upon arrival. Charly compares these \"good hours\" and will only suggest moving if the benefit justifies the journey: at least 1 better hour close by, 1.5 hours when it is an hour’s drive away, 3 hours for the big leap. Travel time is estimated based on \"as-the-crow-flies\" distance multiplied by 1.3, assuming an average speed of 65 km/h—with a maximum travel time of 3.5 hours. Locations you’ve marked to avoid are excluded. Always check official alerts before hitting the road."
 
 msgctxt "ui.compareDialog.3"
 msgid "« Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange."
@@ -2128,6 +2133,28 @@ msgctxt "move.want.water"
 msgid "Envie : besoin d’eau"
 msgstr "Looking for: water"
 
+msgctxt "move.crit.sun"
+msgid "meilleur temps"
+msgstr "best weather"
+
+msgctxt "move.crit.calm"
+msgid "à l’abri du vent"
+msgstr "sheltered from the wind"
+
+msgctxt "move.crit.mild"
+msgid "douceur"
+msgstr "mild temperatures"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.crit.line"
+msgid "🧭 Critère : {crit} · changer ›"
+msgstr "🧭 Criterion: {crit} · change ›"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.crit.status"
+msgid "Critère : {crit} (calque {layer})"
+msgstr "Criterion: {crit} ({layer} layer)"
+
 msgctxt "move.todayEnding"
 msgid "aujourd’hui touche à sa fin."
 msgstr "today is nearly over."
@@ -2413,6 +2440,14 @@ msgstr "a little calmer"
 msgctxt "move.fact.nicer"
 msgid "un peu plus agréable"
 msgstr "a little more pleasant"
+
+msgctxt "move.fact.drier"
+msgid "un peu plus sec"
+msgstr "a bit drier"
+
+msgctxt "move.fact.milder"
+msgid "un peu plus doux"
+msgstr "a bit milder"
 
 msgctxt "spots.undo"
 msgid "Annuler"
@@ -3715,6 +3750,11 @@ msgstr "Show the map"
 msgctxt "layers.example"
 msgid "exemple"
 msgstr "example"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "layers.moveCrit"
+msgid "🧭 Avec ce calque, Bouger cherche : {crit}"
+msgstr "🧭 With this layer, Move on looks for: {crit}"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "tabs.leave.aria"

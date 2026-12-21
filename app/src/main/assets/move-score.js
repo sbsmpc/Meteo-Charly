@@ -24,6 +24,10 @@ const CharlyMove = (() => {
     mild: { warm: 0.6, sun: 0.2, dry: 0.2 }
   };
   const MAX_KM = (MAX_DRIVE * SPEED) / ROAD;
+  // #147 : le calque affiché choisit le critère de « meilleur temps » (les autres calques gardent 'sun').
+  const LAYER_WANT = { rain: 'dry', wind: 'calm', gust: 'calm', temperature: 'mild' };
+  const layerWant = mode => LAYER_WANT[mode] || 'sun';
+  const critName = c => tr(c === 'dry' ? 'app.dry' : 'move.crit.' + c); // « au sec » existe déjà
 
   const distance = (a, b) => {
     const rad = Math.PI / 180,
@@ -92,18 +96,34 @@ const CharlyMove = (() => {
   }
 
   // Ce que le spot apporte de plus qu'ici, en mots.
+  // #147 : le fait qui compte pour le critère passe en premier, et son seuil est plus fin.
+  const ORDER = {
+    sun: ['sun', 'rain', 'gust', 'temp'],
+    dry: ['rain', 'sun', 'gust', 'temp'],
+    calm: ['gust', 'rain', 'sun', 'temp'],
+    mild: ['temp', 'sun', 'rain', 'gust']
+  };
+  const FALLBACK = {
+    sun: 'move.fact.nicer',
+    dry: 'move.fact.drier',
+    calm: 'move.fact.calmer',
+    mild: 'move.fact.milder'
+  };
   function facts(here, there, want, ideal) {
-    const out = [];
+    const order = ORDER[want] || ORDER.sun,
+      first = order[0];
+    const found = {};
     const sun = Math.round(there.sunHours - here.sunHours);
-    if (sun >= 1) out.push(tr('move.fact.sun', { n: sun }));
-    if (here.probMax - there.probMax >= 25)
-      out.push(tr('move.fact.rain', { there: Math.round(there.probMax), here: Math.round(here.probMax) }));
-    if (here.gustMax - there.gustMax >= 15)
-      out.push(tr('move.fact.gust', { there: Math.round(there.gustMax), here: Math.round(here.gustMax) }));
+    if (sun >= 1) found.sun = tr('move.fact.sun', { n: sun });
+    if (here.probMax - there.probMax >= (first === 'rain' ? 15 : 25))
+      found.rain = tr('move.fact.rain', { there: Math.round(there.probMax), here: Math.round(here.probMax) });
+    if (here.gustMax - there.gustMax >= (first === 'gust' ? 10 : 15))
+      found.gust = tr('move.fact.gust', { there: Math.round(there.gustMax), here: Math.round(here.gustMax) });
     const dt = Math.round(there.tMax - here.tMax);
-    if (Math.abs(dt) >= 3 && Math.abs(there.tMax - ideal) < Math.abs(here.tMax - ideal))
-      out.push((dt > 0 ? '+' : '−') + Math.abs(dt) + '°');
-    if (!out.length) out.push(tr(want === 'calm' ? 'move.fact.calmer' : 'move.fact.nicer'));
+    if (Math.abs(dt) >= (first === 'temp' ? 2 : 3) && Math.abs(there.tMax - ideal) < Math.abs(here.tMax - ideal))
+      found.temp = (dt > 0 ? '+' : '−') + Math.abs(dt) + '°';
+    const out = order.filter(k => found[k]).map(k => found[k]);
+    if (!out.length) out.push(tr(FALLBACK[want] || FALLBACK.sun));
     return out;
   }
 
@@ -258,6 +278,9 @@ const CharlyMove = (() => {
     duration,
     BANDS,
     WANTS,
+    ORDER,
+    layerWant,
+    critName,
     MAX_KM,
     END
   };

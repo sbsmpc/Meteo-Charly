@@ -144,6 +144,7 @@ CharlyI18n.add('fr', {
   'ui.moveIntro.2':
     'Chaque kilomètre doit se mériter : Charly ne te dit de bouger que si le soleil gagné vaut la route.',
   'ui.moveIntro.3': '<b>Ici sert de référence</b> : ta position, ou le centre de la carte.',
+  'ui.moveIntroCrit': '<b>Le calque choisit le critère</b> : Pluie → au sec, Vent → à l’abri, Temp. → douceur.',
   'ui.moveIntroSpots.1': '<b>Tes spots jusqu’à 3 h 30</b> de route, aujourd’hui ou demain.',
   'ui.moveIntro.4': '<strong>Bouge !</strong>À 35 min, +6 h de soleil',
   'ui.moveIntro.5': '<strong>Reste.</strong>La route n’apporterait rien',
@@ -158,7 +159,7 @@ CharlyI18n.add('fr', {
   'ui.moveNightGo.html': '🌙 Délogé ? <b>Partir maintenant</b>',
   'ui.compareDialog.1': 'Comment Charly décide ?',
   'ui.compareDialog.2':
-    'Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon ton envie (soleil, pluie, rafales, température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3 h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont exclus. Consulte les alertes officielles avant de prendre la route.',
+    'Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon le critère du calque (soleil, pluie, rafales, température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3 h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont exclus. Consulte les alertes officielles avant de prendre la route.',
   'ui.compareDialog.3':
     '« Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange.',
   'ui.welcomeTitle': 'Bienvenue à bord !',
@@ -534,6 +535,11 @@ CharlyI18n.add('fr', {
   'move.error.incomplete': 'Prévision incomplète ici : réessaie dans un instant.',
   'move.want.sun': 'Envie : meilleur temps',
   'move.want.water': 'Envie : besoin d’eau',
+  'move.crit.sun': 'meilleur temps',
+  'move.crit.calm': 'à l’abri du vent',
+  'move.crit.mild': 'douceur',
+  'move.crit.line': '🧭 Critère : {crit} · changer ›',
+  'move.crit.status': 'Critère : {crit} (calque {layer})',
   'move.todayEnding': 'aujourd’hui touche à sa fin.',
   'move.compared': { one: '{n} spot comparé', other: '{n} spots comparés' },
   // #81 : textes de travel.js
@@ -601,6 +607,8 @@ CharlyI18n.add('fr', {
   'move.fact.gust': 'rafales {there} au lieu de {here} km/h',
   'move.fact.calmer': 'un peu plus calme',
   'move.fact.nicer': 'un peu plus agréable',
+  'move.fact.drier': 'un peu plus sec',
+  'move.fact.milder': 'un peu plus doux',
   // #81 : textes de spots.js
   'spots.undo': 'Annuler',
   'spots.storageFailed': 'Stockage indisponible : modification non enregistrée.',
@@ -924,6 +932,7 @@ CharlyI18n.add('fr', {
   'layers.note': 'Météo à l’heure choisie sur la carte · soleil et solaire sur la journée.',
   'layers.done': 'Voir la carte',
   'layers.example': 'exemple',
+  'layers.moveCrit': '🧭 Avec ce calque, Bouger cherche : {crit}',
   // #81 : textes de tabs.js
   'tabs.leave.aria': 'Partir : le lieu de nuit le plus proche',
   'tabs.move.aria': 'Bouger : je bouge ou je reste ?',

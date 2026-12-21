@@ -139,6 +139,17 @@ Touche **Bouger**. Charly compare la météo d'ici avec celle de tes spots, jusq
 
 Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 
+**Le calque choisit ce que Charly cherche.** Sous le titre, la ligne **🧭 Critère** le rappelle ; touche-la pour changer de calque.
+
+| Calque affiché | Bouger cherche |
+|---|---|
+| Météo, Nuages, Soleil, Solaire | le **meilleur temps** (surtout du soleil) |
+| Pluie | **au sec** |
+| Vent, Rafales | **à l'abri du vent** |
+| Temp. | la **douceur** (proche de ta température idéale, 22° par défaut) |
+
+La phrase du verdict met en premier ce qui compte pour ce critère (« rafales 25 au lieu de 60 km/h »). « Je dois partir », Eau et le départ de nuit ne dépendent pas du calque.
+
 ![Je dois partir : les propositions sur la carte](aide/partir.jpg)
 
 Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te propose les meilleurs spots ailleurs, numérotés sur la carte, et dit franchement s'il y fera meilleur, pareil ou moins beau qu'ici. **← Revenir au verdict** pour revenir.

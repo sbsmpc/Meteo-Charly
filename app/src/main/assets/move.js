@@ -18,6 +18,29 @@
     controller = null,
     gpsToken = 0,
     forced = false; // #28 : « Je dois partir », le temps d'une ouverture
+  // #147 : en « meilleur temps », le calque affiché choisit le critère (Pluie → au sec, Vent → à l'abri…).
+  const criterion = () => (want === 'sun' ? M.layerWant(Charly.layerMode) : want);
+  let lastCrit = null;
+  function syncCrit() {
+    const c = criterion(),
+      line = $('moveCrit');
+    line.hidden = want !== 'sun' || forced;
+    line.textContent = tr('move.crit.line', { crit: M.critName(c) });
+    return c;
+  }
+  // Le statut dit d'où vient le critère ; le critère par défaut garde l'ancienne phrase.
+  const critStatus = c =>
+    c === want
+      ? tr('move.want.' + want)
+      : tr('move.crit.status', {
+          crit: M.critName(c),
+          layer: Charly.layerShort?.(Charly.layerMode) || ''
+        });
+  $('moveCrit').onclick = () => Charly.openLayers?.();
+  // Retour de l'écran Calques : on recalcule si le critère a changé.
+  $('layerDialog').addEventListener('close', () => {
+    if (dlg.open && want === 'sun' && criterion() !== lastCrit) run();
+  });
   const ideal = () => {
     const t = +store.get('charly-compare-prefs', {})?.temp; // température idéale réglée en 3.4, gardée
     return Number.isFinite(t) && t >= 5 && t <= 35 ? t : 22;
@@ -595,6 +618,7 @@
     if (on) $('moveTitle').textContent = tr('move.night.title');
     else if ($('moveTitle').textContent === tr('move.night.title')) $('moveTitle').textContent = title(want);
     $('moveNightGo').hidden = !(want === 'sun' && isNight() && !forced);
+    syncCrit();
   }
   $('moveNightGo').onclick = () => {
     forced = true;
@@ -1089,6 +1113,7 @@
     dlg.classList.remove('move-busy');
     controller = null;
     const now = new Date();
+    const crit = (lastCrit = syncCrit());
     const compute = w =>
       M.plan({
         here: { data: cached.get(key(here))?.data },
@@ -1096,7 +1121,7 @@
         date: isoDay(w),
         today: w === 0,
         now: now.getHours() + now.getMinutes() / 60,
-        want,
+        want: crit,
         ideal: ideal(),
         hourIndex: ForecastTime.hourIndex
       });
@@ -1112,7 +1137,7 @@
         today: when === 0,
         tomorrow: when === 0 ? isoDay(1) : null,
         now: now.getHours() + now.getMinutes() / 60,
-        want,
+        want, // « Je dois partir » garde « meilleur temps », quel que soit le calque
         ideal: ideal(),
         hourIndex: ForecastTime.hourIndex
       });
@@ -1136,12 +1161,12 @@
     }
     render(p);
     if (p.ending) {
-      status.textContent = tr('move.want.' + want) + ' · ' + tr('move.todayEnding');
+      status.textContent = critStatus(crit) + ' · ' + tr('move.todayEnding');
       return;
     }
     status.textContent =
       note +
-      tr('move.want.' + want) +
+      critStatus(crit) +
       ' · ' +
       tr('move.compared', { n: p.compared }) +
       (offline ? ' · ' + tr('move.offlineSaved') : '') +

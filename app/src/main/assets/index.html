@@ -650,6 +650,7 @@
           <figcaption id="layerPreviewCaption" aria-live="polite"></figcaption>
         </figure>
         <div id="layerChoices" class="layer-dots"></div>
+        <p id="layerMoveCrit" class="layer-move-crit" hidden></p>
         <p class="layer-note" data-i18n="layers.note">Météo à l’heure choisie sur la carte · soleil et solaire sur la journée.</p>
         <button id="layerDone" class="primary layer-done" type="button" data-i18n="layers.done">Voir la carte</button>
       </div>
@@ -769,6 +770,12 @@
                 ><b>Ici sert de référence</b> : ta position, ou le centre de la carte.</span
               >
             </li>
+            <li>
+              <span aria-hidden="true">🧭</span
+              ><span data-i18n-html="ui.moveIntroCrit"
+                ><b>Le calque choisit le critère</b> : Pluie → au sec, Vent → à l’abri, Temp. → douceur.</span
+              >
+            </li>
             <li id="moveIntroSpots">
               <span aria-hidden="true">◆</span
               ><span data-i18n-html="ui.moveIntroSpots.1"
@@ -801,6 +808,7 @@
           <small class="move-kicker" data-i18n="move.kicker">CHARLY TE DIT</small>
           <h2 id="moveTitle" data-i18n="move.title.sun">Je bouge ou je reste&nbsp;?</h2>
           <small id="moveFrom" data-i18n="move.from.gps">Depuis ta position</small>
+          <button id="moveCrit" class="move-crit" type="button" hidden></button>
         </div>
         <button id="compareClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
         <button
@@ -863,7 +871,7 @@
       <details class="compare-method">
         <summary data-i18n="ui.compareDialog.1">Comment Charly décide ?</summary>
         <p data-i18n="ui.compareDialog.2">
-          Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon ton envie (soleil, pluie, rafales,
+          Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon le critère du calque (soleil, pluie, rafales,
           température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps
           de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne
           te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3
