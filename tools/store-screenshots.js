@@ -104,10 +104,63 @@ if (require.main === module)
           ready: () =>
             !document.querySelector('#place')?.hidden && /°/.test(document.querySelector('#place').textContent)
         });
+        // Le verdict dépend de la météo du jour : pour montrer « Bouge ! », météo mise en scène sur cette capture
+        // seulement (pluie au point de départ, soleil sur le spot exemple · Vignes), comme dans les tests.
         await shoot('2-interieur-1x1-bouger', {
           viewport: SQUARE,
-          steps: p => p.click('#compareOpen'),
-          ready: () => !document.querySelector('#moveVerdict').hidden
+          steps: async p => {
+            await p.evaluate(() => {
+              const sample = (place, rain) => {
+                const time = [],
+                  start = new Date();
+                start.setHours(0, 0, 0, 0);
+                for (let i = 0; i < 48; i++) {
+                  const d = new Date(start.getTime() + i * 3600e3);
+                  time.push(isoDay(Math.floor(i / 24)) + 'T' + pad(d.getHours()) + ':00');
+                }
+                const arr = f => time.map((_, i) => f(i % 24));
+                const offset = -start.getTimezoneOffset() * 60;
+                cached.set(key(place), {
+                  at: Date.now(),
+                  data: completeForecast({
+                    offset,
+                    hourly: {
+                      time,
+                      temperature_2m: arr(h => (rain ? 13 : 16 + Math.min(h, 15) / 3)),
+                      apparent_temperature: arr(() => (rain ? 10 : 19)),
+                      wind_gusts_10m: arr(() => (rain ? 45 : 15)),
+                      wind_speed_10m: arr(() => (rain ? 25 : 8)),
+                      wind_direction_10m: arr(() => 300),
+                      precipitation_probability: arr(() => (rain ? 90 : 5)),
+                      precipitation: arr(() => (rain ? 2 : 0)),
+                      weather_code: arr(() => (rain ? 63 : 0)),
+                      cloud_cover: arr(() => (rain ? 100 : 5)),
+                      is_day: arr(h => (h >= 8 && h < 18 ? 1 : 0))
+                    },
+                    daily: {
+                      time: [isoDay(0), isoDay(1)],
+                      sunrise: [isoDay(0) + 'T08:00', isoDay(1) + 'T08:00'],
+                      sunset: [isoDay(0) + 'T17:30', isoDay(1) + 'T17:30'],
+                      sunshine_duration: [rain ? 0 : 30000, rain ? 0 : 30000],
+                      shortwave_radiation_sum: [5, 5]
+                    }
+                  })
+                });
+              };
+              const c = map.getCenter();
+              sample({ lat: c.lat, lon: c.lng }, true);
+              sample({ lat: 43.4, lon: 3.65 }, true); // position GPS simulée des captures
+              if (window.userMarker) {
+                const u = userMarker.getLngLat();
+                sample({ lat: u.lat, lon: u.lng }, true);
+              }
+              for (const s of SPOTS) sample(s, !/Vignes/.test(s.name));
+            });
+            await p.click('#compareOpen');
+          },
+          ready: () =>
+            !document.querySelector('#moveVerdict').hidden &&
+            document.querySelector('.move-word')?.textContent === 'Bouge !'
         });
         await shoot('3-interieur-4x3-dormir', {
           viewport: WIDE,

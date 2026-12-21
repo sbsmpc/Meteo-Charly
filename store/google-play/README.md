@@ -17,12 +17,12 @@ Où les déposer : Play Console, **Fiche principale du Play Store** (rubrique Pr
 
 Les mêmes images servent pour la fiche anglaise (l'app y est montrée en français, comme les captures téléphone).
 
-Pour les refaire (vraie carte et vraie météo du jour, spots d'exemple fictifs) :
+Pour les refaire (vraie carte, spots d'exemple fictifs) :
 
 ```bash
 node tools/store-screenshots.js --foldable
 ```
 
-Le verdict de Bouger dépend de la météo du jour (« Bouge ! » ou « Reste. ») : relancer un jour de temps contrasté si besoin.
+Pour la capture Bouger, la météo est mise en scène (pluie au point de départ, soleil sur « Spot exemple · Vignes ») afin de montrer une invitation « Bouge ! » ; les trois autres montrent la vraie météo du jour.
 
 Sources : [captures pour Google Play](https://developer.android.com/google/play/requirements/screenshots-android-cli), [normes de qualité pliables et grands écrans](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards).
