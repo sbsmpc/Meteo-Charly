@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 4.8.7 (en préparation)
+- **Eau : la carte cadre et suit les propositions, comme Dormir** (#169) : à l'arrivée des trois points d'eau (ou de vidange), la carte se cadrait pendant que le panneau montait encore, et des gouttes restaient cachées dessous. Elle se cadre maintenant sur la place finale du panneau et se recadre si sa taille change. Panneau réduit, glisser d'une proposition à l'autre recentre la carte sur celle du milieu et met sa goutte en évidence. C'est le même comportement dans « Je dois partir » et au départ de nuit.
+
 ## 4.8.6 — Mes spots autour de moi, retour à Plus
 - **Mes spots, nouvel écran** (#161) : la liste suit le style des autres écrans (en-tête vert, cartes, bouton en bas). Elle s'ouvre sur ce qui t'entoure : les spots **les plus proches** d'abord, numérotés, avec la distance et la météo de l'heure quand la prévision est déjà là, et une **mini-carte** des six premiers (un toucher sur un numéro retrouve le spot). Des pastilles trient (**Près de moi**, **A → Z**) ou filtrent (**★ Favoris**, **⛔ À éviter**) ; recherche et filtres détaillés se replient sous **Rechercher et filtrer**. Import, export, partage, lieu à éviter et filtre de la carte passent dans le menu **⋯** ; les actions d'un spot derrière son **⋮**. **＋ Ajouter un spot** reste toujours visible.
 - **Retour à Plus** (#160) : comme l'Aide, Réglages, Mon véhicule et Mon solaire s'ouvrent par-dessus Plus ; les fermer (✕ ou retour) y ramène, avec des résumés à jour. Mon solaire ouvert depuis le ⚙ de la carte solaire se referme sur la carte.
