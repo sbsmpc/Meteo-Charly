@@ -31,7 +31,11 @@ const SHOTS = {
   },
   calques: { steps: p => p.click('#layersFab'), ready: () => $('layerDialog').open },
   'ajouter-spot': {
-    steps: p => p.evaluate(() => Charly.addSpotAt(43.39, 3.62, 'Ma crique préférée', 'Nature')),
+    steps: p =>
+      p.evaluate(() => {
+        Charly.addSpotAt(43.39, 3.62, 'Ma crique préférée', 'Nature');
+        $('spotFavorite').checked = true; // #142 : la tuile Favori allumée
+      }),
     ready: () => $('spotEditor').open
   },
   'actions-spot': {

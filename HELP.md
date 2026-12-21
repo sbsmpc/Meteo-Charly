@@ -71,11 +71,14 @@ Tes spots sont tes lieux à toi : aires, criques, parkings, maisons d'amis. Ils 
 ![Ajouter un spot](aide/ajouter-spot.jpg)
 
 - Le plus simple : **appuie longuement sur la carte** à l'endroit voulu.
-- Ou touche la **★** de la barre de recherche › **＋ Spot**, puis touche **🚐 Ma position** ou **⌖ Sur la carte** : fais glisser la carte sous la cible rouge et touche **Placer ici** (ou touche directement l'endroit voulu). Tu peux aussi coller des coordonnées, même un lien Google Maps.
+- Ou touche la **★** de la barre de recherche › **＋ Spot**. L'écran suit trois étapes :
+  1. **Où ?** Touche **🚐 Ma position** ou **⌖ Sur la carte** : fais glisser la carte sous la cible rouge et touche **Placer ici** (ou touche directement l'endroit voulu). La position choisie s'affiche en vert. **Saisir les coordonnées** accepte aussi un lien Google Maps collé.
+  2. **Quoi ?** Donne-lui un nom et touche une catégorie (🌲 Nature, 🚐 Aire, ⛺ Camping…), ou écris la tienne.
+  3. **Options** : allume **★ Favori** ou **€ Payant** si besoin.
 
-Donne-lui un nom, une catégorie (nature, aire, camping…), coche **Favori ★** ou **Payant €** si besoin, puis **Enregistrer**. Chaque catégorie a son icône et sa couleur sur la carte.
+Puis **Enregistrer le spot**. Pays, listes et description attendent sous **Pays, listes, description**. S'il manque quelque chose, un message rouge le dit et le curseur se place au bon endroit. Chaque catégorie a son icône et sa couleur sur la carte.
 
-> 💡 Un lieu à fuir (bruit, interdiction, mauvaise rencontre) ? Coche **⛔ Lieu à éviter** : Charly ne te le proposera jamais.
+> 💡 Un lieu à fuir (bruit, interdiction, mauvaise rencontre) ? Allume **⛔ À éviter** : Charly ne te le proposera jamais.
 
 ### Les actions d'un spot {#actions-spot}
 

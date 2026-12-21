@@ -3611,6 +3611,95 @@ msgctxt "spots.invalid"
 msgid "Renseigne un nom et des coordonnées valides (latitude ±90, longitude ±180)."
 msgstr ""
 
+msgctxt "spots.step.where"
+msgid "Où ?"
+msgstr ""
+
+msgctxt "spots.step.what"
+msgid "Quoi ?"
+msgstr ""
+
+msgctxt "spots.step.options"
+msgid "Options"
+msgstr ""
+
+msgctxt "spots.coords.manual"
+msgid "Saisir les coordonnées"
+msgstr ""
+
+msgctxt "spots.category.other"
+msgid "Autre catégorie…"
+msgstr ""
+
+msgctxt "spots.cat.aire"
+msgid "Aire"
+msgstr ""
+
+msgctxt "spots.cat.parking"
+msgid "Parking"
+msgstr ""
+
+msgctxt "spots.cat.visit"
+msgid "Visite"
+msgstr ""
+
+msgctxt "spots.cat.service"
+msgid "Service"
+msgstr ""
+
+msgctxt "spots.opt.favorite"
+msgid "Favori"
+msgstr ""
+
+msgctxt "spots.more"
+msgid "Pays, listes, description"
+msgstr ""
+
+msgctxt "spots.saveSpot"
+msgid "Enregistrer le spot"
+msgstr ""
+
+msgctxt "spots.where.none"
+msgid "Pas encore placé"
+msgstr ""
+
+msgctxt "spots.where.hint"
+msgid "Ta position, un point sur la carte ou des coordonnées."
+msgstr ""
+
+msgctxt "spots.where.gps"
+msgid "Ta position"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.where.gpsAccuracy"
+msgid "Ta position · précision {m} m"
+msgstr ""
+
+msgctxt "spots.where.map"
+msgid "Choisi sur la carte"
+msgstr ""
+
+msgctxt "spots.where.typed"
+msgid "Coordonnées saisies"
+msgstr ""
+
+msgctxt "spots.where.saved"
+msgid "Position enregistrée"
+msgstr ""
+
+msgctxt "spots.err.where"
+msgid "Place le spot : Ma position, Sur la carte ou les coordonnées."
+msgstr ""
+
+msgctxt "spots.err.coords"
+msgid "Coordonnées hors limites : latitude entre −90 et 90, longitude entre −180 et 180."
+msgstr ""
+
+msgctxt "spots.err.name"
+msgid "Donne un nom à ce spot."
+msgstr ""
+
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "tabs.leave.aria"
 msgid "Partir : le lieu de nuit le plus proche"

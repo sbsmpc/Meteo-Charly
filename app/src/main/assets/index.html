@@ -1056,64 +1056,95 @@
       <div id="spotNotice" role="status" aria-live="polite"></div>
       <div id="spotList" class="spot-list"></div>
     </dialog>
-    <dialog id="spotEditor" class="spot-dialog">
-      <div class="spot-head">
-        <h2 id="spotEditorTitle" data-i18n="ui.spotEditorTitle">Ajouter un spot</h2>
+    <dialog id="spotEditor" class="spot-dialog spot-editor" aria-labelledby="spotEditorTitle">
+      <div class="spot-head add-head">
+        <div>
+          <small data-i18n="menu.spots">Mes spots</small>
+          <h2 id="spotEditorTitle" data-i18n="ui.spotEditorTitle">Ajouter un spot</h2>
+        </div>
         <button id="spotCancel" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
       </div>
       <form id="spotForm" novalidate>
-        <div class="spot-actions">
-          <button type="button" id="spotGPS" data-i18n="ui.spotGPS">🚐 Ma position</button
-          ><button type="button" id="spotMap" data-i18n="ui.spotMap">⌖ Sur la carte</button>
-        </div>
-        <label><span data-i18n="ui.spotForm.1">Nom</span><input id="spotName" required maxlength="160" /></label>
-        <label
-          ><span data-i18n="ui.spotForm.2">Pays</span
-          ><input
-            id="spotCountry"
-            maxlength="80"
-            placeholder="France, Espagne…"
-            data-i18n-placeholder="ui.spotCountry.placeholder"
-        /></label>
-        <div class="spot-coords">
+        <!-- #142 : trois étapes, Où ? Quoi ? Options ; le reste est replié. -->
+        <section class="add-step" aria-labelledby="spotStepWhere">
+          <h3 id="spotStepWhere"><span class="add-num" aria-hidden="true">1</span><span data-i18n="spots.step.where">Où ?</span></h3>
+          <div class="spot-actions">
+            <button type="button" id="spotGPS" data-i18n="ui.spotGPS">🚐 Ma position</button
+            ><button type="button" id="spotMap" data-i18n="ui.spotMap">⌖ Sur la carte</button>
+          </div>
+          <div id="spotWhere" class="add-where" role="status">
+            <span aria-hidden="true">📍</span>
+            <div><strong id="spotWhereMain"></strong><small id="spotWhereSub"></small></div>
+          </div>
+          <details id="spotCoordsBox" class="add-coords">
+            <summary data-i18n="spots.coords.manual">Saisir les coordonnées</summary>
+            <div class="spot-coords">
+              <label
+                ><span data-i18n="ui.spotForm.3">Latitude</span
+                ><input id="spotLat" required inputmode="decimal" placeholder="42.123456" /></label
+              ><label
+                ><span data-i18n="ui.spotForm.4">Longitude</span
+                ><input id="spotLon" required inputmode="decimal" placeholder="2.123456"
+              /></label>
+            </div>
+          </details>
+        </section>
+        <section class="add-step" aria-labelledby="spotStepWhat">
+          <h3 id="spotStepWhat"><span class="add-num" aria-hidden="true">2</span><span data-i18n="spots.step.what">Quoi ?</span></h3>
+          <label><span data-i18n="ui.spotForm.1">Nom</span><input id="spotName" class="add-name" required maxlength="160" /></label>
+          <div id="spotCatChips" class="add-chips" role="group" aria-label="Catégorie" data-i18n-aria="common.category"></div>
           <label
-            ><span data-i18n="ui.spotForm.3">Latitude</span
-            ><input id="spotLat" required inputmode="decimal" placeholder="42.123456" /></label
-          ><label
-            ><span data-i18n="ui.spotForm.4">Longitude</span
-            ><input id="spotLon" required inputmode="decimal" placeholder="2.123456"
+            ><span class="sr-only" data-i18n="common.category">Catégorie</span
+            ><input
+              id="spotCategory"
+              maxlength="80"
+              list="categorySuggestions"
+              placeholder="Autre catégorie…"
+              data-i18n-placeholder="spots.category.other" /><datalist id="categorySuggestions"></datalist
+          ></label>
+        </section>
+        <section class="add-step" aria-labelledby="spotStepOptions">
+          <h3 id="spotStepOptions"><span class="add-num" aria-hidden="true">3</span><span data-i18n="spots.step.options">Options</span></h3>
+          <div class="add-toggles">
+            <label class="add-tog tog-fav"
+              ><input id="spotFavorite" type="checkbox" /><b aria-hidden="true">★</b
+              ><span data-i18n="spots.opt.favorite">Favori</span></label
+            ><label class="add-tog tog-paid"
+              ><input id="spotPaid" type="checkbox" /><b aria-hidden="true">€</b
+              ><span data-i18n="aires.paid">Payant</span></label
+            ><label class="add-tog tog-avoid"
+              ><input id="spotAvoid" type="checkbox" /><b aria-hidden="true">⛔</b
+              ><span data-i18n="app.avoidShort">À éviter</span></label
+            >
+          </div>
+        </section>
+        <details id="spotMoreBox" class="add-more">
+          <summary data-i18n="spots.more">Pays, listes, description</summary>
+          <label
+            ><span data-i18n="ui.spotForm.2">Pays</span
+            ><input
+              id="spotCountry"
+              maxlength="80"
+              placeholder="France, Espagne…"
+              data-i18n-placeholder="ui.spotCountry.placeholder"
           /></label>
+          <label
+            ><span data-i18n="ui.spotForm.6">Listes personnalisées (séparées par des virgules)</span
+            ><input
+              id="spotLists"
+              maxlength="1000"
+              placeholder="Hiver, Bretagne, à découvrir…"
+              data-i18n-placeholder="ui.spotLists.placeholder"
+          /></label>
+          <label id="spotDescriptionLabel"
+            ><span data-i18n="ui.spotDescriptionLabel.t0">Description / raison à éviter</span
+            ><textarea id="spotDescription" rows="3" maxlength="4000"></textarea>
+          </label>
+        </details>
+        <div class="add-foot">
+          <p id="spotError" role="alert"></p>
+          <button class="primary" type="submit" data-i18n="spots.saveSpot">Enregistrer le spot</button>
         </div>
-        <label
-          ><span data-i18n="common.category">Catégorie</span
-          ><input
-            id="spotCategory"
-            maxlength="80"
-            list="categorySuggestions"
-            placeholder="Nature, aire, camping…"
-            data-i18n-placeholder="ui.spotCategory.placeholder" /><datalist id="categorySuggestions"></datalist
-        ></label>
-        <label
-          ><span data-i18n="ui.spotForm.6">Listes personnalisées (séparées par des virgules)</span
-          ><input
-            id="spotLists"
-            maxlength="1000"
-            placeholder="Hiver, Bretagne, à découvrir…"
-            data-i18n-placeholder="ui.spotLists.placeholder"
-        /></label>
-        <label class="avoid-toggle"
-          ><input id="spotAvoid" type="checkbox" /> <span data-i18n="app.avoidPlace">⛔ Lieu à éviter</span></label
-        ><label class="compare-check"
-          ><input id="spotFavorite" type="checkbox" /> <span data-i18n="ui.spotForm.8">Favori ★</span></label
-        ><label class="compare-check"
-          ><input id="spotPaid" type="checkbox" /> <span data-i18n="ui.spotForm.9">Payant €</span></label
-        >
-        <label id="spotDescriptionLabel"
-          ><span data-i18n="ui.spotDescriptionLabel.t0">Description / raison à éviter</span
-          ><textarea id="spotDescription" rows="3" maxlength="4000"></textarea>
-        </label>
-        <p id="spotError" role="alert"></p>
-        <button class="primary" type="submit" data-i18n="common.save">Enregistrer</button>
       </form>
     </dialog>
     <dialog id="travelDialog" class="spot-dialog">

@@ -73,11 +73,14 @@ Your spots are your own places: motorhome areas, coves, car parks, friends' hous
 ![Adding a spot](aide/ajouter-spot.jpg)
 
 - Easiest: **long-press the map** where you want it.
-- Or tap the **★** in the search bar › **＋ Spot**, then tap **🚐 Ma position** (my location) or **⌖ Sur la carte** (on the map): drag the map under the red target and tap **Placer ici** (put it here), or tap the place you want directly. You can also paste coordinates, even a Google Maps link.
+- Or tap the **★** in the search bar › **＋ Spot**. The screen has three steps:
+  1. **Where?** Tap **🚐 My location** or **⌖ On the map**: drag the map under the red target and tap **Put it here** (or tap the place you want directly). The chosen location shows in green. **Enter coordinates** also accepts a pasted Google Maps link.
+  2. **What?** Give it a name and tap a category (🌲 Nature, 🚐 Motorhome area, ⛺ Campsite…), or type your own.
+  3. **Options**: turn on **★ Favourite** or **€ Paid** if needed.
 
-Give it a name, a category (nature, area, campsite…), tick **Favori ★** (favourite) or **Payant €** (paid) if needed, then **Enregistrer** (save). Each category has its own icon and colour on the map.
+Then **Save spot**. Country, lists and description wait under **Country, lists, description**. If something is missing, a red message says so and the cursor jumps to the right place. Each category has its own icon and colour on the map.
 
-> 💡 A place to avoid (noise, ban, bad experience)? Tick **⛔ Lieu à éviter**: Charly will never suggest it.
+> 💡 A place to avoid (noise, ban, bad experience)? Turn on **⛔ Avoid**: Charly will never suggest it.
 
 ### Spot actions {#actions-spot}
 

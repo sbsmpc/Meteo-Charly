@@ -271,6 +271,55 @@
     backupReminder();
     if (!manager.open) manager.showModal();
   }
+  /* #142 : catégories en pastilles. La valeur reste le texte libre (en français, reconnu par SpotTypes) ;
+     « Autre catégorie… » en dessous garde la saisie libre. */
+  const CATS = [
+    ['Nature', '🌲', 'discovery.cat.nature'],
+    ['Aire de camping-car', '🚐', 'spots.cat.aire'],
+    ['Camping', '⛺', 'night.kind.camping'],
+    ['Parking', '🅿️', 'spots.cat.parking'],
+    ['Visite', '🏛️', 'spots.cat.visit'],
+    ['Service', '🔧', 'spots.cat.service']
+  ];
+  const sameCat = (a, b) => SpotTypes.norm(a).trim() === SpotTypes.norm(b).trim();
+  function syncChips() {
+    const v = $('spotCategory').value;
+    $('spotCatChips').replaceChildren(
+      ...CATS.map(([value, emoji, key]) => {
+        const b = btn('add-chip', emoji + ' ' + tr(key), () => {
+          $('spotCategory').value = sameCat(v, value) ? '' : value;
+          syncChips();
+        });
+        b.setAttribute('aria-pressed', String(sameCat(v, value)));
+        return b;
+      })
+    );
+  }
+  $('spotCategory').addEventListener('input', syncChips);
+  /* « Où ? » : la position choisie se voit (d'où elle vient), ou ce qu'il reste à faire. */
+  let whereFrom = null;
+  function showWhere(from = whereFrom) {
+    const v = id => Number($(id).value.trim().replace(',', '.')),
+      lat = v('spotLat'),
+      lon = v('spotLon'),
+      ok = $('spotLat').value.trim() && $('spotLon').value.trim() && Number.isFinite(lat) && Number.isFinite(lon);
+    whereFrom = from;
+    const box = $('spotWhere');
+    box.classList.toggle('ok', !!ok);
+    box.classList.remove('bad');
+    $('spotWhereMain').textContent = ok
+      ? CharlyI18n.num(lat, { maximumFractionDigits: 5 }) + ' · ' + CharlyI18n.num(lon, { maximumFractionDigits: 5 })
+      : tr('spots.where.none');
+    $('spotWhereSub').textContent = ok ? tr('spots.where.' + (from || 'typed')) : tr('spots.where.hint');
+  }
+  for (const id of ['spotLat', 'spotLon']) $(id).addEventListener('input', () => showWhere('typed'));
+  // Une erreur corrigée s'efface aussitôt (champ rouge et message).
+  for (const id of ['spotName', 'spotLat', 'spotLon'])
+    $(id).addEventListener('input', () => {
+      if (!$(id).hasAttribute('aria-invalid')) return;
+      $(id).removeAttribute('aria-invalid');
+      $('spotError').textContent = '';
+    });
   function openEditor(d = null, fromManager = false) {
     editing = d?.id || null;
     returnToManager = fromManager;
@@ -304,6 +353,10 @@
     );
     $('spotError').textContent = '';
     for (const id of ['spotName', 'spotLat', 'spotLon']) $(id).removeAttribute('aria-invalid');
+    $('spotCoordsBox').open = false;
+    $('spotMoreBox').open = !!(d?.country || d?.lists?.length || d?.description || d?.avoid);
+    syncChips();
+    showWhere(Number.isFinite(d?.lat) ? (editing ? 'saved' : 'map') : null);
     if (manager.open) manager.close();
     if (!editor.open) editor.showModal();
   }
@@ -351,14 +404,26 @@
       paid: $('spotPaid').checked
     };
     // novalidate : la WebView Android n'affiche pas les bulles de « required », l'envoi échouait sans un mot.
-    const bad = ['spotName', 'spotLat', 'spotLon'].filter(id =>
-      id === 'spotName' ? !d.name.trim() : !Number.isFinite(d[id === 'spotLat' ? 'lat' : 'lon'])
-    );
-    for (const id of ['spotName', 'spotLat', 'spotLon'])
-      bad.includes(id) ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
-    if (bad.length || !SpotData.valid(d)) {
-      $('spotError').textContent = tr('spots.invalid');
-      $(bad[0] || 'spotLat').focus();
+    // #142 : un message par oubli, dans l'ordre de l'écran (Où ? puis Quoi ?), et le curseur sur le premier.
+    const blank = !$('spotLat').value.trim() && !$('spotLon').value.trim(),
+      badLat = !Number.isFinite(d.lat) || Math.abs(d.lat) > 90,
+      badLon = !Number.isFinite(d.lon) || Math.abs(d.lon) > 180,
+      badName = !d.name.trim();
+    const flags = { spotLat: badLat && !blank, spotLon: badLon && !blank, spotName: badName };
+    for (const [id, bad] of Object.entries(flags))
+      bad ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
+    $('spotWhere').classList.toggle('bad', blank);
+    const errors = [];
+    if (blank) errors.push(tr('spots.err.where'));
+    else if (badLat || badLon) errors.push(tr('spots.err.coords'));
+    if (badName) errors.push(tr('spots.err.name'));
+    if (errors.length || !SpotData.valid(d)) {
+      $('spotError').textContent = errors.join(' ') || tr('spots.invalid');
+      if (blank) $('spotGPS').focus();
+      else if (badLat || badLon) {
+        $('spotCoordsBox').open = true;
+        $(badLat ? 'spotLat' : 'spotLon').focus();
+      } else $('spotName').focus();
       return;
     }
     if (
@@ -386,14 +451,19 @@
       $('spotError').textContent = tr('spots.noGeo');
       return;
     }
-    $('spotError').textContent = tr('spots.locating');
+    $('spotError').textContent = '';
+    $('spotWhereMain').textContent = tr('spots.locating');
+    $('spotWhereSub').textContent = '';
     navigator.geolocation.getCurrentPosition(
       p => {
         $('spotLat').value = p.coords.latitude.toFixed(7);
         $('spotLon').value = p.coords.longitude.toFixed(7);
-        $('spotError').textContent = '';
+        for (const id of ['spotLat', 'spotLon']) $(id).removeAttribute('aria-invalid');
+        showWhere('gps');
+        $('spotWhereSub').textContent = tr('spots.where.gpsAccuracy', { m: Math.round(p.coords.accuracy) });
       },
       () => {
+        showWhere();
         $('spotError').textContent = tr('spots.geoFailed');
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 }
@@ -429,6 +499,9 @@
     if (ll) {
       $('spotLat').value = ll.lat.toFixed(7);
       $('spotLon').value = ll.lng.toFixed(7);
+      for (const id of ['spotLat', 'spotLon']) $(id).removeAttribute('aria-invalid');
+      $('spotError').textContent = '';
+      showWhere('map');
     }
     requestAnimationFrame(() => map?.resize());
     editor.showModal();

@@ -224,6 +224,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#spotAddAvoid').click();
     assert(await page.locator('#spotAvoid').isChecked());
     await page.locator('#spotName').fill('Test lieu à éviter');
+    await page.evaluate(() => ($('spotCoordsBox').open = true)); // #142 : coordonnées repliées
     await page.locator('#spotLat').fill('45.12345');
     await page.locator('#spotLon').fill('4.12345');
     await page.locator('#spotDescription').fill('Bruit nocturne');
@@ -266,6 +267,7 @@ const server = http.createServer((req, res) => {
 
     await page.locator('.spot-row-actions button').nth(2).click();
     await page.locator('#spotCategory').fill('Nature');
+    await page.evaluate(() => ($('spotMoreBox').open = true)); // #142 : pays, listes, description repliés
     await page.locator('#spotLists').fill('Hiver, Week-end');
     await page.locator('#spotFavorite').check();
     await page.locator('#spotForm button[type=submit]').click();
