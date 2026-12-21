@@ -168,12 +168,18 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 
 ![Alerts and offline](aide/alertes.jpg)
 
-Plus › **Alertes & hors connexion**:
+Plus › **Alerts & offline**. The screen has two tabs.
 
-- **Weather alerts**: tick "Activer les alertes météo", set your thresholds (gusts, rain, frost, heat) and tap **Enregistrer les seuils**. Charly checks your favourites about every 3 hours and sends a precise notification when a threshold is crossed ("rafales 85 km/h dès 14 h": gusts 85 km/h from 2 pm); tapping it opens that spot. Between 10 pm and 7 am it arrives **silently**, unless a storm or strong gusts are due within 6 hours. Below the buttons, Charly shows when the last check and the last alert happened; **🔔 Tester une notification** checks that alerts get through. If Android blocks notifications, a button opens its settings directly.
-- **Where I sleep**: "Surveiller aussi là où je dors" (ticked by default) adds your last known position or your "Y aller" destination, for 36 hours, even if it is not a favourite. No background GPS: Charly reuses the last point obtained while using the app. The "Surveillés" line tells what is being watched.
-- **Offline forecasts**: before heading somewhere without signal, choose "Favoris" or "Tous mes spots" and tap **Télécharger** (download). The forecasts stay readable without Internet. Charly also saves **the water around those spots**.
-- **💧 Water offline**: motorhome areas and dump stations across Europe are built in. Water taps and points are kept for 60 days once you have looked for them with a signal. Before a remote area, tap **💧 Enregistrer l'eau autour de moi** (save the water around me, about 100 km around you). **Effacer** (clear) empties that memory.
+**Alerts** starts with what matters: **the next 24 hours** at the places you watch. Each place with an alert gets its own line ("Windy pass · Gusts 78 km/h from tomorrow 2 pm"), soonest first; tap it to open the place. The others are summed up in one green line, "Nothing to report". Charly checks when you open the screen (at most every 30 minutes, when there is a signal); **Refresh** checks again.
+
+- **My thresholds**: one pill per alert (💨 gusts, 🌧️ rain, 🥶 frost, 🥵 heat). Tap it to set its threshold with a slider; it is saved straight away. ⚡ Thunderstorms are always reported.
+- **Watch**: three chips, **★ Favourites**, **🛏️ Where I sleep** and **👁️ Watched spots** (those set to "Monitor the weather" from a spot's actions). "Where I sleep" adds your last known position or your "🧭 Go there" destination, for 36 hours. No background GPS: Charly reuses the last point obtained while using the app. The line below tells what is being watched.
+- **Alert notifications**: the switch turns notifications on. Charly checks about every 3 hours and warns you when a threshold is crossed; tapping the notification opens the spot. Between 10 pm and 7 am it arrives **silently**, unless a storm or strong gusts are due within 6 hours. Below: the last check and the last alert. **🔔 Test a notification** checks that alerts get through; if Android blocks notifications, a button opens its settings.
+
+**📥 Offline** gets you ready for a place without signal:
+
+- **Forecasts for my spots**: choose **★ Favourites** or **All**, then **📥 Download all** at the bottom. Seven days of forecasts stay readable without Internet, along with **the water around those spots**. The date of the last download is shown, and "Show saved spots" lists them.
+- **💧 Water offline**: motorhome areas and dump stations across Europe are built in. Water taps and points are kept for 60 days once you have looked for them with a signal. Before a remote area, tap **💧 Record the water around me** (about 100 km around you). **Erase** empties that memory.
 
 > 💡 These alerts come from forecasts: they are not official weather warnings.
 

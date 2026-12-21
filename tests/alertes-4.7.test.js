@@ -102,10 +102,12 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.evaluate(() => (window.bridge.notifications = true));
 
     // 4. Détail : quoi, combien, quand.
+    // #159 : vérifié dès l'ouverture, une ligne par lieu, du plus urgent au plus lointain.
     await page.locator('#alertCheck').click();
-    await page.waitForFunction(() => $('alertResults').children.length === 2);
-    const rows = await page.locator('#alertResults').innerText();
-    assert.match(rows, /Plage secrète · Rafales 87 km\/h dès 14 h, Pluie 95 % dès demain 3 h/);
+    await page.waitForFunction(() => document.querySelectorAll('#alertResults .alerts-row').length === 2);
+    const row = page.locator('#alertResults .alerts-row', { hasText: 'Plage secrète' });
+    assert.equal(await row.locator('small').innerText(), 'Rafales 87 km/h dès 14 h · Pluie 95 % dès demain 3 h');
+    assert.equal(await row.locator('.alerts-ic').innerText(), '💨');
 
     // 5. Notification touchée : le spot s'ouvre, dialogues fermés.
     await page.evaluate(() => {
@@ -152,8 +154,8 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       await page.locator('#alertWatch').innerText(),
       /Surveillés : 2 lieux \+ 📍 Ma dernière position \(il y a 1 h\)/
     );
-    await page.locator('#alertHere').uncheck();
-    await page.locator('#alertSave').click();
+    await page.locator('#alertHere').click(); // #159 : puce, enregistrée tout de suite
+    assert.equal(await page.locator('#alertHere').getAttribute('aria-pressed'), 'false');
     assert.equal((await places()).length, 2, 'option décochée');
     assert.match(await page.locator('#alertWatch').innerText(), /^Surveillés : 2 lieux\.$/);
 

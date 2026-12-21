@@ -1,32 +1,26 @@
 'use strict';
 (() => {
   const dialog = $('travelDialog'),
-    defaults = { enabled: false, here: true, wind: 65, rain: 80, cold: 0, heat: 35 };
+    defaults = { enabled: false, here: true, fav: true, watched: true, wind: 65, rain: 80, cold: 0, heat: 35 };
   let prefs = { ...defaults, ...store.get('charly-alerts', {}) },
     running = false,
     controller = null,
     timer = null;
+  // #159 : seuils réglés au curseur (bornes d'avant), enregistrés à chaque changement, sans bouton « Enregistrer ».
+  const LIMITS = {
+    wind: { min: 20, max: 150, step: 5, unit: 'km/h', ic: '💨' },
+    rain: { min: 10, max: 100, step: 5, unit: '%', ic: '🌧️' },
+    cold: { min: -20, max: 10, step: 1, unit: '°C', ic: '🥶' },
+    heat: { min: 20, max: 50, step: 1, unit: '°C', ic: '🥵' }
+  };
   const valid = (v, min, max, d) => (Number.isFinite(v) && v >= min && v <= max ? v : d);
-  function safePrefs() {
-    return {
-      enabled: $('alertEnabled').checked,
-      here: $('alertHere').checked,
-      wind: valid(+$('alertWind').value, 20, 150, 65),
-      rain: valid(+$('alertRain').value, 10, 100, 80),
-      cold: valid(+$('alertCold').value, -20, 10, 0),
-      heat: valid(+$('alertHeat').value, 20, 50, 35)
-    };
-  }
-  function init() {
-    $('alertEnabled').checked = prefs.enabled;
-    $('alertHere').checked = prefs.here !== false;
-    for (const [id, k] of [
-      ['alertWind', 'wind'],
-      ['alertRain', 'rain'],
-      ['alertCold', 'cold'],
-      ['alertHeat', 'heat']
-    ])
-      $(id).value = prefs[k];
+  for (const [k, L] of Object.entries(LIMITS)) prefs[k] = valid(+prefs[k], L.min, L.max, defaults[k]);
+  function save(request = false) {
+    store.set('charly-alerts', prefs);
+    syncNative(request);
+    memo = null; // seuils ou lieux changés : la vérification des 24 h est à refaire
+    renderAlerts();
+    summary();
   }
   /* 4.7 (#88, lot B) : là où je dors. Le dernier point déjà gardé sur le téléphone pour le cap (position obtenue
      par Me localiser, Dormir, Bouger… ou destination « Y aller »), s'il a moins de 36 h. Arrondi à ~1 km : la météo
@@ -50,7 +44,9 @@
   }
   function targets() {
     const watched = store.get('charly-watched-spots', []);
-    const a = SPOTS.filter(x => x.favorite || watched.includes(x.id));
+    const a = SPOTS.filter(
+      x => (prefs.fav !== false && x.favorite) || (prefs.watched !== false && watched.includes(x.id))
+    );
     if (selected && !a.some(x => key(x) === key(selected))) a.unshift(selected);
     const here = herePlace();
     if (
@@ -157,19 +153,10 @@
     const next = a.includes(id) ? a.filter(x => x !== id) : [...a, id];
     store.set('charly-watched-spots', next);
     syncNative(false);
+    memo = null;
     return next.includes(id);
   };
   syncNative(false);
-  $('alertSave').onclick = () => {
-    prefs = safePrefs();
-    store.set('charly-alerts', prefs);
-    init();
-    syncNative(prefs.enabled);
-    $('travelStatus').textContent = (prefs.enabled ? tr('alert.on') : tr('alert.off')) + '.';
-    renderAlertState();
-    renderWatch();
-    summary();
-  };
   function dbOpen() {
     return new Promise((ok, no) => {
       const r = indexedDB.open('charly-offline-v1', 1);
@@ -245,15 +232,34 @@
       (prefs.enabled ? tr('alert.on') : tr('alert.off')) + ' · ' + tr('offline.spots', { n: offline });
   }
   document.addEventListener('charly:menu', summary);
+  // #159 : favoris ou tous, en deux boutons ; le choix est retenu.
+  let scope = store.get('charly-offline-scope', 'favorite') === 'all' ? 'all' : 'favorite';
+  function renderScope() {
+    $('offlineScopeFav').textContent = tr('alerts.fav', { n: SPOTS.filter(x => x.favorite).length });
+    $('offlineScopeAll').textContent = tr('alerts.offline.all', { n: SPOTS.length });
+    $('offlineScopeFav').setAttribute('aria-pressed', String(scope === 'favorite'));
+    $('offlineScopeAll').setAttribute('aria-pressed', String(scope === 'all'));
+  }
+  for (const id of ['offlineScopeFav', 'offlineScopeAll'])
+    $(id).onclick = () => {
+      scope = $(id).dataset.scope;
+      store.set('charly-offline-scope', scope);
+      renderScope();
+    };
   function renderOffline() {
     summary();
+    renderScope();
     const list = $('offlineList');
     list.replaceChildren();
     const a = SPOTS.filter(x => {
       const r = cached.get(key(x));
       return r && Date.now() - r.at < KEEP;
     });
-    $('offlineStatus').textContent = tr('offline.count', { n: a.length, total: SPOTS.length });
+    const last = Math.max(0, ...a.map(x => cached.get(key(x)).at));
+    $('offlineStatus').textContent =
+      tr('offline.count', { n: a.length, total: SPOTS.length }) +
+      (last ? ' · ' + tr('alerts.offline.last', { when: ago(last) }) : '');
+    $('offlineBox').hidden = !a.length;
     for (const d of a.sort((a, b) => a.name.localeCompare(b.name, 'fr'))) {
       const rec = cached.get(key(d));
       const b = btn('spot-main', null, () => {
@@ -272,7 +278,7 @@
   }
   $('offlineGet').onclick = async () => {
     if (running) return;
-    const list = $('offlineScope').value === 'all' ? SPOTS.slice() : SPOTS.filter(x => x.favorite);
+    const list = scope === 'all' ? SPOTS.slice() : SPOTS.filter(x => x.favorite);
     if (!list.length) {
       $('offlineStatus').textContent = tr('offline.emptySelection');
       return;
@@ -436,6 +442,7 @@
       today = d.toDateString() === new Date(now * 1000).toDateString();
     return tr(today ? 'alert.from' : 'alert.fromTomorrow', { h: CharlyI18n.clock(d.getHours()) });
   }
+  // #159 : chaque dépassement garde son type, sa valeur (pic sur 24 h) et son heure, pour l'écran comme pour le texte.
   function scan(data, p) {
     const H = data?.hourly;
     if (!H?.time) return [];
@@ -443,7 +450,7 @@
       hits = new Map(),
       hit = (type, t, v, low) => {
         const x = hits.get(type);
-        if (!x) hits.set(type, { t, v });
+        if (!x) hits.set(type, { type, t, v });
         else if (low ? v < x.v : v > x.v) x.v = v;
       };
     for (let i = 0; i < H.time.length; i++) {
@@ -458,29 +465,36 @@
       if (Number.isFinite(temp) && temp >= p.heat) hit('heat', t, temp);
       if (n('weather_code') >= 95) hit('storm', t, 0);
     }
-    const label = {
-        wind: tr('alert.gusts'),
-        rain: tr('wx.rain'),
-        cold: tr('alert.cold'),
-        heat: tr('alert.heat'),
-        storm: tr('wx.storms')
-      },
-      unit = { wind: ' km/h', rain: ' %', cold: ' °C', heat: ' °C' };
-    return [...hits].map(
-      ([k, x]) => label[k] + (k in unit ? ' ' + Math.round(x.v) + unit[k] : '') + ' ' + when(x.t, now)
-    );
+    return [...hits.values()].sort((a, b) => a.t - b.t);
   }
-  $('alertCheck').onclick = async () => {
-    const places = targets(),
-      box = $('alertResults');
-    box.replaceChildren();
+  const LABEL = () => ({
+      wind: tr('alert.gusts'),
+      rain: tr('wx.rain'),
+      cold: tr('alert.cold'),
+      heat: tr('alert.heat'),
+      storm: tr('wx.storms')
+    }),
+    ICON = { wind: '💨', rain: '🌧️', cold: '🥶', heat: '🥵', storm: '⚡' },
+    UNIT = { wind: ' km/h', rain: ' %', cold: ' °C', heat: ' °C' };
+  function alertText(x, now = Date.now() / 1000) {
+    return LABEL()[x.type] + (x.type in UNIT ? ' ' + Math.round(x.v) + UNIT[x.type] : '') + ' ' + when(x.t, now);
+  }
+  /* ---------- #159 : les 24 h d'abord ---------- */
+  let memo = null, // { at, rows: [{ place, alerts }], quiet, errors, places }
+    checking = false;
+  const MEMO_KEEP = 30 * 6e4;
+  async function checkNow() {
+    const places = targets();
     if (!places.length) {
-      $('travelStatus').textContent = tr('alert.noPlace');
-      return;
+      memo = { at: Date.now(), rows: [], quiet: 0, errors: 0, places: 0 };
+      return renderNext();
     }
+    checking = true;
     $('alertCheck').disabled = true;
+    renderNext();
+    const rows = [];
     let errors = 0,
-      found = 0;
+      quiet = 0;
     try {
       for (let i = 0; i < places.length; i += 20) {
         const a = places.slice(i, i + 20),
@@ -498,36 +512,192 @@
           const j = await r.json(),
             arr = Array.isArray(j) ? j : [j];
           a.forEach((x, k) => {
-            if (!arr[k]?.hourly) {
-              errors++;
-              return;
-            }
+            if (!arr[k]?.hourly) return errors++;
             const alerts = scan(arr[k], prefs);
-            if (alerts.length) {
-              found++;
-              box.append(h('p', 'alert-row', x.name + ' · ' + alerts.join(', ')));
-            }
+            if (alerts.length) rows.push({ place: x, alerts });
+            else quiet++;
           });
         } catch {
           errors += a.length;
         }
       }
-      $('travelStatus').textContent =
-        tr('alert.found', { n: found }) + ' · ' + tr('alert.unavailable', { n: errors }) + '.';
+      rows.sort((a, b) => a.alerts[0].t - b.alerts[0].t);
+      memo = { at: Date.now(), rows, quiet, errors, places: places.length };
     } finally {
+      checking = false;
       $('alertCheck').disabled = false;
+      renderNext();
     }
+  }
+  function renderNext() {
+    const places = targets(),
+      box = $('alertResults');
+    $('alertNextTitle').textContent = tr('alerts.next', { n: places.length });
+    box.replaceChildren();
+    if (checking && !memo) {
+      box.append(h('p', 'alerts-note', tr('alerts.checking')));
+    } else if (!places.length) {
+      box.append(h('p', 'alerts-note', tr('alert.noPlace')));
+    } else if (memo) {
+      const now = Date.now() / 1000;
+      for (const { place, alerts } of memo.rows) {
+        const severe = alerts.some(x => x.type === 'wind' || x.type === 'storm'),
+          row = btn('alerts-row' + (severe ? ' severe' : ''), null, () => openPlace(place)),
+          text = h('span', 'alerts-row-text');
+        text.append(h('strong', null, place.name), h('small', null, alerts.map(x => alertText(x, now)).join(' · ')));
+        row.append(h('span', 'alerts-ic', ICON[alerts[0].type]), text);
+        box.append(row);
+      }
+      if (memo.quiet)
+        box.append(
+          h(
+            'p',
+            'alerts-ok',
+            memo.rows.length ? tr('alerts.quietOthers', { n: memo.quiet }) : tr('alerts.allClear', { n: memo.quiet })
+          )
+        );
+      if (memo.errors)
+        box.append(
+          memo.errors === memo.places
+            ? h('p', 'alerts-warn', tr('alerts.unreachable'))
+            : h('p', 'alerts-note', tr('alert.unavailable', { n: memo.errors }) + '.')
+        );
+    }
+    $('alertChecked').textContent = checking
+      ? tr('alerts.checking')
+      : memo
+        ? tr('alerts.checked', { when: ago(memo.at) })
+        : '';
+  }
+  function openPlace(p) {
+    const i = p.id != null ? SPOTS.findIndex(x => x.id === p.id) : -1;
+    dialog.close();
+    $('menuDialog').close();
+    if (i >= 0) selectSpot(i);
+    else selectPlace({ name: p.name, lat: p.lat, lon: p.lon, kind: 'search', sub: tr('alert.watchedPlace') });
+  }
+  $('alertCheck').onclick = () => {
+    if (!checking) checkNow();
   };
+  // Pastilles des seuils ; un toucher ouvre le curseur (les orages, eux, sont toujours signalés).
+  function pillText(k) {
+    if (k === 'storm') return '⚡';
+    const L = LIMITS[k];
+    return L.ic + ' ' + prefs[k] + (L.unit === '°C' ? '°' : L.unit === '%' ? '\u202f%' : '');
+  }
+  function renderPills() {
+    for (const b of document.querySelectorAll('.alerts-pill')) {
+      b.replaceChildren(h('b', null, pillText(b.dataset.k)), h('small', null, tr('alerts.pill.' + b.dataset.k)));
+      b.setAttribute(
+        'aria-label',
+        b.dataset.k === 'storm'
+          ? tr('alerts.storm')
+          : LABEL()[b.dataset.k] + ' ' + prefs[b.dataset.k] + ' ' + LIMITS[b.dataset.k].unit
+      );
+    }
+  }
+  let sheetKey = null;
+  function openSheet(k) {
+    if (k === 'storm') {
+      $('travelStatus').textContent = tr('alerts.storm');
+      return;
+    }
+    const L = LIMITS[k],
+      r = $('alertSheetRange');
+    sheetKey = k;
+    r.min = L.min;
+    r.max = L.max;
+    r.step = L.step;
+    r.value = prefs[k];
+    $('alertSheetIcon').textContent = L.ic;
+    $('alertSheetTitle').textContent = LABEL()[k];
+    $('alertSheetHint').textContent = tr('alerts.hint.' + k);
+    sheetValue();
+    $('alertSheet').hidden = false;
+    r.focus();
+  }
+  function sheetValue() {
+    $('alertSheetValue').textContent = $('alertSheetRange').value + ' ' + LIMITS[sheetKey].unit;
+  }
+  function closeSheet() {
+    if ($('alertSheet').hidden) return false;
+    $('alertSheet').hidden = true;
+    const k = sheetKey,
+      v = +$('alertSheetRange').value;
+    sheetKey = null;
+    if (prefs[k] !== v) {
+      prefs[k] = valid(v, LIMITS[k].min, LIMITS[k].max, prefs[k]);
+      save();
+    }
+    dialog.querySelector(`.alerts-pill[data-k="${k}"]`)?.focus();
+    return true;
+  }
+  $('alertSheetRange').oninput = sheetValue;
+  $('alertSheetOk').onclick = closeSheet;
+  $('alertSheet').onclick = e => {
+    if (e.target === $('alertSheet')) closeSheet();
+  };
+  for (const b of document.querySelectorAll('.alerts-pill')) b.onclick = () => openSheet(b.dataset.k);
+  // Puces des lieux surveillés.
+  function renderChips() {
+    const watched = store.get('charly-watched-spots', []);
+    $('alertFav').textContent = tr('alerts.fav', { n: SPOTS.filter(x => x.favorite).length });
+    $('alertWatched').textContent = tr('alerts.watched', { n: SPOTS.filter(x => watched.includes(x.id)).length });
+    for (const [id, k] of [
+      ['alertFav', 'fav'],
+      ['alertHere', 'here'],
+      ['alertWatched', 'watched']
+    ])
+      $(id).setAttribute('aria-pressed', String(prefs[k] !== false));
+  }
+  for (const [id, k] of [
+    ['alertFav', 'fav'],
+    ['alertHere', 'here'],
+    ['alertWatched', 'watched']
+  ])
+    $(id).onclick = () => {
+      prefs[k] = prefs[k] === false;
+      save();
+    };
+  $('alertEnabled').onchange = () => {
+    prefs.enabled = $('alertEnabled').checked;
+    save(prefs.enabled);
+    $('travelStatus').textContent = (prefs.enabled ? tr('alert.on') : tr('alert.off')) + '.';
+  };
+  function renderAlerts() {
+    $('alertEnabled').checked = !!prefs.enabled;
+    renderPills();
+    renderChips();
+    renderWatch();
+    renderAlertState();
+    renderNext();
+  }
+  // Onglets : Alertes · Hors connexion.
+  function setTab(t) {
+    const off = t === 'offline';
+    $('alertsTabAlerts').setAttribute('aria-selected', String(!off));
+    $('alertsTabOffline').setAttribute('aria-selected', String(off));
+    $('alertsPaneAlerts').hidden = off;
+    $('alertsPaneOffline').hidden = $('alertsOfflineFoot').hidden = !off;
+  }
+  $('alertsTabAlerts').onclick = () => setTab('alerts');
+  $('alertsTabOffline').onclick = () => setTab('offline');
+  Charly.alertsTab = setTab;
   $('travelOpen').onclick = () => {
     // #160 : par-dessus Plus, le refermer y ramène.
-    init();
-    renderAlertState();
-    renderWatch();
+    setTab('alerts');
+    $('alertSheet').hidden = true;
+    $('travelStatus').textContent = '';
+    renderAlerts();
     renderOffline();
     waterSummary();
     dialog.showModal();
+    // Les 24 h d'abord : vérifiées à l'ouverture, au plus toutes les 30 min, si le réseau est là.
+    if (!checking && (!memo || Date.now() - memo.at > MEMO_KEEP) && navigator.onLine !== false && targets().length)
+      checkNow();
   };
   $('travelClose').onclick = () => dialog.close();
+  onBack(39, () => dialog.open && closeSheet());
   onBack(40, () => {
     if (dialog.open) {
       dialog.close();

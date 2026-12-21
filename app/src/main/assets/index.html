@@ -1194,86 +1194,123 @@
         </div>
       </form>
     </dialog>
-    <dialog id="travelDialog" class="spot-dialog">
-      <div class="spot-head">
+    <dialog id="travelDialog" class="spot-dialog alerts-dialog" aria-labelledby="alertsTitle">
+      <div class="spot-head alerts-head">
         <div>
           <small data-i18n="ui.travelDialog.1">PRÉPARER LA ROUTE</small>
-          <h2 data-i18n="ui.travelDialog.2">🔔 Alertes et hors connexion</h2>
+          <h2 id="alertsTitle" data-i18n="alerts.title">🔔 Alertes</h2>
         </div>
         <button id="travelClose" type="button" aria-label="Fermer" data-i18n-aria="common.close">✕</button>
+        <div class="alerts-tabs" role="tablist">
+          <button id="alertsTabAlerts" type="button" role="tab" aria-selected="true" aria-controls="alertsPaneAlerts" data-i18n="alerts.tab.alerts">
+            Alertes</button
+          ><button id="alertsTabOffline" type="button" role="tab" aria-selected="false" aria-controls="alertsPaneOffline" data-i18n="alerts.tab.offline">
+            📥 Hors connexion
+          </button>
+        </div>
       </div>
-      <p class="compare-intro" data-i18n="ui.travelDialog.3">
-        Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots
-        surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de
-        notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h.
-      </p>
-      <label class="compare-check"
-        ><input id="alertEnabled" type="checkbox" />
-        <span data-i18n="ui.travelDialog.4">Activer les alertes météo</span></label
-      >
-      <label class="compare-check"
-        ><input id="alertHere" type="checkbox" />
-        <span data-i18n="ui.travelDialog.5"
-          >Surveiller aussi là où je dors (dernière position ou destination « Y aller », moins de 36 h)</span
-        ></label
-      >
-      <p id="alertWatch" class="alert-state"></p>
-      <div class="compare-grid">
-        <label
-          ><span data-i18n="ui.travelDialog.6">Rafales (km/h)</span
-          ><input id="alertWind" type="number" min="20" max="150" /></label
-        ><label
-          ><span data-i18n="ui.travelDialog.7">Pluie (%)</span
-          ><input id="alertRain" type="number" min="10" max="100" /></label
-        ><label
-          ><span data-i18n="ui.travelDialog.8">Gel (°C)</span
-          ><input id="alertCold" type="number" min="-20" max="10" /></label
-        ><label
-          ><span data-i18n="ui.travelDialog.9">Chaleur (°C)</span><input id="alertHeat" type="number" min="20" max="50"
-        /></label>
+      <div id="alertsPaneAlerts" class="alerts-body" role="tabpanel" aria-labelledby="alertsTabAlerts">
+        <section class="alerts-card alerts-next">
+          <h3 id="alertNextTitle"></h3>
+          <div id="alertResults" aria-live="polite"></div>
+          <p class="alerts-meta">
+            <span id="alertChecked"></span>
+            <button id="alertCheck" type="button" class="alerts-link" data-i18n="alerts.refresh">Actualiser</button>
+          </p>
+        </section>
+        <section class="alerts-card">
+          <h3 data-i18n="alerts.thresholds">Mes seuils</h3>
+          <div class="alerts-pills">
+            <button id="alertPillWind" type="button" class="alerts-pill" data-k="wind"></button
+            ><button id="alertPillRain" type="button" class="alerts-pill" data-k="rain"></button
+            ><button id="alertPillCold" type="button" class="alerts-pill" data-k="cold"></button
+            ><button id="alertPillHeat" type="button" class="alerts-pill" data-k="heat"></button
+            ><button id="alertPillStorm" type="button" class="alerts-pill" data-k="storm"></button>
+          </div>
+        </section>
+        <section class="alerts-card">
+          <h3 data-i18n="alerts.watch">Surveiller</h3>
+          <div class="alerts-chips">
+            <button id="alertFav" type="button" class="alerts-chip" aria-pressed="true"></button
+            ><button id="alertHere" type="button" class="alerts-chip" aria-pressed="true" data-i18n="alerts.here">
+              🛏️ Là où je dors</button
+            ><button id="alertWatched" type="button" class="alerts-chip" aria-pressed="true"></button>
+          </div>
+          <p id="alertWatch" class="alerts-note"></p>
+        </section>
+        <section class="alerts-card settings-switches">
+          <label class="compare-check"
+            ><input id="alertEnabled" type="checkbox" />
+            <span
+              ><b data-i18n="alerts.notify">Notifications d’alerte</b><small id="alertState"></small></span
+            ></label
+          >
+          <div class="alerts-actions">
+            <button id="alertTest" type="button" data-i18n="ui.alertTest">🔔 Tester une notification</button>
+            <button id="alertSettings" type="button" hidden data-i18n="ui.alertSettings">
+              Ouvrir les réglages de notification
+            </button>
+          </div>
+        </section>
+        <p id="travelStatus" class="alerts-note" role="status"></p>
+        <details class="alerts-how">
+          <summary data-i18n="alerts.how">ℹ️ Comment ça marche</summary>
+          <p data-i18n="ui.travelDialog.3">
+            Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots
+            surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de
+            notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h.
+          </p>
+        </details>
       </div>
-      <button class="primary" id="alertSave" type="button" data-i18n="ui.alertSave">Enregistrer les seuils</button>
-      <button id="alertCheck" type="button" data-i18n="ui.alertCheck">Vérifier les prochaines 24 h</button>
-      <button id="alertTest" type="button" data-i18n="ui.alertTest">🔔 Tester une notification</button>
-      <p id="alertState" class="alert-state"></p>
-      <button id="alertSettings" type="button" hidden data-i18n="ui.alertSettings">
-        Ouvrir les réglages de notification
-      </button>
-      <p id="travelStatus" role="status"></p>
-      <div id="alertResults"></div>
-      <hr />
-      <h3 data-i18n="ui.travelDialog.10">Prévisions hors connexion</h3>
-      <p class="compare-intro" data-i18n="ui.travelDialog.11">
-        Télécharge les prévisions de tes spots avant de partir. Les données sont datées et restent consultables sans
-        Internet ; le fond cartographique n’est pas garanti hors ligne (carte simplifiée si indisponible ; relance
-        l’application après reconnexion).
-      </p>
-      <label
-        ><span data-i18n="ui.travelDialog.12">Spots à télécharger</span
-        ><select id="offlineScope">
-          <option value="favorite" data-i18n="ui.offlineScope.1">Favoris</option>
-          <option value="all" data-i18n="ui.offlineScope.2">Tous mes spots</option>
-        </select></label
-      >
-      <div class="spot-actions">
-        <button id="offlineGet" type="button" class="primary" data-i18n="ui.offlineGet">Télécharger</button
+      <div id="alertsPaneOffline" class="alerts-body" role="tabpanel" aria-labelledby="alertsTabOffline" hidden>
+        <section class="alerts-card">
+          <h3 data-i18n="alerts.offline.forecasts">Prévisions de mes spots</h3>
+          <p class="alerts-note" data-i18n="alerts.offline.intro">
+            Sept jours de prévisions et l’eau autour de chaque spot, consultables sans réseau.
+          </p>
+          <div class="alerts-seg" role="group" aria-label="Spots à télécharger" data-i18n-aria="ui.travelDialog.12">
+            <button id="offlineScopeFav" type="button" aria-pressed="true" data-scope="favorite"></button
+            ><button id="offlineScopeAll" type="button" aria-pressed="false" data-scope="all"></button>
+          </div>
+          <p id="offlineStatus" class="alerts-strong" role="status"></p>
+          <details id="offlineBox" class="alerts-how">
+            <summary data-i18n="alerts.offline.list">Voir les spots enregistrés</summary>
+            <div id="offlineList" class="spot-list"></div>
+          </details>
+        </section>
+        <section class="alerts-card">
+          <h3 data-i18n="ui.travelDialog.13">💧 Eau hors connexion</h3>
+          <p class="alerts-note" data-i18n="ui.travelDialog.14">
+            Les aires et vidanges d’Europe sont déjà dans l’appli. Les robinets et bornes d’eau d’OpenStreetMap sont
+            gardés 60 jours dès que tu les cherches avec du réseau ; enregistre aussi une zone avant de partir dans un coin
+            sans réseau. « Tout télécharger » prend aussi l’eau autour des spots choisis.
+          </p>
+          <p id="waterOfflineStatus" class="alerts-strong" role="status"></p>
+          <div class="alerts-actions">
+            <button id="waterOfflineGet" type="button" data-i18n="ui.waterOfflineGet">
+              💧 Enregistrer l’eau autour de moi</button
+            ><button id="waterOfflineClear" type="button" class="alerts-danger" data-i18n="common.clear">Effacer</button>
+          </div>
+        </section>
+        <p class="alerts-note" data-i18n="alerts.offline.map">
+          ℹ️ Le fond de carte n’est pas garanti hors ligne : carte simplifiée sinon, relance l’appli après reconnexion.
+        </p>
+      </div>
+      <div id="alertsOfflineFoot" class="alerts-foot" hidden>
+        <button id="offlineGet" type="button" data-i18n="alerts.offline.get">📥 Tout télécharger</button
         ><button id="offlineStop" type="button" hidden data-i18n="ui.offlineStop">Arrêter</button>
       </div>
-      <p id="offlineStatus" role="status"></p>
-      <div id="offlineList" class="spot-list"></div>
-      <hr />
-      <h3 data-i18n="ui.travelDialog.13">💧 Eau hors connexion</h3>
-      <p class="compare-intro" data-i18n="ui.travelDialog.14">
-        Les aires et vidanges d’Europe sont déjà dans l’appli. Les robinets et bornes d’eau d’OpenStreetMap sont gardés
-        60 jours dès que tu les cherches avec du réseau ; enregistre aussi une zone avant de partir dans un coin sans
-        réseau. « Télécharger » ci-dessus prend aussi l’eau autour des spots choisis.
-      </p>
-      <div class="spot-actions">
-        <button id="waterOfflineGet" type="button" class="primary" data-i18n="ui.waterOfflineGet">
-          💧 Enregistrer l’eau autour de moi</button
-        ><button id="waterOfflineClear" type="button" data-i18n="common.clear">Effacer</button>
+      <div id="alertSheet" class="alerts-sheet" hidden>
+        <div class="alerts-sheet-box" role="group" aria-labelledby="alertSheetTitle">
+          <div class="alerts-sheet-top">
+            <span id="alertSheetIcon" class="alerts-ic"></span><b id="alertSheetTitle"></b
+            ><output id="alertSheetValue" for="alertSheetRange"></output>
+          </div>
+          <input id="alertSheetRange" type="range" />
+          <p id="alertSheetHint" class="alerts-note"></p>
+          <button id="alertSheetOk" type="button" data-i18n="alerts.ok">OK</button>
+        </div>
       </div>
-      <p id="waterOfflineStatus" role="status"></p>
     </dialog>
     <dialog id="askDialog" class="spot-dialog ask-dialog">
       <p id="askText"></p>

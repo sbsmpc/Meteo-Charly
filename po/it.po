@@ -861,44 +861,8 @@ msgctxt "ui.travelDialog.1"
 msgid "PRÉPARER LA ROUTE"
 msgstr ""
 
-msgctxt "ui.travelDialog.2"
-msgid "🔔 Alertes et hors connexion"
-msgstr ""
-
 msgctxt "ui.travelDialog.3"
 msgid "Alertes indicatives issues des prévisions, pas des vigilances officielles. Surveillance des favoris, spots surveillés et du lieu sélectionné, environ toutes les 3 h selon Android, avec connexion et autorisation de notification. La nuit (22 h – 7 h), les alertes arrivent sans son, sauf orage ou rafales dans les 6 h."
-msgstr ""
-
-msgctxt "ui.travelDialog.4"
-msgid "Activer les alertes météo"
-msgstr ""
-
-msgctxt "ui.travelDialog.5"
-msgid "Surveiller aussi là où je dors (dernière position ou destination « Y aller », moins de 36 h)"
-msgstr ""
-
-msgctxt "ui.travelDialog.6"
-msgid "Rafales (km/h)"
-msgstr ""
-
-msgctxt "ui.travelDialog.7"
-msgid "Pluie (%)"
-msgstr ""
-
-msgctxt "ui.travelDialog.8"
-msgid "Gel (°C)"
-msgstr ""
-
-msgctxt "ui.travelDialog.9"
-msgid "Chaleur (°C)"
-msgstr ""
-
-msgctxt "ui.alertSave"
-msgid "Enregistrer les seuils"
-msgstr ""
-
-msgctxt "ui.alertCheck"
-msgid "Vérifier les prochaines 24 h"
 msgstr ""
 
 msgctxt "ui.alertTest"
@@ -909,28 +873,162 @@ msgctxt "ui.alertSettings"
 msgid "Ouvrir les réglages de notification"
 msgstr ""
 
-msgctxt "ui.travelDialog.10"
-msgid "Prévisions hors connexion"
+msgctxt "alerts.title"
+msgid "🔔 Alertes"
 msgstr ""
 
-msgctxt "ui.travelDialog.11"
-msgid "Télécharge les prévisions de tes spots avant de partir. Les données sont datées et restent consultables sans Internet ; le fond cartographique n’est pas garanti hors ligne (carte simplifiée si indisponible ; relance l’application après reconnexion)."
+msgctxt "alerts.tab.alerts"
+msgid "Alertes"
+msgstr ""
+
+msgctxt "alerts.tab.offline"
+msgid "📥 Hors connexion"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.next"
+msgid "Prochaines 24 h · {n} lieu"
+msgid_plural "Prochaines 24 h · {n} lieux"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "alerts.checking"
+msgid "Vérification…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.checked"
+msgid "vérifié {when}"
+msgstr ""
+
+msgctxt "alerts.refresh"
+msgid "Actualiser"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.allClear"
+msgid "✅ Rien à signaler sur ce lieu d’ici 24 h"
+msgid_plural "✅ Rien à signaler sur tes {n} lieux d’ici 24 h"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.quietOthers"
+msgid "✅ Rien à signaler sur l’autre lieu"
+msgid_plural "✅ Rien à signaler sur les {n} autres lieux"
+msgstr[0] ""
+msgstr[1] ""
+
+msgctxt "alerts.unreachable"
+msgid "⚠️ Prévisions injoignables pour l’instant : réessaie avec du réseau."
+msgstr ""
+
+msgctxt "alerts.thresholds"
+msgid "Mes seuils"
+msgstr ""
+
+msgctxt "alerts.pill.wind"
+msgid "rafales"
+msgstr ""
+
+msgctxt "alerts.pill.rain"
+msgid "pluie"
+msgstr ""
+
+msgctxt "alerts.pill.cold"
+msgid "gel"
+msgstr ""
+
+msgctxt "alerts.pill.heat"
+msgid "chaleur"
+msgstr ""
+
+msgctxt "alerts.pill.storm"
+msgid "orages"
+msgstr ""
+
+msgctxt "alerts.storm"
+msgid "⚡ Les orages sont toujours signalés."
+msgstr ""
+
+msgctxt "alerts.hint.wind"
+msgid "Alerte quand les rafales atteignent cette vitesse."
+msgstr ""
+
+msgctxt "alerts.hint.rain"
+msgid "Alerte quand le risque de pluie atteint ce pourcentage."
+msgstr ""
+
+msgctxt "alerts.hint.cold"
+msgid "Alerte quand la température descend jusqu’à ce niveau."
+msgstr ""
+
+msgctxt "alerts.hint.heat"
+msgid "Alerte quand la température monte jusqu’à ce niveau."
+msgstr ""
+
+msgctxt "alerts.ok"
+msgid "OK"
+msgstr ""
+
+msgctxt "alerts.watch"
+msgid "Surveiller"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.fav"
+msgid "★ Favoris · {n}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.watched"
+msgid "👁️ Spots surveillés · {n}"
+msgstr ""
+
+msgctxt "alerts.here"
+msgid "🛏️ Là où je dors"
+msgstr ""
+
+msgctxt "alerts.notify"
+msgid "Notifications d’alerte"
+msgstr ""
+
+msgctxt "alerts.how"
+msgid "ℹ️ Comment ça marche"
+msgstr ""
+
+msgctxt "alerts.offline.forecasts"
+msgid "Prévisions de mes spots"
+msgstr ""
+
+msgctxt "alerts.offline.intro"
+msgid "Sept jours de prévisions et l’eau autour de chaque spot, consultables sans réseau."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.offline.all"
+msgid "Tous · {n}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "alerts.offline.last"
+msgid "dernier téléchargement {when}"
+msgstr ""
+
+msgctxt "alerts.offline.list"
+msgid "Voir les spots enregistrés"
+msgstr ""
+
+msgctxt "alerts.offline.map"
+msgid "ℹ️ Le fond de carte n’est pas garanti hors ligne : carte simplifiée sinon, relance l’appli après reconnexion."
+msgstr ""
+
+msgctxt "alerts.offline.get"
+msgid "📥 Tout télécharger"
 msgstr ""
 
 msgctxt "ui.travelDialog.12"
 msgid "Spots à télécharger"
-msgstr ""
-
-msgctxt "ui.offlineScope.1"
-msgid "Favoris"
-msgstr ""
-
-msgctxt "ui.offlineScope.2"
-msgid "Tous mes spots"
-msgstr ""
-
-msgctxt "ui.offlineGet"
-msgid "Télécharger"
 msgstr ""
 
 msgctxt "ui.offlineStop"
@@ -942,7 +1040,7 @@ msgid "💧 Eau hors connexion"
 msgstr ""
 
 msgctxt "ui.travelDialog.14"
-msgid "Les aires et vidanges d’Europe sont déjà dans l’appli. Les robinets et bornes d’eau d’OpenStreetMap sont gardés 60 jours dès que tu les cherches avec du réseau ; enregistre aussi une zone avant de partir dans un coin sans réseau. « Télécharger » ci-dessus prend aussi l’eau autour des spots choisis."
+msgid "Les aires et vidanges d’Europe sont déjà dans l’appli. Les robinets et bornes d’eau d’OpenStreetMap sont gardés 60 jours dès que tu les cherches avec du réseau ; enregistre aussi une zone avant de partir dans un coin sans réseau. « Tout télécharger » prend aussi l’eau autour des spots choisis."
 msgstr ""
 
 msgctxt "ui.waterOfflineGet"
@@ -2174,7 +2272,7 @@ msgid "⚠️ Android bloque les notifications de Météo Charly : aucune alerte
 msgstr ""
 
 msgctxt "alert.allowed"
-msgid "Notifications permises. Active les alertes puis enregistre les seuils."
+msgid "Notifications permises : active l’interrupteur pour être prévenu."
 msgstr ""
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.

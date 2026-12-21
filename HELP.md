@@ -166,11 +166,17 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 
 ![Alertes et hors connexion](aide/alertes.jpg)
 
-Plus › **Alertes & hors connexion** :
+Plus › **Alertes & hors connexion**. L'écran a deux onglets.
 
-- **Alertes météo** : coche « Activer les alertes météo », règle tes seuils (rafales, pluie, gel, chaleur) et **Enregistrer les seuils**. Charly surveille tes favoris environ toutes les 3 heures et t'envoie une notification précise si un seuil est dépassé (« rafales 85 km/h dès 14 h ») ; la toucher ouvre le spot concerné. Entre 22 h et 7 h, elle arrive **sans son**, sauf orage ou rafales dans les 6 h. Sous les boutons, Charly dit quand a eu lieu la dernière vérification et la dernière alerte ; **🔔 Tester une notification** vérifie que tout arrive bien. Si Android bloque les notifications, un bouton ouvre directement ses réglages.
-- **Là où je dors** : « Surveiller aussi là où je dors » (coché par défaut) ajoute ta dernière position connue ou ta destination « Y aller », pendant 36 h, même si ce n'est pas un favori. Pas de GPS en arrière-plan : Charly reprend le dernier point obtenu en utilisant l'app. La liste « Surveillés » dit ce qui est suivi.
-- **Prévisions hors connexion** : avant de partir dans un coin sans réseau, choisis « Favoris » ou « Tous mes spots » et touche **Télécharger**. Les prévisions restent consultables sans Internet. Charly enregistre aussi **l'eau autour de ces spots**.
+**Alertes** commence par l'essentiel : **les 24 prochaines heures** sur les lieux que tu surveilles. Chaque lieu en alerte a sa ligne (« Col venteux · Rafales 78 km/h dès demain 14 h »), du plus proche dans le temps au plus lointain ; la toucher ouvre le lieu. Les autres sont résumés en une ligne verte, « Rien à signaler ». Charly vérifie à l'ouverture (au plus toutes les 30 minutes, si le réseau est là) ; **Actualiser** refait la vérification.
+
+- **Mes seuils** : une pastille par alerte (💨 rafales, 🌧️ pluie, 🥶 gel, 🥵 chaleur). Touche-la pour régler son seuil au curseur ; c'est enregistré tout de suite. Les ⚡ orages sont toujours signalés.
+- **Surveiller** : trois puces, **★ Favoris**, **🛏️ Là où je dors** et **👁️ Spots surveillés** (ceux réglés sur « Surveiller la météo » dans les actions du spot). « Là où je dors » ajoute ta dernière position connue ou ta destination « Y aller », pendant 36 h. Pas de GPS en arrière-plan : Charly reprend le dernier point obtenu en utilisant l'app. La ligne dessous dit ce qui est suivi.
+- **Notifications d'alerte** : l'interrupteur active les notifications. Charly vérifie environ toutes les 3 heures et prévient si un seuil est dépassé ; toucher la notification ouvre le spot. Entre 22 h et 7 h, elle arrive **sans son**, sauf orage ou rafales dans les 6 h. Dessous : la dernière vérification et la dernière alerte. **🔔 Tester une notification** vérifie que tout arrive bien ; si Android bloque les notifications, un bouton ouvre ses réglages.
+
+**📥 Hors connexion** prépare un coin sans réseau :
+
+- **Prévisions de mes spots** : choisis **★ Favoris** ou **Tous**, puis **📥 Tout télécharger** en bas. Sept jours de prévisions restent consultables sans Internet, avec **l'eau autour de ces spots**. La date du dernier téléchargement s'affiche, et « Voir les spots enregistrés » les liste.
 - **💧 Eau hors connexion** : les aires et vidanges d'Europe sont déjà dans l'app. Les robinets et bornes d'eau sont gardés 60 jours dès que tu les cherches avec du réseau. Avant un coin perdu, touche **💧 Enregistrer l'eau autour de moi** (environ 100 km autour de toi). **Effacer** vide cette mémoire.
 
 > 💡 Ces alertes viennent des prévisions : ce ne sont pas des vigilances officielles.
