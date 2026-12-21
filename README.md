@@ -28,7 +28,7 @@ Application Android libre, sans compte ni publicité, pensée pour les vanlifers
 **Tes spots**
 - Ajout par appui long sur la carte, à ta position ou par coordonnées ; catégories, listes, favoris et **lieux à éviter**.
 - Import et export GPX (avec catégories, listes et favoris), rappel de sauvegarde.
-- **Alertes météo** facultatives sur tes favoris (rafales, pluie, froid, chaleur, orages) et prévisions enregistrées pour consulter **hors connexion**.
+- Prévisions de tes spots gardées pour consulter **hors connexion**.
 
 **La version publique démarre avec une liste de spots vide** : un accueil propose d'ajouter ton premier spot ou d'importer un GPX. Tout reste sur ton téléphone.
 

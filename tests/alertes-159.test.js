@@ -41,6 +41,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       r.fulfill({ json: lats.length > 1 ? lats.map(one) : one(lats[0]) });
     });
     await page.addInitScript(() => {
+      localStorage.setItem('charly-alerts-preview', 'true'); // #165 : écran Alertes en pause dans l'app
       localStorage.setItem('charly-reduce-motion', 'true');
       localStorage.setItem('charly-welcome-done', 'true');
       localStorage.setItem('charly-loc-intro-done', 'true');

@@ -88,7 +88,7 @@ Rappel de la règle de Google : une donnée est **collectée** dès qu'elle quit
 
 « Partagé : non » s'appuie sur les exceptions de Google : chaque envoi suit une demande de l'utilisateur (« quelle météo ici ? », « où trouver de l'eau ? »), et ces services ne font que répondre à la requête. « Éphémère : oui » : l'app ne conserve pas ces données au-delà de la réponse (seuls le cache météo et le trajet récent restent **sur le téléphone**). Si tu préfères la prudence, cocher « Partagé : oui » pour la position n'a aucune conséquence sur la publication ; c'est seulement moins flatteur sur la fiche.
 
-Les alertes météo (facultatives) envoient en arrière-plan les coordonnées des **lieux surveillés** (tes favoris), pas ta position GPS : ce sont des données d'app, pas une « position de l'utilisateur ».
+Rien ne part en arrière-plan : les alertes météo sont en pause (#165), sans aucune vérification Android.
 
 ## 3. Classification du contenu (questionnaire IARC) (#45)
 
@@ -116,7 +116,7 @@ Les alertes météo (facultatives) envoient en arrière-plan les coordonnées de
 | Fonctionnalités financières | **Aucune** |
 | Santé | **Aucune** |
 | Localisation en arrière-plan | **Non** : seules `ACCESS_FINE_LOCATION` et `ACCESS_COARSE_LOCATION` sont demandées, au premier plan ; pas de déclaration particulière |
-| Autres permissions sensibles | `POST_NOTIFICATIONS` (alertes météo facultatives) et `RECEIVE_BOOT_COMPLETED` (les reprogrammer après un redémarrage) : aucune ne demande de formulaire |
+| Autres permissions sensibles | `POST_NOTIFICATIONS` et `RECEIVE_BOOT_COMPLETED` restent déclarées dans le manifeste pour la reprise des alertes (#165), mais ne sont ni demandées ni utilisées : aucune ne demande de formulaire |
 | Politique de confidentialité | https://sbsmpc.github.io/Meteo-Charly/privacy.html (en ligne depuis la 4.2.0, #43) |
 | Catégorie de l'app | **Météo** (ou *Voyages et infos locales*), voir #44 |
 | Coordonnées | Une adresse e-mail de contact est **obligatoire** et publique sur la fiche : à choisir par le propriétaire (une adresse dédiée est conseillée) |
@@ -148,7 +148,6 @@ Google Play refuse les apps qui se contentent d'afficher un site web (règles *F
 
 > Météo Charly is not a website wrapper. The whole interface (HTML, CSS, JavaScript, MapLibre) is bundled inside the APK; the app never loads a remote web page. It works offline with built-in data (about 1.8 MB of motorhome areas, dump stations and water points for Europe), and uses native Android features:
 > - Android location permission and settings shortcut;
-> - scheduled weather alerts on the user's favourite spots (JobScheduler, rescheduled after reboot, notification channel, themed notification icon);
 > - GPX import/export through the system file picker;
 > - photos from the camera or gallery (own content provider), kept on the device;
 > - Android share sheet for spots and lists; clipboard for GPS coordinates;
@@ -156,7 +155,7 @@ Google Play refuse les apps qui se contentent d'afficher un site web (règles *F
 > - predictive back gesture, edge-to-edge layout, adaptive and themed launcher icon.
 > No account is needed and all features are available to reviewers without restriction.
 
-La description du Store met déjà ces fonctions en avant : hors connexion, GPX, alertes, photos, partage.
+La description du Store met déjà ces fonctions en avant : hors connexion, GPX, photos, partage.
 
 ### Liens morts et textes de remplissage
 - `node tools/check-links.js` vérifie les liens externes de l'app, de la fiche et des documents publics. Nos propres pages (`https://sbsmpc.github.io/Meteo-Charly/…`) se vérifient dans `docs/`, car elles ne sont publiées qu'à la fusion sur main. Le workflow **Liens morts** le lance chaque lundi, à la main, et sur les PR qui touchent aux textes. Un 404, un 410 ou un domaine introuvable le fait échouer ; un refus de robot (403, 429) ou un délai dépassé ne donne qu'un avertissement. Ce workflow n'est pas un contrôle obligatoire pour fusionner : un site tiers en panne ne bloque pas une PR. Hors de GitHub (bac à sable, réseau filtré), les domaines bloqués apparaissent comme « introuvables ».

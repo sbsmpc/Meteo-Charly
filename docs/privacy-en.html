@@ -41,19 +41,17 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 <tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (forecasts)</td><td>Coordinates of the places viewed, of your spots compared or downloaded for offline use, of your position when you use it</td><td>Weather forecasts</td></tr>
 <tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (geocoding)</td><td>Text of town searches</td><td>Place search</td></tr>
 <tr><td><a href="https://photon.komoot.io/" rel="noopener">Photon (komoot)</a> (OpenStreetMap data)</td><td>Text of searches, and the map centre rounded to about 100 m to rank nearby results first</td><td>Address and place search</td></tr>
-<tr><td><a href="https://postpass.geofabrik.de/" rel="noopener">Postpass / Geofabrik</a> (OpenStreetMap data)</td><td>Rectangle of the area searched</td><td>Water points (Water tab, and &quot;Save the water&quot; or &quot;Download&quot; in the Alerts &amp; offline menu: squares of about 50 km around you or your spots), motorhome areas and campsites of &quot;Where do we sleep tonight?&quot;, &quot;Update this area&quot; button of the areas (the European areas built into the app are shown without any request)</td></tr>
+<tr><td><a href="https://postpass.geofabrik.de/" rel="noopener">Postpass / Geofabrik</a> (OpenStreetMap data)</td><td>Rectangle of the area searched</td><td>Water points (Water tab), motorhome areas and campsites of &quot;Where do we sleep tonight?&quot;, &quot;Update this area&quot; button of the areas (the European areas built into the app are shown without any request)</td></tr>
 <tr><td><a href="https://www.wikipedia.org/" rel="noopener">Wikipedia</a></td><td>Coordinates of the centre of the area explored</td><td>Places to discover (Discover universe)</td></tr>
 <tr><td>Chosen navigation app, or <a href="https://maps.google.com/" rel="noopener">Google Maps</a> in the browser otherwise</td><td>Chosen destination</td><td>&quot;Go there&quot; button</td></tr>
 </tbody>
 </table>
-<p><strong>Weather alerts (optional).</strong> If you turn them on, Android runs a check about every three hours that sends Open-Meteo the coordinates of the watched places (your favourites and those you chose to watch), then shows a local notification if a threshold is exceeded. If the option &quot;Surveiller aussi là où je dors&quot; (also watch where I sleep) is ticked (it is by default), it also sends the last point already kept on the phone for the travel heading — the last position obtained by the app or the &quot;Y aller&quot; destination — if it is less than 36 hours old, <strong>rounded to about 1 km</strong>. This check never reads your GPS position: without a new position, that point stops being sent after 36 hours. Unticking the option or clearing the trail (About › Clear) stops it. Turning alerts off (Plus › Alertes) stops everything.</p>
 <p>As with any network request, these providers receive the IP address and the usual technical metadata. Their terms apply: <a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a>, <a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a>, <a href="https://www.geofabrik.de/geofabrik/imprint.html" rel="noopener">Geofabrik</a>, <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">Wikimedia</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google</a>.</p>
 <h2>Android permissions</h2>
 <ul>
 <li><strong>Internet</strong>: maps, forecasts, searches.</li>
 <li><strong>Location (precise or approximate)</strong>: features listed above, when you ask.</li>
-<li><strong>Notifications</strong>: weather alerts, if you turn them on.</li>
-<li><strong>Phone start-up</strong>: reschedule the alerts after a restart, if they are on.</li>
+<li><strong>Notifications</strong> and <strong>phone start-up</strong>: declared by the app, but never requested or used in this version.</li>
 </ul>
 <h2>Contact</h2>
 <p>Questions or requests: open an issue on <a href="https://github.com/sbsmpc/Meteo-Charly/issues" rel="noopener">the project repository</a>.</p>

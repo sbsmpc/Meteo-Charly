@@ -39,6 +39,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       r.fulfill({ json: n > 1 ? Array.from({ length: n }, () => one) : one });
     });
     await page.addInitScript(() => {
+      localStorage.setItem('charly-alerts-preview', 'true'); // #165 : écran Alertes en pause dans l'app
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 9 }));
       localStorage.setItem('charly-reduce-motion', 'true');
       localStorage.setItem('charly-alerts', JSON.stringify({ enabled: true, wind: 65, rain: 80, cold: 0, heat: 35 }));

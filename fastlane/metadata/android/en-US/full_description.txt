@@ -7,6 +7,6 @@
 <li>🧭 <b>Move</b>: a verdict, not a ranking. Your current weather is the baseline and each spot must be worth the drive. And when you have to leave anyway: "I must leave", with the suggestions on the map.</li>
 </ul>
 
-<p>Your own spots (long press on the map, GPS or any coordinate format) with an icon per type and a € badge for paid ones, up to 6 photos each kept on the phone, sharing via WhatsApp, Signal or SMS, GPX import and export, optional weather alerts, vehicle height and weight warnings.</p>
+<p>Your own spots (long press on the map, GPS or any coordinate format) with an icon per type and a € badge for paid ones, up to 6 photos each kept on the phone, sharing via WhatsApp, Signal or SMS, GPX import and export, vehicle height and weight warnings.</p>
 
 <p><b>Privacy</b>: no account, no ads, no trackers. Your spots and settings stay on your phone. Data from open services: Open-Meteo, OpenStreetMap (OpenFreeMap, Postpass), Photon, Wikipedia.</p>

@@ -1,5 +1,11 @@
 'use strict';
 (() => {
+  /* #165 : alertes en pause, le temps de régler la question des appels à Open-Meteo (usage gratuit ou abonnement).
+     La tuile de Plus et tout ce qui y mène sont masqués ; aucune vérification ne tourne en arrière-plan.
+     Pour rouvrir : PAUSED = false. Les tests (et le développement) ouvrent l'écran avec « charly-alerts-preview ». */
+  const PAUSED = store.get('charly-alerts-preview', false) !== true;
+  Charly.alertsPaused = PAUSED;
+  $('spotTravel').hidden = PAUSED; // raccourci du menu ⋯ de Mes spots
   const dialog = $('travelDialog'),
     defaults = { enabled: false, here: true, fav: true, watched: true, wind: 65, rain: 80, cold: 0, heat: 35 };
   let prefs = { ...defaults, ...store.get('charly-alerts', {}) },
@@ -137,6 +143,13 @@
   });
   openAlertPlace();
   function syncNative(request = false) {
+    if (PAUSED) {
+      // Coupe aussi la tâche Android de ceux qui avaient activé les alertes avant la pause.
+      try {
+        window.CharlyBridge?.configureAlerts(JSON.stringify({ ...prefs, enabled: false, places: [] }), false);
+      } catch {}
+      return;
+    }
     try {
       window.CharlyBridge?.configureAlerts(
         JSON.stringify({
@@ -228,6 +241,8 @@
       const r = cached.get(key(x));
       return r && Date.now() - r.at < KEEP;
     }).length;
+    $('travelOpen').hidden = PAUSED; // #165 : tuile masquée pendant la pause
+    if (PAUSED) return;
     $('travelOpen').querySelector('small').textContent =
       (prefs.enabled ? tr('alert.on') : tr('alert.off')) + ' · ' + tr('offline.spots', { n: offline });
   }
@@ -684,6 +699,7 @@
   $('alertsTabOffline').onclick = () => setTab('offline');
   Charly.alertsTab = setTab;
   $('travelOpen').onclick = () => {
+    if (PAUSED) return; // #165 : en pause
     // #160 : par-dessus Plus, le refermer y ramène.
     setTab('alerts');
     $('alertSheet').hidden = true;
@@ -705,5 +721,6 @@
     }
     return false;
   });
+  summary();
   loadDB();
 })();

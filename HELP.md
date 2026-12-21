@@ -14,7 +14,7 @@ L'écran se lit de haut en bas :
 - **La carte**, au milieu : déplace-la avec un doigt, zoome en écartant deux doigts.
 - **Les boutons ronds** à droite de la carte : les calques, afficher ou masquer tes spots, et **◎ Ma position**.
 - **Le panneau** blanc, en bas : les prévisions ou les réponses de Charly.
-- **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Bouger** (la grosse pastille au centre), **Eau** et **Plus**. Chaque onglet répond à une question ; l'onglet actif colore son icône (soleil, lune, goutte). **Plus** ouvre le menu : tes spots, les alertes, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** (un van phares allumés) et propose tout de suite un lieu de nuit.
+- **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Bouger** (la grosse pastille au centre), **Eau** et **Plus**. Chaque onglet répond à une question ; l'onglet actif colore son icône (soleil, lune, goutte). **Plus** ouvre le menu : ton véhicule, ton solaire, l'aide, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** (un van phares allumés) et propose tout de suite un lieu de nuit.
 
 > 💡 Charly rouvre toujours sur l'onglet que tu utilisais la dernière fois.
 
@@ -86,7 +86,7 @@ Puis **Enregistrer le spot**. Pays, listes et description attendent sous **Pays,
 
 ![Les actions d'un spot](aide/actions-spot.jpg)
 
-**Appuie longuement sur un de tes spots** (ou touche « ••• Actions du spot » sur sa fiche) pour : voir sa météo, l'ajouter aux favoris, naviguer jusqu'à lui, copier ses coordonnées GPS, le **partager** (WhatsApp, Signal, SMS…), surveiller sa météo, ou le modifier.
+**Appuie longuement sur un de tes spots** (ou touche « ••• Actions du spot » sur sa fiche) pour : voir sa météo, l'ajouter aux favoris, naviguer jusqu'à lui, copier ses coordonnées GPS, le **partager** (WhatsApp, Signal, SMS…) ou le modifier.
 
 Sur la fiche d'un spot, **📷** prend une photo et **🖼️** en ajoute depuis la galerie : jusqu'à 6 photos par spot, gardées sur le téléphone.
 
@@ -98,7 +98,7 @@ La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. E
 
 Les pastilles trient (**Près de moi**, **A → Z** par pays puis par nom) ou filtrent d'un toucher (**★ Favoris**, **⛔ À éviter**). **Rechercher et filtrer** déplie la recherche par nom et les filtres par pays, catégorie ou liste ; le nombre de filtres actifs s'y affiche. Le **⋮** d'un spot montre ses actions : favori, ouvrir dans le GPS, modifier, supprimer.
 
-Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX**, **partager la liste** affichée, les **alertes et le hors ligne**, **ajouter un lieu à éviter**, et **« Filtres aussi sur la carte »** pour ne voir que la sélection sur la carte. **＋ Ajouter un spot** reste en bas de l'écran.
+Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX**, **partager la liste** affichée, **ajouter un lieu à éviter**, et **« Filtres aussi sur la carte »** pour ne voir que la sélection sur la carte. **＋ Ajouter un spot** reste en bas de l'écran.
 
 > 💡 **Sauvegarde !** Tes spots ne vivent que sur ce téléphone. Exporte-les en GPX de temps en temps (Charly te le rappelle) et garde le fichier ailleurs : e-mail, ordinateur, clé USB.
 
@@ -126,7 +126,7 @@ Touche **Eau** dans la barre du bas. Charly montre **les trois points d'eau les 
 - Touche une goutte sur la carte pour la mettre en avant.
 - **Voir la fiche** donne le détail ; sur la fiche, **↗ Naviguer**, **📤 Partager** ou **📋 Copier GPS**.
 
-Les aires, parkings et vidanges de toute l'Europe sont **intégrés à l'app** : ils s'affichent même sans réseau. Les robinets et bornes trouvés en ligne sont **gardés 60 jours** : sans réseau, Charly les retrouve et dit de quand ils datent (voir [Eau hors connexion](#alertes)).
+Les aires, parkings et vidanges de toute l'Europe sont **intégrés à l'app** : ils s'affichent même sans réseau. Les robinets et bornes trouvés en ligne sont **gardés 60 jours** : sans réseau, Charly les retrouve et dit de quand ils datent.
 
 > 💡 Vérifie toujours la signalisation sur place, et ne bois pas une eau dont la potabilité est inconnue.
 
@@ -162,24 +162,9 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 
 > 💡 Bouger compare **tes spots** : plus ta liste est riche, plus Charly est malin.
 
-## 🔔 Alertes météo et hors connexion {#alertes}
+## 🔔 Alertes {#alertes}
 
-![Alertes et hors connexion](aide/alertes.jpg)
-
-Plus › **Alertes & hors connexion**. L'écran a deux onglets.
-
-**Alertes** commence par l'essentiel : **les 24 prochaines heures** sur les lieux que tu surveilles. Chaque lieu en alerte a sa ligne (« Col venteux · Rafales 78 km/h dès demain 14 h »), du plus proche dans le temps au plus lointain ; la toucher ouvre le lieu. Les autres sont résumés en une ligne verte, « Rien à signaler ». Charly vérifie à l'ouverture (au plus toutes les 30 minutes, si le réseau est là) ; **Actualiser** refait la vérification.
-
-- **Mes seuils** : une pastille par alerte (💨 rafales, 🌧️ pluie, 🥶 gel, 🥵 chaleur). Touche-la pour régler son seuil au curseur ; c'est enregistré tout de suite. Les ⚡ orages sont toujours signalés.
-- **Surveiller** : trois puces, **★ Favoris**, **🛏️ Là où je dors** et **👁️ Spots surveillés** (ceux réglés sur « Surveiller la météo » dans les actions du spot). « Là où je dors » ajoute ta dernière position connue ou ta destination « Y aller », pendant 36 h. Pas de GPS en arrière-plan : Charly reprend le dernier point obtenu en utilisant l'app. La ligne dessous dit ce qui est suivi.
-- **Notifications d'alerte** : l'interrupteur active les notifications. Charly vérifie environ toutes les 3 heures et prévient si un seuil est dépassé ; toucher la notification ouvre le spot. Entre 22 h et 7 h, elle arrive **sans son**, sauf orage ou rafales dans les 6 h. Dessous : la dernière vérification et la dernière alerte. **🔔 Tester une notification** vérifie que tout arrive bien ; si Android bloque les notifications, un bouton ouvre ses réglages.
-
-**📥 Hors connexion** prépare un coin sans réseau :
-
-- **Prévisions de mes spots** : choisis **★ Favoris** ou **Tous**, puis **📥 Tout télécharger** en bas. Sept jours de prévisions restent consultables sans Internet, avec **l'eau autour de ces spots**. La date du dernier téléchargement s'affiche, et « Voir les spots enregistrés » les liste.
-- **💧 Eau hors connexion** : les aires et vidanges d'Europe sont déjà dans l'app. Les robinets et bornes d'eau sont gardés 60 jours dès que tu les cherches avec du réseau. Avant un coin perdu, touche **💧 Enregistrer l'eau autour de moi** (environ 100 km autour de toi). **Effacer** vide cette mémoire.
-
-> 💡 Ces alertes viennent des prévisions : ce ne sont pas des vigilances officielles.
+Les alertes sont une fonctionnalité qui est en cours de réflexion par l'équipe produit.
 
 ## ⚙️ Réglages {#reglages}
 
@@ -209,7 +194,7 @@ Touche **◎ Ma position**. Si Charly t'explique qu'il a besoin de ta position, 
 
 ### Ça marche sans réseau ? {#faq-hors-ligne}
 
-En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date) et les prévisions téléchargées (voir [Alertes et hors connexion](#alertes)) restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
+En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date) et les prévisions déjà consultées de tes spots restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
 
 ### Comment garder mes spots si je change de téléphone ? {#faq-sauvegarde}
 

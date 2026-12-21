@@ -166,11 +166,12 @@
     action('▣', tr('ctx.copy'), () => copyCoordsWithStatus(d.lat, d.lon));
     action('📤', tr('ctx.share'), () => sharePlace(d)); // #35
     const watched = store.get('charly-watched-spots', []).includes(id);
-    action('🔔', watched ? tr('ctx.unwatch') : tr('ctx.watch'), () => {
-      const enabled = Charly.watchSpot(id);
-      status(enabled ? tr('ctx.watched') : tr('ctx.unwatched'), 2500);
-      if (enabled) $('travelOpen').click();
-    });
+    if (!Charly.alertsPaused)
+      action('🔔', watched ? tr('ctx.unwatch') : tr('ctx.watch'), () => {
+        const enabled = Charly.watchSpot(id);
+        status(enabled ? tr('ctx.watched') : tr('ctx.unwatched'), 2500);
+        if (enabled) $('travelOpen').click();
+      });
     action('✎', tr('ctx.edit'), () => Charly.editSpot(id));
     if (!context.open) context.showModal();
   };

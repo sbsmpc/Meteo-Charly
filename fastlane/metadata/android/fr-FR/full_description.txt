@@ -13,7 +13,7 @@
 <li>Ajout par appui long sur la carte, à ta position ou par coordonnées (tous formats, liens Google Maps compris) ; catégories, listes, favoris et lieux à éviter.</li>
 <li>Une icône et une couleur par type (aire, camping, parking, nature…), un badge € sur les spots payants.</li>
 <li>Jusqu'à 6 photos par spot, gardées sur le téléphone ; partage d'un spot par WhatsApp, Signal ou SMS.</li>
-<li>Import et export GPX, alertes météo facultatives sur tes favoris, prévisions enregistrées pour le hors connexion.</li>
+<li>Import et export GPX, prévisions de tes spots gardées pour le hors connexion.</li>
 <li>Hauteur et poids de ton véhicule : avertissement quand une barrière ou une limite gêne.</li>
 </ul>
 

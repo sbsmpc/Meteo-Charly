@@ -110,7 +110,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.locator('#exploreNav span').innerText(), 'Météo');
     assert.equal(
       await page.locator('#menuOpen').getAttribute('aria-label'),
-      'Plus : véhicule, alertes, solaire, aide, réglages'
+      'Plus : véhicule, solaire, aide, réglages'
     );
 
     // 3. Choix de la langue (pure).

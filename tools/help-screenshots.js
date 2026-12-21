@@ -68,13 +68,7 @@ const SHOTS = {
       document.querySelector('#moveVerdict').dataset.verdict === 'forced' &&
       document.querySelectorAll('.water-pin').length >= 2
   },
-  // #159 : les 24 h d'abord. Prévision de contrôle simulée (rafales sur un spot, orage sur un autre), pour une
-  // capture stable sans dépendre du quota d'Open-Meteo.
-  alertes: {
-    alerts: true,
-    steps: p => openMenu(p).then(() => p.click('#travelOpen')),
-    ready: () => $('travelDialog').open && document.querySelectorAll('#alertResults .alerts-row').length >= 2
-  },
+  // #165 : pas de capture « alertes » tant que la fonction est en pause.
   menu: { steps: openMenu },
   localisation: { noLocation: true, ready: () => $('locIntro').open }
 };
@@ -112,29 +106,6 @@ const SHOTS = {
         },
         { spots: SAMPLE, noLocation: !!s.noLocation }
       );
-      if (s.alerts) {
-        await page.route('**/api.open-meteo.com/**', r => {
-          const u = new URL(r.request().url());
-          if (u.searchParams.get('timeformat') !== 'unixtime') return r.fallback();
-          const n = u.searchParams.get('latitude').split(',').length,
-            t0 = Math.floor(Date.now() / 3600000) * 3600,
-            time = Array.from({ length: 48 }, (_, i) => t0 - 3600 + i * 3600),
-            one = k => ({
-              hourly: {
-                time,
-                temperature_2m: time.map(() => 18),
-                wind_gusts_10m: time.map(t => (k === 0 && t >= t0 + 5 * 3600 && t <= t0 + 7 * 3600 ? 78 : 25)),
-                precipitation_probability: time.map(() => 10),
-                weather_code: time.map(t => (k === 1 && t === t0 + 10 * 3600 ? 95 : 1))
-              }
-            });
-          r.fulfill({ json: n > 1 ? Array.from({ length: n }, (_, k) => one(k)) : one(0) });
-        });
-        await page.addInitScript(() => {
-          localStorage.setItem('charly-alerts', JSON.stringify({ enabled: true }));
-          localStorage.setItem('charly-watched-spots', JSON.stringify(['exemple-2', 'exemple-4']));
-        });
-      }
       await page.goto(url);
       await page.waitForFunction(() => window.map && map.loaded() && map.areTilesLoaded(), null, { timeout: 60000 });
       if (s.steps) await s.steps(page);

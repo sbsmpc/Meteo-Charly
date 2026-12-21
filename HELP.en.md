@@ -16,7 +16,7 @@ The screen reads from top to bottom:
 - **The map**, in the middle: move it with one finger, zoom by spreading two fingers.
 - **The round buttons** on the right of the map: layers, show or hide your spots, and **◎ My location**.
 - **The white panel** at the bottom: the forecast or Charly's answers.
-- **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Bouger** (move, the big round button in the middle), **Eau** (water) and **Plus** (more). Each tab answers one question; the active tab colours its icon (sun, moon, drop). **Plus** opens the menu: your spots, alerts, settings. From 9 pm to 6 am, **Bouger** becomes **Partir** (leave, a van with its headlights on) and suggests a place to sleep straight away.
+- **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Bouger** (move, the big round button in the middle), **Eau** (water) and **Plus** (more). Each tab answers one question; the active tab colours its icon (sun, moon, drop). **Plus** opens the menu: your van, your solar setup, help, settings. From 9 pm to 6 am, **Bouger** becomes **Partir** (leave, a van with its headlights on) and suggests a place to sleep straight away.
 
 > 💡 Charly always reopens on the tab you used last.
 
@@ -88,7 +88,7 @@ Then **Save spot**. Country, lists and description wait under **Country, lists, 
 
 ![The actions of a spot](aide/actions-spot.jpg)
 
-**Long-press one of your spots** (or tap "••• Actions du spot" on its card) to: see its weather, add it to favourites, navigate to it, copy its GPS coordinates, **share** it (WhatsApp, Signal, SMS…), watch its weather, or edit it.
+**Long-press one of your spots** (or tap "••• Actions du spot" on its card) to: see its weather, add it to favourites, navigate to it, copy its GPS coordinates, **share** it (WhatsApp, Signal, SMS…) or edit it.
 
 On a spot's card, **📷** takes a photo and **🖼️** adds one from the gallery: up to 6 photos per spot, kept on the phone.
 
@@ -100,7 +100,7 @@ The green **★** in the search bar opens **Mes spots** (my spots), your whole l
 
 The chips sort (**Near me**, **A → Z** by country then name) or filter in one tap (**★ Favourites**, **⛔ To be avoided**). **Search and filter** unfolds the name search and the country, category and list filters; it shows how many filters are on. A spot's **⋮** shows its actions: favourite, open in the GPS app, edit, delete.
 
-The **⋯** at the top holds the rest: **import** or **export a GPX file**, **share the list** shown, **alerts and offline**, **add a place to avoid**, and **"Apply filters to the map too"** to show only the selection on the map. **＋ Add a spot** stays at the bottom of the screen.
+The **⋯** at the top holds the rest: **import** or **export a GPX file**, **share the list** shown, **add a place to avoid**, and **"Apply filters to the map too"** to show only the selection on the map. **＋ Add a spot** stays at the bottom of the screen.
 
 > 💡 **Back up!** Your spots live only on this phone. Export them as GPX from time to time (Charly reminds you) and keep the file elsewhere: email, computer, USB stick.
 
@@ -128,7 +128,7 @@ Tap **Eau** in the bottom bar. Charly shows **the three nearest water points**, 
 - Tap a drop on the map to highlight it.
 - **Voir la fiche** (see details) opens its card; there, **↗ Naviguer**, **📤 Partager** or **📋 Copier GPS**.
 
-Motorhome areas, car parks and dump stations for all of Europe are **built into the app**: they show even without a network. Water taps and points found online are **kept for 60 days**: without a network, Charly finds them again and says how old they are (see [Water offline](#alertes)).
+Motorhome areas, car parks and dump stations for all of Europe are **built into the app**: they show even without a network. Water taps and points found online are **kept for 60 days**: without a network, Charly finds them again and says how old they are.
 
 > 💡 Always check the signs on site, and don't drink water of unknown quality.
 
@@ -164,24 +164,9 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 
 > 💡 Bouger compares **your spots**: the richer your list, the smarter Charly gets.
 
-## 🔔 Weather alerts and offline use {#alertes}
+## 🔔 Alerts {#alertes}
 
-![Alerts and offline](aide/alertes.jpg)
-
-Plus › **Alerts & offline**. The screen has two tabs.
-
-**Alerts** starts with what matters: **the next 24 hours** at the places you watch. Each place with an alert gets its own line ("Windy pass · Gusts 78 km/h from tomorrow 2 pm"), soonest first; tap it to open the place. The others are summed up in one green line, "Nothing to report". Charly checks when you open the screen (at most every 30 minutes, when there is a signal); **Refresh** checks again.
-
-- **My thresholds**: one pill per alert (💨 gusts, 🌧️ rain, 🥶 frost, 🥵 heat). Tap it to set its threshold with a slider; it is saved straight away. ⚡ Thunderstorms are always reported.
-- **Watch**: three chips, **★ Favourites**, **🛏️ Where I sleep** and **👁️ Watched spots** (those set to "Monitor the weather" from a spot's actions). "Where I sleep" adds your last known position or your "🧭 Go there" destination, for 36 hours. No background GPS: Charly reuses the last point obtained while using the app. The line below tells what is being watched.
-- **Alert notifications**: the switch turns notifications on. Charly checks about every 3 hours and warns you when a threshold is crossed; tapping the notification opens the spot. Between 10 pm and 7 am it arrives **silently**, unless a storm or strong gusts are due within 6 hours. Below: the last check and the last alert. **🔔 Test a notification** checks that alerts get through; if Android blocks notifications, a button opens its settings.
-
-**📥 Offline** gets you ready for a place without signal:
-
-- **Forecasts for my spots**: choose **★ Favourites** or **All**, then **📥 Download all** at the bottom. Seven days of forecasts stay readable without Internet, along with **the water around those spots**. The date of the last download is shown, and "Show saved spots" lists them.
-- **💧 Water offline**: motorhome areas and dump stations across Europe are built in. Water taps and points are kept for 60 days once you have looked for them with a signal. Before a remote area, tap **💧 Record the water around me** (about 100 km around you). **Erase** empties that memory.
-
-> 💡 These alerts come from forecasts: they are not official weather warnings.
+Alerts are a feature that the product team is still thinking through.
 
 ## ⚙️ Settings {#reglages}
 
@@ -211,7 +196,7 @@ Tap **◎ My location**. If Charly explains that it needs your location, tap **�
 
 ### Does it work without a network? {#faq-hors-ligne}
 
-Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and downloaded forecasts (see [Weather alerts and offline use](#alertes)) stay available. The map and fresh forecasts need Internet.
+Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and the forecasts of your spots you have already viewed stay available. The map and fresh forecasts need Internet.
 
 ### How do I keep my spots when I change phone? {#faq-sauvegarde}
 
