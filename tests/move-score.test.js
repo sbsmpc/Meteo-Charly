@@ -201,4 +201,39 @@ assert.deepEqual(
   assert.equal(go('sun'), 'stay');
 }
 
+// #151 : cap du voyage. Devant passe avant ; derrière doit gagner une demi-bonne heure de plus.
+{
+  const side = { Devant: { points: 8, side: 'ahead' }, Derrière: { points: -8, side: 'behind' } };
+  const bias = d => side[d.name] || { points: 0, side: null };
+  const both = [spot('Derrière', 30, day('sun')), spot('Devant', 30, day('sun'))];
+  const run = (spots, b) => M.plan({ ...base, today: false, here: { data: day('rain') }, spots, bias: b });
+  assert.equal(run(both, null).best.d.name, 'Derrière', 'sans cap : ordre d’origine à égalité');
+  const p = run(both, bias);
+  assert.equal(p.best.d.name, 'Devant');
+  assert.equal(p.best.side, 'ahead');
+  // Un gain juste au-dessus du seuil ne suffit plus derrière.
+  const cloudy = day('cloud'),
+    near = [spot('Derrière', 30, day('sun'))];
+  const g = run(near, null).options[0].gain;
+  assert.ok(g >= 1);
+  const tight = M.plan({ ...base, today: false, here: { data: cloudy }, spots: near, bias });
+  const loose = M.plan({ ...base, today: false, here: { data: cloudy }, spots: near });
+  assert.ok(loose.options.length >= tight.options.length);
+  assert.ok(tight.options.every(o => o.gain - 0.5 >= o.band.min));
+  // « Je dois partir » et le départ de nuit suivent le même cap.
+  const e = M.escape({ ...base, today: false, now: 9, here: { data: day('rain') }, spots: both, bias });
+  assert.equal(e.best.d.name, 'Devant');
+  const o = at(0);
+  const n = M.nightEscape({
+    origin: o,
+    candidates: [
+      { ...at(20), name: 'Derrière', kind: 'spot' },
+      { ...at(20, 43.001), name: 'Devant', kind: 'spot' }
+    ],
+    bias
+  });
+  assert.equal(n.best.d.name, 'Devant');
+  assert.equal(n.best.side, 'ahead');
+}
+
 console.log('move-score: ok');
