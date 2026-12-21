@@ -56,6 +56,8 @@ assert.deepEqual(plain(N.cost({ fee: 'yes' })), { free: false, price: null });
 assert.deepEqual(plain(N.cost({ fee: 'yes', charge: '12 EUR' })), { free: false, price: '12 €' });
 assert.deepEqual(plain(N.cost({ charge: '€8.50/night' })), { free: false, price: '8,5 €/nuit' });
 assert.deepEqual(plain(N.cost({ charge: '10 €/24h; électricité 3 €' })), { free: false, price: '10 €/nuit' });
+// Tarif absurde pour une nuit (282 €, sans doute un abonnement) : payant, tarif tu.
+assert.deepEqual(plain(N.cost({ charge: '282 EUR' })), { free: false, price: null });
 assert.deepEqual(plain(N.cost({ charge: '0 EUR' })), { free: true, price: null });
 assert.deepEqual(plain(N.cost({ charge: '15 GBP' })), { free: null, price: null }, 'autre monnaie : inconnu');
 assert.deepEqual(plain(N.cost({})), { free: null, price: null });
