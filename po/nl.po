@@ -4442,3 +4442,168 @@ msgid "+{n} lieu"
 msgid_plural "+{n} lieux"
 msgstr[0] ""
 msgstr[1] ""
+
+msgctxt "around.button"
+msgid "Autour"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "around.button.aria"
+msgid "Chercher autour de {name}"
+msgstr ""
+
+#. Texte grisé dans un champ vide.
+msgctxt "around.placeholder"
+msgid "Que cherches-tu autour ?"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.anchor"
+msgid "Autour de : {name}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "around.clear.aria"
+msgid "Ne plus chercher autour de {name}"
+msgstr ""
+
+msgctxt "around.change"
+msgid "Changer"
+msgstr ""
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "around.change.aria"
+msgid "Choisir un autre lieu autour duquel chercher"
+msgstr ""
+
+msgctxt "around.what"
+msgid "QUE CHERCHES-TU ?"
+msgstr ""
+
+msgctxt "around.tip"
+msgid "Ou tape ce que tu cherches : « fromagerie », « camping », « marché »…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.byDistance"
+msgid "{what} · par distance à {name}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.loading"
+msgid "Charly fouille autour de {name}…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.none"
+msgid "Rien trouvé à moins de {km} km."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.wider"
+msgid "Élargir à {km} km"
+msgstr ""
+
+msgctxt "around.error"
+msgid "Recherche indisponible pour le moment (connexion ?)"
+msgstr ""
+
+msgctxt "around.offline"
+msgid "Hors ligne : la recherche autour d’un lieu a besoin de réseau."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.seeOnMap"
+msgid "Voir le lieu sur la carte"
+msgid_plural "Voir les {n} sur la carte"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.resolving"
+msgid "Je cherche « {name} »…"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.unknownPlace"
+msgid "Lieu introuvable : « {name} »."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.plain"
+msgid "Chercher « {q} » tel quel"
+msgstr ""
+
+msgctxt "around.cat.bakery"
+msgid "Boulangerie"
+msgstr ""
+
+msgctxt "around.cat.food"
+msgid "Courses"
+msgstr ""
+
+msgctxt "around.cat.laundry"
+msgid "Laverie"
+msgstr ""
+
+msgctxt "around.cat.fuel"
+msgid "Carburant"
+msgstr ""
+
+msgctxt "around.cat.pharmacy"
+msgid "Pharmacie"
+msgstr ""
+
+msgctxt "around.cat.garage"
+msgid "Garage"
+msgstr ""
+
+msgctxt "around.cat.atm"
+msgid "Distributeur"
+msgstr ""
+
+msgctxt "around.cat.shower"
+msgid "Douche"
+msgstr ""
+
+msgctxt "around.cat.toilets"
+msgid "Toilettes"
+msgstr ""
+
+msgctxt "around.cats.bakery"
+msgid "Boulangeries"
+msgstr ""
+
+msgctxt "around.cats.food"
+msgid "Magasins d’alimentation"
+msgstr ""
+
+msgctxt "around.cats.laundry"
+msgid "Laveries"
+msgstr ""
+
+msgctxt "around.cats.fuel"
+msgid "Stations-service"
+msgstr ""
+
+msgctxt "around.cats.pharmacy"
+msgid "Pharmacies"
+msgstr ""
+
+msgctxt "around.cats.garage"
+msgid "Garages"
+msgstr ""
+
+msgctxt "around.cats.atm"
+msgid "Distributeurs de billets"
+msgstr ""
+
+msgctxt "around.cats.shower"
+msgid "Douches"
+msgstr ""
+
+msgctxt "around.cats.toilets"
+msgid "Toilettes publiques"
+msgstr ""

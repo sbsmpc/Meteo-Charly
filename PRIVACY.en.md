@@ -22,8 +22,8 @@ On first launch, a screen explains what the location is used for before Android 
 | [OpenFreeMap](https://openfreemap.org/) | Map areas displayed | Base map |
 | [Open-Meteo](https://open-meteo.com/) (forecasts) | Coordinates of the places viewed, of your spots compared or downloaded for offline use, of your position when you use it | Weather forecasts |
 | [Open-Meteo](https://open-meteo.com/) (geocoding) | Text of town searches | Place search |
-| [Photon (komoot)](https://photon.komoot.io/) (OpenStreetMap data) | Text of searches, and the map centre rounded to about 100 m to rank nearby results first | Address and place search |
-| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (OpenStreetMap data) | Rectangle of the area searched | Water points (Water tab), motorhome areas and campsites of "Where do we sleep tonight?", "Update this area" button of the areas (the European areas built into the app are shown without any request) |
+| [Photon (komoot)](https://photon.komoot.io/) (OpenStreetMap data) | Text of searches, and the map centre rounded to about 100 m to rank nearby results first; for "Around", the chosen place and the rectangle of the radius | Address and place search, search around a place |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (OpenStreetMap data) | Rectangle of the area searched | Places searched "Around" a place (bakery, laundrette…), water points (Water tab), motorhome areas and campsites of "Where do we sleep tonight?", "Update this area" button of the areas (the European areas built into the app are shown without any request) |
 | [Wikipedia](https://www.wikipedia.org/) | Coordinates of the centre of the area explored | Places to discover (Discover universe) |
 | Chosen navigation app, or [Google Maps](https://maps.google.com/) in the browser otherwise | Chosen destination | "Go there" button |
 

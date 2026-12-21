@@ -4442,3 +4442,168 @@ msgid "+{n} lieu"
 msgid_plural "+{n} lieux"
 msgstr[0] "+{n} place"
 msgstr[1] "+{n} places"
+
+msgctxt "around.button"
+msgid "Autour"
+msgstr "Around"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "around.button.aria"
+msgid "Chercher autour de {name}"
+msgstr "Search around {name}"
+
+#. Texte grisé dans un champ vide.
+msgctxt "around.placeholder"
+msgid "Que cherches-tu autour ?"
+msgstr "What are you looking for around here?"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.anchor"
+msgid "Autour de : {name}"
+msgstr "Around: {name}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "around.clear.aria"
+msgid "Ne plus chercher autour de {name}"
+msgstr "Stop searching around {name}"
+
+msgctxt "around.change"
+msgid "Changer"
+msgstr "Change"
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "around.change.aria"
+msgid "Choisir un autre lieu autour duquel chercher"
+msgstr "Choose another place to search around"
+
+msgctxt "around.what"
+msgid "QUE CHERCHES-TU ?"
+msgstr "WHAT ARE YOU LOOKING FOR?"
+
+msgctxt "around.tip"
+msgid "Ou tape ce que tu cherches : « fromagerie », « camping », « marché »…"
+msgstr "Or type what you need: “cheese shop”, “campsite”, “market”…"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.byDistance"
+msgid "{what} · par distance à {name}"
+msgstr "{what} · by distance from {name}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.loading"
+msgid "Charly fouille autour de {name}…"
+msgstr "Charly is searching around {name}…"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.none"
+msgid "Rien trouvé à moins de {km} km."
+msgstr "Nothing found within {km} km."
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.wider"
+msgid "Élargir à {km} km"
+msgstr "Widen to {km} km"
+
+msgctxt "around.error"
+msgid "Recherche indisponible pour le moment (connexion ?)"
+msgstr "Search unavailable right now (connection?)"
+
+msgctxt "around.offline"
+msgid "Hors ligne : la recherche autour d’un lieu a besoin de réseau."
+msgstr "Offline: searching around a place needs a network."
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.seeOnMap"
+msgid "Voir le lieu sur la carte"
+msgid_plural "Voir les {n} sur la carte"
+msgstr[0] "See the place on the map"
+msgstr[1] "See all {n} on the map"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.resolving"
+msgid "Je cherche « {name} »…"
+msgstr "Looking for “{name}”…"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.unknownPlace"
+msgid "Lieu introuvable : « {name} »."
+msgstr "Place not found: “{name}”."
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.plain"
+msgid "Chercher « {q} » tel quel"
+msgstr "Search “{q}” as typed"
+
+msgctxt "around.cat.bakery"
+msgid "Boulangerie"
+msgstr "Bakery"
+
+msgctxt "around.cat.food"
+msgid "Courses"
+msgstr "Groceries"
+
+msgctxt "around.cat.laundry"
+msgid "Laverie"
+msgstr "Laundrette"
+
+msgctxt "around.cat.fuel"
+msgid "Carburant"
+msgstr "Fuel"
+
+msgctxt "around.cat.pharmacy"
+msgid "Pharmacie"
+msgstr "Pharmacy"
+
+msgctxt "around.cat.garage"
+msgid "Garage"
+msgstr "Garage"
+
+msgctxt "around.cat.atm"
+msgid "Distributeur"
+msgstr "Cash machine"
+
+msgctxt "around.cat.shower"
+msgid "Douche"
+msgstr "Shower"
+
+msgctxt "around.cat.toilets"
+msgid "Toilettes"
+msgstr "Toilets"
+
+msgctxt "around.cats.bakery"
+msgid "Boulangeries"
+msgstr "Bakeries"
+
+msgctxt "around.cats.food"
+msgid "Magasins d’alimentation"
+msgstr "Food shops"
+
+msgctxt "around.cats.laundry"
+msgid "Laveries"
+msgstr "Laundrettes"
+
+msgctxt "around.cats.fuel"
+msgid "Stations-service"
+msgstr "Petrol stations"
+
+msgctxt "around.cats.pharmacy"
+msgid "Pharmacies"
+msgstr "Pharmacies"
+
+msgctxt "around.cats.garage"
+msgid "Garages"
+msgstr "Garages"
+
+msgctxt "around.cats.atm"
+msgid "Distributeurs de billets"
+msgstr "Cash machines"
+
+msgctxt "around.cats.shower"
+msgid "Douches"
+msgstr "Showers"
+
+msgctxt "around.cats.toilets"
+msgid "Toilettes publiques"
+msgstr "Public toilets"

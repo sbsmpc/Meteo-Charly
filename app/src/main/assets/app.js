@@ -1663,7 +1663,10 @@ function resultButton(icon, title, sub, onclick) {
   b.append(h('span', 'r-ico', icon), t);
   return b;
 }
+// #168 : bouton « 🔎 Autour » à côté d'un résultat (around.js).
+const withAround = (b, place) => (Charly.around ? Charly.around.decorate(b, place) : b);
 function renderResults(local, remote) {
+  if (Charly.around?.render()) return; // ancrage posé ou « X près de Y » en cours
   const box = $('results'),
     parts = [];
   const q = $('query').value.trim(),
@@ -1684,13 +1687,16 @@ function renderResults(local, remote) {
     parts.push(h('h3', null, tr('search.mySpots')));
     for (const { d, i } of local)
       parts.push(
-        resultButton(d.avoid ? '⛔' : '◆', d.name, (d.avoid ? tr('app.avoidShort') + ' · ' : '') + d.country, () => {
-          if (!showSpots) {
-            showSpots = true;
-            applySpotsVisibility();
-          }
-          selectSpot(i);
-        })
+        withAround(
+          resultButton(d.avoid ? '⛔' : '◆', d.name, (d.avoid ? tr('app.avoidShort') + ' · ' : '') + d.country, () => {
+            if (!showSpots) {
+              showSpots = true;
+              applySpotsVisibility();
+            }
+            selectSpot(i);
+          }),
+          d
+        )
       );
   }
   if (remote === 'loading') parts.push(h('div', 'r-empty', tr('search.loading')));
@@ -1706,10 +1712,13 @@ function renderResults(local, remote) {
       parts.push(h('h3', null, title));
       for (const c of list)
         parts.push(
-          resultButton(c.group === 'city' ? '⌖' : '📍', c.name, c.sub, () => {
-            $('query').value = c.name;
-            selectPlace({ name: c.name, sub: c.sub, lat: c.lat, lon: c.lon, kind: 'search' });
-          })
+          withAround(
+            resultButton(c.group === 'city' ? '⌖' : '📍', c.name, c.sub, () => {
+              $('query').value = c.name;
+              selectPlace({ name: c.name, sub: c.sub, lat: c.lat, lon: c.lon, kind: 'search' });
+            }),
+            c
+          )
         );
     }
     if (!remote.length && !local.length && !gps && !nearby.length)
@@ -1828,6 +1837,10 @@ async function searchCities(q) {
 $('query').addEventListener('input', () => {
   const q = $('query').value.trim();
   clearTimeout(geoTimer);
+  if (Charly.around?.input(q)) {
+    geoController?.abort();
+    return;
+  }
   if (q.length < 2) {
     geoController?.abort();
     if (q) hideResults();
@@ -1841,6 +1854,7 @@ $('query').addEventListener('input', () => {
 });
 $('query').addEventListener('focus', () => {
   const q = $('query').value.trim();
+  if (Charly.around?.render()) return;
   if (q.length >= 2) renderResults(localMatches(q), remoteFor(q));
   else if (!q) renderQuickSpots();
 });
@@ -1869,6 +1883,7 @@ $('query').addEventListener('blur', syncTyping);
 $('search').onsubmit = async e => {
   e.preventDefault();
   const q = $('query').value.trim();
+  if (Charly.around?.submit()) return $('query').blur();
   if (!q) return;
   $('query').blur();
   const local = localMatches(q);

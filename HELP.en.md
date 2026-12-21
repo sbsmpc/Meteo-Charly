@@ -12,13 +12,25 @@ On first launch, Charly asks for your location. Tap **« Autoriser la localisati
 
 The screen reads from top to bottom:
 
-- **The search bar**, at the top: type a town, an address, the name of one of your spots or GPS coordinates.
+- **The search bar**, at the top: type a town, an address, the name of one of your spots or GPS coordinates. It also searches [around a place](#autour).
 - **The map**, in the middle: move it with one finger, zoom by spreading two fingers.
 - **The round buttons** on the right of the map: layers, show or hide your spots, and **◎ My location**.
 - **The white panel** at the bottom: the forecast or Charly's answers.
 - **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Bouger** (move, the big round button in the middle), **Eau** (water) and **Plus** (more). Each tab answers one question; the active tab colours its icon (sun, moon, drop). **Plus** opens the menu: your van, your solar setup, help, settings. From 9 pm to 6 am, **Bouger** becomes **Partir** (leave, a van with its headlights on) and suggests a place to sleep straight away.
 
 > 💡 Charly always reopens on the tab you used last.
+
+## 🔎 Search around a place {#autour}
+
+A bakery near tonight's spot, a laundrette around Gap, diesel before the pass: the search bar also searches **around a given place**, even far from you.
+
+- Type a town, one of your spots or an address: each result has an **🔎 Around** button. Tap it: the **"Around: …"** chip shows above the list.
+- Pick what you need from the chips (🥖 Bakery, 🛒 Groceries, 🧺 Laundrette, ⛽ Fuel, 💊 Pharmacy, 🔧 Garage, 🏧 Cash machine, 🚿 Shower, 🚻 Toilets) or type it freely ("cheese shop", "market").
+- Set the radius (**2**, **5**, **10** or **20 km**). Results are sorted by distance **from that place**, not from you. **See on the map** shows them, numbered, around the chosen place.
+- Faster: type **"laundrette near Gap"** straight away (or "around", "close to"). Charly sets the place and searches at once.
+- **Change** picks another place and keeps what you are looking for; the chip's **✕** goes back to the normal search.
+
+> 💡 Places come from OpenStreetMap: a shop missing from the map is not there yet. A network connection is needed.
 
 ## ☀️ The weather of a place {#meteo}
 

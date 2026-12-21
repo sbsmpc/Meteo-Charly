@@ -22,8 +22,8 @@ Au premier lancement, un écran explique à quoi sert la position avant qu'Andro
 | [OpenFreeMap](https://openfreemap.org/) | Zones de carte affichées | Fond de carte |
 | [Open-Meteo](https://open-meteo.com/) (prévisions) | Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises | Prévisions météo |
 | [Open-Meteo](https://open-meteo.com/) (géocodage) | Texte des recherches de villes | Recherche de lieux |
-| [Photon (komoot)](https://photon.komoot.io/) (données OpenStreetMap) | Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches | Recherche d'adresses et de lieux |
-| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
+| [Photon (komoot)](https://photon.komoot.io/) (données OpenStreetMap) | Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches ; pour « Autour », le lieu choisi et le rectangle du rayon | Recherche d'adresses et de lieux, recherche autour d'un lieu |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Lieux cherchés « Autour » d'un lieu (boulangerie, laverie…), points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
 | [Wikipédia](https://www.wikipedia.org/) | Coordonnées du centre de la zone explorée | Lieux à découvrir (univers Découvrir) |
 | Application de navigation choisie, ou [Google Maps](https://maps.google.com/) dans le navigateur à défaut | Destination choisie | Bouton « Y aller » |
 
