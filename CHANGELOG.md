@@ -1,6 +1,6 @@
 # Historique des versions publiques
 
-## 4.8.5 (en préparation)
+## 4.8.5 — Bouger suit ta route et ton calque, nouveaux écrans Spot et Calques
 - **Tarif farfelu** : un tarif OpenStreetMap de plus de 100 € (« 282 € » pour une aire, sans doute un abonnement à l'année) s'affichait comme le prix de la nuit dans Dormir et les aires. Il est ignoré : le lieu reste « € payant ».
 - **Bouger regarde devant** (#151) : les nomades suivent une direction et reviennent rarement en arrière. Comme Dormir, Bouger, « Je dois partir » et le départ de nuit lisent le cap de tes positions des 7 derniers jours : les spots **dans ton sens** passent devant et sont marqués comme tels, un spot **en arrière** doit rapporter une demi-bonne heure de plus. Le statut rappelle le cap (« 🧭 Cap sud ↓ ») ; la puce 🧭 de Dormir coupe ce réglage partout.
 - **Bouger suit le calque** (#147) : le calque affiché choisit ce que Charly cherche. Pluie → **au sec**, Vent et Rafales → **à l'abri du vent**, Temp. → **douceur** (ta température idéale) ; Météo, Nuages, Soleil et Solaire gardent le **meilleur temps**. La phrase du verdict met en premier ce qui compte (« rafales 25 au lieu de 60 km/h »), une ligne **🧭 Critère** sous le titre le rappelle et ouvre Calques d'un toucher, et l'écran Calques prévient quand un calque change le critère. « Je dois partir », Eau et le départ de nuit ne changent pas.
