@@ -60,10 +60,15 @@
   // #134 : les réglages (apparence, langue, carte et animations, taille du texte) ont leur propre écran.
   const settings = $('settingsDialog'),
     label = el => (el?.textContent || '').replace(/^[^\p{L}]+|^A\s+/u, '').trim();
-  $('settingsOpen').onclick = () => {
-    menu.close();
-    settings.showModal();
+  // #160 : Réglages, Mon véhicule, Mon solaire et Alertes s'ouvrent par-dessus Plus, comme l'Aide :
+  // les fermer ramène à Plus, avec ses résumés à jour.
+  $('settingsOpen').onclick = () => settings.showModal();
+  const OVER_MENU = ['settingsDialog', 'vehicleDialog', 'solarDialog', 'travelDialog'];
+  const refreshMenu = () => {
+    settingsSummary();
+    document.dispatchEvent(new CustomEvent('charly:menu')); // chaque module met sa carte à jour
   };
+  for (const id of OVER_MENU) $(id).addEventListener('close', () => menu.open && refreshMenu());
   $('settingsClose').onclick = () => settings.close();
   function settingsSummary() {
     const lang = $('langSelect'),
@@ -75,7 +80,7 @@
     $('settingsSummary').textContent = parts.filter(Boolean).join(' · ');
   }
   $('menuOpen').onclick = () => {
-    settingsSummary();
+    refreshMenu();
     menu.showModal();
   };
   $('menuClose').onclick = () => menu.close();
@@ -179,7 +184,8 @@
       settings.close();
       return true;
     }
-    if (menu.open) {
+    // Un écran ouvert par-dessus Plus se ferme d'abord (son propre retour, priorité plus loin).
+    if (menu.open && !OVER_MENU.some(id => $(id).open)) {
       menu.close();
       return true;
     }

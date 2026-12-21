@@ -98,7 +98,7 @@ const OSM = {
     // Plus › Mon véhicule : 2,90 m. Une saisie absurde est refusée sans rien effacer.
     await page.locator('#menuOpen').click();
     await page.locator('#vehicleOpen').click();
-    assert.equal(await page.evaluate(() => $('menuDialog').open), false);
+    assert.equal(await page.evaluate(() => $('menuDialog').open), true, '#160 : Plus reste dessous');
     await page.fill('#vehicleHeight', '29');
     await page.locator('#vehicleHeight').dispatchEvent('change');
     assert.match(await page.textContent('#vehicleNote'), /À corriger : hauteur entre 1 et 6 m/);
@@ -109,8 +109,9 @@ const OSM = {
     assert.deepEqual(await page.evaluate(() => store.get('charly-vehicle')), { height: 2.9, weight: null });
     await page.evaluate(() => charlyBack()); // retour Android : ferme la fenêtre
     assert.equal(await page.evaluate(() => $('vehicleDialog').open), false);
-    // #129 : la carte de Plus résume le réglage.
-    await page.locator('#menuOpen').click();
+    // #129 : la carte de Plus résume le réglage (#160 : on revient sur Plus, déjà à jour).
+    assert.equal(await page.evaluate(() => $('menuDialog').open), true);
+    await page.waitForFunction(() => $('vehicleSummary').textContent === '2,90 m');
     assert.equal(await page.textContent('#vehicleSummary'), '2,90 m');
     await page.evaluate(() => $('menuDialog').close());
 

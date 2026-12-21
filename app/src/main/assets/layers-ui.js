@@ -152,7 +152,7 @@
   // #146 : les réglages solaires ont leur propre fenêtre (carte Mon solaire de Plus, ⚙ de la carte soleil).
   const solarDlg = $('solarDialog');
   function openSolar() {
-    if ($('menuDialog').open) $('menuDialog').close();
+    // #160 : depuis Plus, par-dessus (le refermer y ramène) ; depuis le ⚙ de la carte solaire, retour à la carte.
     $('solarWp').value = settings.wp;
     $('solarEfficiency').value = settings.efficiency;
     note();
@@ -281,7 +281,7 @@
     return m;
   };
   // #123 : la tuile Mon solaire donne l'estimation du jour, là où on regarde la météo.
-  $('menuOpen').addEventListener('click', () => {
+  document.addEventListener('charly:menu', () => {
     const p = selected || store.get('charly-last-place', null),
       d = configured && p && cached.get(key(p)) ? dayOf(cached.get(key(p)).data, 0) : null,
       v = d ? WeatherLayers.energy(d.radiation, settings.wp, settings.efficiency) : null;
