@@ -6776,12 +6776,10 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
 :root[data-theme='dark'] .spot-dialog .alerts-tabs button[aria-selected='true'] {
   color: #ff8fb0;
 }
-/* #165 : alertes en pause, tuile de Plus grisée « Bientôt disponible ». */
-.menu-tile.tile-soon {
-  filter: grayscale(1);
-  opacity: 0.55;
-  cursor: default;
+/* #165 : alertes en pause, tuile masquée ; l'Aide prend toute la largeur pour garder la grille pleine. */
+.menu-grid .menu-tile[hidden] {
+  display: none;
 }
-.menu-tile.tile-soon:active {
-  transform: none;
+.menu-grid:has(#travelOpen[hidden]) .tile-help {
+  grid-column: 1 / -1;
 }

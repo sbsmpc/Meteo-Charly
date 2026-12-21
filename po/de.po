@@ -51,7 +51,7 @@ msgstr ""
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "nav.more.aria"
-msgid "Plus : véhicule, alertes, solaire, aide, réglages"
+msgid "Plus : véhicule, solaire, aide, réglages"
 msgstr ""
 
 msgctxt "menu.title"
@@ -871,10 +871,6 @@ msgstr ""
 
 msgctxt "ui.alertSettings"
 msgid "Ouvrir les réglages de notification"
-msgstr ""
-
-msgctxt "alerts.soon"
-msgid "Bientôt disponible"
 msgstr ""
 
 msgctxt "alerts.title"

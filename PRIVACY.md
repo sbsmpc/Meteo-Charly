@@ -23,19 +23,16 @@ Au premier lancement, un écran explique à quoi sert la position avant qu'Andro
 | [Open-Meteo](https://open-meteo.com/) (prévisions) | Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises | Prévisions météo |
 | [Open-Meteo](https://open-meteo.com/) (géocodage) | Texte des recherches de villes | Recherche de lieux |
 | [Photon (komoot)](https://photon.komoot.io/) (données OpenStreetMap) | Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches | Recherche d'adresses et de lieux |
-| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (onglet Eau, et « Enregistrer l'eau » ou « Télécharger » du menu Alertes & hors connexion : cases d'environ 50 km autour de toi ou de tes spots), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
 | [Wikipédia](https://www.wikipedia.org/) | Coordonnées du centre de la zone explorée | Lieux à découvrir (univers Découvrir) |
 | Application de navigation choisie, ou [Google Maps](https://maps.google.com/) dans le navigateur à défaut | Destination choisie | Bouton « Y aller » |
-
-**Alertes météo (facultatives).** Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Si l'option « Surveiller aussi là où je dors » est cochée (elle l'est par défaut), elle envoie aussi le dernier point déjà gardé sur le téléphone pour le cap du voyage — dernière position obtenue par l'app ou destination « Y aller » — s'il a moins de 36 h, **arrondi à environ 1 km**. Cette vérification ne lit jamais ta position GPS : sans nouvelle position, ce point cesse d'être envoyé au bout de 36 h. Décocher l'option ou effacer la trace (À propos › Effacer) l'arrête. Désactiver les alertes (Plus › Alertes) arrête tout.
 
 Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et les métadonnées techniques habituelles. Leurs conditions s'appliquent : [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/de/geofabrik/imprint.html), [Wikimédia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
 
 ## Autorisations Android
 - **Internet** : cartes, prévisions, recherches.
 - **Localisation (précise ou approximative)** : fonctions listées plus haut, à ta demande.
-- **Notifications** : alertes météo, si tu les actives.
-- **Démarrage du téléphone** : reprogrammer les alertes après un redémarrage, si elles sont actives.
+- **Notifications** et **démarrage du téléphone** : déclarées par l'app, mais jamais demandées ni utilisées dans cette version.
 
 ## Contact
 Questions ou demandes : ouvre une issue sur [le dépôt du projet](https://github.com/sbsmpc/Meteo-Charly/issues).

@@ -51,8 +51,8 @@ msgstr "More"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "nav.more.aria"
-msgid "Plus : véhicule, alertes, solaire, aide, réglages"
-msgstr "More: my van, alerts, solar, help, settings"
+msgid "Plus : véhicule, solaire, aide, réglages"
+msgstr "More: my van, solar, help, settings"
 
 msgctxt "menu.title"
 msgid "Menu"
@@ -873,10 +873,6 @@ msgctxt "ui.alertSettings"
 msgid "Ouvrir les réglages de notification"
 msgstr "Open notification settings"
 
-msgctxt "alerts.soon"
-msgid "Bientôt disponible"
-msgstr "Coming soon"
-
 msgctxt "alerts.title"
 msgid "🔔 Alertes"
 msgstr "🔔 Alerts"
@@ -890,7 +886,6 @@ msgid "📥 Hors connexion"
 msgstr "📥 Offline"
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
-#, fuzzy
 msgctxt "alerts.next"
 msgid "Prochaines 24 h · {n} lieu"
 msgid_plural "Prochaines 24 h · {n} lieux"
@@ -911,7 +906,6 @@ msgid "Actualiser"
 msgstr "Refresh"
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
-#, fuzzy
 msgctxt "alerts.allClear"
 msgid "✅ Rien à signaler sur ce lieu d’ici 24 h"
 msgid_plural "✅ Rien à signaler sur tes {n} lieux d’ici 24 h"

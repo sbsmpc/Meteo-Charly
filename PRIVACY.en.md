@@ -23,19 +23,16 @@ On first launch, a screen explains what the location is used for before Android 
 | [Open-Meteo](https://open-meteo.com/) (forecasts) | Coordinates of the places viewed, of your spots compared or downloaded for offline use, of your position when you use it | Weather forecasts |
 | [Open-Meteo](https://open-meteo.com/) (geocoding) | Text of town searches | Place search |
 | [Photon (komoot)](https://photon.komoot.io/) (OpenStreetMap data) | Text of searches, and the map centre rounded to about 100 m to rank nearby results first | Address and place search |
-| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (OpenStreetMap data) | Rectangle of the area searched | Water points (Water tab, and "Save the water" or "Download" in the Alerts & offline menu: squares of about 50 km around you or your spots), motorhome areas and campsites of "Where do we sleep tonight?", "Update this area" button of the areas (the European areas built into the app are shown without any request) |
+| [Postpass / Geofabrik](https://postpass.geofabrik.de/) (OpenStreetMap data) | Rectangle of the area searched | Water points (Water tab), motorhome areas and campsites of "Where do we sleep tonight?", "Update this area" button of the areas (the European areas built into the app are shown without any request) |
 | [Wikipedia](https://www.wikipedia.org/) | Coordinates of the centre of the area explored | Places to discover (Discover universe) |
 | Chosen navigation app, or [Google Maps](https://maps.google.com/) in the browser otherwise | Chosen destination | "Go there" button |
-
-**Weather alerts (optional).** If you turn them on, Android runs a check about every three hours that sends Open-Meteo the coordinates of the watched places (your favourites and those you chose to watch), then shows a local notification if a threshold is exceeded. If the option "Surveiller aussi là où je dors" (also watch where I sleep) is ticked (it is by default), it also sends the last point already kept on the phone for the travel heading — the last position obtained by the app or the "Y aller" destination — if it is less than 36 hours old, **rounded to about 1 km**. This check never reads your GPS position: without a new position, that point stops being sent after 36 hours. Unticking the option or clearing the trail (About › Clear) stops it. Turning alerts off (Plus › Alertes) stops everything.
 
 As with any network request, these providers receive the IP address and the usual technical metadata. Their terms apply: [Open-Meteo](https://open-meteo.com/en/terms), [OpenFreeMap](https://openfreemap.org/), [Geofabrik](https://www.geofabrik.de/geofabrik/imprint.html), [Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), [Google](https://policies.google.com/privacy).
 
 ## Android permissions
 - **Internet**: maps, forecasts, searches.
 - **Location (precise or approximate)**: features listed above, when you ask.
-- **Notifications**: weather alerts, if you turn them on.
-- **Phone start-up**: reschedule the alerts after a restart, if they are on.
+- **Notifications** and **phone start-up**: declared by the app, but never requested or used in this version.
 
 ## Contact
 Questions or requests: open an issue on [the project repository](https://github.com/sbsmpc/Meteo-Charly/issues).

@@ -41,19 +41,17 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 <tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (prévisions)</td><td>Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises</td><td>Prévisions météo</td></tr>
 <tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (géocodage)</td><td>Texte des recherches de villes</td><td>Recherche de lieux</td></tr>
 <tr><td><a href="https://photon.komoot.io/" rel="noopener">Photon (komoot)</a> (données OpenStreetMap)</td><td>Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches</td><td>Recherche d'adresses et de lieux</td></tr>
-<tr><td><a href="https://postpass.geofabrik.de/" rel="noopener">Postpass / Geofabrik</a> (données OpenStreetMap)</td><td>Rectangle de la zone recherchée</td><td>Points d'eau (onglet Eau, et « Enregistrer l'eau » ou « Télécharger » du menu Alertes &amp; hors connexion : cases d'environ 50 km autour de toi ou de tes spots), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête)</td></tr>
+<tr><td><a href="https://postpass.geofabrik.de/" rel="noopener">Postpass / Geofabrik</a> (données OpenStreetMap)</td><td>Rectangle de la zone recherchée</td><td>Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête)</td></tr>
 <tr><td><a href="https://www.wikipedia.org/" rel="noopener">Wikipédia</a></td><td>Coordonnées du centre de la zone explorée</td><td>Lieux à découvrir (univers Découvrir)</td></tr>
 <tr><td>Application de navigation choisie, ou <a href="https://maps.google.com/" rel="noopener">Google Maps</a> dans le navigateur à défaut</td><td>Destination choisie</td><td>Bouton « Y aller »</td></tr>
 </tbody>
 </table>
-<p><strong>Alertes météo (facultatives).</strong> Si tu les actives, Android lance environ toutes les trois heures une vérification qui envoie à Open-Meteo les coordonnées des lieux surveillés (tes favoris et ceux que tu as choisis de surveiller), puis affiche une notification locale si un seuil est dépassé. Si l'option « Surveiller aussi là où je dors » est cochée (elle l'est par défaut), elle envoie aussi le dernier point déjà gardé sur le téléphone pour le cap du voyage — dernière position obtenue par l'app ou destination « Y aller » — s'il a moins de 36 h, <strong>arrondi à environ 1 km</strong>. Cette vérification ne lit jamais ta position GPS : sans nouvelle position, ce point cesse d'être envoyé au bout de 36 h. Décocher l'option ou effacer la trace (À propos › Effacer) l'arrête. Désactiver les alertes (Plus › Alertes) arrête tout.</p>
 <p>Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et les métadonnées techniques habituelles. Leurs conditions s'appliquent : <a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a>, <a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a>, <a href="https://www.geofabrik.de/de/geofabrik/imprint.html" rel="noopener">Geofabrik</a>, <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener">Wikimédia</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google</a>.</p>
 <h2>Autorisations Android</h2>
 <ul>
 <li><strong>Internet</strong> : cartes, prévisions, recherches.</li>
 <li><strong>Localisation (précise ou approximative)</strong> : fonctions listées plus haut, à ta demande.</li>
-<li><strong>Notifications</strong> : alertes météo, si tu les actives.</li>
-<li><strong>Démarrage du téléphone</strong> : reprogrammer les alertes après un redémarrage, si elles sont actives.</li>
+<li><strong>Notifications</strong> et <strong>démarrage du téléphone</strong> : déclarées par l'app, mais jamais demandées ni utilisées dans cette version.</li>
 </ul>
 <h2>Contact</h2>
 <p>Questions ou demandes : ouvre une issue sur <a href="https://github.com/sbsmpc/Meteo-Charly/issues" rel="noopener">le dépôt du projet</a>.</p>

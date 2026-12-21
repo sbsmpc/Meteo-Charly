@@ -1,6 +1,6 @@
 'use strict';
-// #165 : alertes en pause. Dans Plus, seule la tuile Alertes est grisée (« Bientôt disponible ») et n'ouvre rien ;
-// les raccourcis vers les alertes sont masqués ; la tâche Android de ceux qui les avaient activées est coupée.
+// #165 : alertes en pause. Dans Plus, seule la tuile Alertes est masquée (les autres ne changent pas) ; tout ce qui
+// mène aux alertes est masqué aussi ; la tâche Android de ceux qui les avaient activées est coupée.
 const { chromium } = require('playwright'),
   assert = require('node:assert/strict'),
   path = require('node:path');
@@ -40,14 +40,14 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       assert.equal(ask, false, 'aucune demande de permission');
     }
 
-    // Plus : tuile Alertes grisée, les autres intactes.
+    // Plus : tuile Alertes masquée, les autres intactes et actives ; l'Aide prend la largeur libérée.
     await page.locator('#menuOpen').click();
-    assert.equal(await page.locator('#travelOpen small').innerText(), 'Bientôt disponible');
-    assert.match(await page.getAttribute('#travelOpen', 'class'), /tile-soon/);
+    assert.equal(await page.locator('#travelOpen').isVisible(), false);
     for (const id of ['vehicleOpen', 'solarOpen', 'helpOpen', 'settingsOpen'])
-      assert.equal(await page.getAttribute('#' + id, 'aria-disabled'), null, id);
-    await page.locator('#travelOpen').click({ force: true });
-    assert.equal(await page.evaluate(() => $('travelDialog').open), false);
+      assert.equal(await page.locator('#' + id).isVisible(), true, id);
+    assert.equal(await page.locator('#helpOpen').evaluate(e => getComputedStyle(e).gridColumnStart), '1');
+    assert.doesNotMatch(await page.locator('#menuDialog').innerText(), /alerte/i);
+    assert.doesNotMatch(await page.getAttribute('.nav-more', 'aria-label'), /alerte/i);
     await page.locator('#settingsOpen').click();
     assert(await page.evaluate(() => $('settingsDialog').open), 'les autres tuiles marchent');
     await page.evaluate(() => $('settingsDialog').close());
@@ -66,7 +66,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.match(actions, /Modifier/);
 
     assert.deepEqual(errors, []);
-    console.log('OK — #165 : alertes en pause, seule la tuile Alertes inactive, tâche Android coupée');
+    console.log('OK — #165 : alertes en pause, tout masqué, tâche Android coupée');
   } catch (e) {
     failed = true;
     console.error(e);

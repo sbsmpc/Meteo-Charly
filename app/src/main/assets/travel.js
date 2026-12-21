@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   /* #165 : alertes en pause, le temps de régler la question des appels à Open-Meteo (usage gratuit ou abonnement).
-     La tuile de Plus reste visible, grisée (texte alerts.soon) ; aucune vérification ne tourne en arrière-plan.
+     La tuile de Plus et tout ce qui y mène sont masqués ; aucune vérification ne tourne en arrière-plan.
      Pour rouvrir : PAUSED = false. Les tests (et le développement) ouvrent l'écran avec « charly-alerts-preview ». */
   const PAUSED = store.get('charly-alerts-preview', false) !== true;
   Charly.alertsPaused = PAUSED;
@@ -241,12 +241,8 @@
       const r = cached.get(key(x));
       return r && Date.now() - r.at < KEEP;
     }).length;
-    if (PAUSED) {
-      $('travelOpen').querySelector('small').textContent = tr('alerts.soon');
-      $('travelOpen').classList.add('tile-soon');
-      $('travelOpen').setAttribute('aria-disabled', 'true');
-      return;
-    }
+    $('travelOpen').hidden = PAUSED; // #165 : tuile masquée pendant la pause
+    if (PAUSED) return;
     $('travelOpen').querySelector('small').textContent =
       (prefs.enabled ? tr('alert.on') : tr('alert.off')) + ' · ' + tr('offline.spots', { n: offline });
   }
