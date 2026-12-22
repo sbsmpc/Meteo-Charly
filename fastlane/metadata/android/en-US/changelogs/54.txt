@@ -1,0 +1,3 @@
+• The Weather button follows your layer: pick Wind, Rain, Solar… and its icon changes.
+• A place's card shows that criterion in large type: wind and direction, rain and time window, the day's solar output. The hourly strip follows.
+• The first time you tap Weather, a short welcome screen explains it all.
