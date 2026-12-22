@@ -26,6 +26,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
         sessionStorage.setItem('seeded', '1');
         localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 9 }));
         localStorage.setItem('charly-reduce-motion', 'true');
+        localStorage.setItem('charly-wx-intro-seen', 'true'); // #176 : accueil Météo déjà vu
         localStorage.setItem('charly-layer', JSON.stringify('discovery')); // ancien univers retiré
       }
     });

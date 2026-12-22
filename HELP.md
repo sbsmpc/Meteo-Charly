@@ -66,7 +66,7 @@ Touche une pastille : la carte change tout de suite derrière, et l'aperçu auss
 
 La pastille au-dessus des prévisions rappelle toujours le calque affiché ; touche-la pour en changer.
 
-**Le bouton Météo suit le calque.** Son icône prend celle du calque (vent, pluie, solaire…), et la fiche d'un lieu met ce critère en grand : avec **Vent**, la vitesse et la direction ; avec **Pluie**, la probabilité, le cumul et le créneau ; avec **Solaire**, la production du jour. La température passe dans les tuiles, la frise des heures montre le même critère, et la pastille **Calque Vent ›** rouvre les calques. **Météo** et **Temp.** gardent la température en grand ; Découvrir, Points d'eau et Aires gardent le dernier calque météo.
+**Le bouton Météo suit le calque.** Son icône prend celle du calque (vent, pluie, solaire…), et la fiche d'un lieu met ce critère en grand : avec **Vent**, la vitesse et la direction ; avec **Pluie**, la probabilité, le cumul et le créneau ; avec **Solaire**, la production du jour. La température passe dans les tuiles, la frise des heures montre le même critère, et la pastille **Calque Vent ›** rouvre les calques. **Météo** et **Temp.** gardent la température en grand ; Découvrir, Points d'eau et Aires gardent le dernier calque météo. Au premier toucher sur Météo, un petit écran d'accueil le rappelle.
 
 ## 📏 Agrandir ou réduire un panneau {#panneau}
 

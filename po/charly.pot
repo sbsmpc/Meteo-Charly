@@ -1612,6 +1612,41 @@ msgctxt "focus.rainWindow"
 msgid "de {from} à {to}"
 msgstr ""
 
+msgctxt "wxIntro.kicker"
+msgid "NOUVEAU · BOUTON MÉTÉO"
+msgstr ""
+
+msgctxt "wxIntro.title"
+msgid "Choisis ce qui compte : le bouton Météo suit."
+msgstr ""
+
+msgctxt "wxIntro.text"
+msgid "Vent, pluie, soleil… Le calque choisi change l’icône du bouton et ce que la fiche d’un lieu met en grand."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "wxIntro.step1"
+msgid "<b>Choisis un calque</b> : le bouton rond aux losanges, à droite de la carte."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "wxIntro.step2"
+msgid "<b>Le critère passe en grand</b> : Vent → vitesse et direction, Pluie → le créneau, Solaire → la production du jour."
+msgstr ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "wxIntro.step3"
+msgid "<b>La frise suit aussi</b> : glisse sur les heures pour trouver le bon moment."
+msgstr ""
+
+msgctxt "wxIntro.help"
+msgid "📖 Tout savoir sur les calques"
+msgstr ""
+
+msgctxt "wxIntro.today"
+msgid "aujourd’hui"
+msgstr ""
+
 msgctxt "app.copyGps"
 msgid "📋 Copier GPS"
 msgstr ""
