@@ -2,6 +2,7 @@
 
 ## 4.8.9 (en préparation)
 - **« Voir la météo » montre aussi d'où tu pars** (#182) : depuis Bouger (« Bouge ! », « Je dois partir », départ de nuit) ou Dormir, la fiche du lieu s'ouvre et la carte cadre ensemble le lieu et ton point de départ, au-dessus de la fiche. La distance se voit d'un coup d'œil ; avant, la carte se centrait sur le lieu seul et ta position sortait souvent de l'écran.
+- **L'app parle espagnol** (#120) : les 1 054 textes sont traduits (tutoiement, ton de Charly, vocabulaire du van : área, vaciado, gálibo, furgo). Un téléphone réglé en espagnol bascule tout seul ; sinon, Plus › Ajustes › Idioma. Les heures s'écrivent à l'espagnole (14:00). Brouillon à faire relire par un hispanophone ; l'aide et la fiche Play Store restent en anglais pour l'instant.
 - **Panneau agrandi sans filet** (#183) : en faisant défiler une fiche, le haut du titre et du ✕ dépassait d'un pixel au-dessus de la poignée et dans ses coins, en filet clair sur le thème sombre. La poignée couvre maintenant tout le haut du panneau.
 
 ## 4.8.8 — Le bouton Météo suit ton calque

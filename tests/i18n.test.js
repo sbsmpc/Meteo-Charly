@@ -165,7 +165,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       fallback: 'Water',
       missing: 'nope.key',
       title: 'Taal',
-      options: [':Auto (phone language)', 'fr:Français', 'en:English', 'nl:Nederlands']
+      options: [':Auto (phone language)', 'fr:Français', 'en:English', 'es:Español', 'nl:Nederlands'] // #120 : l'espagnol est traduit
     });
     await en.page.locator('#menuOpen').click();
     await en.page.locator('#settingsOpen').click();
