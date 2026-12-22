@@ -1516,7 +1516,9 @@ function selectPlace(p, opt = {}) {
   $('sheet').scrollTop = 0;
   highlightSpot();
   renderPlace();
-  if (opt.fly !== false) requestAnimationFrame(() => flyToPlace(p));
+  // #182 : depuis Bouger ou Dormir, la carte cadre le lieu ET le point de départ (la distance d'un coup d'œil).
+  if (opt.from) frameWithOrigin(p, opt.from);
+  else if (opt.fly !== false) requestAnimationFrame(() => flyToPlace(p));
   else {
     draw();
     schedule();
@@ -1581,6 +1583,32 @@ function flyToPlace(p, keepZoom) {
     offset: [target[0] - a.W / 2, target[1] - a.H / 2],
     duration: document.body.classList.contains('reduce-motion') ? 0 : 650
   });
+}
+// #182 : cadre le lieu et le point de départ (position, centre de la carte) dans la partie libre de la carte,
+// au-dessus de la fiche. Mesuré après la mise en page de la fiche, puis recadré si sa hauteur a bougé.
+function frameWithOrigin(p, from) {
+  if (!map) return;
+  if (!from || !Number.isFinite(from.lat) || !Number.isFinite(from.lon))
+    return requestAnimationFrame(() => flyToPlace(p));
+  let last = null;
+  const fit = () => {
+    const a = freeArea();
+    const padding = { top: a.top + 56, bottom: Math.max(16, a.H - a.bottom + 16), left: a.left + 96, right: 96 }; // l'étiquette météo est centrée sur le point;
+    if (padding.top + padding.bottom > a.H - 80 || padding.left + padding.right > a.W - 60) return flyToPlace(p);
+    last = a.bottom;
+    if (map.getPitch()) map.jumpTo({ pitch: 0 }); // Dormir incline la carte : on revient à plat pour cadrer
+    map.fitBounds(
+      [
+        [Math.min(p.lon, from.lon), Math.min(p.lat, from.lat)],
+        [Math.max(p.lon, from.lon), Math.max(p.lat, from.lat)]
+      ],
+      { padding, maxZoom: 13, duration: document.body.classList.contains('reduce-motion') ? 0 : 650 }
+    );
+  };
+  requestAnimationFrame(() => requestAnimationFrame(fit));
+  setTimeout(() => {
+    if (last !== null && Math.abs(freeArea().bottom - last) > 8) fit();
+  }, 320);
 }
 function ensureVisible(p) {
   if (!map) return;
@@ -1733,10 +1761,10 @@ function addSpots() {
   });
   highlightSpot();
 }
-function selectSpot(i) {
+function selectSpot(i, opt) {
   if (!SPOTS[i]) return;
   if (activeUniverse()) Charly.chooseLayer?.('weather');
-  selectPlace(spotPlace(i));
+  selectPlace(spotPlace(i), opt);
 }
 function highlightSpot() {
   if (!map || !map.getStyle() || !map.getLayer('charly-halo')) return;

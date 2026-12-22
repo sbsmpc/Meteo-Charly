@@ -2416,6 +2416,16 @@ body.typing #activityToolbar {
   touch-action: none;
   cursor: grab;
 }
+/* #183 : la poignée collée au bord du panneau (top = -padding-top) et sur toute sa largeur, coins carrés :
+   l'arrondi du panneau découpe déjà le haut. Avant, 1 px et les coins arrondis laissaient voir le contenu
+   qui défile (titre, ✕), en filet clair sur le thème sombre. */
+.sheet > .sheet-grip {
+  top: -4px;
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-radius: 0;
+}
 .context-bar {
   display: flex;
   align-items: center;
