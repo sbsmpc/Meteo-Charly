@@ -490,7 +490,7 @@
     showSpots = true;
     store.set('charly-show-spots', true);
     applySpotsVisibility();
-    selectSpot(i);
+    selectSpot(i, { from: origin }); // #182 : le spot et le point de départ, ensemble sur la carte
   }
 
   function render(p) {

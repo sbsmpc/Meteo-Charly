@@ -465,8 +465,10 @@
           btn('primary', tr('app.goThere'), () => navigateTo(c)),
           btn('', tr('night.weatherBtn'), () => {
             close();
-            if (c.kind === 'spot') selectSpot(c.index);
-            else selectPlace({ name: c.name, sub: kind.label, lat: c.lat, lon: c.lon, kind: 'city' });
+            // #182 : le lieu de la nuit et le point de départ, ensemble sur la carte.
+            const from = origin;
+            if (c.kind === 'spot') selectSpot(c.index, { from });
+            else selectPlace({ name: c.name, sub: kind.label, lat: c.lat, lon: c.lon, kind: 'city' }, { from });
           })
         );
         if (c.kind !== 'spot' && Charly.addSpotAt)

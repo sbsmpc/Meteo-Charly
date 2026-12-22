@@ -1,5 +1,9 @@
 # Historique des versions publiques
 
+## 4.8.9 (en préparation)
+- **« Voir la météo » montre aussi d'où tu pars** (#182) : depuis Bouger (« Bouge ! », « Je dois partir », départ de nuit) ou Dormir, la fiche du lieu s'ouvre et la carte cadre ensemble le lieu et ton point de départ, au-dessus de la fiche. La distance se voit d'un coup d'œil ; avant, la carte se centrait sur le lieu seul et ta position sortait souvent de l'écran.
+- **Panneau agrandi sans filet** (#183) : en faisant défiler une fiche, le haut du titre et du ✕ dépassait d'un pixel au-dessus de la poignée et dans ses coins, en filet clair sur le thème sombre. La poignée couvre maintenant tout le haut du panneau.
+
 ## 4.8.8 — Le bouton Météo suit ton calque
 - **Le bouton Météo suit le calque** (#174, #175) : choisir **Vent** donne au bouton Météo une icône de vent, dans la couleur de sa pastille, et la fiche d'un lieu met le vent en grand (vitesse, flèche de direction, rafales). Même chose pour Pluie (probabilité, cumul, créneau), Rafales, Nuages, Soleil (heures de soleil) et Solaire (production du jour). La température rejoint les tuiles, la frise des heures montre le même critère, et la pastille **Calque Vent ›** rouvre les calques. Météo et Temp. ne changent pas ; Découvrir, Points d'eau et Aires gardent le dernier calque météo.
 - **Accueil du bouton Météo** (#176) : au premier toucher sur Météo (pas au lancement), un écran sur le modèle de l'accueil de Bouger explique que le bouton suit le calque : où le choisir, ce qui passe en grand, la frise qui suit. Il ne s'affiche qu'une fois ; « Tout savoir sur les calques » ouvre l'aide.
