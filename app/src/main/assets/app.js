@@ -1127,6 +1127,100 @@ function stat(icon, label, value, note, warn) {
   return s;
 }
 
+/* #175 : le panneau met en avant le critère du calque choisi (Vent, Pluie, Solaire…).
+   Météo et Températures gardent l'affichage habituel (température en grand). */
+const FOCUS_COLORS = {
+  rain: '#4f8fe0',
+  wind: '#2bb3a3',
+  gust: '#8a6cff',
+  cloud: '#8aa1b5',
+  sun: '#ffc93c',
+  solar: '#ffb02e'
+};
+const FOCUS_TILE = { rain: 'rain', wind: 'wind', gust: 'wind', cloud: 'cloud', sun: 'sun', solar: 'sun' };
+const hourValue = (wx, x) =>
+  wx === 'wind' && Number.isFinite(x.wind)
+    ? String(Math.round(x.wind))
+    : wx === 'gust' && Number.isFinite(x.gust)
+      ? String(Math.round(x.gust))
+      : wx === 'rain'
+        ? (x.rainP ?? 0) + '%'
+        : wx === 'cloud' && Number.isFinite(x.cloud)
+          ? Math.round(x.cloud) + '%'
+          : null;
+const decimal = v => CharlyI18n.num(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const riseSet = dd =>
+  dd?.rise
+    ? hhmm(+dd.rise.slice(11, 13), +dd.rise.slice(14, 16)) + '–' + hhmm(+dd.set.slice(11, 13), +dd.set.slice(14, 16))
+    : '';
+// Créneau où il pleut le plus probablement (≥ 50 %), sur le jour choisi.
+function rainWindow(d) {
+  const wet = [];
+  for (let i = 0; i < 24; i++) if ((at(d, day, i)?.rainP || 0) >= 50) wet.push(i);
+  if (!wet.length) return '';
+  return tr('focus.rainWindow', { from: hhmm(wet[0]), to: hhmm(Math.min(23, wet[wet.length - 1] + 1)) });
+}
+function focusOf(wx, w, dd, d) {
+  if (!(wx in FOCUS_COLORS)) return null;
+  const join = (...a) => a.filter(Boolean).join(' · '),
+    emoji = e => h('span', 'now-ico', e),
+    dir = WeatherLayers.cardinal(w.direction),
+    from = dir ? tr('app.windFrom', { dir }) : '';
+  const f = { color: FOCUS_COLORS[wx] };
+  if (wx === 'wind') {
+    // La flèche montre où va le vent (la direction donnée est celle d'où il vient).
+    const arrow = h('span', 'now-ico focus-arrow');
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l6 14-6-3-6 3z"/></svg>';
+    if (Number.isFinite(w.direction)) arrow.firstChild.style.transform = 'rotate(' + (w.direction + 180) + 'deg)';
+    return Object.assign(f, {
+      ico: arrow,
+      value: String(Math.round(w.wind ?? 0)),
+      unit: 'km/h',
+      line: join(from, w.gust != null ? tr('app.gusts', { n: Math.round(w.gust) }) : '')
+    });
+  }
+  if (wx === 'gust')
+    return Object.assign(f, {
+      ico: emoji('💨'),
+      value: String(Math.round(w.gust ?? w.wind ?? 0)),
+      unit: 'km/h',
+      line: join(tr('app.wind') + ' ' + Math.round(w.wind ?? 0) + ' km/h', from)
+    });
+  if (wx === 'rain')
+    return Object.assign(f, {
+      ico: emoji(w.rain ? '🌧️' : '💧'),
+      value: String(w.rainP ?? 0),
+      unit: '%',
+      line: join(w.rain ? mm(w.rain) : tr('app.dry'), rainWindow(d))
+    });
+  if (wx === 'cloud')
+    return Object.assign(f, {
+      ico: emoji(sky(w.code, w.night)[0]),
+      value: String(Math.round(w.cloud ?? 0)),
+      unit: '%',
+      line: sky(w.code, w.night)[1]
+    });
+  if (wx === 'sun') {
+    const hours = Number.isFinite(dd?.sunshine) ? dd.sunshine / 3600 : null;
+    return Object.assign(f, {
+      ico: emoji('☀️'),
+      value: hours === null ? '—' : decimal(hours),
+      unit: 'h',
+      line: riseSet(dd) ? tr('app.sun') + ' ' + riseSet(dd) : ''
+    });
+  }
+  const kwh = Charly.solarKwh?.(dd) ?? null;
+  return Object.assign(f, {
+    ico: emoji('⚡'),
+    value: kwh === null ? '—' : decimal(kwh),
+    unit: 'kWh',
+    line: join(
+      Charly.solarSetup?.(),
+      Number.isFinite(dd?.sunshine) ? tr('solar.sun', { n: decimal(dd.sunshine / 3600) }) : ''
+    )
+  });
+}
+
 let dayParts = { sig: '', nodes: [], strip: null };
 function buildDayParts(d) {
   const nodes = [];
@@ -1152,11 +1246,12 @@ function buildDayParts(d) {
       tr('app.hours', { n: i })
     );
     b.dataset.h = i;
+    const v = hourValue(Charly.wxLayer, x);
     b.append(
       h('span', null, CharlyI18n.hourShort(i)),
       h('i', null, sky(x.code, x.night)[0]),
-      h('b', null, Math.round(x.t) + '°'),
-      h('small', null, (x.rainP || 0) >= 20 ? x.rainP + '%' : '')
+      h('b', null, v ?? Math.round(x.t) + '°'),
+      h('small', null, v == null && (x.rainP || 0) >= 20 ? x.rainP + '%' : v == null ? '' : Math.round(x.t) + '°')
     );
     strip.append(b);
   }
@@ -1246,13 +1341,32 @@ function renderPlace(message) {
     if (!w) parts.push(h('div', 'loading', tr('app.noSlot')));
     else {
       const [ico, label] = sky(w.code, w.night);
-      const now = h('div', 'now');
-      now.style.setProperty('--tc', tempColor(w.t));
+      const now = h('div', 'now'),
+        wx = Charly.wxLayer || 'weather',
+        focus = focusOf(wx, w, dd, d);
+      now.style.setProperty('--tc', focus ? focus.color : tempColor(w.t));
       const main = h('div', 'now-main');
-      main.append(
-        h('div', 'now-temp', Math.round(w.t) + '°'),
-        h('div', 'now-desc', label + (w.feel != null ? ' · ' + tr('app.feels', { t: Math.round(w.feel) }) : ''))
-      );
+      if (focus) {
+        // #175 : le critère du calque passe en grand ; la température rejoint les tuiles.
+        now.classList.add('focus');
+        now.dataset.focus = wx;
+        const big = h('div', 'now-temp', focus.value);
+        if (focus.unit) big.append(h('small', null, focus.unit));
+        main.append(big, h('div', 'now-desc', focus.line));
+        const name = Charly.layerShort(wx);
+        const pill = btn(
+          'focus-pill',
+          tr('focus.pill', { layer: name }) + ' ›',
+          () => Charly.openLayers?.(),
+          tr('focus.pill.aria', { layer: name })
+        );
+        pill.style.setProperty('--tc', focus.color);
+        parts.push(pill);
+      } else
+        main.append(
+          h('div', 'now-temp', Math.round(w.t) + '°'),
+          h('div', 'now-desc', label + (w.feel != null ? ' · ' + tr('app.feels', { t: Math.round(w.feel) }) : ''))
+        );
       const when = h('div', 'now-when'),
         there = ForecastTime.localLabel(d, isoDay(day), hour);
       when.append(
@@ -1263,28 +1377,41 @@ function renderPlace(message) {
           hhmm(hour) + (there ? ' · ' + tr('app.localTime', { t: hhmm(+there.slice(0, 2), +there.slice(3, 5)) }) : '')
         )
       );
-      now.append(h('span', 'now-ico', ico), main, when);
+      now.append(focus ? focus.ico : h('span', 'now-ico', ico), main, when);
       parts.push(now, h('p', 'verdict', verdict(w)));
 
-      const stats = h('div', 'stats');
-      stats.append(
-        stat(
-          '💨',
-          tr('app.wind'),
-          Math.round(w.wind ?? 0) + ' km/h',
-          [
-            WeatherLayers.cardinal(w.direction) ? tr('app.windFrom', { dir: WeatherLayers.cardinal(w.direction) }) : '',
-            w.gust != null ? tr('app.gusts', { n: Math.round(w.gust) }) : ''
-          ]
-            .filter(Boolean)
-            .join(' · '),
-          (w.gust || 0) >= 50
-        )
-      );
-      stats.append(
-        stat('💧', tr('wx.rain'), (w.rainP ?? '—') + ' %', w.rain ? mm(w.rain) : tr('app.dry'), (w.rainP || 0) >= 60)
-      );
-      if (dd && dd.rise)
+      const stats = h('div', 'stats'),
+        replaced = focus ? FOCUS_TILE[wx] : null,
+        tempTile = () =>
+          stat(
+            '🌡️',
+            tr('app.temp'),
+            Math.round(w.t) + '°',
+            w.feel != null ? tr('app.feels', { t: Math.round(w.feel) }) : label
+          );
+      if (replaced) stats.append(tempTile());
+      if (replaced !== 'wind')
+        stats.append(
+          stat(
+            '💨',
+            tr('app.wind'),
+            Math.round(w.wind ?? 0) + ' km/h',
+            [
+              WeatherLayers.cardinal(w.direction)
+                ? tr('app.windFrom', { dir: WeatherLayers.cardinal(w.direction) })
+                : '',
+              w.gust != null ? tr('app.gusts', { n: Math.round(w.gust) }) : ''
+            ]
+              .filter(Boolean)
+              .join(' · '),
+            (w.gust || 0) >= 50
+          )
+        );
+      if (replaced !== 'rain')
+        stats.append(
+          stat('💧', tr('wx.rain'), (w.rainP ?? '—') + ' %', w.rain ? mm(w.rain) : tr('app.dry'), (w.rainP || 0) >= 60)
+        );
+      if (dd && dd.rise && replaced !== 'sun')
         stats.append(
           stat(
             '🌅',
@@ -1295,13 +1422,15 @@ function renderPlace(message) {
             dd.rain ? tr('app.dayRain', { mm: mm(dd.rain) }) : tr('app.dryDay')
           )
         );
-      if (Number.isFinite(w.cloud)) stats.append(stat('☁️', tr('app.clouds'), Math.round(w.cloud) + ' %'));
+      if (Number.isFinite(w.cloud) && replaced !== 'cloud')
+        stats.append(stat('☁️', tr('app.clouds'), Math.round(w.cloud) + ' %'));
       parts.push(stats);
     }
 
     // 3.3 : solaire, bande horaire et semaine ne dépendent que du lieu, du jour et des prévisions.
     // Ils sont construits une fois et réutilisés tant que seule l'heure change (curseur horaire fluide).
-    const sig = key(p) + '|' + rec.at + '|' + isoDay(day) + '|' + (Charly.solarVersion || 0);
+    const sig =
+      key(p) + '|' + rec.at + '|' + isoDay(day) + '|' + (Charly.solarVersion || 0) + '|' + (Charly.wxLayer || '');
     if (dayParts.sig !== sig) dayParts = { sig, ...buildDayParts(d) };
     for (const b of dayParts.strip.children) {
       const on = +b.dataset.h === hour;

@@ -257,7 +257,8 @@ CharlyI18n.add('fr', {
   'alerts.offline.all': 'Tous · {n}',
   'alerts.offline.last': 'dernier téléchargement {when}',
   'alerts.offline.list': 'Voir les spots enregistrés',
-  'alerts.offline.map': 'ℹ️ Le fond de carte n’est pas garanti hors ligne : carte simplifiée sinon, relance l’appli après reconnexion.',
+  'alerts.offline.map':
+    'ℹ️ Le fond de carte n’est pas garanti hors ligne : carte simplifiée sinon, relance l’appli après reconnexion.',
   'alerts.offline.get': '📥 Tout télécharger',
   'ui.travelDialog.12': 'Spots à télécharger',
   'ui.offlineStop': 'Arrêter',
@@ -401,6 +402,10 @@ CharlyI18n.add('fr', {
   'app.dayRain': '{mm} sur la journée',
   'app.dryDay': 'journée sèche',
   'app.clouds': 'Nuages',
+  'app.temp': 'Température',
+  'focus.pill': 'Calque {layer}',
+  'focus.pill.aria': 'Calque {layer} affiché, changer de calque',
+  'focus.rainWindow': 'de {from} à {to}',
   'app.copyGps': '📋 Copier GPS',
   'app.edit': '✎ Modifier',
   'app.spotActions': '••• Actions du spot',
@@ -1132,7 +1137,8 @@ CharlyI18n.add('fr', {
   'around.unknownPlace': 'Lieu introuvable : « {name} ».',
   'around.plain': 'Chercher « {q} » tel quel',
   'around.what.aria': 'Ce que tu cherches',
-  'around.onlyThese': 'Autour d’un lieu, Charly cherche l’eau, la vidange et les aires, rien d’autre. Pour « {q} », un vrai annuaire fera mieux.',
+  'around.onlyThese':
+    'Autour d’un lieu, Charly cherche l’eau, la vidange et les aires, rien d’autre. Pour « {q} », un vrai annuaire fera mieux.',
   'around.cats.dump': 'Vidanges',
   'around.cats.aire': 'Aires et parkings camping-car'
 });

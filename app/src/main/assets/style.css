@@ -496,6 +496,46 @@ body.typing .tools {
   color: #163e65;
   margin-top: 3px;
 }
+/* #175 : critère du calque mis en avant (pastille « Calque Vent › », unité, flèche du vent). */
+.focus-pill {
+  margin: 10px 0 -4px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #163e65;
+  background: color-mix(in srgb, var(--tc, #2bb3a3) 22%, #fff);
+}
+.now.focus .now-temp small {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+.focus-arrow {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.focus-arrow svg {
+  width: 30px;
+  height: 30px;
+  fill: #137a70;
+}
+:root[data-theme='dark'] .focus-pill {
+  color: #e8f1f8;
+  background: #1f3550;
+}
+:root[data-theme='dark'] .focus-arrow {
+  background: #0f2236;
+}
+:root[data-theme='dark'] .focus-arrow svg {
+  fill: #45d1bd;
+}
 .now-when {
   text-align: right;
   font-size: 12px;
@@ -5115,6 +5155,44 @@ body:has(#compareDialog.move-night[open]) .bottom-nav.tabs {
 #exploreNav[aria-current='page'] svg circle {
   fill: #ffd23f;
 }
+/* #174 : l'icône du bouton Météo suit le calque, dans la couleur de sa pastille (écran Calques). */
+#exploreNav[data-layer='temperature'][aria-current='page'] svg {
+  stroke: #e0457b;
+}
+#exploreNav[data-layer='rain'][aria-current='page'] svg {
+  stroke: #2b5fc4;
+}
+#exploreNav[data-layer='wind'][aria-current='page'] svg {
+  stroke: #138a7d;
+}
+#exploreNav[data-layer='gust'][aria-current='page'] svg {
+  stroke: #6a50e0;
+}
+#exploreNav[data-layer='cloud'][aria-current='page'] svg {
+  stroke: #5b7083;
+}
+#exploreNav[data-layer='sun'][aria-current='page'] svg {
+  stroke: #e08a00;
+}
+#exploreNav[data-layer='solar'][aria-current='page'] svg {
+  stroke: #e0700f;
+}
+#exploreNav[data-layer='temperature'][aria-current='page'] svg path:first-child {
+  fill: #fbc7c0;
+}
+#exploreNav[data-layer='rain'][aria-current='page'] svg path:first-child {
+  fill: #c8dbff;
+}
+#exploreNav[data-layer='cloud'][aria-current='page'] svg path {
+  fill: #dbe4ec;
+}
+#exploreNav[data-layer='sun'][aria-current='page'] svg path:first-child,
+#exploreNav[data-layer='solar'][aria-current='page'] svg circle {
+  fill: #ffd23f;
+}
+#exploreNav[data-layer='solar'][aria-current='page'] svg path:first-child {
+  fill: #ffe1bf;
+}
 #nightOpen[aria-current='page'] svg {
   stroke: #c9a227;
   fill: #f6e39a;
@@ -5131,6 +5209,37 @@ body:has(#compareDialog.move-night[open]) .bottom-nav.tabs {
 }
 :root[data-theme='dark'] #nightOpen[aria-current='page'] svg {
   stroke: #f6e39a;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='temperature'][aria-current='page'] svg {
+  stroke: #ff8a9e;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='rain'][aria-current='page'] svg {
+  stroke: #7aa8ff;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='wind'][aria-current='page'] svg {
+  stroke: #45d1bd;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='gust'][aria-current='page'] svg {
+  stroke: #a892ff;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='cloud'][aria-current='page'] svg {
+  stroke: #b4c4d4;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='sun'][aria-current='page'] svg {
+  stroke: #ffc93c;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='solar'][aria-current='page'] svg {
+  stroke: #ffa452;
+}
+:root[data-theme='dark']
+  #exploreNav[data-layer]:not([data-layer='weather'])[aria-current='page']
+  svg
+  :is(path, circle) {
+  fill: none;
+}
+:root[data-theme='dark'] #exploreNav[data-layer='sun'][aria-current='page'] svg path:first-child,
+:root[data-theme='dark'] #exploreNav[data-layer='solar'][aria-current='page'] svg circle {
+  fill: #7a5a10;
 }
 :root[data-theme='dark'] #waterTab[aria-current='page'] svg {
   stroke: #5bb8f5;
