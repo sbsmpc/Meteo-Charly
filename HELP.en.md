@@ -26,11 +26,11 @@ Water near tonight's spot, waste disposal before Gap, a motorhome area around An
 
 - Type a town, one of your spots or an address: each result has an **🔎 Around** button. Tap it: the **"Around: …"** chip shows above the list.
 - Pick **💧 Water**, **♻️ Waste disposal** or **🚐 Motorhome area** (motorhome areas and car parks where motorhomes are allowed).
-- Set the radius (**2**, **5**, **10** or **20 km**). Results are sorted by distance **from that place**, not from you. Tap an area to open its sheet; **See on the map** shows them, numbered, around the chosen place.
+- Set the radius (**2**, **5**, **10** or **20 km**). Results are sorted by distance **from that place**, not from you. Tap a result to open its sheet; **See on the map** shows them, numbered, around the chosen place.
 - Faster: type **"water near Gap"** straight away (or "waste disposal around…", "motorhome area close to…"). Charly sets the place and searches at once.
 - **Change** picks another place and keeps what you are looking for; the chip's **✕** goes back to the normal search.
 
-> 💡 Waste disposal points and motorhome areas come from the file built into the app: it works even offline. For water, Charly adds OpenStreetMap taps and water points when there is a network. As in Move, an area too low or closed to your vehicle's weight is not offered.
+> 💡 Charly searches its own places database, built into the app, and **your spots** (those that mention water or waste disposal, or whose type is an area or a car park): it works even offline. As in Move, an area too low or closed to your vehicle's weight is not offered.
 
 ## ☀️ The weather of a place {#meteo}
 

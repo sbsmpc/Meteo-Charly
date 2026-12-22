@@ -1133,7 +1133,6 @@ CharlyI18n.add('fr', {
   'around.plain': 'Chercher « {q} » tel quel',
   'around.what.aria': 'Ce que tu cherches',
   'around.onlyThese': 'Autour d’un lieu, Charly cherche l’eau, la vidange et les aires, rien d’autre. Pour « {q} », un vrai annuaire fera mieux.',
-  'around.partial': 'Robinets et bornes OpenStreetMap injoignables : seules les aires avec eau sont listées.',
   'around.cats.dump': 'Vidanges',
   'around.cats.aire': 'Aires et parkings camping-car'
 });

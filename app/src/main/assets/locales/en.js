@@ -1041,7 +1041,6 @@ CharlyI18n.add('en', {
   "around.plain": "Search “{q}” as typed",
   "around.what.aria": "What you are looking for",
   "around.onlyThese": "Around a place, Charly looks for water, dump stations and aires, nothing else. For “{q}”, a real directory will do better.",
-  "around.partial": "OpenStreetMap taps and water points unreachable: only aires with water are listed.",
   "around.cats.dump": "Dump stations",
   "around.cats.aire": "Motorhome aires and car parks"
 });

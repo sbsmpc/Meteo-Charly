@@ -48,16 +48,28 @@ const aires = [
   { id: 'p', name: 'Parking', kind: 'parking', flags: 0, lat: 43, lon: east(4) },
   { id: 'f', name: 'Aire lointaine', kind: 'aire', flags: 3, lat: 43, lon: east(9) }
 ];
-const water = [
-  { id: 'node/1', name: 'Robinet', cat: 'potable', lat: 43, lon: east(2) },
-  { id: 'node/2', name: 'Robinet de l’aire', cat: 'potable', lat: 43, lon: east(1.02) }, // déjà connu par l'aire
-  { id: 'node/3', name: 'Non potable', cat: 'no', lat: 43, lon: east(0.5) }
+const spots = [
+  { id: 's1', name: 'Fontaine du hameau', description: 'eau potable', lat: 43, lon: east(2) },
+  {
+    id: 's2',
+    name: 'Chez Paulo',
+    category: 'Aire camping-car',
+    description: 'eau et vidange',
+    lat: 43,
+    lon: east(1.02)
+  }, // sur l'aire du port
+  { id: 's3', name: 'Source interdite', description: 'eau', avoid: true, lat: 43, lon: east(0.5) },
+  { id: 's4', name: 'Parking plage', category: 'Parking', lat: 43, lon: east(3.5) }
 ];
-const names = (cat, km) => A.pick(cat, { lat: 43, lon: 3 }, km, aires, water).map(x => x.name);
-assert.deepEqual(names('water', 5), ['Aire du port', 'Robinet']);
-assert.deepEqual(names('water', 10), ['Aire du port', 'Robinet', 'Aire lointaine']);
-assert.deepEqual(names('dump', 10), ['Borne', 'Aire lointaine']);
-assert.deepEqual(names('aire', 5), ['Aire du port', 'Parking']);
+const names = (cat, km) => A.pick(cat, { lat: 43, lon: 3 }, km, aires, spots).map(x => x.name);
+assert.deepEqual(
+  names('water', 5),
+  ['Chez Paulo', 'Fontaine du hameau'],
+  'mon spot remplace l’aire sous lui ; « à éviter » écarté'
+);
+assert.deepEqual(names('water', 10), ['Chez Paulo', 'Fontaine du hameau', 'Aire lointaine']);
+assert.deepEqual(names('dump', 10), ['Chez Paulo', 'Borne', 'Aire lointaine']);
+assert.deepEqual(names('aire', 5), ['Chez Paulo', 'Parking plage', 'Parking']);
 assert.deepEqual(names('nope', 5), []);
 
 /* ---------- Interface ---------- */
@@ -74,11 +86,7 @@ const BUNDLE = {
     ['A4', NARBONNE.lat, at(8), 0, 'Aire de Coursan', 1 | 2, '12 €/nuit']
   ]
 };
-const tap = (km, id) => ({
-  type: 'Feature',
-  geometry: { type: 'Point', coordinates: [at(km), NARBONNE.lat] },
-  properties: { osm_type: 'N', osm_id: id, tags: { amenity: 'drinking_water', name: 'Fontaine ' + id } }
-});
+let Charly_around_on = false;
 (async () => {
   const server = await serve(root),
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: launchArgs });
@@ -89,15 +97,11 @@ const tap = (km, id) => ({
     page.on('pageerror', e => errors.push(e.message));
     await mockNetwork(page);
     await page.route('**/public-spots.json', r => r.fulfill({ json: BUNDLE }));
-    const postpass = [];
-    let down = false;
-    await page.route('https://postpass.geofabrik.de/**', r => {
-      postpass.push(new URL(r.request().url()).searchParams.get('data'));
-      if (down) return r.abort();
-      return r.fulfill({
-        headers: { 'access-control-allow-origin': '*' },
-        json: { type: 'FeatureCollection', features: [tap(2.5, 7), tap(1.21, 8)] }
-      });
+    // Notre base de lieux et tes spots : aucune requête pendant la recherche autour.
+    const requests = [];
+    page.on('request', r => {
+      const u = new URL(r.url());
+      if (Charly_around_on && !/^(127\.0\.0\.1|tiles\.openfreemap\.org)$/.test(u.hostname)) requests.push(u.hostname);
     });
     await page.addInitScript(() => {
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 9 }));
@@ -105,6 +109,16 @@ const tap = (km, id) => ({
     });
     await page.goto('http://127.0.0.1:' + server.address().port);
     await page.waitForFunction(() => window.map && map.getStyle());
+    await page.evaluate(
+      ([lat, lon]) =>
+        SPOTS.splice(
+          0,
+          SPOTS.length,
+          { id: 'm1', name: 'Fontaine de la Robine', country: 'France', description: 'eau potable', lat, lon },
+          { id: 'm2', name: 'Source à éviter', country: 'France', description: 'eau', avoid: true, lat, lon }
+        ),
+      [NARBONNE.lat, at(2.5)]
+    );
     const q = page.locator('#query'),
       results = page.locator('#results');
     const rows = () =>
@@ -118,6 +132,7 @@ const tap = (km, id) => ({
     const go = results.getByRole('button', { name: 'Chercher autour de Narbonne' });
     assert.equal(await go.count(), 1);
     await go.click();
+    Charly_around_on = true;
 
     // Ancrage posé : pastille, Changer, rayon 5 km par défaut, trois puces et rien d'autre.
     assert.equal(await q.inputValue(), '');
@@ -126,27 +141,24 @@ const tap = (km, id) => ({
     assert.equal(await results.locator('.around-radius [aria-pressed=true]').textContent(), '5\u00a0km');
     assert.deepEqual(await results.locator('.around-cat').allTextContents(), ['💧 Eau', '♻️ Vidange', '🚐 Aire']);
 
-    // 💧 Eau : aires avec eau (fichier intégré) et robinets OSM du carré ; le robinet de l'aire n'est pas répété.
+    // 💧 Eau : aires avec eau (base intégrée) et tes spots qui parlent d'eau (sauf « à éviter »).
     await results.locator('.around-cat', { hasText: 'Eau' }).click();
     await listed(2);
     assert.equal(await q.inputValue(), 'Eau');
     assert.equal(await results.locator('.around-cat[aria-pressed=true]').textContent(), '💧 Eau');
-    assert.match(postpass.at(-1), /drinking_water/);
     assert.match(await results.locator('h3').textContent(), /Points d’eau · par distance à Narbonne/i);
     let r = await rows();
     assert.match(r[0], /^1Aire des Berges.* · 1,2\u00a0km$/);
-    assert.match(r[1], /^2Fontaine 7.* · 2,5\u00a0km$/);
+    assert.match(r[1], /^2Fontaine de la Robineton spot · France · 2,5\u00a0km$/);
     assert.equal(await results.locator('.around-map').textContent(), 'Voir les 2 sur la carte›');
 
-    // ♻️ Vidange, sans réseau : le fichier intégré suffit ; puis 10 km.
-    const before = postpass.length;
+    // ♻️ Vidange, puis 10 km.
     await results.locator('.around-cat', { hasText: 'Vidange' }).click();
     await listed(1);
     assert.match((await rows())[0], /^1Borne de Cuxac/);
     await results.locator('.around-radius button', { hasText: '10' }).click();
     await listed(2);
     assert.match((await rows())[1], /^2Aire de Coursan/);
-    assert.equal(postpass.length, before, 'vidange et aires : aucune requête');
     assert.equal(await page.evaluate(() => localStorage.getItem('charly-around-radius')), '10');
 
     // 🚐 Aire : aires et parkings autorisés, pas la borne de vidange.
@@ -168,19 +180,21 @@ const tap = (km, id) => ({
 
     // Autre chose qu'eau, vidange ou aire : Charly le dit, sans rien chercher.
     await q.click();
-    const n = postpass.length;
     await q.fill('boulangerie');
     await page.waitForFunction(() => /rien d’autre/.test($('results').textContent), null, { timeout: 10000 });
     assert.match(await results.textContent(), /Pour « boulangerie », un vrai annuaire fera mieux/);
     assert.equal(await results.locator('.around-cat').count(), 3);
-    assert.equal(postpass.length, n);
 
-    // Robinets OSM injoignables : les aires avec eau restent listées, et c'est dit.
-    down = true;
+    // Un de tes spots ouvre sa fiche (rayon 10 km : l'aire de Coursan s'ajoute).
     await q.fill('eau');
-    await page.waitForFunction(() => /injoignables/.test($('results').textContent), null, { timeout: 10000 });
-    assert.match((await rows())[0], /^1Aire des Berges/);
-    down = false;
+    await listed(3);
+    // Jusqu'ici, aucune requête : notre base et tes spots suffisent (la fiche ouverte ensuite charge sa météo).
+    assert.deepEqual(requests, [], 'aucune requête réseau pendant la recherche autour');
+    Charly_around_on = false;
+    await results.locator('button', { hasText: 'Fontaine de la Robine' }).click();
+    await page.waitForFunction(() => selected && selected.name === 'Fontaine de la Robine');
+    await page.evaluate(() => closePlace());
+    await q.click();
 
     // Changer : retour à la recherche de lieux, puis un nouvel ancrage reprend ce qu'on cherchait.
     await results.getByRole('button', { name: 'Choisir un autre lieu autour duquel chercher' }).click();

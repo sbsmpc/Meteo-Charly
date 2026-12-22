@@ -4538,10 +4538,6 @@ msgctxt "around.onlyThese"
 msgid "Autour d’un lieu, Charly cherche l’eau, la vidange et les aires, rien d’autre. Pour « {q} », un vrai annuaire fera mieux."
 msgstr "Around a place, Charly looks for water, dump stations and aires, nothing else. For “{q}”, a real directory will do better."
 
-msgctxt "around.partial"
-msgid "Robinets et bornes OpenStreetMap injoignables : seules les aires avec eau sont listées."
-msgstr "OpenStreetMap taps and water points unreachable: only aires with water are listed."
-
 msgctxt "around.cats.dump"
 msgid "Vidanges"
 msgstr "Dump stations"

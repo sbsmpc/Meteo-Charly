@@ -5,8 +5,7 @@
    - Ancrage posé : pastille « Autour de : X ✕ », « Changer », rayon 2 / 5 / 10 / 20 km, trois puces seulement
      (💧 Eau, ♻️ Vidange, 🚐 Aire : Charly n'est pas un annuaire), résultats triés par distance à l'ancrage et
      « Voir les N sur la carte ».
-   Les aires viennent du fichier intégré (sans réseau) ; pour l'eau s'ajoutent les robinets OSM via Postpass,
-   qui ne reçoit que le carré du rayon. */
+   On cherche dans notre base de lieux (fichier intégré des aires) et dans tes spots : aucune requête réseau. */
 (() => {
   const A = AroundData,
     q = $('query'),
@@ -15,13 +14,12 @@
   let anchor = null, // { name, lat, lon }
     radius = A.RADII.includes(store.get(RADIUS)) ? store.get(RADIUS) : 5,
     pendingWhat = '', // texte à reprendre quand « Changer » pose un nouvel ancrage
-    state = null, // { key, status: 'loading' | 'unknown' | 'ok', list, cat, text, partial }
+    state = null, // { key, status: 'loading' | 'unknown' | 'ok', list, cat, text }
     timer = 0,
     ctl = null,
     pins = [],
     resolving = null, // saisie naturelle en cours : { q, status }
     savedPlaceholder = null;
-  const cache = new Map();
 
   const kmText = km =>
     km < 1
@@ -139,10 +137,6 @@
       return;
     }
     const key = [anchor.lat.toFixed(4), anchor.lon.toFixed(4), radius, cat.id].join('|');
-    if (cache.has(key)) {
-      state = { key, status: 'ok', cat, text, ...cache.get(key) };
-      return render();
-    }
     state = { key, status: 'loading', list: [], cat, text };
     render();
     timer = setTimeout(() => fetchAround(key, cat), delay);
@@ -150,51 +144,32 @@
   // Une aire trop basse ou interdite au poids du véhicule n'est pas proposée (comme dans Bouger).
   const fits = p => !(typeof Vehicle === 'object' && Vehicle.problems?.(p).length);
   async function fetchAround(key, cat) {
-    ctl?.abort();
-    const c = (ctl = new AbortController()),
-      here = anchor;
+    const here = anchor;
     await Charly.aires?.load();
     const aires = (Charly.aires?.places || []).filter(fits);
-    let water = [],
-      partial = false;
-    if (cat.id === 'water' && typeof WaterData === 'object') {
-      if (navigator.onLine === false) partial = true;
-      else
-        try {
-          const doc = await getJSON(
-            'https://postpass.geofabrik.de/api/interpreter?' +
-              new URLSearchParams({ data: WaterData.sql(A.bbox(here, radius)) }),
-            c.signal
-          );
-          water = WaterData.detailed(doc);
-        } catch {
-          if (c.signal.aborted && state?.key !== key) return;
-          partial = true; // les aires avec eau restent proposées
-        }
-    }
-    if (ctl === c) ctl = null;
-    const list = A.pick(cat, here, radius, aires, water).map(x => ({
+    const list = A.pick(cat, here, radius, aires, SPOTS).map(x => ({
       ...x,
       icon: cat.icon,
-      sub: x.place
-        ? [AiresData.kind(x.place.kind)?.label, ...AiresData.facts(x.place).slice(0, 2)].filter(Boolean).join(' · ')
-        : x.water
-          ? WaterData.cats.find(k => k.id === x.water.cat)?.label
-          : ''
+      sub: x.spot
+        ? [tr('move.yourSpot'), x.spot.country].filter(Boolean).join(' · ')
+        : [AiresData.kind(x.place.kind)?.label, ...AiresData.facts(x.place).slice(0, 2)].filter(Boolean).join(' · ')
     }));
-    if (!partial) {
-      cache.set(key, { list, partial });
-      if (cache.size > 30) cache.delete(cache.keys().next().value);
-    }
+    // Pas de cache : tes spots changent, et tout est déjà en mémoire.
     if (anchor === here && state?.key === key) {
-      state = { ...state, status: 'ok', list, partial };
+      state = { ...state, status: 'ok', list };
       render();
     }
   }
-  // Une aire ouvre sa fiche (prix, services, gabarit) ; un robinet, la météo du lieu.
+  // Un spot ouvre sa fiche ; une aire, la sienne (prix, services, gabarit).
   function open(p) {
     hideResults();
-    if (p.place && Charly.aires?.detail) Charly.aires.detail(p.place);
+    if (p.spot && SPOTS.includes(p.spot)) {
+      if (!showSpots) {
+        showSpots = true;
+        applySpotsVisibility();
+      }
+      selectSpot(SPOTS.indexOf(p.spot));
+    } else if (p.place && Charly.aires?.detail) Charly.aires.detail(p.place);
     else selectPlace({ name: p.name, sub: p.sub || kmText(p.km), lat: p.lat, lon: p.lon, kind: 'search' });
   }
 
@@ -324,7 +299,6 @@
       parts.push(chips, h('h3', 'around-title', tr('around.byDistance', { what: s.cat.plural, name: anchor.name })));
       if (s.status === 'loading') parts.push(h('div', 'r-empty', tr('around.loading', { name: anchor.name })));
       else {
-        if (s.partial) parts.push(h('div', 'r-empty around-tip', tr('around.partial')));
         if (!s.list.length) {
           parts.push(h('div', 'r-empty', tr('around.none', { km: radius })));
           const wider = A.RADII.find(k => k > radius);

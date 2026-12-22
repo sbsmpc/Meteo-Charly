@@ -24,11 +24,11 @@ De l'eau près du spot de ce soir, une vidange avant Gap, une aire autour d'Anne
 
 - Tape une ville, un de tes spots ou une adresse : chaque résultat porte un bouton **🔎 Autour**. Touche-le : la pastille **« Autour de : … »** s'affiche au-dessus de la liste.
 - Choisis **💧 Eau**, **♻️ Vidange** ou **🚐 Aire** (aires de camping-car et parkings autorisés).
-- Règle le rayon (**2**, **5**, **10** ou **20 km**). Les résultats sont triés par distance **à ce lieu**, pas à toi. Touche une aire pour ouvrir sa fiche ; **Voir sur la carte** les place, numérotées, autour du lieu choisi.
+- Règle le rayon (**2**, **5**, **10** ou **20 km**). Les résultats sont triés par distance **à ce lieu**, pas à toi. Touche un résultat pour ouvrir sa fiche ; **Voir sur la carte** les place, numérotées, autour du lieu choisi.
 - Plus rapide : tape directement **« eau près de Gap »** (ou « vidange autour de… », « aire à côté de… »). Charly pose le lieu et cherche tout de suite.
 - **Changer** choisit un autre lieu en gardant ce que tu cherches ; le **✕** de la pastille revient à la recherche normale.
 
-> 💡 Vidange et aires viennent du fichier intégré à l'app : ça marche même sans réseau. Pour l'eau, Charly ajoute les robinets et bornes d'OpenStreetMap quand il y a du réseau. Comme dans Bouger, une aire trop basse ou interdite au poids de ton véhicule n'est pas proposée.
+> 💡 Charly cherche dans sa base de lieux, intégrée à l'app, et dans **tes spots** (ceux qui parlent d'eau ou de vidange, ou de type aire ou parking) : ça marche même sans réseau. Comme dans Bouger, une aire trop basse ou interdite au poids de ton véhicule n'est pas proposée.
 
 ## ☀️ La météo d'un lieu {#meteo}
 

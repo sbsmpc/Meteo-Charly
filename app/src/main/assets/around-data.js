@@ -1,9 +1,10 @@
 'use strict';
 /* #168 : chercher autour d'un lieu précis (piste 3). Partie sans interface, testée sous Node.
-   Charly n'est pas un annuaire : on cherche ce dont un van a besoin, et rien d'autre.
-   - 💧 Eau : aires avec eau (fichier intégré, sans réseau), plus robinets et bornes OSM (Postpass, si réseau) ;
-   - ♻️ Vidange : aires de vidange et aires avec vidange (fichier intégré) ;
-   - 🚐 Aire : aires de camping-car et parkings autorisés (fichier intégré).
+   Charly n'est pas un annuaire : on cherche dans notre base de lieux (fichier intégré des aires, sans réseau)
+   et dans les spots de l'utilisateur, ce dont un van a besoin et rien d'autre :
+   - 💧 Eau : aires avec eau, et tes spots qui parlent d'eau (comme Bouger) ;
+   - ♻️ Vidange : aires de vidange et aires avec vidange, et tes spots qui parlent de vidange ;
+   - 🚐 Aire : aires de camping-car et parkings autorisés, et tes spots de type aire ou parking.
    La saisie naturelle « eau près de Gap » ne vaut que pour ces trois types. */
 const AroundData = (() => {
   const I = typeof CharlyI18n === 'object' ? CharlyI18n : require('./i18n.js');
@@ -18,6 +19,12 @@ const AroundData = (() => {
   // Le fichier des aires range les services en bits (AiresData.FLAGS : eau 1, vidange 2).
   const WATER = 1,
     DUMP = 2;
+  // Mêmes mots que Bouger › Eau pour les spots ; la catégorie, à la manière de SpotTypes, pour les aires.
+  const WATER_WORDS = /(^|[^\p{L}])(eau|water|agua|acqua|wasser|vidange|fontaine|robinet|borne)([^\p{L}]|$)/iu,
+    DUMP_WORDS = /(^|[^\p{L}])(vidange|dump|sanitary|vaciado|scarico|entsorgung|eaux grises|wc chimique)([^\p{L}]|$)/iu,
+    AIRE_WORDS =
+      /(^|[^\p{L}])(aire|camping-car|camping car|ccv|parking|stationnement|motorhome|stellplatz)([^\p{L}]|$)/iu;
+  const text = d => [d.name, d.description, d.category].filter(Boolean).join(' ');
   const CATS = [
     {
       id: 'water',
@@ -36,7 +43,8 @@ const AroundData = (() => {
         'acqua',
         'wasser'
       ],
-      keep: p => (p.flags & WATER) !== 0
+      keep: p => (p.flags & WATER) !== 0,
+      spot: d => WATER_WORDS.test(text(d))
     },
     {
       id: 'dump',
@@ -56,7 +64,8 @@ const AroundData = (() => {
         'vaciado',
         'scarico'
       ],
-      keep: p => p.kind === 'vidange' || (p.flags & DUMP) !== 0
+      keep: p => p.kind === 'vidange' || (p.flags & DUMP) !== 0,
+      spot: d => DUMP_WORDS.test(text(d))
     },
     {
       id: 'aire',
@@ -80,7 +89,8 @@ const AroundData = (() => {
         'motorhome areas',
         'camperplaats'
       ],
-      keep: p => p.kind === 'aire' || p.kind === 'parking'
+      keep: p => p.kind === 'aire' || p.kind === 'parking',
+      spot: d => AIRE_WORDS.test(norm(d.category))
     }
   ];
   for (const c of CATS) {
@@ -136,32 +146,31 @@ const AroundData = (() => {
     ];
   }
   /* Lieux du type dans le cercle, du plus proche au plus loin.
-     aires : lieux du fichier intégré (AiresData) ; water : points d'eau OSM (WaterData), pour 💧 seulement. */
-  function pick(cat, center, km, aires = [], water = []) {
+     aires : lieux du fichier intégré (AiresData) ; spots : les spots de l'utilisateur (sauf « à éviter »).
+     Un spot posé sur une aire connue (à moins de 80 m) la remplace : c'est le tien, avec tes notes. */
+  function pick(cat, center, km, aires = [], spots = []) {
     const c = CATS.find(x => x.id === (cat?.id || cat));
     if (!c) return [];
     const out = [];
+    for (const d of spots)
+      if (!d.avoid && Number.isFinite(+d.lat) && Number.isFinite(+d.lon) && c.spot(d)) {
+        const k = distance(center, d);
+        if (k <= km)
+          out.push({ id: 'spot:' + (d.id ?? d.name), name: d.name, lat: +d.lat, lon: +d.lon, km: k, spot: d });
+      }
     for (const p of aires)
       if (c.keep(p)) {
-        const d = distance(center, p);
-        if (d <= km)
+        const k = distance(center, p);
+        if (k <= km && !out.some(x => x.spot && distance(x, p) < 0.08))
           out.push({
             id: 'aire:' + (p.id ?? p.lat + ',' + p.lon),
             name: p.name,
             lat: p.lat,
             lon: p.lon,
-            km: d,
+            km: k,
             place: p
           });
       }
-    if (c.id === 'water')
-      for (const w of water)
-        if (w.cat === 'potable' || w.cat === 'fill') {
-          const d = distance(center, w);
-          // Un robinet déjà connu comme service d'une aire (à moins de 60 m) n'est pas répété.
-          if (d <= km && !out.some(x => x.place && distance(x, w) < 0.06))
-            out.push({ id: 'water:' + w.id, name: w.name, lat: w.lat, lon: w.lon, km: d, water: w });
-        }
     return out.sort((a, b) => a.km - b.km);
   }
   return { CATS, RADII, norm, category, parse, distance, bbox, pick };
