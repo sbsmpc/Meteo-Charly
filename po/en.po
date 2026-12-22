@@ -4482,10 +4482,6 @@ msgctxt "around.what"
 msgid "QUE CHERCHES-TU ?"
 msgstr "WHAT ARE YOU LOOKING FOR?"
 
-msgctxt "around.tip"
-msgid "Ou tape ce que tu cherches : « fromagerie », « camping », « marché »…"
-msgstr "Or type what you need: “cheese shop”, “campsite”, “market”…"
-
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "around.byDistance"
 msgid "{what} · par distance à {name}"
@@ -4510,10 +4506,6 @@ msgctxt "around.error"
 msgid "Recherche indisponible pour le moment (connexion ?)"
 msgstr "Search unavailable right now (connection?)"
 
-msgctxt "around.offline"
-msgid "Hors ligne : la recherche autour d’un lieu a besoin de réseau."
-msgstr "Offline: searching around a place needs a network."
-
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "around.seeOnMap"
 msgid "Voir le lieu sur la carte"
@@ -4536,74 +4528,24 @@ msgctxt "around.plain"
 msgid "Chercher « {q} » tel quel"
 msgstr "Search “{q}” as typed"
 
-msgctxt "around.cat.bakery"
-msgid "Boulangerie"
-msgstr "Bakery"
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "around.what.aria"
+msgid "Ce que tu cherches"
+msgstr "What you are looking for"
 
-msgctxt "around.cat.food"
-msgid "Courses"
-msgstr "Groceries"
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "around.onlyThese"
+msgid "Autour d’un lieu, Charly cherche l’eau, la vidange et les aires, rien d’autre. Pour « {q} », un vrai annuaire fera mieux."
+msgstr "Around a place, Charly looks for water, dump stations and aires, nothing else. For “{q}”, a real directory will do better."
 
-msgctxt "around.cat.laundry"
-msgid "Laverie"
-msgstr "Laundrette"
+msgctxt "around.partial"
+msgid "Robinets et bornes OpenStreetMap injoignables : seules les aires avec eau sont listées."
+msgstr "OpenStreetMap taps and water points unreachable: only aires with water are listed."
 
-msgctxt "around.cat.fuel"
-msgid "Carburant"
-msgstr "Fuel"
+msgctxt "around.cats.dump"
+msgid "Vidanges"
+msgstr "Dump stations"
 
-msgctxt "around.cat.pharmacy"
-msgid "Pharmacie"
-msgstr "Pharmacy"
-
-msgctxt "around.cat.garage"
-msgid "Garage"
-msgstr "Garage"
-
-msgctxt "around.cat.atm"
-msgid "Distributeur"
-msgstr "Cash machine"
-
-msgctxt "around.cat.shower"
-msgid "Douche"
-msgstr "Shower"
-
-msgctxt "around.cat.toilets"
-msgid "Toilettes"
-msgstr "Toilets"
-
-msgctxt "around.cats.bakery"
-msgid "Boulangeries"
-msgstr "Bakeries"
-
-msgctxt "around.cats.food"
-msgid "Magasins d’alimentation"
-msgstr "Food shops"
-
-msgctxt "around.cats.laundry"
-msgid "Laveries"
-msgstr "Laundrettes"
-
-msgctxt "around.cats.fuel"
-msgid "Stations-service"
-msgstr "Petrol stations"
-
-msgctxt "around.cats.pharmacy"
-msgid "Pharmacies"
-msgstr "Pharmacies"
-
-msgctxt "around.cats.garage"
-msgid "Garages"
-msgstr "Garages"
-
-msgctxt "around.cats.atm"
-msgid "Distributeurs de billets"
-msgstr "Cash machines"
-
-msgctxt "around.cats.shower"
-msgid "Douches"
-msgstr "Showers"
-
-msgctxt "around.cats.toilets"
-msgid "Toilettes publiques"
-msgstr "Public toilets"
+msgctxt "around.cats.aire"
+msgid "Aires et parkings camping-car"
+msgstr "Motorhome aires and car parks"

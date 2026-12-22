@@ -1,11 +1,12 @@
 'use strict';
 /* #168 : chercher autour d'un lieu précis (piste 3, tout dans la barre).
    - Chaque résultat de la recherche (ville, spot, adresse) porte un bouton « 🔎 Autour » : il pose un ancrage.
-   - « laverie près de Gap » est compris : l'ancrage se pose sur Gap et la recherche porte sur « laverie ».
-   - Ancrage posé : pastille « Autour de : X ✕ », « Changer », rayon 2 / 5 / 10 / 20 km, puces de types de lieux,
-     résultats triés par distance à l'ancrage et « Voir les N sur la carte ».
-   Types de lieux : OpenStreetMap via Postpass (déjà utilisé pour l'eau et les aires) ; texte libre : Photon,
-   limité au carré du rayon. Rien n'est envoyé d'autre que le texte cherché et ce carré. */
+   - « eau près de Gap » est compris : l'ancrage se pose sur Gap et la recherche porte sur l'eau.
+   - Ancrage posé : pastille « Autour de : X ✕ », « Changer », rayon 2 / 5 / 10 / 20 km, trois puces seulement
+     (💧 Eau, ♻️ Vidange, 🚐 Aire : Charly n'est pas un annuaire), résultats triés par distance à l'ancrage et
+     « Voir les N sur la carte ».
+   Les aires viennent du fichier intégré (sans réseau) ; pour l'eau s'ajoutent les robinets OSM via Postpass,
+   qui ne reçoit que le carré du rayon. */
 (() => {
   const A = AroundData,
     q = $('query'),
@@ -14,7 +15,7 @@
   let anchor = null, // { name, lat, lon }
     radius = A.RADII.includes(store.get(RADIUS)) ? store.get(RADIUS) : 5,
     pendingWhat = '', // texte à reprendre quand « Changer » pose un nouvel ancrage
-    state = null, // { key, status: 'loading' | 'error' | 'ok', list, cat, text }
+    state = null, // { key, status: 'loading' | 'unknown' | 'ok', list, cat, text, partial }
     timer = 0,
     ctl = null,
     pins = [],
@@ -46,7 +47,7 @@
     pins = list.map((p, i) => {
       const el = btn('around-pin', null, e => {
         e.stopPropagation();
-        selectPlace({ name: p.name, sub: p.sub || kmText(p.km), lat: p.lat, lon: p.lon, kind: 'search' });
+        open(p);
       });
       el.append(h('b', null, String(i + 1)));
       el.setAttribute('aria-label', 'N° ' + (i + 1) + ' · ' + p.name);
@@ -126,49 +127,78 @@
       state = null;
       return render();
     }
-    const cat = A.category(text),
-      key = [anchor.lat.toFixed(4), anchor.lon.toFixed(4), radius, cat ? 'cat:' + cat.id : A.norm(text)].join('|');
+    const cat = A.category(text);
+    if (!cat) {
+      // Pendant la frappe (« ea… » avant « eau »), on attend la pause avant de dire « pas ici ».
+      state = null;
+      render();
+      timer = setTimeout(() => {
+        state = { status: 'unknown', list: [], text };
+        render();
+      }, delay);
+      return;
+    }
+    const key = [anchor.lat.toFixed(4), anchor.lon.toFixed(4), radius, cat.id].join('|');
     if (cache.has(key)) {
-      state = { key, status: 'ok', list: cache.get(key), cat, text };
+      state = { key, status: 'ok', cat, text, ...cache.get(key) };
       return render();
     }
     state = { key, status: 'loading', list: [], cat, text };
     render();
-    timer = setTimeout(() => fetchAround(key, cat, text), delay);
+    timer = setTimeout(() => fetchAround(key, cat), delay);
   }
-  async function fetchAround(key, cat, text) {
+  // Une aire trop basse ou interdite au poids du véhicule n'est pas proposée (comme dans Bouger).
+  const fits = p => !(typeof Vehicle === 'object' && Vehicle.problems?.(p).length);
+  async function fetchAround(key, cat) {
     ctl?.abort();
     const c = (ctl = new AbortController()),
-      here = anchor,
-      b = A.bbox(here, radius);
-    try {
-      let list;
-      if (cat) {
-        const doc = await getJSON(
-          'https://postpass.geofabrik.de/api/interpreter?' + new URLSearchParams({ data: A.sql(b, cat) }),
-          c.signal
-        );
-        list = A.places(doc, here, radius, cat);
-      } else {
-        const doc = await getJSON(
-          CharlyGeoSearch.photonUrl(text, { lat: here.lat, lon: here.lon }, { bbox: b, limit: 20 }),
-          c.signal
-        );
-        list = A.within(CharlyGeoSearch.photon(doc), here, radius).map(x => ({ ...x, icon: '📍' }));
-      }
-      cache.set(key, list);
-      if (cache.size > 30) cache.delete(cache.keys().next().value);
-      if (state?.key === key) state = { ...state, status: 'ok', list };
-    } catch {
-      if (c.signal.aborted && state?.key !== key) return;
-      if (state?.key === key) state = { ...state, status: 'error' };
-    } finally {
-      if (ctl === c) ctl = null;
+      here = anchor;
+    await Charly.aires?.load();
+    const aires = (Charly.aires?.places || []).filter(fits);
+    let water = [],
+      partial = false;
+    if (cat.id === 'water' && typeof WaterData === 'object') {
+      if (navigator.onLine === false) partial = true;
+      else
+        try {
+          const doc = await getJSON(
+            'https://postpass.geofabrik.de/api/interpreter?' +
+              new URLSearchParams({ data: WaterData.sql(A.bbox(here, radius)) }),
+            c.signal
+          );
+          water = WaterData.detailed(doc);
+        } catch {
+          if (c.signal.aborted && state?.key !== key) return;
+          partial = true; // les aires avec eau restent proposées
+        }
     }
-    if (anchor === here && state?.key === key) render();
+    if (ctl === c) ctl = null;
+    const list = A.pick(cat, here, radius, aires, water).map(x => ({
+      ...x,
+      icon: cat.icon,
+      sub: x.place
+        ? [AiresData.kind(x.place.kind)?.label, ...AiresData.facts(x.place).slice(0, 2)].filter(Boolean).join(' · ')
+        : x.water
+          ? WaterData.cats.find(k => k.id === x.water.cat)?.label
+          : ''
+    }));
+    if (!partial) {
+      cache.set(key, { list, partial });
+      if (cache.size > 30) cache.delete(cache.keys().next().value);
+    }
+    if (anchor === here && state?.key === key) {
+      state = { ...state, status: 'ok', list, partial };
+      render();
+    }
+  }
+  // Une aire ouvre sa fiche (prix, services, gabarit) ; un robinet, la météo du lieu.
+  function open(p) {
+    hideResults();
+    if (p.place && Charly.aires?.detail) Charly.aires.detail(p.place);
+    else selectPlace({ name: p.name, sub: p.sub || kmText(p.km), lat: p.lat, lon: p.lon, kind: 'search' });
   }
 
-  /* ---------- Saisie naturelle : « laverie près de Gap » ---------- */
+  /* ---------- Saisie naturelle : « eau près de Gap » ---------- */
   async function resolve(where) {
     const n = A.norm(where);
     const spot = SPOTS.find(d => A.norm(d.name) === n) || SPOTS.find(d => A.norm(d.name).startsWith(n));
@@ -203,7 +233,7 @@
       try {
         const place = await resolve(p.where);
         if (q.value.trim() !== text) return;
-        if (place) start(place, p.what);
+        if (place) start(place, p.cat.label);
         else {
           resolving = { ...resolving, status: 'none' };
           render();
@@ -275,47 +305,49 @@
     if (!anchor) return;
     parts.push(...header());
     const s = state;
-    if (!s) {
-      parts.push(h('h3', null, tr('around.what')));
-      const chips = h('div', 'around-cats');
-      for (const c of A.CATS)
-        chips.append(
-          btn('around-cat', c.icon + ' ' + c.label, () => {
-            q.value = c.label;
-            run();
-          })
-        );
-      parts.push(chips, h('div', 'r-empty around-tip', tr('around.tip')));
+    // Les trois puces restent visibles : on passe de l'eau à la vidange d'un toucher.
+    const chips = h('div', 'around-cats');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', tr('around.what.aria'));
+    for (const c of A.CATS) {
+      const b = btn('around-cat', c.icon + ' ' + c.label, () => {
+        q.value = c.label;
+        run();
+      });
+      b.setAttribute('aria-pressed', String(s?.cat === c));
+      chips.append(b);
+    }
+    if (!s || s.status === 'unknown') {
+      parts.push(h('h3', null, tr('around.what')), chips);
+      if (s) parts.push(h('div', 'r-empty', tr('around.onlyThese', { q: s.text })));
     } else {
-      const title = s.cat ? s.cat.plural : '« ' + s.text + ' »';
-      parts.push(h('h3', 'around-title', tr('around.byDistance', { what: title, name: anchor.name })));
+      parts.push(chips, h('h3', 'around-title', tr('around.byDistance', { what: s.cat.plural, name: anchor.name })));
       if (s.status === 'loading') parts.push(h('div', 'r-empty', tr('around.loading', { name: anchor.name })));
-      else if (s.status === 'error')
-        parts.push(h('div', 'r-empty', tr(navigator.onLine === false ? 'around.offline' : 'around.error')));
-      else if (!s.list.length) {
-        parts.push(h('div', 'r-empty', tr('around.none', { km: radius })));
-        const wider = A.RADII.find(k => k > radius);
-        if (wider)
-          parts.push(
-            btn('around-plain', tr('around.wider', { km: wider }), () => {
-              radius = wider;
-              store.set(RADIUS, wider);
-              run();
-            })
-          );
-      } else {
-        const list = s.list.slice(0, 20);
-        list.forEach((p, i) => {
-          const b = resultButton(p.icon || '📍', p.name, [p.sub, kmText(p.km)].filter(Boolean).join(' · '), () =>
-            selectPlace({ name: p.name, sub: p.sub || kmText(p.km), lat: p.lat, lon: p.lon, kind: 'search' })
-          );
-          b.querySelector('.r-ico').textContent = String(i + 1);
-          b.querySelector('.r-ico').classList.add('around-n');
-          parts.push(b);
-        });
-        const all = btn('r-all around-map', null, () => showOnMap(list));
-        all.append(h('span', null, tr('around.seeOnMap', { n: list.length })), h('span', null, '›'));
-        parts.push(all);
+      else {
+        if (s.partial) parts.push(h('div', 'r-empty around-tip', tr('around.partial')));
+        if (!s.list.length) {
+          parts.push(h('div', 'r-empty', tr('around.none', { km: radius })));
+          const wider = A.RADII.find(k => k > radius);
+          if (wider)
+            parts.push(
+              btn('around-plain', tr('around.wider', { km: wider }), () => {
+                radius = wider;
+                store.set(RADIUS, wider);
+                run();
+              })
+            );
+        } else {
+          const list = s.list.slice(0, 20);
+          list.forEach((p, i) => {
+            const b = resultButton(p.icon, p.name, [p.sub, kmText(p.km)].filter(Boolean).join(' · '), () => open(p));
+            b.querySelector('.r-ico').textContent = String(i + 1);
+            b.querySelector('.r-ico').classList.add('around-n');
+            parts.push(b);
+          });
+          const all = btn('r-all around-map', null, () => showOnMap(list));
+          all.append(h('span', null, tr('around.seeOnMap', { n: list.length })), h('span', null, '›'));
+          parts.push(all);
+        }
       }
     }
     box.replaceChildren(...parts);

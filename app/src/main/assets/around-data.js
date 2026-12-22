@@ -1,8 +1,10 @@
 'use strict';
-/* #168 : chercher autour d'un lieu précis (piste 3). Partie sans interface, testée sous Node :
-   - lecture de la saisie naturelle « laverie près de Gap » ;
-   - types de lieux utiles en van, reconnus aussi à la saisie (« laverie », « boulangerie », « gasoil »…) ;
-   - requête OpenStreetMap (Postpass) dans le carré qui entoure le cercle choisi, puis tri par distance. */
+/* #168 : chercher autour d'un lieu précis (piste 3). Partie sans interface, testée sous Node.
+   Charly n'est pas un annuaire : on cherche ce dont un van a besoin, et rien d'autre.
+   - 💧 Eau : aires avec eau (fichier intégré, sans réseau), plus robinets et bornes OSM (Postpass, si réseau) ;
+   - ♻️ Vidange : aires de vidange et aires avec vidange (fichier intégré) ;
+   - 🚐 Aire : aires de camping-car et parkings autorisés (fichier intégré).
+   La saisie naturelle « eau près de Gap » ne vaut que pour ces trois types. */
 const AroundData = (() => {
   const I = typeof CharlyI18n === 'object' ? CharlyI18n : require('./i18n.js');
   const norm = s =>
@@ -11,106 +13,90 @@ const AroundData = (() => {
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .replace(/[’']/g, "'")
+      .replace(/\s+/g, ' ')
       .trim();
-  // Ordre des puces. « sql » : condition sur les étiquettes OSM ; « words » : mots qui désignent le type
-  // (sans accents, en minuscules), en français et en anglais.
+  // Le fichier des aires range les services en bits (AiresData.FLAGS : eau 1, vidange 2).
+  const WATER = 1,
+    DUMP = 2;
   const CATS = [
     {
-      id: 'bakery',
-      icon: '🥖',
-      sql: "tags->>'shop' IN ('bakery','pastry')",
-      words: ['boulangerie', 'boulangeries', 'boulanger', 'pain', 'patisserie', 'bakery', 'bread']
-    },
-    {
-      id: 'food',
-      icon: '🛒',
-      sql: "tags->>'shop' IN ('supermarket','convenience','greengrocer')",
+      id: 'water',
+      icon: '💧',
+      key: 'nav.water',
+      many: 'layer.waterpoints', // « Points d’eau », déjà traduit pour le calque
       words: [
-        'courses',
-        'supermarche',
-        'supermarches',
-        'epicerie',
-        'epiceries',
-        'superette',
-        'magasin',
-        'supermarket',
-        'grocery',
-        'groceries'
-      ]
+        'eau',
+        "point d'eau",
+        "points d'eau",
+        'robinet',
+        'fontaine',
+        'remplissage',
+        'water',
+        'agua',
+        'acqua',
+        'wasser'
+      ],
+      keep: p => (p.flags & WATER) !== 0
     },
     {
-      id: 'laundry',
-      icon: '🧺',
-      sql: "(tags->>'shop' IN ('laundry','dry_cleaning') OR tags->>'amenity'='washing_machine')",
-      words: ['laverie', 'laveries', 'lavomatic', 'linge', 'laundry', 'laundrette', 'launderette', 'laundromat']
-    },
-    {
-      id: 'fuel',
-      icon: '⛽',
-      sql: "tags->>'amenity'='fuel'",
+      id: 'dump',
+      icon: '♻️',
+      key: 'aires.kind.vidange',
       words: [
-        'carburant',
-        'essence',
-        'gasoil',
-        'gazole',
-        'diesel',
-        'station-service',
-        'station service',
-        'fuel',
-        'petrol',
-        'gpl',
-        'lpg'
-      ]
+        'vidange',
+        'vidanges',
+        'eaux grises',
+        'eaux noires',
+        'cassette',
+        'dump',
+        'dump station',
+        'waste disposal',
+        'sanitary',
+        'entsorgung',
+        'vaciado',
+        'scarico'
+      ],
+      keep: p => p.kind === 'vidange' || (p.flags & DUMP) !== 0
     },
     {
-      id: 'pharmacy',
-      icon: '💊',
-      sql: "tags->>'amenity'='pharmacy'",
-      words: ['pharmacie', 'pharmacies', 'pharmacy', 'chemist', 'drugstore']
-    },
-    {
-      id: 'garage',
-      icon: '🔧',
-      sql: "tags->>'shop' IN ('car_repair','tyres','caravan') OR tags->>'craft'='car_repair'",
-      words: ['garage', 'garages', 'mecanicien', 'mecanique', 'pneu', 'pneus', 'mechanic', 'tyres', 'tires', 'repair']
-    },
-    {
-      id: 'atm',
-      icon: '🏧',
-      sql: "(tags->>'amenity'='atm' OR (tags->>'amenity'='bank' AND tags->>'atm'='yes'))",
-      words: ['distributeur', 'distributeurs', 'dab', 'billets', 'retrait', 'atm', 'cash', 'cashpoint']
-    },
-    {
-      id: 'shower',
-      icon: '🚿',
-      sql: "tags->>'amenity'='shower'",
-      words: ['douche', 'douches', 'shower', 'showers']
-    },
-    {
-      id: 'toilets',
-      icon: '🚻',
-      sql: "tags->>'amenity'='toilets'",
-      words: ['toilettes', 'wc', 'sanitaires', 'toilets', 'toilet', 'restroom']
+      id: 'aire',
+      icon: '🚐',
+      key: 'spots.cat.aire',
+      words: [
+        'aire',
+        'aires',
+        'aire camping-car',
+        'aires camping-car',
+        'aire de camping-car',
+        'camping-car',
+        'aire de services',
+        'parking camping-car',
+        'stellplatz',
+        'area de autocaravanas',
+        'area sosta',
+        'aire for motorhomes',
+        'motorhome',
+        'motorhome area',
+        'motorhome areas',
+        'camperplaats'
+      ],
+      keep: p => p.kind === 'aire' || p.kind === 'parking'
     }
   ];
   for (const c of CATS) {
-    Object.defineProperty(c, 'label', { get: () => I.t('around.cat.' + c.id), enumerable: true });
-    Object.defineProperty(c, 'plural', { get: () => I.t('around.cats.' + c.id), enumerable: true });
+    Object.defineProperty(c, 'label', { get: () => I.t(c.key), enumerable: true });
+    Object.defineProperty(c, 'plural', { get: () => I.t(c.many || 'around.cats.' + c.id), enumerable: true });
   }
   const RADII = [2, 5, 10, 20];
 
-  // Le type désigné par un texte : un mot de la liste (ou le libellé de la puce, dans la langue de l'app).
+  // Le type désigné par un texte : un mot de la liste, le libellé de la puce ou son pluriel, dans la langue de l'app.
   function category(text) {
     const n = norm(text);
     if (!n) return null;
-    return (
-      CATS.find(c => [norm(c.label), norm(c.plural), ...c.words].includes(n)) ||
-      CATS.find(c => c.words.some(w => w.length > 3 && (n === w + 's' || n.split(/\s+/).includes(w)))) ||
-      null
-    );
+    return CATS.find(c => [norm(c.label), norm(c.plural), ...c.words].includes(n)) || null;
   }
 
-  // « laverie près de Gap », « boulangerie autour d'Annecy », « fuel near Lyon ».
+  // « eau près de Gap », « vidange autour d'Annecy », « aire near Lyon ».
   // Pas de « à » tout seul : « pain à l'ancienne » ou « vue à 360° » ne sont pas des lieux.
   const LINK =
     /^(.+?)\s+(?:pr[eè]s\s+d(?:e\s+|['’]\s*)|autour\s+d(?:e\s+|['’]\s*)|[aà]\s+c[oô]t[eé]\s+d(?:e\s+|['’]\s*)|aux\s+alentours\s+d(?:e\s+|['’]\s*)|near\s+|around\s+|close\s+to\s+)(.+)$/i;
@@ -120,8 +106,10 @@ const AroundData = (() => {
       .match(LINK);
     if (!m) return null;
     const what = m[1].trim(),
-      where = m[2].trim();
-    return what.length >= 2 && where.length >= 2 ? { what, where } : null;
+      where = m[2].trim(),
+      cat = category(what);
+    // Seuls nos trois types déclenchent la recherche autour ; « boulangerie près de Gap » reste une recherche normale.
+    return cat && where.length >= 2 ? { what, where, cat } : null;
   }
 
   const distance = (a, b) => {
@@ -147,58 +135,35 @@ const AroundData = (() => {
       Math.min(85, c.lat + dlat)
     ];
   }
-  function sql(b, cat) {
-    if (!b.every(Number.isFinite) || b[0] >= b[2] || b[1] >= b[3]) throw Error('Zone invalide');
+  /* Lieux du type dans le cercle, du plus proche au plus loin.
+     aires : lieux du fichier intégré (AiresData) ; water : points d'eau OSM (WaterData), pour 💧 seulement. */
+  function pick(cat, center, km, aires = [], water = []) {
     const c = CATS.find(x => x.id === (cat?.id || cat));
-    if (!c) throw Error('Type inconnu');
-    return (
-      'SELECT osm_type,osm_id,tags,ST_PointOnSurface(geom) AS geom FROM postpass_pointpolygon WHERE geom && ST_MakeEnvelope(' +
-      b.map(x => x.toFixed(5)).join(',') +
-      ',4326) AND (' +
-      c.sql +
-      ') LIMIT 300'
-    );
+    if (!c) return [];
+    const out = [];
+    for (const p of aires)
+      if (c.keep(p)) {
+        const d = distance(center, p);
+        if (d <= km)
+          out.push({
+            id: 'aire:' + (p.id ?? p.lat + ',' + p.lon),
+            name: p.name,
+            lat: p.lat,
+            lon: p.lon,
+            km: d,
+            place: p
+          });
+      }
+    if (c.id === 'water')
+      for (const w of water)
+        if (w.cat === 'potable' || w.cat === 'fill') {
+          const d = distance(center, w);
+          // Un robinet déjà connu comme service d'une aire (à moins de 60 m) n'est pas répété.
+          if (d <= km && !out.some(x => x.place && distance(x, w) < 0.06))
+            out.push({ id: 'water:' + w.id, name: w.name, lat: w.lat, lon: w.lon, km: d, water: w });
+        }
+    return out.sort((a, b) => a.km - b.km);
   }
-  // Réponse Postpass (GeoJSON) → lieux dans le cercle, du plus proche au plus loin.
-  function places(doc, center, km, cat) {
-    if (!Array.isArray(doc?.features)) throw Error('Réponse non valide');
-    const c = CATS.find(x => x.id === (cat?.id || cat)),
-      out = [];
-    for (const f of doc.features) {
-      const p = f.properties || {},
-        t = typeof p.tags === 'string' ? JSON.parse(p.tags) : p.tags || {},
-        g = f.geometry?.coordinates;
-      if (f.geometry?.type !== 'Point' || !Array.isArray(g)) continue;
-      const lon = +g[0],
-        lat = +g[1];
-      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-      const d = distance(center, { lat, lon });
-      if (d > km) continue;
-      const street = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '),
-        town = t['addr:city'] || t['addr:place'] || '';
-      out.push({
-        id: ({ N: 'node', W: 'way', R: 'relation' }[p.osm_type] || 'node') + '/' + p.osm_id,
-        name: t.name || t.brand || t.operator || (c ? c.label : ''),
-        sub: [street, town].filter(Boolean).join(', '),
-        icon: c?.icon || '📍',
-        lat,
-        lon,
-        km: d
-      });
-    }
-    // Même lieu dessiné deux fois (point et bâtiment) : on garde le premier.
-    const kept = [];
-    for (const x of out.sort((a, b) => a.km - b.km))
-      if (!kept.some(y => y.name === x.name && distance(x, y) < 0.05)) kept.push(x);
-    return kept;
-  }
-  // Résultats Photon (texte libre) → dans le cercle, triés par distance.
-  function within(list, center, km) {
-    return list
-      .map(x => ({ ...x, km: distance(center, x) }))
-      .filter(x => x.km <= km)
-      .sort((a, b) => a.km - b.km);
-  }
-  return { CATS, RADII, norm, category, parse, distance, bbox, sql, places, within };
+  return { CATS, RADII, norm, category, parse, distance, bbox, pick };
 })();
 if (typeof module === 'object') module.exports = AroundData;

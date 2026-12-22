@@ -6956,3 +6956,13 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
   border: 3px solid #fff;
   box-shadow: 0 0 0 6px rgba(24, 59, 61, 0.25);
 }
+.results button.around-cat[aria-pressed='true'] {
+  border-color: #e0457b;
+  background: #fff1f4;
+  color: #b8325f;
+}
+:root[data-theme='dark'] .results button.around-cat[aria-pressed='true'] {
+  background: transparent;
+  color: #ff8fb3;
+  border-color: #ff8fb3;
+}

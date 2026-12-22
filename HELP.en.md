@@ -22,15 +22,15 @@ The screen reads from top to bottom:
 
 ## 🔎 Search around a place {#autour}
 
-A bakery near tonight's spot, a laundrette around Gap, diesel before the pass: the search bar also searches **around a given place**, even far from you.
+Water near tonight's spot, waste disposal before Gap, a motorhome area around Annecy: the search bar also searches **around a given place**, even far from you. Charly is not a directory: it looks for what the van needs, **💧 Water**, **♻️ Waste disposal** and **🚐 Motorhome area**, nothing else.
 
 - Type a town, one of your spots or an address: each result has an **🔎 Around** button. Tap it: the **"Around: …"** chip shows above the list.
-- Pick what you need from the chips (🥖 Bakery, 🛒 Groceries, 🧺 Laundrette, ⛽ Fuel, 💊 Pharmacy, 🔧 Garage, 🏧 Cash machine, 🚿 Shower, 🚻 Toilets) or type it freely ("cheese shop", "market").
-- Set the radius (**2**, **5**, **10** or **20 km**). Results are sorted by distance **from that place**, not from you. **See on the map** shows them, numbered, around the chosen place.
-- Faster: type **"laundrette near Gap"** straight away (or "around", "close to"). Charly sets the place and searches at once.
+- Pick **💧 Water**, **♻️ Waste disposal** or **🚐 Motorhome area** (motorhome areas and car parks where motorhomes are allowed).
+- Set the radius (**2**, **5**, **10** or **20 km**). Results are sorted by distance **from that place**, not from you. Tap an area to open its sheet; **See on the map** shows them, numbered, around the chosen place.
+- Faster: type **"water near Gap"** straight away (or "waste disposal around…", "motorhome area close to…"). Charly sets the place and searches at once.
 - **Change** picks another place and keeps what you are looking for; the chip's **✕** goes back to the normal search.
 
-> 💡 Places come from OpenStreetMap: a shop missing from the map is not there yet. A network connection is needed.
+> 💡 Waste disposal points and motorhome areas come from the file built into the app: it works even offline. For water, Charly adds OpenStreetMap taps and water points when there is a network. As in Move, an area too low or closed to your vehicle's weight is not offered.
 
 ## ☀️ The weather of a place {#meteo}
 

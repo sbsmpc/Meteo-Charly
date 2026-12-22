@@ -20,15 +20,15 @@ L'écran se lit de haut en bas :
 
 ## 🔎 Chercher autour d'un lieu {#autour}
 
-Une boulangerie près du spot de ce soir, une laverie autour de Gap, du gasoil avant le col : la barre de recherche cherche aussi **autour d'un lieu précis**, même loin de toi.
+De l'eau près du spot de ce soir, une vidange avant Gap, une aire autour d'Annecy : la barre de recherche cherche aussi **autour d'un lieu précis**, même loin de toi. Charly n'est pas un annuaire : il cherche ce dont le van a besoin, **💧 Eau**, **♻️ Vidange** et **🚐 Aire**, rien d'autre.
 
 - Tape une ville, un de tes spots ou une adresse : chaque résultat porte un bouton **🔎 Autour**. Touche-le : la pastille **« Autour de : … »** s'affiche au-dessus de la liste.
-- Choisis ce que tu cherches parmi les pastilles (🥖 Boulangerie, 🛒 Courses, 🧺 Laverie, ⛽ Carburant, 💊 Pharmacie, 🔧 Garage, 🏧 Distributeur, 🚿 Douche, 🚻 Toilettes) ou tape-le librement (« fromagerie », « marché »).
-- Règle le rayon (**2**, **5**, **10** ou **20 km**). Les résultats sont triés par distance **à ce lieu**, pas à toi. **Voir sur la carte** les place, numérotés, autour du lieu choisi.
-- Plus rapide : tape directement **« laverie près de Gap »** (ou « autour de », « à côté de »). Charly pose le lieu et cherche tout de suite.
+- Choisis **💧 Eau**, **♻️ Vidange** ou **🚐 Aire** (aires de camping-car et parkings autorisés).
+- Règle le rayon (**2**, **5**, **10** ou **20 km**). Les résultats sont triés par distance **à ce lieu**, pas à toi. Touche une aire pour ouvrir sa fiche ; **Voir sur la carte** les place, numérotées, autour du lieu choisi.
+- Plus rapide : tape directement **« eau près de Gap »** (ou « vidange autour de… », « aire à côté de… »). Charly pose le lieu et cherche tout de suite.
 - **Changer** choisit un autre lieu en gardant ce que tu cherches ; le **✕** de la pastille revient à la recherche normale.
 
-> 💡 Les lieux viennent d'OpenStreetMap : un commerce absent de la carte n'y est pas encore. Il faut du réseau.
+> 💡 Vidange et aires viennent du fichier intégré à l'app : ça marche même sans réseau. Pour l'eau, Charly ajoute les robinets et bornes d'OpenStreetMap quand il y a du réseau. Comme dans Bouger, une aire trop basse ou interdite au poids de ton véhicule n'est pas proposée.
 
 ## ☀️ La météo d'un lieu {#meteo}
 

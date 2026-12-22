@@ -71,10 +71,9 @@ const CharlyGeoSearch = (() => {
     }
     return out;
   }
-  function photonUrl(q, near, opt = {}) {
-    const params = { q, limit: opt.limit || 6, lang: 'fr' };
+  function photonUrl(q, near) {
+    const params = { q, limit: 6, lang: 'fr' };
     if (near) Object.assign(params, { lat: near.lat.toFixed(3), lon: near.lon.toFixed(3) }); // préfère les résultats proches
-    if (opt.bbox) params.bbox = opt.bbox.map(x => x.toFixed(3)).join(','); // #168 : limité au carré du rayon
     return 'https://photon.komoot.io/api/?' + new URLSearchParams(params);
   }
   return { parse, photon, photonUrl };
