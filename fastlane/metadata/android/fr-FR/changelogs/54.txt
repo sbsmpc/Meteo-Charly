@@ -1,0 +1,3 @@
+• Le bouton Météo suit ton calque : choisis Vent, Pluie, Solaire… et son icône change.
+• La fiche d'un lieu met ce critère en grand : vent et direction, pluie et créneau, production solaire du jour. La frise des heures suit.
+• Au premier toucher sur Météo, un petit écran d'accueil explique tout ça.
