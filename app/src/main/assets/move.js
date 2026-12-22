@@ -304,7 +304,9 @@
   function visibleBand(cover) {
     const r = map.getContainer().getBoundingClientRect(),
       top = document.querySelector('.top').getBoundingClientRect().bottom + 10,
-      bottom = Math.min(r.bottom, (cover || dlg).getBoundingClientRect().top) - 10;
+      // #169 : le panneau monte en glissant (animation) ; offsetTop donne sa place finale, sans l'animation.
+      edge = cover && cover !== dlg ? cover.getBoundingClientRect().top : dlg.offsetTop,
+      bottom = Math.min(r.bottom, edge) - 10;
     return { r, top, bottom: Math.max(bottom, top + 80) };
   }
   function fitWater() {
@@ -342,17 +344,57 @@
       duration: motion() ? 700 : 0
     });
   }
-  function focusOption(i, cover) {
+  function focusOption(i, cover, scroll = true) {
     focusedPin = i;
     waterPins.forEach((p, j) => p.pin.classList.toggle('focused', j === i));
     Array.from(cardsEl.children).forEach((c, j) => c.classList.toggle('focused', j === i));
-    cardsEl.children[i]?.scrollIntoView?.({
-      block: 'nearest',
-      inline: 'center',
-      behavior: motion() ? 'smooth' : 'auto'
-    });
+    if (scroll)
+      cardsEl.children[i]?.scrollIntoView?.({
+        block: 'nearest',
+        inline: 'center',
+        behavior: motion() ? 'smooth' : 'auto'
+      });
     flyToOption(i, cover);
   }
+  // #169 : cadrer une fois le panneau rempli (cartes affichées), comme Dormir ; avant, la hauteur du panneau
+  // était mesurée vide et les repères finissaient cachés dessous.
+  let fitTimer = 0;
+  function fitSoon() {
+    cancelAnimationFrame(fitTimer);
+    fitTimer = requestAnimationFrame(() => (fitTimer = requestAnimationFrame(fitWater)));
+  }
+  // Le panneau change de taille après coup (polices, ouverture, verdict plus long) : on recadre, tant que
+  // l'utilisateur n'a pas déplacé la carte lui-même.
+  let lastHeight = 0,
+    resizeTimer = 0;
+  new ResizeObserver(() => {
+    const hgt = Math.round(dlg.getBoundingClientRect().height);
+    if (Math.abs(hgt - lastHeight) < 8) return;
+    lastHeight = hgt;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!dlg.open || !waterPins.length || !ownMove) return;
+      focusedPin >= 0 ? flyToOption(focusedPin) : fitWater();
+    }, 120);
+  }).observe(dlg);
+  // #169 : glisser les cartes recentre la carte sur celle qui s'arrête au centre, comme Dormir.
+  let scrollTimer = 0;
+  cardsEl.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      if (!waterPins.length || cardsEl.scrollWidth <= cardsEl.clientWidth + 4) return;
+      const mid = cardsEl.scrollLeft + cardsEl.clientWidth / 2;
+      let best = 0,
+        gap = Infinity;
+      [...cardsEl.children].forEach((el, n) => {
+        const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+        if (d < gap) [best, gap] = [n, d];
+      });
+      // Revenir sur la 1re sans en avoir choisi une (nouvelle recherche) garde la vue d'ensemble.
+      if (best === focusedPin || (best === 0 && focusedPin < 0) || !waterPins[best]) return;
+      focusOption(best, null, false);
+    }, 160);
+  });
   /* ---------- 4.0.2 : accueil de Bouger ---------- */
   const INTRO_SEEN = 'charly-move-intro-seen',
     SPOTS_LINE = $('moveIntroSpots').innerHTML;
@@ -613,7 +655,7 @@
     // #59 : les propositions sur la carte, numérotées comme leurs cartes (comme l'onglet Eau).
     if (!f.options.length) return;
     addWaterPins(f.options);
-    requestAnimationFrame(fitWater);
+    fitSoon();
   }
 
   /* ---------- 4.5 (#88) : partir de nuit ---------- */
@@ -785,7 +827,7 @@
       cardsEl.append(card);
     });
     addWaterPins(f.options);
-    requestAnimationFrame(fitWater);
+    fitSoon();
   }
 
   function renderCards(p) {
@@ -985,7 +1027,7 @@
     }
     verdictEl.dataset.verdict = 'water';
     addWaterPins(p.options);
-    requestAnimationFrame(fitWater);
+    fitSoon();
     verdictEl.replaceChildren(
       h('strong', 'move-word', tr('move.' + need + '.found', { drive: M.duration(b.drive) })),
       h('p', 'move-sentence', tr('common.colon', { name: b.d.name, text: b.d.facts.join(' · ') }) + '.')
