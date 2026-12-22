@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1024px;height:500px;overflow:hidden;font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif}
+.bg{position:absolute;inset:0;background:linear-gradient(115deg,#2c2a6e 0%,#4f2f78 35%,#8a3b5e 62%,#c8481f 85%,#dd5a12 100%)}
+.sun{position:absolute;left:690px;top:420px;width:440px;height:440px;margin:-220px;border-radius:50%;background:radial-gradient(circle,#ffe6a0 0%,#ffc76a 25%,rgba(250,160,70,.6) 42%,rgba(240,120,40,0) 68%)}
+svg.hills{position:absolute;left:0;bottom:0}
+.icon{position:absolute;left:70px;top:140px;width:220px;height:220px;border-radius:44px;overflow:hidden;box-shadow:0 18px 40px rgba(20,10,50,.45)}
+.icon img{width:100%;height:100%}
+.txt{position:absolute;left:334px;top:156px;color:#fff}
+h1{font-size:74px;font-weight:800;letter-spacing:-1px;line-height:1}
+p{font-size:27px;font-weight:700;color:#ffd9a8;margin-top:18px}
+.chips{display:flex;gap:10px;margin-top:22px}
+.chips span{font-size:18px;font-weight:800;padding:7px 13px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18)}
+</style></head><body>
+<div class="bg"></div><div class="sun"></div>
+<svg class="hills" width="1024" height="140" viewBox="0 0 1024 140"><path d="M0 55 C200 25 380 65 560 45 S860 0 1024 35 V140 H0z" fill="#5a3a5c" opacity=".8"/><path d="M0 95 C220 70 420 110 640 90 S900 70 1024 85 V140 H0z" fill="#2a2246"/></svg>
+<div class="icon"><img src="../../app/src/main/assets/icon.svg"></div>
+<div class="txt"><h1>Météo Charly</h1><p id="tag"></p><div class="chips" id="chips"></div></div>
+<script>
+const L={fr:['La météo qui suit ton van.',['☀️ Météo','🌙 Dormir','💧 Eau','🧭 Bouger']],
+en:['The weather that follows your van.',['☀️ Weather','🌙 Sleep','💧 Water','🧭 Move on']]}[location.hash.slice(1)||'fr'];
+tag.textContent=L[0];chips.innerHTML=L[1].map(x=>'<span>'+x+'</span>').join('');
+</script></body></html>

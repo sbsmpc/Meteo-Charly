@@ -134,7 +134,7 @@ Les textes et les images viennent de `fastlane/metadata/android/` : les copier d
 | Image de présentation | `images/featureGraphic.png` | 1024 × 500 | ✓ |
 | Captures téléphone | `images/phoneScreenshots/1.png` à `6.png` | 2 à 8, rapport ≤ 2:1 | 6, en 1080 × 1920 |
 
-- **Captures** : `node tools/store-screenshots.js` les refait, avec de vraies données réseau et des spots fictifs (« Spot exemple »). L'app n'existe qu'en français : la fiche anglaise reprend les mêmes captures, et sa description le dit (« The app itself is in French »). Ordre : 1 météo d'un spot, 2 Dormir, 3 Bouger, 4 Eau sur la carte, 5 thème sombre, 6 « Je dois partir » sur la carte.
+- **Captures** : `node tools/store-screenshots.js` les refait, avec de vraies données réseau et des spots fictifs (« Spot exemple ») ; `--en` produit celles de la fiche anglaise, app et spots d'exemple en anglais (« Sample spot »). L'image de présentation se refait avec `node design/fiche/render.js`, dans les deux langues. Ordre : 1 météo d'un spot, 2 Dormir, 3 Bouger, 4 Eau sur la carte, 5 thème sombre, 6 « Je dois partir » sur la carte.
 - **Captures tablette** : facultatives ; sans elles, la fiche ne met pas l'app en avant sur tablette, rien de plus.
 - **Catégorie** : **Météo**. *Voyages et infos locales* est l'alternative, mais la concurrence y est plus forte et l'app y serait moins identifiable.
 - **Tags** (5 au plus, choisis dans la liste de Google) : ceux qui parlent de météo, de prévisions, de camping, de voyage et de cartes.
@@ -164,7 +164,7 @@ La description du Store met déjà ces fonctions en avant : hors connexion, GPX,
 ### Pays de distribution
 Play Console › Production (et chaque piste de test) › **Pays et régions**. Proposition : **tous les pays**.
 - Les prévisions Open-Meteo et la carte OpenStreetMap sont mondiales ; les aires et points d'eau intégrés couvrent l'Europe.
-- L'app n'existe qu'en français pour l'instant (#81) : la fiche anglaise le dit.
+- L'app est disponible en français et en anglais (#81) ; l'espagnol est en cours (#120).
 - Aucune restriction légale connue (pas de paiement, pas de contenu réglementé).
 
 Alternative prudente pour le test fermé (#47) : France, Belgique, Suisse, Luxembourg, Canada, puis tous les pays en production.
