@@ -68,7 +68,7 @@ Tap one: the map changes right away behind it, and so does the preview. **Show t
 
 The label above the forecast always tells you which layer is shown; tap it to change.
 
-**The Weather button follows the layer.** Its icon becomes the layer's (wind, rain, solar…), and a place's card shows that criterion in large type: with **Wind**, speed and direction; with **Rain**, probability, amount and time window; with **Solar**, the day's output. Temperature moves to the tiles, the hourly strip shows the same criterion, and the **Wind layer ›** label reopens the layers. **Weather** and **Temp.** keep the temperature large; Discover, Water points and Aires keep the last weather layer.
+**The Weather button follows the layer.** Its icon becomes the layer's (wind, rain, solar…), and a place's card shows that criterion in large type: with **Wind**, speed and direction; with **Rain**, probability, amount and time window; with **Solar**, the day's output. Temperature moves to the tiles, the hourly strip shows the same criterion, and the **Wind layer ›** label reopens the layers. **Weather** and **Temp.** keep the temperature large; Discover, Water points and Aires keep the last weather layer. The first time you tap Weather, a short welcome screen explains it.
 
 ## 📏 Expand or shrink a panel {#panneau}
 

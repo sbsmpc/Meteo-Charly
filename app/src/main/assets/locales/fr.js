@@ -406,6 +406,16 @@ CharlyI18n.add('fr', {
   'focus.pill': 'Calque {layer}',
   'focus.pill.aria': 'Calque {layer} affiché, changer de calque',
   'focus.rainWindow': 'de {from} à {to}',
+  'wxIntro.kicker': 'NOUVEAU · BOUTON MÉTÉO',
+  'wxIntro.title': 'Choisis ce qui compte : le bouton Météo suit.',
+  'wxIntro.text':
+    'Vent, pluie, soleil… Le calque choisi change l’icône du bouton et ce que la fiche d’un lieu met en grand.',
+  'wxIntro.step1': '<b>Choisis un calque</b> : le bouton rond aux losanges, à droite de la carte.',
+  'wxIntro.step2':
+    '<b>Le critère passe en grand</b> : Vent → vitesse et direction, Pluie → le créneau, Solaire → la production du jour.',
+  'wxIntro.step3': '<b>La frise suit aussi</b> : glisse sur les heures pour trouver le bon moment.',
+  'wxIntro.help': '📖 Tout savoir sur les calques',
+  'wxIntro.today': 'aujourd’hui',
   'app.copyGps': '📋 Copier GPS',
   'app.edit': '✎ Modifier',
   'app.spotActions': '••• Actions du spot',
