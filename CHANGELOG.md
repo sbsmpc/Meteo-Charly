@@ -1,6 +1,7 @@
 # Historique des versions publiques
 
 ## 4.8.7 (en préparation)
+- **Chercher autour d'un lieu** (#168) : chaque résultat de la barre de recherche (ville, spot, adresse) porte un bouton **🔎 Autour**. La pastille « Autour de : … » se pose, avec un rayon de 2, 5, 10 ou 20 km et trois choix seulement, ce dont le van a besoin : **💧 Eau**, **♻️ Vidange**, **🚐 Aire**. Les résultats sont numérotés, triés par distance à ce lieu et visibles sur la carte ; un résultat ouvre sa fiche. Taper « eau près de Gap » pose le lieu tout seul. **Changer** garde ce qu'on cherche, le **✕** revient à la recherche normale. La recherche se limite à notre base de lieux (intégrée, sans réseau) et à tes spots ; les aires interdites au gabarit du véhicule sont écartées, comme dans Bouger.
 - **Eau : la carte cadre et suit les propositions, comme Dormir** (#169) : à l'arrivée des trois points d'eau (ou de vidange), la carte se cadrait pendant que le panneau montait encore, et des gouttes restaient cachées dessous. Elle se cadre maintenant sur la place finale du panneau et se recadre si sa taille change. Panneau réduit, glisser d'une proposition à l'autre recentre la carte sur celle du milieu et met sa goutte en évidence. C'est le même comportement dans « Je dois partir » et au départ de nuit.
 
 ## 4.8.6 — Mes spots autour de moi, retour à Plus

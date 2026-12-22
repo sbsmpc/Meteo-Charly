@@ -1112,5 +1112,27 @@ CharlyI18n.add('fr', {
   'native.test.text': 'Les alertes météo arrivent bien sur ce téléphone.',
   'native.alerts.title': 'Météo Charly · seuils dépassés',
   'native.alerts.next24': 'Prévisions · prochaines 24 h',
-  'native.alerts.more': { one: '+{n} lieu', other: '+{n} lieux' }
+  'native.alerts.more': { one: '+{n} lieu', other: '+{n} lieux' },
+  // #168 : chercher autour d'un lieu précis.
+  'around.button': 'Autour',
+  'around.button.aria': 'Chercher autour de {name}',
+  'around.placeholder': 'Que cherches-tu autour ?',
+  'around.anchor': 'Autour de : {name}',
+  'around.clear.aria': 'Ne plus chercher autour de {name}',
+  'around.change': 'Changer',
+  'around.change.aria': 'Choisir un autre lieu autour duquel chercher',
+  'around.what': 'QUE CHERCHES-TU ?',
+  'around.byDistance': '{what} · par distance à {name}',
+  'around.loading': 'Charly fouille autour de {name}…',
+  'around.none': 'Rien trouvé à moins de {km}\u00a0km.',
+  'around.wider': 'Élargir à {km}\u00a0km',
+  'around.error': 'Recherche indisponible pour le moment (connexion ?)',
+  'around.seeOnMap': { one: 'Voir le lieu sur la carte', other: 'Voir les {n} sur la carte' },
+  'around.resolving': 'Je cherche « {name} »…',
+  'around.unknownPlace': 'Lieu introuvable : « {name} ».',
+  'around.plain': 'Chercher « {q} » tel quel',
+  'around.what.aria': 'Ce que tu cherches',
+  'around.onlyThese': 'Autour d’un lieu, Charly cherche l’eau, la vidange et les aires, rien d’autre. Pour « {q} », un vrai annuaire fera mieux.',
+  'around.cats.dump': 'Vidanges',
+  'around.cats.aire': 'Aires et parkings camping-car'
 });

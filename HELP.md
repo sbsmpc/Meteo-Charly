@@ -10,13 +10,25 @@ Au premier lancement, Charly te demande ta position. Touche **« Autoriser la lo
 
 L'écran se lit de haut en bas :
 
-- **La barre de recherche**, en haut : tape une ville, une adresse, le nom d'un de tes spots ou des coordonnées GPS.
+- **La barre de recherche**, en haut : tape une ville, une adresse, le nom d'un de tes spots ou des coordonnées GPS. Elle cherche aussi [autour d'un lieu](#autour).
 - **La carte**, au milieu : déplace-la avec un doigt, zoome en écartant deux doigts.
 - **Les boutons ronds** à droite de la carte : les calques, afficher ou masquer tes spots, et **◎ Ma position**.
 - **Le panneau** blanc, en bas : les prévisions ou les réponses de Charly.
 - **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Bouger** (la grosse pastille au centre), **Eau** et **Plus**. Chaque onglet répond à une question ; l'onglet actif colore son icône (soleil, lune, goutte). **Plus** ouvre le menu : ton véhicule, ton solaire, l'aide, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** (un van phares allumés) et propose tout de suite un lieu de nuit.
 
 > 💡 Charly rouvre toujours sur l'onglet que tu utilisais la dernière fois.
+
+## 🔎 Chercher autour d'un lieu {#autour}
+
+De l'eau près du spot de ce soir, une vidange avant Gap, une aire autour d'Annecy : la barre de recherche cherche aussi **autour d'un lieu précis**, même loin de toi. Charly n'est pas un annuaire : il cherche ce dont le van a besoin, **💧 Eau**, **♻️ Vidange** et **🚐 Aire**, rien d'autre.
+
+- Tape une ville, un de tes spots ou une adresse : chaque résultat porte un bouton **🔎 Autour**. Touche-le : la pastille **« Autour de : … »** s'affiche au-dessus de la liste.
+- Choisis **💧 Eau**, **♻️ Vidange** ou **🚐 Aire** (aires de camping-car et parkings autorisés).
+- Règle le rayon (**2**, **5**, **10** ou **20 km**). Les résultats sont triés par distance **à ce lieu**, pas à toi. Touche un résultat pour ouvrir sa fiche ; **Voir sur la carte** les place, numérotées, autour du lieu choisi.
+- Plus rapide : tape directement **« eau près de Gap »** (ou « vidange autour de… », « aire à côté de… »). Charly pose le lieu et cherche tout de suite.
+- **Changer** choisit un autre lieu en gardant ce que tu cherches ; le **✕** de la pastille revient à la recherche normale.
+
+> 💡 Charly cherche dans sa base de lieux, intégrée à l'app, et dans **tes spots** (ceux qui parlent d'eau ou de vidange, ou de type aire ou parking) : ça marche même sans réseau. Comme dans Bouger, une aire trop basse ou interdite au poids de ton véhicule n'est pas proposée.
 
 ## ☀️ La météo d'un lieu {#meteo}
 
