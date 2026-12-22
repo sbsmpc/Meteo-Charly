@@ -38,8 +38,33 @@
     water: [tr('universe.water'), tr('universe.water.title')],
     energy: [tr('universe.energy'), tr('universe.energy.title')]
   };
+  // #174 : le bouton Météo prend l'icône du calque météo affiché ; Découvrir, Points d'eau et Aires gardent le dernier.
+  const NAV_ICONS = {
+    weather:
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>',
+    temperature: '<path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9v7M17 6h2M17 9h2"/>',
+    rain: '<path d="M7 15h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
+    wind: '<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17h6"/>',
+    gust: '<path d="M2 8h12a3 3 0 1 0-3-3"/><path d="M2 12h17a2.5 2.5 0 1 1-2.5 2.5"/><path d="M2 16h9a2.5 2.5 0 1 1-2.5 2.5"/><path d="M20 4l1.5-1.5M21.5 8H23"/>',
+    cloud: '<path d="M6.5 18h11a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6 1.8A3.6 3.6 0 0 0 6.5 18z"/>',
+    sun: '<path d="M7 16a5 5 0 0 1 10 0z"/><path d="M2.5 16h19M12 4.5v3M5.2 7.7l2 2M18.8 7.7l-2 2M2.5 12.5h2.5M19 12.5h2.5M8 20h8"/>',
+    solar:
+      '<path d="M3.5 20l2-8h13l2 8z"/><path d="M4.5 16h15M9.5 12l-1 8M14.5 12l1 8"/><circle cx="17.5" cy="5" r="2"/><path d="M17.5 1.5v.6M21 5h-.6M14.6 2.6l.4.4M20.4 2.6l-.4.4"/>'
+  };
+  let wx = 'weather';
+  function syncWeatherNav() {
+    const b = $('exploreNav');
+    if (b.dataset.layer === wx) return;
+    b.dataset.layer = wx;
+    b.querySelector('svg').innerHTML = NAV_ICONS[wx];
+    if (wx === 'weather') b.removeAttribute('aria-label');
+    else b.setAttribute('aria-label', tr('nav.weather') + ' · ' + Charly.layerShort(wx));
+  }
   function update() {
     Charly.layerMode = window.charlyLayerMode = mode;
+    if (mode in NAV_ICONS) wx = mode;
+    Charly.wxLayer = wx; // #175 : le panneau des prévisions met ce critère en avant
+    syncWeatherNav();
     document.body.classList.toggle('discovery-mode', mode === 'discovery');
     // 3.9 : points d'eau et aires partagent la mise en page de l'univers Services.
     document.body.classList.toggle('water-mode', mode === 'waterpoints' || mode === 'aires');
@@ -290,6 +315,9 @@
         ? tr('menu.solar.sub')
         : tr('menu.solar.today', { kwh: CharlyI18n.num(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
   });
+  // #175 : le panneau met la production du jour en avant quand le calque Solaire est affiché.
+  Charly.solarKwh = d => WeatherLayers.energy(d?.radiation, settings.wp, settings.efficiency);
+  Charly.solarSetup = () => tr('solar.setup', { wp: settings.wp, eff: settings.efficiency });
   Charly.solarCard = data => {
     const box = h('section', 'solar-card');
     const header = h('div', 'solar-head');

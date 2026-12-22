@@ -1592,6 +1592,26 @@ msgctxt "app.clouds"
 msgid "Nuages"
 msgstr ""
 
+msgctxt "app.temp"
+msgid "Température"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "focus.pill"
+msgid "Calque {layer}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "focus.pill.aria"
+msgid "Calque {layer} affiché, changer de calque"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "focus.rainWindow"
+msgid "de {from} à {to}"
+msgstr ""
+
 msgctxt "app.copyGps"
 msgid "📋 Copier GPS"
 msgstr ""
