@@ -1,12 +1,23 @@
-<p><b>The weather that follows your van.</b> Free and open-source app, no account, no ads, made for vanlifers, motorhome travellers and nomads. The app itself is in French.</p>
+<p><b>The weather that follows your van.</b> Free and open-source app, no account, no ads, made for vanlifers, motorhome travellers and nomads. A living weather map, your own spots, and straight answers to the evening questions. Available in English and French.</p>
 
+<p><b>One bar, four questions</b></p>
 <ul>
-<li>☀️ <b>Weather</b>: hourly and 7-day forecasts (temperature, rain, wind, gusts, clouds, sunshine) on a living map, with sunshine and solar-potential layers.</li>
-<li>🌙 <b>Sleep</b>: finds motorhome areas, campsites and allowed car parks around you, reads tonight's weather (gusts, rain, cold, morning sun) and suggests a podium of three, favouring places in the direction you travel.</li>
-<li>💧 <b>Water</b>: the three nearest water points or dump stations, numbered on the map, with a "free only" filter. Motorhome areas and dump stations for all of Europe are built in and work offline.</li>
-<li>🧭 <b>Move</b>: a verdict, not a ranking. Your current weather is the baseline and each spot must be worth the drive. And when you have to leave anyway: "I must leave", with the suggestions on the map.</li>
+<li>☀️ <b>Weather</b>: hourly and 7-day forecasts (temperature, rain, wind, gusts, clouds, sunshine) on a map that takes on the light of the hour, with animated wind and sunshine and solar-potential layers. The Weather button follows the layer you pick: choose Wind and a place's card shows wind speed and direction first.</li>
+<li>🌙 <b>Sleep</b>: "Where do we sleep tonight?" Charly looks for motorhome areas, campsites and allowed car parks around you, reads the night's weather (gusts, rain, cold, morning sun) and suggests a podium of three. It favours places in the direction you travel.</li>
+<li>💧 <b>Water</b>: the three nearest water points or dump stations, numbered on the map, with a "Free" filter. Motorhome areas, car parks and dump stations for all of Europe are built into the app and work offline.</li>
+<li>🧭 <b>Move</b>: a verdict, not a ranking. The weather here is the baseline, and each spot must be worth the drive: "Move! 35 min away, +6 h of sun" or "Stay." And when you have to leave anyway: "I must leave", with the suggestions on the map.</li>
 </ul>
 
-<p>Your own spots (long press on the map, GPS or any coordinate format) with an icon per type and a € badge for paid ones, up to 6 photos each kept on the phone, sharing via WhatsApp, Signal or SMS, GPX import and export, vehicle height and weight warnings.</p>
+<p><b>Your spots</b></p>
+<ul>
+<li>Add them with a long press on the map, at your position or by coordinates (any format, Google Maps links included); categories, lists, favourites and places to avoid.</li>
+<li>An icon and a colour per type (area, campsite, car park, nature…), and a € badge on paid spots.</li>
+<li>Up to 6 photos per spot, kept on the phone; share a spot via WhatsApp, Signal or SMS.</li>
+<li>Search around a place: water, dump station or motorhome area within 2 to 20 km of any town or spot, from the built-in places and your own spots.</li>
+<li>GPX import and export; your spots' forecasts are kept for offline use.</li>
+<li>Your vehicle's height and weight: a warning when a barrier or a limit is in the way.</li>
+</ul>
 
-<p><b>Privacy</b>: no account, no ads, no trackers. Your spots and settings stay on your phone. Data from open services: Open-Meteo, OpenStreetMap (OpenFreeMap, Postpass), Photon, Wikipedia.</p>
+<p><b>Privacy</b>: no account, no ads, no trackers. Your spots and settings stay on your phone. Data comes from open services: Open-Meteo, OpenStreetMap (via OpenFreeMap and Postpass), Photon, Wikipedia.</p>
+
+<p>The sky never signed a contract: always check on site.</p>

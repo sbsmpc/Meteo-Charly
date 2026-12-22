@@ -15,7 +15,7 @@ Où les déposer : Play Console, **Fiche principale du Play Store** (rubrique Pr
 | `foldable/3-interieur-4x3-dormir.png` | 4:3 | 2400 × 1800 | intérieur à plat : le podium de Dormir |
 | `foldable/4-exterieur-10x16-eau.png` | 10:16 | 1080 × 1728 | extérieur replié : Eau |
 
-Les mêmes images servent pour la fiche anglaise (l'app y est montrée en français, comme les captures téléphone).
+La fiche anglaise a ses propres captures, app en anglais, dans `foldable-en/` (mêmes noms de fichiers) : `node tools/store-screenshots.js --foldable --en`. Si Open-Meteo refuse (429), `--meteo-simulee` génère des prévisions vraisemblables ; la carte et les lieux restent réels (c'est le cas des captures anglaises de décembre 2026).
 
 Pour les refaire (vraie carte, spots d'exemple fictifs) :
 
