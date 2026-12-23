@@ -320,7 +320,7 @@ const spotSub = d => {
   if (d.avoid) return tr('app.avoid') + ' · ' + d.country;
   const t = SpotTypes.of(d); // #36 : type, payant, favori
   return [
-    t.emoji + ' ' + (d.category || tr('app.spot')),
+    t.emoji + ' ' + (SpotTypes.catLabel(d.category) || tr('app.spot')),
     d.country,
     d.paid ? tr('app.paid') : null,
     d.favorite ? tr('app.favorite') : null

@@ -111,5 +111,23 @@ const SpotTypes = (() => {
     return { width: c.width, height: c.height, data: g.getImageData(0, 0, c.width, c.height).data };
   }
 
-  return { TYPES, AVOID, NONE, of, ofCategory, iconName, draw, norm };
+  /* #142 : les catégories proposées en pastilles. La valeur enregistrée reste le français (reconnue ci-dessus, et
+     par Dormir et Eau) ; l'appli affiche son nom traduit, et un nom traduit saisi redevient la valeur française. */
+  const CATS = [
+    ['Nature', '🌲', 'discovery.cat.nature'],
+    ['Aire de camping-car', '🚐', 'spots.cat.aire'],
+    ['Camping', '⛺', 'night.kind.camping'],
+    ['Parking', '🅿️', 'spots.cat.parking'],
+    ['Visite', '🏛️', 'spots.cat.visit'],
+    ['Service', '🔧', 'spots.cat.service']
+  ];
+  const same = (a, b) => norm(a).trim() === norm(b).trim();
+  const preset = v => (v ? CATS.find(([value, , key]) => same(v, value) || same(v, tr(key))) : null);
+  // En français, la valeur s'affiche telle quelle (« Aire de camping-car », plus précis que la pastille « Aire »).
+  const catLabel = v => {
+    const c = preset(v);
+    return c && CharlyI18n.lang !== 'fr' ? tr(c[2]) : c ? c[0] : v || '';
+  };
+  const catValue = v => preset(v)?.[0] ?? String(v || '').trim();
+  return { TYPES, AVOID, NONE, CATS, of, ofCategory, iconName, draw, norm, catLabel, catValue };
 })();
