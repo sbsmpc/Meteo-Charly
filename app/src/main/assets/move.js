@@ -410,9 +410,18 @@
     dlg.classList.toggle('move-intro-on', on);
     if (!on) return;
     // Sans spot, Bouger n'a rien à comparer : on dit comment en ajouter.
-    if (SPOTS.some(d => !d.avoid)) $('moveIntroSpots').innerHTML = SPOTS_LINE;
-    else $('moveIntroSpots').replaceChildren(h('span', null, '◆'), h('span', null, tr('move.introNoSpot')));
+    syncIntroSpots();
     dlg.scrollTop = 0;
+  }
+  // #187 : avec les aires intégrées, Bouger a de quoi comparer même sans aucun spot.
+  function syncIntroSpots() {
+    const li = $('moveIntroSpots');
+    if (withAires) {
+      const t = h('span');
+      t.innerHTML = tr('move.introAires');
+      li.replaceChildren(h('span', null, '◆'), t);
+    } else if (SPOTS.some(d => !d.avoid)) li.innerHTML = SPOTS_LINE;
+    else li.replaceChildren(h('span', null, '◆'), h('span', null, tr('move.introNoSpot')));
   }
   function dismissIntro() {
     store.set(INTRO_SEEN, true);
@@ -550,7 +559,7 @@
     } else {
       const r = p.runnerUp;
       const why = !p.compared
-        ? SPOTS.some(d => !d.avoid)
+        ? SPOTS.some(d => !d.avoid) || withAires
           ? tr('move.noneInRange', { drive: M.duration(3.5) })
           : tr('move.noSpotYet')
         : r && Math.round(r.gain * 2) / 2 > 0 // #44 : un gain arrondi à 0 ne fait pas « 0 bonne heure »
@@ -917,9 +926,10 @@
     let word, sentence;
     if (!b) {
       word = tr('move.forced.none');
-      sentence = SPOTS.some(d => !d.avoid)
-        ? tr('move.forced.noneInRange', { drive: M.duration(3.5) })
-        : tr('move.forced.noSpotYet');
+      sentence =
+        SPOTS.some(d => !d.avoid) || withAires
+          ? tr('move.forced.noneInRange', { drive: M.duration(3.5) })
+          : tr('move.forced.noSpotYet');
     } else {
       const v = { name: b.d.name, drive: M.duration(b.drive), facts: b.facts.join(', ') },
         c = !b.stats
@@ -1135,15 +1145,27 @@
           h('span', 'move-vs ' + (o.vs || 'none'), tr(o.nextDay ? 'move.vs.tomorrow' : 'move.vs.' + (o.vs || 'none')))
         );
       const go = btn('primary', tr('app.goThere'), () => navigateTo(o.d), tr('move.goTo', { name: o.d.name }));
-      const see = btn('', tr('move.seeWeather'), () => openSpot(o.d), tr('move.seeWeather.aria', { name: o.d.name }));
+      const see = btn(
+        '',
+        tr('move.seeWeather'),
+        () => (o.d.aire ? openAire(o.d) : openSpot(o.d)),
+        tr('move.seeWeather.aria', { name: o.d.name })
+      );
       if (p.verdict === 'forced') card.onclick = e => !e.target.closest('button') && focusOption(i);
       const onSite = o.stats
         ? tr('common.colon', { name: tr(o.nextDay ? 'move.onSiteTomorrow' : 'move.onSite'), text: brief(o.stats) })
         : tr('move.noForecastThere');
       const actions = h('div', 'move-actions');
       actions.append(go, see);
+      if (o.d.aire) {
+        card.classList.add('move-aire');
+        actions.append(
+          btn('move-adopt', tr('aires.adopt'), () => adoptAire(o), tr('move.adopt.aria', { name: o.d.name }))
+        );
+      }
       card.append(
         head,
+        ...(o.d.aire ? [h('span', 'move-found', tr('move.found.' + o.d.aire.kind))] : []),
         h('strong', 'move-name', o.d.name),
         metaLine(
           (o.d.country ? o.d.country + ' · ' : '') +
@@ -1417,6 +1439,56 @@
       '.';
   }
 
+  /* ---------- #187 : les aires intégrées comme candidates (utile dès le premier lancement) ---------- */
+  // Règle du propriétaire, pour le quota Open-Meteo : au plus les 50 aires les plus proches du départ, en plus de
+  // tes spots. Aires et parkings autorisés seulement (pas les vidanges), gabarit du véhicule respecté, à plus de
+  // 3 km et à moins de 3 h 30 de route ; celles déjà adoptées sont déjà dans tes spots.
+  const AIRES_MAX = 50;
+  let withAires = store.get('charly-move-aires', true) !== false;
+  function nearestAires(from) {
+    const adopted = Charly.aires?.adopted || (() => null);
+    return (Charly.aires?.places || [])
+      .filter(p => p.kind === 'aire' || p.kind === 'parking')
+      .filter(p => !(typeof Vehicle === 'object' && Vehicle.problems(p).length))
+      .map(p => ({ p, km: M.distance(from, p) }))
+      .filter(x => x.km >= 3 && x.km <= M.MAX_KM && !adopted(x.p))
+      .sort((a, b) => a.km - b.km)
+      .slice(0, AIRES_MAX)
+      .map(({ p, km }) => ({
+        d: { id: 'aire:' + p.lat.toFixed(5) + ',' + p.lon.toFixed(5), name: p.name, lat: p.lat, lon: p.lon, aire: p },
+        km
+      }));
+  }
+  const airesBtn = $('moveAires');
+  const syncAires = () => airesBtn.setAttribute('aria-pressed', String(withAires));
+  syncAires();
+  airesBtn.onclick = () => {
+    withAires = !withAires;
+    store.set('charly-move-aires', withAires);
+    syncAires();
+    syncIntroSpots();
+    run();
+  };
+  function adoptAire(o) {
+    close();
+    Charly.aires.adopt(o.d.aire);
+  }
+  // « Voir la météo » d'une aire : la fiche météo du lieu, cadrée avec le point de départ (#182).
+  function openAire(d) {
+    const from = origin,
+      chosen = when;
+    close();
+    day = chosen;
+    hour = chosen ? 12 : new Date().getHours();
+    followNow = !chosen;
+    syncControls();
+    if (activeUniverse()) $('weatherMode').click();
+    selectPlace(
+      { lat: d.lat, lon: d.lon, name: d.name, sub: tr('move.found.' + d.aire.kind), kind: 'search' },
+      { from }
+    );
+  }
+
   async function run(auto = false) {
     stop();
     clearTrip();
@@ -1430,14 +1502,20 @@
     const id = runId;
     controller = new AbortController();
     const signal = controller.signal;
-    const spots = SPOTS.filter(d => !d.avoid)
+    if (withAires && Charly.aires) await Charly.aires.load();
+    if (id !== runId) return;
+    const mine = SPOTS.filter(d => !d.avoid)
       .map(d => ({ d, km: M.distance(origin, d) }))
       .filter(x => x.km <= M.MAX_KM);
+    const aires = withAires ? nearestAires(origin) : [];
+    const spots = [...mine, ...aires];
     const here = { lat: origin.lat, lon: origin.lon };
-    const pending = [here, ...spots.map(x => x.d)].filter(c => stale(c, FRESH_MOVE));
+    // Tes spots d'abord : si le quota Open-Meteo coupe en route, ils ont déjà leur prévision.
+    const pending = [here, ...mine.map(x => x.d), ...aires.map(x => x.d)].filter(c => stale(c, FRESH_MOVE));
     const unique = [...new Map(pending.map(c => [key(c), c])).values()];
     dlg.classList.add('move-busy');
     status.textContent = tr('move.looking', { n: spots.length });
+    if (aires.length) status.textContent += ' ' + tr('move.withAires', { n: aires.length });
     progress.hidden = !unique.length;
     progress.max = unique.length || 1;
     progress.value = 0;
@@ -1528,6 +1606,7 @@
       critStatus(crit) +
       ' · ' +
       tr('move.compared', { n: p.compared }) +
+      (p.comparedAires ? ' ' + tr('move.withAires', { n: p.comparedAires }) : '') +
       capNote(cap) +
       (offline ? ' · ' + tr('move.offlineSaved') : '') +
       '.';

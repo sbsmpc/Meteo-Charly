@@ -150,7 +150,7 @@ Motorhome areas, car parks and dump stations for all of Europe are **built into 
 
 ![Bouger: the verdict](aide/bouger.jpg)
 
-Tap **Bouger**. Charly compares the weather here with your spots up to 3 h 30 away, and gives **a verdict**:
+Tap **Bouger**. Charly compares the weather here with your spots **and the 50 nearest built-in aires and parkings**, up to 3 h 30 away, and gives **a verdict**:
 
 - **"Bouge !"** (move!): one of your spots is worth the drive, and Charly tells you how many good-weather hours you gain.
 - **"Reste."** (stay): the road would bring you nothing, enjoy.
@@ -178,7 +178,7 @@ Have to leave anyway? Tap **🚐 Je dois partir** (I must leave): Charly suggest
 
 **At night** (9 pm to 6 am), moved on or woken by noisy neighbours: tap **🌙 Délogé ? Partir maintenant** (moved on? leave now). Charly no longer looks for tomorrow's sun but for **the nearest place to sleep**, more than 3 km away: your night spots (bivouac, aire, car park, or a favourite), then the motorhome areas and car parks built into the app. The screen turns dark, with a big **🧭 Y aller** (go there). It all works **without a network**; with one, the night weather of the suggested places is updated (gusts, rain, temperature). A rough night forecast there moves a place behind the others.
 
-> 💡 Bouger compares **your spots**: the richer your list, the smarter Charly gets.
+> 💡 Even with no spots at all, Bouger has something to compare thanks to the built-in aires (OpenStreetMap, your vehicle's size respected; dump stations are left out). At equal gain, **your spots come first**. A winning aire shows "🚐 Aire found by Charly" and a **＋ Add to my spots** button. The **🚐 + aires** chip takes them out of the comparison (your choice is kept). To spare the weather quota, Charly only asks for the 50 nearest.
 
 ## 🔔 Alerts {#alertes}
 

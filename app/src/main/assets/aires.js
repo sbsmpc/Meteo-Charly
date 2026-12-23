@@ -277,6 +277,20 @@
     }
   }
 
+  // Adopter : le lieu devient un de tes spots (formulaire prérempli). Aussi depuis Bouger (#187).
+  function adopt(p) {
+    const k = D.kind(p.kind),
+      f = D.facts(p);
+    Charly.addSpotAt(
+      p.lat,
+      p.lon,
+      p.name,
+      k.category,
+      [k.label + (f.length ? ' · ' + f.join(' · ') : ''), tr('aires.sourceLine', { url: osmUrl(p) })].join('\n'),
+      false,
+      D.has(p, 'paid') && !D.has(p, 'free')
+    );
+  }
   /* ---------- Fiche d'un lieu ---------- */
   function detail(p) {
     listOpen = false;
@@ -315,17 +329,7 @@
           })
         : btn('primary', tr('aires.adopt'), () => {
             dlg.close();
-            Charly.addSpotAt(
-              p.lat,
-              p.lon,
-              p.name,
-              k.category,
-              [k.label + (f.length ? ' · ' + f.join(' · ') : ''), tr('aires.sourceLine', { url: osmUrl(p) })].join(
-                '\n'
-              ),
-              false,
-              D.has(p, 'paid') && !D.has(p, 'free')
-            );
+            adopt(p);
           }),
       btn('', tr('aires.navigate'), () => navigateTo(p)),
       btn('', tr('app.share'), () => sharePlace({ ...p, description: k.label })), // retours 4.3 : à la place de Météo
@@ -409,6 +413,8 @@
   Charly.aires = {
     load,
     detail,
+    adopt,
+    adopted,
     get places() {
       return places;
     },

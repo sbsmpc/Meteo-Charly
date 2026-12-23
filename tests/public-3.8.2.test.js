@@ -23,6 +23,7 @@ const shots = process.env.CHARLY_SHOTS;
       r.fulfill({ contentType: 'application/javascript', body: 'const destinations = [];' })
     );
     await page.addInitScript(() => {
+      localStorage.setItem('charly-move-aires', 'false'); // #187 : ce test porte sur tes spots seuls
       localStorage.setItem('charly-reduce-motion', 'true');
       window.CharlyBridge = { configureAlerts() {}, appearance() {} };
     });

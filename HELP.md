@@ -148,7 +148,7 @@ Les aires, parkings et vidanges de toute l'Europe sont **intégrés à l'app** :
 
 ![Bouger : le verdict](aide/bouger.jpg)
 
-Touche **Bouger**. Charly compare la météo d'ici avec celle de tes spots, jusqu'à 3 h 30 de route, et donne **un verdict** :
+Touche **Bouger**. Charly compare la météo d'ici avec celle de tes spots **et des 50 aires et parkings intégrés les plus proches**, jusqu'à 3 h 30 de route, et donne **un verdict** :
 
 - **« Bouge ! »** : un de tes spots vaut la route, et Charly dit combien d'heures de beau temps tu y gagnes.
 - **« Reste. »** : la route ne t'apporterait rien, profite.
@@ -176,7 +176,7 @@ Tu dois partir quoi qu'il arrive ? Touche **🚐 Je dois partir** : Charly te pr
 
 **De nuit** (de 21 h à 6 h), délogé ou réveillé par un voisin bruyant : touche **🌙 Délogé ? Partir maintenant**. Charly ne cherche plus le soleil de demain mais **le lieu de nuit le plus proche**, à plus de 3 km : tes spots de nuit (bivouac, aire, parking, ou en favori), puis les aires et parkings intégrés à l'app. L'écran passe en sombre, avec un gros **🧭 Y aller**. Tout marche **sans réseau** ; avec du réseau, la météo de la nuit des lieux proposés se met à jour (rafales, pluie, température). Une nuit agitée prévue là-bas fait passer un lieu derrière les autres.
 
-> 💡 Bouger compare **tes spots** : plus ta liste est riche, plus Charly est malin.
+> 💡 Même sans aucun spot, Bouger a de quoi comparer grâce aux aires intégrées (OpenStreetMap, gabarit de ton véhicule respecté ; les vidanges n'en font pas partie). À gain égal, **tes spots passent devant**. Une aire qui gagne porte « 🚐 Aire découverte par Charly » et un bouton **＋ Adopter** pour l'ajouter à tes spots. La puce **🚐 + aires** les retire de la comparaison (ton choix est gardé). Pour ménager le quota météo, Charly n'interroge que les 50 plus proches.
 
 ## 🔔 Alertes {#alertes}
 
