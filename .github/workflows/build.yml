@@ -121,8 +121,15 @@ jobs:
       # Signé avec la clé éphémère : à installer pour essayer, jamais à publier.
       - name: Compilation de la variante d'essai
         run: |
+          # #203 : l'icône de Charly test (fond vert, bandeau « TEST ») est à jour de son générateur, présente dans
+          # l'APK d'essai et absente de l'app officielle (compilée juste avant).
+          python3 design/icones/build-test.py && git diff --exit-code app/src/variant-test
+          A2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          vert() { "$A2" dump xmltree --file 'res/drawable/$ic_launcher_background__0.xml' "$1" | grep -qi ff0b3d33; }
+          ! vert build/meteo-charly-non-signe.apk || { echo "::error::L'app officielle a pris l'icône de Charly test."; exit 1; }
           METEO_VARIANT=test bash build.sh
-          test "$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump packagename build/meteo-charly.apk)" = fr.meteoch.charly.test
+          test "$("$A2" dump packagename build/meteo-charly.apk)" = fr.meteoch.charly.test
+          vert build/meteo-charly.apk || { echo "::error::Charly test n'a pas son icône."; exit 1; }
       - name: APK d'essai
         uses: actions/upload-artifact@v6
         with:

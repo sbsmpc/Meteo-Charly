@@ -8,7 +8,16 @@ JAR="$SDK/platforms/android-36/android.jar"
 # Clean only generated files; never remove the signing key.
 rm -rf build/classes build/dex
 mkdir -p build/classes build/dex
-"$TOOLS/aapt2" compile --dir app/src/main/res -o build/res.zip
+# #203 : la variante d'essai a sa propre icône (fond vert, bandeau « TEST ») : ses dessins remplacent ceux de l'app
+# dans une copie des ressources. design/icones/build-test.py les régénère depuis l'icône officielle.
+RES=app/src/main/res
+if [[ "${METEO_VARIANT:-}" == test ]]; then
+  RES=build/res-test
+  rm -rf "$RES" && cp -R app/src/main/res "$RES"
+  cp app/src/variant-test/res/drawable/ic_launcher_*.xml "$RES/drawable/"
+  grep -q 'build-test.py' "$RES/drawable/ic_launcher_foreground.xml" || { echo "Icône de Charly test introuvable." >&2; exit 1; }
+fi
+"$TOOLS/aapt2" compile --dir "$RES" -o build/res.zip
 # METEO_VARIANT=test : APK d'essai installable À CÔTÉ de l'app officielle (autre identifiant, nom « Charly test »,
 # données séparées). Sans cela, Android le prend pour une mise à jour de l'app installée et le refuse.
 MANIFEST=app/src/main/AndroidManifest.xml
