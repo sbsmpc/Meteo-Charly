@@ -209,6 +209,12 @@ input:focus-visible {
   font-size: 13px;
   font-weight: 800;
 }
+.results .r-hint {
+  margin: 2px 4px 8px;
+  color: var(--muted, #5b6b80);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
 .results .r-all {
   justify-content: space-between;
   margin-top: 6px;
