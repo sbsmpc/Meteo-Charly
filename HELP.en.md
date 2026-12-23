@@ -106,13 +106,21 @@ Then **Save spot**. Country, lists and description wait under **Country, lists, 
 
 On a spot's card, **📷** takes a photo and **🖼️** adds one from the gallery: up to 6 photos per spot, kept on the phone.
 
+### I'm here: your visits {#visites}
+
+Under the title of one of your spots' cards, **📍 I'm here** notes today's visit, and the line next to it shows the last one ("Last visit 12 August 2026 · 3 visits"). The button becomes **✓ Visited today**; a second tap the same day undoes it. One visit per day is enough: coming back in the evening doesn't count twice.
+
+When your position puts you **less than 300 m** from one of your spots, Charly asks "Are you at …?": **📍 I'm here** notes the visit, **Not now** leaves it, and Charly won't ask again that day for that spot. Nothing is ever noted without your tap.
+
+On a **built-in area**, I'm here opens adding the place to your spots, with today's visit already noted. In a spot's editor, **My visits** lists your dates: **✕** removes one, **＋ Add a date** notes an earlier stay. Charly also keeps the weather of the moment with the visit: it will help Charly learn what you like. Visits travel with the GPX export.
+
 ### Your list of spots {#mes-spots}
 
 ![The Mes spots list](aide/mes-spots.jpg)
 
 The green **★** in the search bar opens **Mes spots** (my spots), your whole list. It starts with what is around you: the spots **nearest** to your position (otherwise to the chosen place or the map centre), numbered, with their distance and, when the forecast is already loaded, the weather for this hour. The **mini-map** at the top places the first six around you: tap a number to find that spot in the list. Tap the empty search field on the map: your nearest favourites and recently viewed spots show up too, ready to open.
 
-The chips sort (**Near me**, **A → Z** by country then name) or filter in one tap (**★ Favourites**, **⛔ To be avoided**). **Search and filter** unfolds the name search and the country, category and list filters; it shows how many filters are on. A spot's **⋮** shows its actions: favourite, open in the GPS app, edit, delete.
+The chips sort (**🗓️ Visited** from the latest visit down to spots never visited, **Near me**, **A → Z** by country then name) or filter in one tap (**★ Favourites**, **⛔ To be avoided**). **Search and filter** unfolds the name search and the country, category and list filters; it shows how many filters are on. A spot's **⋮** shows its actions: favourite, open in the GPS app, edit, delete.
 
 The **⋯** at the top holds the rest: **import** or **export a GPX file**, **share the list** shown, **add a place to avoid**, and **"Apply filters to the map too"** to show only the selection on the map. **＋ Add a spot** stays at the bottom of the screen.
 

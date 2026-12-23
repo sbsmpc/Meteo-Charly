@@ -104,13 +104,21 @@ Puis **Enregistrer le spot**. Pays, listes et description attendent sous **Pays,
 
 Sur la fiche d'un spot, **📷** prend une photo et **🖼️** en ajoute depuis la galerie : jusqu'à 6 photos par spot, gardées sur le téléphone.
 
+### J'y suis : tes visites {#visites}
+
+Sous le titre de la fiche d'un de tes spots, **📍 J'y suis** note ta visite du jour, et la ligne d'à côté rappelle la dernière (« Dernière visite 12 août 2026 · 3 visites »). Le bouton devient **✓ Vu aujourd'hui** ; un second toucher le même jour annule. Une visite par jour suffit : revenir le soir ne compte pas double.
+
+Quand ta position te place **à moins de 300 m** d'un de tes spots, Charly propose « Tu es à … ? » : **📍 J'y suis** note la visite, **Pas maintenant** la laisse, et il ne redemande pas ce jour-là pour ce spot. Rien n'est jamais noté sans ton toucher.
+
+Sur une **aire intégrée**, J'y suis ouvre l'ajout du lieu à tes spots, avec la visite du jour déjà notée. Dans l'éditeur d'un spot, **Mes visites** liste tes dates : **✕** en retire une, **＋ Ajouter une date** note un passage d'avant. Charly garde aussi la météo du moment avec la visite : elle lui servira à apprendre ce que tu aimes. Les visites partent avec l'export GPX.
+
 ### La liste de tes spots {#mes-spots}
 
 ![La liste Mes spots](aide/mes-spots.jpg)
 
 La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. Elle commence par ce qui t'entoure : les spots **les plus proches** de ta position (à défaut, du lieu choisi ou du centre de la carte), numérotés, avec leur distance et, si la prévision est déjà là, la météo de l'heure. La **mini-carte** du haut place les six premiers autour de toi : touche un numéro pour retrouver le spot dans la liste. Touche le champ de recherche vide de la carte : tes favoris les plus proches et tes spots vus récemment s'affichent aussi, prêts à ouvrir.
 
-Les pastilles trient (**Près de moi**, **A → Z** par pays puis par nom) ou filtrent d'un toucher (**★ Favoris**, **⛔ À éviter**). **Rechercher et filtrer** déplie la recherche par nom et les filtres par pays, catégorie ou liste ; le nombre de filtres actifs s'y affiche. Le **⋮** d'un spot montre ses actions : favori, ouvrir dans le GPS, modifier, supprimer.
+Les pastilles trient (**🗓️ Visités** de la plus récente visite aux spots jamais visités, **Près de moi**, **A → Z** par pays puis par nom) ou filtrent d'un toucher (**★ Favoris**, **⛔ À éviter**). **Rechercher et filtrer** déplie la recherche par nom et les filtres par pays, catégorie ou liste ; le nombre de filtres actifs s'y affiche. Le **⋮** d'un spot montre ses actions : favori, ouvrir dans le GPS, modifier, supprimer.
 
 Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX**, **partager la liste** affichée, **ajouter un lieu à éviter**, et **« Filtres aussi sur la carte »** pour ne voir que la sélection sur la carte. **＋ Ajouter un spot** reste en bas de l'écran.
 

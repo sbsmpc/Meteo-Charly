@@ -278,7 +278,7 @@
   }
 
   // Adopter : le lieu devient un de tes spots (formulaire prérempli). Aussi depuis Bouger (#187).
-  function adopt(p) {
+  function adopt(p, visit = false) {
     const k = D.kind(p.kind),
       f = D.facts(p);
     Charly.addSpotAt(
@@ -288,7 +288,8 @@
       k.category,
       [k.label + (f.length ? ' · ' + f.join(' · ') : ''), tr('aires.sourceLine', { url: osmUrl(p) })].join('\n'),
       false,
-      D.has(p, 'paid') && !D.has(p, 'free')
+      D.has(p, 'paid') && !D.has(p, 'free'),
+      visit ? { visits: [{ d: Visits.today(), wx: Charly.wxSnapshot?.(p) }] } : {}
     );
   }
   /* ---------- Fiche d'un lieu ---------- */
@@ -321,7 +322,18 @@
     a.rel = 'noopener';
     content.append(a);
     const actions = h('div', 'water-actions');
+    // #202 : « J'y suis » sur une aire intégrée : la visite d'un spot déjà adopté, sinon l'ajout à tes spots.
+    const here = mine && Visits.visitedToday(mine);
     actions.append(
+      btn('visit-btn' + (here ? ' done' : ''), here ? tr('visits.done') : tr('visits.here'), () => {
+        if (mine) {
+          Charly.toggleVisit?.(mine.id);
+          detail(p);
+        } else {
+          dlg.close();
+          adopt(p, true);
+        }
+      }),
       mine
         ? btn('', tr('aires.mySpot'), () => {
             dlg.close();

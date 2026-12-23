@@ -124,7 +124,10 @@
     if (from) {
       for (const d of filtered) d._km = CharlyHeading.distance(from, d);
       filtered.sort((a, b) => a._km - b._km);
-    } else filtered.sort((a, b) => a.country.localeCompare(b.country, 'fr') || a.name.localeCompare(b.name, 'fr'));
+    } else if (sortMode === 'visits')
+      // #202 : la visite la plus récente d'abord ; les spots jamais visités ensuite, par nom.
+      filtered.sort((a, b) => lastDay(b).localeCompare(lastDay(a)) || a.name.localeCompare(b.name, 'fr'));
+    else filtered.sort((a, b) => a.country.localeCompare(b.country, 'fr') || a.name.localeCompare(b.name, 'fr'));
     syncListChips();
     $('spotCount').textContent =
       tr('spots.count', { n: filtered.length, total: SPOTS.length }) +
@@ -140,7 +143,7 @@
     }
     let country = null;
     filtered.forEach((d, n) => {
-      if (!from && country !== d.country) {
+      if (!from && sortMode !== 'visits' && country !== d.country) {
         country = d.country;
         list.append(h('h3', 'spot-group', country));
       }
@@ -168,6 +171,8 @@
       if (from) meta.append(h('b', 'spot-km', km(d._km)), ' · ');
       meta.append([catLabel(d.category), ...(d.lists || [])].filter(Boolean).join(' · ') || d.country);
       text.append(name, meta);
+      const seen = Visits.badge(d, sortMode === 'visits');
+      if (seen) text.append(seen);
       if (d.avoid) text.append(h('small', 'avoid-tag', tr('spots.avoidTag')));
       if (d.description) text.append(h('small', 'spot-desc', d.description));
       main.append(ic, text);
@@ -225,7 +230,9 @@
   /* ---------- #161 : autour de moi ---------- */
   const PINS = 6; // numérotés sur la mini-carte et dans la liste
   // Lu dès ici : le premier rendu peut précéder la lecture des autres filtres plus bas.
-  let sortMode = (store.get('charly-spot-filters', {}) || {}).sort === 'name' ? 'name' : 'near';
+  let sortMode = ['name', 'visits'].includes((store.get('charly-spot-filters', {}) || {}).sort)
+    ? store.get('charly-spot-filters', {}).sort
+    : 'near';
   function origin() {
     if (typeof userMarker !== 'undefined' && userMarker) {
       const p = userMarker.getLngLat();
@@ -290,6 +297,7 @@
   function syncListChips() {
     $('spotSortNear').setAttribute('aria-pressed', String(sortMode === 'near'));
     $('spotSortName').setAttribute('aria-pressed', String(sortMode === 'name'));
+    $('spotSortVisits').setAttribute('aria-pressed', String(sortMode === 'visits'));
     $('spotFavChip').setAttribute('aria-pressed', String($('spotFavoriteFilter').checked));
     $('spotAvoidChip').setAttribute('aria-pressed', String(kindFilter === 'avoid'));
     const n = [
@@ -377,6 +385,7 @@
   };
   $('spotSortNear').onclick = () => setSort('near');
   $('spotSortName').onclick = () => setSort('name');
+  $('spotSortVisits').onclick = () => setSort('visits');
   $('spotFavChip').onclick = () => {
     $('spotFavoriteFilter').checked = !$('spotFavoriteFilter').checked;
     $('spotFavoriteFilter').dispatchEvent(new Event('change'));
@@ -449,6 +458,63 @@
       $(id).removeAttribute('aria-invalid');
       $('spotError').textContent = '';
     });
+  /* ---------- #202 : mes visites ---------- */
+  let editVisits = [];
+  const lastDay = d => d.visits?.[0]?.d || '';
+  function renderVisits() {
+    const box = $('spotVisits');
+    box.replaceChildren(
+      ...editVisits.map((v, i) => {
+        const chip = h('span', 'visit-date', Visits.long(v.d) + ' ');
+        chip.append(
+          btn(
+            'visit-x',
+            '✕',
+            () => {
+              editVisits.splice(i, 1);
+              renderVisits();
+            },
+            tr('visits.remove.aria', { date: Visits.long(v.d) })
+          )
+        );
+        return chip;
+      })
+    );
+    $('spotVisitsNote').textContent = editVisits.length
+      ? tr('visits.count', { n: editVisits.length }) +
+        (editVisits.length > 1 ? ' · ' + tr('visits.first', { date: Visits.long(editVisits.at(-1).d) }) : '')
+      : tr('visits.empty');
+    $('spotVisitDate').max = Visits.today();
+  }
+  $('spotVisitAdd').onclick = () => {
+    const i = $('spotVisitDate');
+    i.value = '';
+    try {
+      i.showPicker();
+    } catch {
+      i.hidden = false;
+      i.focus();
+    }
+  };
+  $('spotVisitDate').onchange = e => {
+    const v = e.target.value;
+    if (!v || v > Visits.today()) return;
+    editVisits = SpotData.visits([...editVisits, { d: v }]);
+    e.target.hidden = true;
+    renderVisits();
+  };
+  // Fiche du spot et proposition GPS : « J'y suis » note aujourd'hui ; un second toucher le même jour l'annule.
+  Charly.toggleVisit = (id, wx) => {
+    const d = SPOTS.find(x => x.id === id);
+    if (!d) return;
+    const today = Visits.today(),
+      had = (d.visits || []).some(v => v.d === today),
+      visits = had
+        ? d.visits.filter(v => v.d !== today)
+        : SpotData.visits([{ d: today, wx: wx || Charly.wxSnapshot?.(d) }, ...(d.visits || [])]);
+    if (persist(SPOTS.map(x => (x.id === id ? { ...x, visits } : x))))
+      status(had ? tr('visits.removed') : tr('visits.added'), 3000);
+  };
   function openEditor(d = null, fromManager = false) {
     editing = d?.id || null;
     returnToManager = fromManager;
@@ -467,6 +533,8 @@
     $('spotFavorite').checked = !!d?.favorite;
     $('spotAvoid').checked = !!d?.avoid;
     $('spotPaid').checked = !!d?.paid;
+    editVisits = SpotData.visits(d?.visits);
+    renderVisits();
     $('categorySuggestions').replaceChildren(
       ...[
         ...new Set([
@@ -533,7 +601,8 @@
       lists: $('spotLists').value.split(','),
       favorite: $('spotFavorite').checked,
       avoid: $('spotAvoid').checked,
-      paid: $('spotPaid').checked
+      paid: $('spotPaid').checked,
+      visits: editVisits
     };
     // novalidate : la WebView Android n'affiche pas les bulles de « required », l'envoi échouait sans un mot.
     // #142 : un message par oubli, dans l'ordre de l'écran (Où ? puis Quoi ?), et le curseur sur le premier.
@@ -640,8 +709,9 @@
   }
   $('spotPickOk').onclick = () => stopPicking(map.getCenter());
   $('spotPickCancel').onclick = () => stopPicking();
-  Charly.addSpotAt = (lat, lon, name = '', category = '', description = '', avoid = false, paid = false) =>
-    openEditor({ lat, lon, name, category, description, avoid, paid }, false);
+  // #202 : extra.visits, pour une aire intégrée qu'on adopte en touchant « J'y suis ».
+  Charly.addSpotAt = (lat, lon, name = '', category = '', description = '', avoid = false, paid = false, extra = {}) =>
+    openEditor({ lat, lon, name, category, description, avoid, paid, visits: extra.visits }, false);
   Charly.toggleFavorite = id => persist(SPOTS.map(x => (x.id === id ? { ...x, favorite: !x.favorite } : x)));
   Charly.editSpot = id => {
     const d = SPOTS.find(x => x.id === id);
@@ -750,8 +820,10 @@
         updated = 0;
       // 3.5 : la question n'est posée que si des spots déjà présents ont des métadonnées à restaurer.
       const restore =
-        points.some(d => (d.category || d.favorite || d.avoid || d.lists?.length) && SpotData.duplicate(next, d)) &&
-        (await ask(tr('spots.restore.ask'), tr('spots.restore.ok'), tr('spots.restore.skip')));
+        points.some(
+          d =>
+            (d.category || d.favorite || d.avoid || d.lists?.length || d.visits?.length) && SpotData.duplicate(next, d)
+        ) && (await ask(tr('spots.restore.ask'), tr('spots.restore.ok'), tr('spots.restore.skip')));
       for (const d of points) {
         if (SpotData.duplicate(next, d)) {
           dupes++;
@@ -763,7 +835,8 @@
               favorite: d.favorite,
               avoid: d.avoid || next[i].avoid,
               paid: d.paid,
-              lists: d.lists
+              lists: d.lists,
+              visits: SpotData.mergeVisits(next[i].visits, d.visits)
             };
             updated++;
           }

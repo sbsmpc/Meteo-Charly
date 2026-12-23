@@ -1140,7 +1140,9 @@
         </div>
         <div id="spotMiniMap" class="spots-map" hidden></div>
         <div class="spots-chips" role="group" aria-label="Trier et filtrer" data-i18n-aria="spots.chips.aria">
-          <button id="spotSortNear" type="button" class="spots-chip" aria-pressed="true" data-i18n="spots.sort.near">
+          <button id="spotSortVisits" type="button" class="spots-chip" aria-pressed="false" data-i18n="visits.sort">
+            🗓️ Visités</button
+          ><button id="spotSortNear" type="button" class="spots-chip" aria-pressed="true" data-i18n="spots.sort.near">
             Près de moi</button
           ><button id="spotSortName" type="button" class="spots-chip" aria-pressed="false" data-i18n="spots.sort.name">
             A → Z</button
@@ -1244,6 +1246,13 @@
               ><span data-i18n="app.avoidShort">À éviter</span></label
             >
           </div>
+        </section>
+        <section class="add-step visit-step" aria-labelledby="spotStepVisits">
+          <h3 id="spotStepVisits"><span class="add-num" aria-hidden="true">4</span><span data-i18n="visits.title">Mes visites</span></h3>
+          <div id="spotVisits" class="visit-dates"></div>
+          <button id="spotVisitAdd" type="button" class="visit-add" data-i18n="visits.addDate">＋ Ajouter une date</button>
+          <input id="spotVisitDate" type="date" class="visit-date-input" hidden aria-label="Date de la visite" data-i18n-aria="visits.date.aria" />
+          <p id="spotVisitsNote" class="visit-note"></p>
         </section>
         <details id="spotMoreBox" class="add-more">
           <summary data-i18n="spots.more">Pays, listes, description</summary>
@@ -1524,6 +1533,7 @@
     <script src="./heading.js"></script>
     <script src="./app.js"></script>
     <script src="./layers-ui.js"></script>
+    <script src="./visits.js"></script>
     <script src="./spots.js"></script>
     <script src="./vehicle.js"></script>
     <script src="./travel.js"></script>

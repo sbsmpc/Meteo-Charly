@@ -36,6 +36,7 @@
     showUser(lat, lon);
     CharlyHeading.record(lat, lon);
     store.set('charly-geo-ok', true);
+    Visits.suggest(lat, lon, pos.coords.accuracy); // #202
     selectPlace({ name: tr('ui.locate'), sub: tr('app.hereNow'), lat, lon, kind: 'me' }, opt);
   }
 

@@ -1201,5 +1201,29 @@ CharlyI18n.add('fr', {
   'around.onlyThese':
     'Autour d’un lieu, Charly cherche l’eau, la vidange et les aires, rien d’autre. Pour « {q} », un vrai annuaire fera mieux.',
   'around.cats.dump': 'Vidanges',
-  'around.cats.aire': 'Aires et parkings camping-car'
+  'around.cats.aire': 'Aires et parkings camping-car',
+  // #202 : « J'y suis », mes visites
+  'visits.here': '📍 J’y suis',
+  'visits.here.aria': 'Noter que je suis à {name} aujourd’hui',
+  'visits.done': '✓ Vu aujourd’hui',
+  'visits.done.aria': 'Visite d’aujourd’hui à {name} notée : toucher pour l’annuler',
+  'visits.added': '📍 Visite notée : aujourd’hui',
+  'visits.removed': 'Visite d’aujourd’hui retirée',
+  'visits.last': 'Dernière visite',
+  'visits.count': { one: '{n} visite', other: '{n} visites' },
+  'visits.first': 'première le {date}',
+  'visits.firstTime': 'ta première ici',
+  'visits.none': 'Pas encore de visite notée',
+  'visits.seen': 'vu le {date}',
+  'visits.never': '🆕 jamais visité',
+  'visits.sort': '🗓️ Visités',
+  'visits.title': 'Mes visites',
+  'visits.addDate': '＋ Ajouter une date',
+  'visits.date.aria': 'Date de la visite',
+  'visits.remove.aria': 'Retirer la visite du {date}',
+  'visits.empty': 'Pas encore de visite. Sur la fiche du spot, touche « 📍 J’y suis » quand tu y es.',
+  'visits.ask': 'Tu es à {name} ?',
+  'visits.askAt': 'À {m} m',
+  'visits.askLast': 'dernière visite le {date}',
+  'visits.later': 'Pas maintenant'
 });
