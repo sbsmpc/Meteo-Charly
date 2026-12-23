@@ -30,7 +30,10 @@ const CharlyMove = (() => {
   // #147 : le calque affiché choisit le critère de « meilleur temps » (les autres calques gardent 'sun').
   const LAYER_WANT = { rain: 'dry', wind: 'calm', gust: 'calm', temperature: 'mild' };
   const layerWant = mode => LAYER_WANT[mode] || 'sun';
-  const critName = c => tr(c === 'dry' ? 'app.dry' : 'move.crit.' + c); // « au sec » existe déjà
+  const critName = c =>
+    c === 'mild' && typeof CharlyTastes === 'object'
+      ? tr('move.crit.mildAt', { t: CharlyTastes.get().temp }) // #193 : « douceur (24°) »
+      : tr(c === 'dry' ? 'app.dry' : 'move.crit.' + c); // « au sec » existe déjà
 
   const distance = (a, b) => {
     const rad = Math.PI / 180,
@@ -49,6 +52,11 @@ const CharlyMove = (() => {
         : tr('time.h', { h: m / 60 });
   }
 
+  /* #193 : tolérance au vent (Réglages › Mes goûts météo). Une heure est pleinement « calme » jusqu'à `from` km/h
+     de rafales, puis perd sa note sur `span` km/h. « Ça va » garde les valeurs d'origine (20, puis 40). */
+  const WIND = { low: { from: 12, span: 30 }, normal: { from: 20, span: 40 }, high: { from: 32, span: 48 } };
+  let wind = WIND.normal;
+  const setWind = level => (wind = WIND[level] || WIND.normal);
   // Une heure notée selon l'envie ; null si une donnée manque.
   function hourScore(H, i, want, ideal) {
     const t = H.temperature_2m?.[i],
@@ -63,7 +71,7 @@ const CharlyMove = (() => {
     const parts = {
       sun,
       dry: clamp(1 - Math.max(prob / 100, rain / 2)),
-      calm: clamp(1 - Math.max(0, gust - 20) / 40),
+      calm: clamp(1 - Math.max(0, gust - wind.from) / wind.span),
       warm: clamp(1 - Math.abs(t - ideal) / 12)
     };
     const w = WANTS[want] || WANTS.sun;
@@ -352,6 +360,8 @@ const CharlyMove = (() => {
     ORDER,
     layerWant,
     critName,
+    setWind,
+    WIND,
     MAX_KM,
     AIRE_HANDICAP,
     END

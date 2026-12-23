@@ -51,10 +51,8 @@
     if (o.side) el.append(' ', h('span', 'night-side ' + o.side, tr('night.' + o.side)));
     return el;
   }
-  const ideal = () => {
-    const t = +store.get('charly-compare-prefs', {})?.temp; // température idéale réglée en 3.4, gardée
-    return Number.isFinite(t) && t >= 5 && t <= 35 ? t : 22;
-  };
+  // #193 : température idéale et tolérance au vent, réglées dans Réglages › Mes goûts météo.
+  const ideal = () => CharlyTastes.get().temp;
 
   function press(group, attr, value) {
     for (const b of $(group).querySelectorAll('button'))
@@ -1492,6 +1490,7 @@
   async function run(auto = false) {
     stop();
     clearTrip();
+    M.setWind(CharlyTastes.get().wind);
     if (!origin) {
       status.textContent = tr('move.noOriginHelp');
       return;

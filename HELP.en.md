@@ -168,6 +168,8 @@ Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explai
 | Wind, Gusts | **shelter from the wind** |
 | Temp. | **mild temperatures** (close to your ideal temperature, 22° by default) |
 
+**Your tastes**: in **Plus › Réglages › My weather tastes**, set your **ideal temperature** (10 to 32°) and how you feel about **wind** ("I avoid it", "It's fine", "I love it"). Bouger uses them to rate each hour: mildness aims at your temperature (the Criterion line shows it, "mild temperatures (24°)"), and gusts count more or less. Everything stays on your phone.
+
 **Travel direction**: like Dormir, Bouger, "Je dois partir" and the night departure put spots **dans ton sens** (ahead of you) first; a spot **en arrière** (behind you) must bring half a good hour more. The status line shows it ("🧭 Cap sud ↓").
 
 The verdict sentence puts first what matters for that criterion ("gusts 25 instead of 60 km/h"). "Je dois partir", Water and the night departure do not depend on the layer.
