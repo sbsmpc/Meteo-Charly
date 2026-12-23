@@ -154,12 +154,13 @@ assert.equal(u.searchParams.get('lang'), 'fr');
     await page.locator('#query').click();
     const quick = () => page.$$eval('#results > *', els => els.map(e => e.innerText.replace(/\s*\n\s*/g, ' | ')));
     assert.deepEqual(await quick(), [
+      'Tape une ville, une adresse, un nom de spot ou des coordonnées GPS.',
       'MES FAVORIS',
       '★ | Col | France · 8 km',
       '★ | Plage | France · 41 km',
       'VUS RÉCEMMENT',
       '🕘 | Aire | France · 11 km',
-      'Tous mes spots · 4 | ›'
+      'Voir mes 4 spots | ›'
     ]);
     await page.locator('#results button', { hasText: 'Col' }).click();
     await page.waitForFunction(() => selected && selected.spotId === 'f2');
@@ -170,7 +171,7 @@ assert.equal(u.searchParams.get('lang'), 'fr');
       'disparu'
     ]);
     await page.evaluate(() => closePlace());
-    // « Tous mes spots » et la pastille ★ de la barre ouvrent la liste.
+    // « Voir mes spots » et la pastille ★ de la barre ouvrent la liste.
     await page.locator('#query').click();
     await page.locator('#results .r-all').click();
     assert.equal(await page.evaluate(() => $('spotManager').open && $('results').hidden), true);
