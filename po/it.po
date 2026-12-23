@@ -4816,3 +4816,110 @@ msgstr "Scarichi"
 msgctxt "around.cats.aire"
 msgid "Aires et parkings camping-car"
 msgstr "Aree e parcheggi camper"
+
+msgctxt "visits.here"
+msgid "📍 J’y suis"
+msgstr "📍 Sono qui"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "visits.here.aria"
+msgid "Noter que je suis à {name} aujourd’hui"
+msgstr "Segna che oggi sono a {name}"
+
+msgctxt "visits.done"
+msgid "✓ Vu aujourd’hui"
+msgstr "✓ Visitato oggi"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "visits.done.aria"
+msgid "Visite d’aujourd’hui à {name} notée : toucher pour l’annuler"
+msgstr "Visita di oggi a {name} segnata: tocca per annullarla"
+
+msgctxt "visits.added"
+msgid "📍 Visite notée : aujourd’hui"
+msgstr "📍 Visita segnata: oggi"
+
+msgctxt "visits.removed"
+msgid "Visite d’aujourd’hui retirée"
+msgstr "Visita di oggi rimossa"
+
+msgctxt "visits.last"
+msgid "Dernière visite"
+msgstr "Ultima visita"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "visits.count"
+msgid "{n} visite"
+msgid_plural "{n} visites"
+msgstr[0] "{n} visita"
+msgstr[1] "{n} visite"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "visits.first"
+msgid "première le {date}"
+msgstr "la prima il {date}"
+
+msgctxt "visits.firstTime"
+msgid "ta première ici"
+msgstr "la tua prima volta qui"
+
+msgctxt "visits.none"
+msgid "Pas encore de visite notée"
+msgstr "Ancora nessuna visita segnata"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "visits.seen"
+msgid "vu le {date}"
+msgstr "visitato il {date}"
+
+msgctxt "visits.never"
+msgid "🆕 jamais visité"
+msgstr "🆕 mai visitato"
+
+msgctxt "visits.sort"
+msgid "🗓️ Visités"
+msgstr "🗓️ Visitati"
+
+msgctxt "visits.title"
+msgid "Mes visites"
+msgstr "Le mie visite"
+
+msgctxt "visits.addDate"
+msgid "＋ Ajouter une date"
+msgstr "＋ Aggiungi una data"
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "visits.date.aria"
+msgid "Date de la visite"
+msgstr "Data della visita"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "visits.remove.aria"
+msgid "Retirer la visite du {date}"
+msgstr "Rimuovi la visita del {date}"
+
+msgctxt "visits.empty"
+msgid "Pas encore de visite. Sur la fiche du spot, touche « 📍 J’y suis » quand tu y es."
+msgstr "Ancora nessuna visita. Nella scheda dello spot, tocca «📍 Sono qui» quando ci sei."
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "visits.ask"
+msgid "Tu es à {name} ?"
+msgstr "Sei a {name}?"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "visits.askAt"
+msgid "À {m} m"
+msgstr "A {m} m"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "visits.askLast"
+msgid "dernière visite le {date}"
+msgstr "ultima visita il {date}"
+
+msgctxt "visits.later"
+msgid "Pas maintenant"
+msgstr "Non ora"

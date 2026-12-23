@@ -328,6 +328,12 @@ const spotSub = d => {
     .filter(Boolean)
     .join(' · ');
 };
+// #202 : la météo de l'heure sur un lieu, si elle est en cache, gardée avec la visite (apprentissage, #193).
+Charly.wxSnapshot = p => {
+  const rec = p && cached.get(key(p)),
+    w = rec && Date.now() - rec.at < KEEP ? at(rec.data, 0, new Date().getHours()) : null;
+  return w ? { t: w.t, code: w.code, wind: w.wind, rainP: w.rainP } : undefined;
+};
 function spotPlace(i) {
   const d = SPOTS[i];
   return {
@@ -1315,6 +1321,11 @@ function renderPlace(message) {
   const parts = [head];
   if (p.avoid)
     parts.push(h('div', 'avoid-banner', tr('app.avoidPlace') + (p.description ? ' · ' + p.description : '')));
+  // #202 : « J'y suis », sous le titre, pour tes spots (pas les lieux à éviter).
+  if (p.kind === 'spot' && !p.avoid && typeof Visits !== 'undefined') {
+    const d = SPOTS.find(x => x.id === p.spotId);
+    if (d) parts.push(Visits.row(d));
+  }
   if (p.kind === 'spot' && Charly.photos) parts.push(Charly.photos.strip(p.spotId)); // #34
   if (rec) {
     const old = Date.now() - rec.at > FRESH;

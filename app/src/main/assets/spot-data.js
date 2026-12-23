@@ -29,9 +29,29 @@ const SpotData = (() => {
       favorite: d.favorite === true,
       avoid: d.avoid === true,
       paid: d.paid === true, // 3.9 (#9) : décoché = gratuit
-      lists: Array.isArray(d.lists) ? [...new Set(d.lists.map(x => clean(x, 80)).filter(Boolean))].slice(0, 50) : []
+      lists: Array.isArray(d.lists) ? [...new Set(d.lists.map(x => clean(x, 80)).filter(Boolean))].slice(0, 50) : [],
+      visits: visits(d.visits)
     };
   }
+  /* #202 : visites, une par jour (« 2026-08-12 »), la plus récente d'abord. La météo du jour (wx) est gardée quand
+     l'app l'avait : elle servira à apprendre ce que tu aimes (#193). Une date seule (ancien format, GPX) est acceptée. */
+  const DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  const num = v => (Number.isFinite(+v) && v !== null && v !== '' ? Math.round(+v * 10) / 10 : undefined);
+  function visits(a) {
+    if (!Array.isArray(a)) return [];
+    const by = new Map();
+    for (const v of a) {
+      const day = typeof v === 'string' ? v : v && v.d;
+      if (typeof day !== 'string' || !DAY.test(day) || by.has(day)) continue;
+      const w = v && typeof v === 'object' && v.wx && typeof v.wx === 'object' ? v.wx : null,
+        wx = w ? { t: num(w.t), code: num(w.code), wind: num(w.wind), rainP: num(w.rainP) } : null;
+      if (wx) for (const k of Object.keys(wx)) if (wx[k] === undefined) delete wx[k];
+      by.set(day, wx && Object.keys(wx).length ? { d: day, wx } : { d: day });
+    }
+    return [...by.values()].sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 1000);
+  }
+  // Fusion à l'import (GPX) : les visites des deux côtés, sans doublon de jour.
+  const mergeVisits = (a, b) => visits([...(a || []), ...(b || [])]);
   // 3.5 : jusqu'en 3.4, UN seul spot illisible faisait recharger les spots d'origine, puis écraser
   // la sauvegarde : ajouts, favoris, catégories et lieux à éviter étaient perdus sans message.
   // Désormais les spots lisibles sont conservés et l'original est copié dans BACKUP avant toute réécriture.
@@ -153,6 +173,18 @@ const SpotData = (() => {
             '</charly:avoid>' +
             (d.paid ? '<charly:paid>true</charly:paid>' : '') +
             (d.lists || []).map(x => '<charly:list>' + xml(x) + '</charly:list>').join('') +
+            (d.visits || [])
+              .map(
+                v =>
+                  '<charly:visit' +
+                  Object.entries(v.wx || {})
+                    .map(([k, x]) => ' ' + k + '="' + x + '"')
+                    .join('') +
+                  '>' +
+                  v.d +
+                  '</charly:visit>'
+              )
+              .join('') +
             '</extensions></wpt>'
         )
         .join('\n') +
@@ -184,7 +216,11 @@ const SpotData = (() => {
         favorite: n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'favorite')[0]?.textContent === 'true',
         avoid: n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'avoid')[0]?.textContent === 'true',
         paid: n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'paid')[0]?.textContent === 'true',
-        lists: Array.from(n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'list')).map(e => e.textContent)
+        lists: Array.from(n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'list')).map(e => e.textContent),
+        visits: Array.from(n.getElementsByTagNameNS('https://meteo-charly.local/gpx', 'visit')).map(e => ({
+          d: e.textContent.trim(),
+          wx: Object.fromEntries(['t', 'code', 'wind', 'rainP'].map(k => [k, e.getAttribute(k)]))
+        }))
       };
       if (valid(d)) points.push(normalize(d, id()));
       else invalid++;
@@ -199,6 +235,8 @@ const SpotData = (() => {
     normalize,
     duplicate,
     exportGPX,
+    visits,
+    mergeVisits,
     parseGPX,
     get issue() {
       return issue;
