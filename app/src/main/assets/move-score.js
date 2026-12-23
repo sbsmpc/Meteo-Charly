@@ -139,6 +139,37 @@ const CharlyMove = (() => {
     return rows[i].h + 1;
   }
 
+  /* #192 : indice de confiance. `runs` : un calcul de Bouger par modèle météo, { verdict, gain } (gain null : modèle
+     absent ou incomplet ici). Sûr : tous disent « Bouge ! » et leurs gains restent à SPREAD bonne heure près ;
+     plutôt sûr : la majorité ; sinon incertain. Moins de 2 modèles utilisables : pas d'indice. */
+  const SPREAD = 1.5;
+  function confidence(runs) {
+    const ok = runs.filter(r => r && Number.isFinite(r.gain));
+    if (ok.length < 2) return null;
+    const yes = ok.filter(r => r.verdict === 'move'),
+      gains = yes.map(r => r.gain);
+    let level = 'doubt',
+      split = false;
+    if (yes.length === ok.length) {
+      split = Math.max(...gains) - Math.min(...gains) > SPREAD;
+      level = split ? 'likely' : 'sure';
+    } else if (yes.length > ok.length / 2) level = 'likely';
+    return { level, n: ok.length, agree: yes.length, split };
+  }
+  // Première heure (à partir de `from`) où les modèles ne sont plus d'accord sur le critère là-bas.
+  function divergeAt(seriesList, want, from) {
+    const hours = (seriesList[0] || []).map(x => x.h);
+    for (const h of hours) {
+      if (h < from) continue;
+      const votes = seriesList
+        .map(s => s.find(x => x.h === h))
+        .filter(x => x && !x.night && x.r)
+        .map(x => isGood(x, want));
+      if (votes.length >= 2 && votes.some(Boolean) && !votes.every(Boolean)) return h;
+    }
+    return null;
+  }
+
   // Ce que le spot apporte de plus qu'ici, en mots.
   // #147 : le fait qui compte pour le critère passe en premier, et son seuil est plus fin.
   const ORDER = {
@@ -350,6 +381,9 @@ const CharlyMove = (() => {
     isGood,
     goodHours,
     goodUntil,
+    confidence,
+    divergeAt,
+    SPREAD,
     GOOD,
     facts,
     distance,

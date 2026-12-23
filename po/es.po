@@ -2327,6 +2327,81 @@ msgctxt "move.crit.mildAt"
 msgid "douceur ({t}°)"
 msgstr "suavidad ({t}°)"
 
+msgctxt "move.conf.sure"
+msgid "Charly est sûr de lui"
+msgstr "Charly está seguro"
+
+msgctxt "move.conf.likely"
+msgid "Plutôt sûr"
+msgstr "Bastante seguro"
+
+msgctxt "move.conf.doubt"
+msgid "Prévision incertaine"
+msgstr "Previsión incierta"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.allAgree"
+msgid "{n} modèles météo d’accord"
+msgstr "{n} modelos meteorológicos de acuerdo"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.most"
+msgid "{agree} modèles sur {n} d’accord"
+msgstr "{agree} de {n} modelos de acuerdo"
+
+msgctxt "move.conf.gainsDiffer"
+msgid "d’accord pour partir, pas sur le gain"
+msgstr "de acuerdo en ir, no en la ganancia"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.from"
+msgid "les modèles hésitent à partir de {h}"
+msgstr "los modelos dudan a partir de las {h}"
+
+msgctxt "move.conf.disagree"
+msgid "les modèles ne voient pas la même chose"
+msgstr "los modelos no ven lo mismo"
+
+msgctxt "move.conf.detail"
+msgid "détail ›"
+msgstr "detalle ›"
+
+msgctxt "move.conf.title"
+msgid "Gain prévu par chaque modèle météo"
+msgstr "Ganancia prevista por cada modelo"
+
+msgctxt "move.conf.nothing"
+msgid "rien"
+msgstr "nada"
+
+msgctxt "move.conf.note.sure"
+msgid "Les modèles voient la même chose là-bas : tu peux y aller."
+msgstr "Los modelos ven lo mismo allí: puedes ir."
+
+msgctxt "move.conf.note.likely"
+msgid "Un modèle voit moins beau là-bas, ou un gain plus modeste. Charly garde sa proposition."
+msgstr "Un modelo ve peor tiempo allí, o menos ganancia. Charly mantiene su propuesta."
+
+msgctxt "move.conf.note.doubt"
+msgid "Les modèles ne voient pas la même chose. Charly garde sa proposition : à toi de voir si ça vaut la route."
+msgstr "Los modelos no ven lo mismo. Charly mantiene su propuesta: tú decides si vale la carretera."
+
+msgctxt "move.model.eu"
+msgid "Européen"
+msgstr "Europeo"
+
+msgctxt "move.model.de"
+msgid "Allemand"
+msgstr "Alemán"
+
+msgctxt "move.model.us"
+msgid "Américain"
+msgstr "Americano"
+
+msgctxt "move.model.fr"
+msgid "Français"
+msgstr "Francés"
+
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "move.crit.line"
 msgid "🧭 Critère : {crit} · changer ›"
