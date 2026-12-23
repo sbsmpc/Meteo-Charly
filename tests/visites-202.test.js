@@ -66,6 +66,16 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       'visit-row',
       'juste sous le titre'
     );
+    // Les messages émis (une actualisation météo peut réécrire la barre de statut juste après).
+    await page.evaluate(() => {
+      window.__said = [];
+      const say = status;
+      status = (t, ms) => {
+        window.__said.push(t);
+        say(t, ms);
+      };
+    });
+    const said = () => page.evaluate(() => window.__said.join(' | '));
     await row.locator('.visit-btn').evaluate(b => b.click());
     await page.waitForFunction(() => SPOTS[0].visits.length === 1);
     const v = await page.evaluate(() => SPOTS[0].visits[0]);
@@ -74,7 +84,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await row.locator('.visit-btn').innerText(), '✓ Vu aujourd’hui');
     assert.equal(await row.locator('.visit-btn').getAttribute('aria-pressed'), 'true');
     assert.match(await row.innerText(), /1 visite · ta première ici/);
-    assert.match(await page.locator('#status').innerText(), /Visite notée/);
+    assert.match(await said(), /Visite notée/);
     assert.equal(
       await page.evaluate(() => JSON.parse(localStorage.getItem('charly-spots-v1'))[0].visits[0].d),
       today,
@@ -83,7 +93,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await row.locator('.visit-btn').evaluate(b => b.click());
     await page.waitForFunction(() => SPOTS[0].visits.length === 0);
     assert.equal(await row.locator('.visit-btn').innerText(), '📍 J’y suis');
-    assert.match(await page.locator('#status').innerText(), /retirée/);
+    assert.match(await said(), /retirée/);
 
     // Un lieu à éviter n'a pas le bouton ; un spot déjà visité montre sa dernière visite.
     await page.evaluate(() => selectSpot(3));
