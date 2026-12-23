@@ -1885,7 +1885,8 @@ function renderResults(local, remote) {
   box.replaceChildren(...parts);
   box.hidden = false;
 }
-// #124 : champ vide touché → favoris (les plus proches de la carte), spots vus récemment, puis « Tous mes spots ».
+// #124 : champ vide touché → favoris (les plus proches de la carte), spots vus récemment, puis « Voir mes spots ».
+// #197 : une ligne d'aide en tête ; sans favori ni récent, les 3 spots les plus proches ; sans spot, « Ajouter mon premier spot ».
 function quickWx(d) {
   const rec = cached.get(key(d));
   if (!rec || Date.now() - rec.at > KEEP) return null;
@@ -1898,7 +1899,18 @@ function openSpotList() {
   $('manageSpots').click();
 }
 function renderQuickSpots() {
-  if (!SPOTS.length) return hideResults();
+  const hint = h('p', 'r-hint', tr('search.hint'));
+  if (!SPOTS.length) {
+    const add = btn('r-all r-add', null, () => {
+      hideResults();
+      $('query').blur();
+      Charly.newSpot?.();
+    });
+    add.append(h('span', null, tr('ui.welcomeAdd')), h('span', null, '›'));
+    $('results').replaceChildren(hint, add);
+    $('results').hidden = false;
+    return;
+  }
   const c = map?.getCenter(),
     here = c ? { lat: c.lat, lon: c.lng } : null,
     far = d => (here ? CharlyHeading.distance(here, d) : 0);
@@ -1921,7 +1933,7 @@ function renderQuickSpots() {
     if (wx) b.append(h('span', 'r-wx', wx));
     return b;
   };
-  const parts = [],
+  const parts = [hint],
     favs = SPOTS.filter(d => d.favorite && !d.avoid)
       .sort((a, b) => far(a) - far(b))
       .slice(0, 5),
@@ -1932,6 +1944,12 @@ function renderQuickSpots() {
       .slice(0, 3);
   if (favs.length) parts.push(h('h3', null, tr('search.favorites')), ...favs.map(d => row(d, '★', 'r-fav')));
   if (recent.length) parts.push(h('h3', null, tr('search.recent')), ...recent.map(d => row(d, '🕘', 'r-recent')));
+  if (!favs.length && !recent.length) {
+    const near = SPOTS.filter(d => !d.avoid)
+      .sort((a, b) => far(a) - far(b))
+      .slice(0, 3);
+    if (near.length) parts.push(h('h3', null, tr('search.closest')), ...near.map(d => row(d, '◆', 'r-near')));
+  }
   const all = btn('r-all', null, openSpotList);
   all.append(h('span', null, tr('search.allSpots', { n: SPOTS.length })), h('span', null, '›'));
   parts.push(all);

@@ -3957,10 +3957,18 @@ msgstr "VISTI DI RECENTE"
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "search.allSpots"
-msgid "Mon spot · {n}"
-msgid_plural "Tous mes spots · {n}"
-msgstr[0] "Il mio spot · {n}"
-msgstr[1] "Tutti i miei spot · {n}"
+msgid "Voir mon spot"
+msgid_plural "Voir mes {n} spots"
+msgstr[0] "Vedi il mio spot"
+msgstr[1] "Vedi i miei {n} spot"
+
+msgctxt "search.hint"
+msgid "Tape une ville, une adresse, un nom de spot ou des coordonnées GPS."
+msgstr "Scrivi una città, un indirizzo, il nome di uno spot o coordinate GPS."
+
+msgctxt "search.closest"
+msgid "LES PLUS PROCHES"
+msgstr "I PIÙ VICINI"
 
 msgctxt "app.avoidShort"
 msgid "À éviter"
