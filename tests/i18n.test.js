@@ -57,12 +57,12 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       return { page, errors };
     };
 
-    // 1. Téléphone en français : français. Téléphone en allemand (pas encore traduit) : anglais.
+    // 1. Téléphone en français : français. Téléphone en italien (pas encore traduit) : anglais.
     const { page, errors } = await open('fr-FR');
     const state = p => p.evaluate(() => [CharlyI18n.lang, CharlyI18n.locale, document.documentElement.lang] + '');
     assert.equal(await state(page), 'fr,fr-FR,fr');
     assert.equal(await page.evaluate(() => $('langSetting').hidden), false, 'réglage « Langue » dès deux langues');
-    const de = await open('de-DE');
+    const de = await open('it-IT');
     assert.equal(await state(de.page), 'en,en-GB,en');
     assert.equal(await de.page.locator('#exploreNav span').innerText(), 'Weather');
     // Textes envoyés à Java (notifications, messages) : ceux de la langue de l'appli, phénomènes en minuscule.
@@ -165,7 +165,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       fallback: 'Water',
       missing: 'nope.key',
       title: 'Taal',
-      options: [':Auto (phone language)', 'fr:Français', 'en:English', 'es:Español', 'nl:Nederlands'] // #120 : l'espagnol est traduit
+      options: [':Auto (phone language)', 'fr:Français', 'en:English', 'de:Deutsch', 'es:Español', 'nl:Nederlands'] // #120 : allemand et espagnol traduits
     });
     await en.page.locator('#menuOpen').click();
     await en.page.locator('#settingsOpen').click();
