@@ -5703,6 +5703,97 @@ body[data-sheet='immersive'] .sheet {
 #compareDialog.reduced :is(.move-frise-title, .move-frise-hour) {
   display: none;
 }
+/* #192 : indice de confiance, sous la phrase du verdict. */
+.move-conf {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+  margin: 10px 0 0;
+  padding: 6px 13px 6px 10px;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2a44;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.move-conf-ico {
+  grid-row: span 2;
+  font-size: 16px;
+}
+.move-conf small {
+  grid-column: 2;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b6b80;
+}
+.move-conf[data-level='likely'] strong {
+  color: #7a4a00;
+}
+.move-conf[data-level='doubt'] {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  box-shadow: none;
+  outline: 1.5px dashed rgba(255, 255, 255, 0.8);
+  outline-offset: -1.5px;
+}
+.move-conf[data-level='doubt'] small {
+  color: rgba(255, 255, 255, 0.9);
+}
+.move-conf-detail {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.move-conf-detail[hidden] {
+  display: none;
+}
+.move-conf-detail p {
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+.move-conf-row {
+  display: grid;
+  grid-template-columns: 7.5em 1fr auto;
+  gap: 8px;
+  align-items: center;
+  margin: 5px 0;
+}
+.move-conf-row b {
+  font-weight: 900;
+}
+.move-conf-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+.move-conf-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 5px;
+  background: #ffe27a;
+}
+.move-conf-detail small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  opacity: 0.9;
+}
+#compareDialog:is(.reduced, .move-reveal) :is(.move-conf, .move-conf-detail) {
+  display: none;
+}
 /* #188 : le trajet sur la carte. */
 /* Le « moment carte » : panneau abaissé au plus court, le temps de voir la flèche. */
 #compareDialog.move-reveal[open] {

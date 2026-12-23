@@ -2327,6 +2327,81 @@ msgctxt "move.crit.mildAt"
 msgid "douceur ({t}°)"
 msgstr "mild temperatures ({t}°)"
 
+msgctxt "move.conf.sure"
+msgid "Charly est sûr de lui"
+msgstr "Charly is confident"
+
+msgctxt "move.conf.likely"
+msgid "Plutôt sûr"
+msgstr "Fairly sure"
+
+msgctxt "move.conf.doubt"
+msgid "Prévision incertaine"
+msgstr "Uncertain forecast"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.allAgree"
+msgid "{n} modèles météo d’accord"
+msgstr "{n} weather models agree"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.most"
+msgid "{agree} modèles sur {n} d’accord"
+msgstr "{agree} models out of {n} agree"
+
+msgctxt "move.conf.gainsDiffer"
+msgid "d’accord pour partir, pas sur le gain"
+msgstr "they agree on going, not on the gain"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.from"
+msgid "les modèles hésitent à partir de {h}"
+msgstr "models disagree from {h}"
+
+msgctxt "move.conf.disagree"
+msgid "les modèles ne voient pas la même chose"
+msgstr "models don’t see the same thing"
+
+msgctxt "move.conf.detail"
+msgid "détail ›"
+msgstr "details ›"
+
+msgctxt "move.conf.title"
+msgid "Gain prévu par chaque modèle météo"
+msgstr "Gain forecast by each weather model"
+
+msgctxt "move.conf.nothing"
+msgid "rien"
+msgstr "none"
+
+msgctxt "move.conf.note.sure"
+msgid "Les modèles voient la même chose là-bas : tu peux y aller."
+msgstr "The models see the same thing over there: off you go."
+
+msgctxt "move.conf.note.likely"
+msgid "Un modèle voit moins beau là-bas, ou un gain plus modeste. Charly garde sa proposition."
+msgstr "One model sees worse weather there, or a smaller gain. Charly sticks to his suggestion."
+
+msgctxt "move.conf.note.doubt"
+msgid "Les modèles ne voient pas la même chose. Charly garde sa proposition : à toi de voir si ça vaut la route."
+msgstr "The models don’t see the same thing. Charly sticks to his suggestion: up to you whether it’s worth the drive."
+
+msgctxt "move.model.eu"
+msgid "Européen"
+msgstr "European"
+
+msgctxt "move.model.de"
+msgid "Allemand"
+msgstr "German"
+
+msgctxt "move.model.us"
+msgid "Américain"
+msgstr "American"
+
+msgctxt "move.model.fr"
+msgid "Français"
+msgstr "French"
+
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "move.crit.line"
 msgid "🧭 Critère : {crit} · changer ›"

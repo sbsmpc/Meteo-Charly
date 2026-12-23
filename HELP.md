@@ -166,6 +166,8 @@ Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 | Vent, Rafales | **à l'abri du vent** |
 | Temp. | la **douceur** (proche de ta température idéale, 22° par défaut) |
 
+**Les modèles sont-ils d'accord ?** Sur « Bouge ! », une pastille sous le verdict compare 4 grands modèles météo (européen, allemand, américain, français) pour ici et le spot proposé : ✅ Charly est sûr de lui, 🟡 plutôt sûr, ❔ prévision incertaine. Touche-la pour voir le gain prévu par chacun. Elle informe sans changer la proposition, et n'apparaît pas hors connexion.
+
 **Tes goûts** : dans **Plus › Réglages › Mes goûts météo**, règle ta **température idéale** (de 10 à 32°) et ton rapport au **vent** (« Je l'évite », « Ça va », « J'adore »). Bouger s'en sert pour noter chaque heure : la douceur vise ta température (la ligne Critère l'affiche, « douceur (24°) »), et les rafales comptent plus ou moins. Tout reste sur ton téléphone.
 
 **Cap du voyage** : comme Dormir, Bouger, « Je dois partir » et le départ de nuit font passer devant les spots **dans ton sens** ; un spot **en arrière** doit rapporter une demi-bonne heure de plus. Le statut l'indique (« 🧭 Cap sud ↓ »).

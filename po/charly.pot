@@ -2327,6 +2327,81 @@ msgctxt "move.crit.mildAt"
 msgid "douceur ({t}°)"
 msgstr ""
 
+msgctxt "move.conf.sure"
+msgid "Charly est sûr de lui"
+msgstr ""
+
+msgctxt "move.conf.likely"
+msgid "Plutôt sûr"
+msgstr ""
+
+msgctxt "move.conf.doubt"
+msgid "Prévision incertaine"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.allAgree"
+msgid "{n} modèles météo d’accord"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.most"
+msgid "{agree} modèles sur {n} d’accord"
+msgstr ""
+
+msgctxt "move.conf.gainsDiffer"
+msgid "d’accord pour partir, pas sur le gain"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.conf.from"
+msgid "les modèles hésitent à partir de {h}"
+msgstr ""
+
+msgctxt "move.conf.disagree"
+msgid "les modèles ne voient pas la même chose"
+msgstr ""
+
+msgctxt "move.conf.detail"
+msgid "détail ›"
+msgstr ""
+
+msgctxt "move.conf.title"
+msgid "Gain prévu par chaque modèle météo"
+msgstr ""
+
+msgctxt "move.conf.nothing"
+msgid "rien"
+msgstr ""
+
+msgctxt "move.conf.note.sure"
+msgid "Les modèles voient la même chose là-bas : tu peux y aller."
+msgstr ""
+
+msgctxt "move.conf.note.likely"
+msgid "Un modèle voit moins beau là-bas, ou un gain plus modeste. Charly garde sa proposition."
+msgstr ""
+
+msgctxt "move.conf.note.doubt"
+msgid "Les modèles ne voient pas la même chose. Charly garde sa proposition : à toi de voir si ça vaut la route."
+msgstr ""
+
+msgctxt "move.model.eu"
+msgid "Européen"
+msgstr ""
+
+msgctxt "move.model.de"
+msgid "Allemand"
+msgstr ""
+
+msgctxt "move.model.us"
+msgid "Américain"
+msgstr ""
+
+msgctxt "move.model.fr"
+msgid "Français"
+msgstr ""
+
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "move.crit.line"
 msgid "🧭 Critère : {crit} · changer ›"

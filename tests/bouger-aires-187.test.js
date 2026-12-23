@@ -35,7 +35,8 @@ const SUNNY = ['A1', 'V1'];
       r.fulfill({ json: { version: 1, generated: '2026-12-18', rows: ROWS } })
     );
     let calls = 0;
-    page.on('request', r => r.url().includes('api.open-meteo.com') && calls++);
+    // Les prévisions des lieux ; la requête multi-modèles de l'indice de confiance (#192) est comptée à part.
+    page.on('request', r => r.url().includes('api.open-meteo.com') && !r.url().includes('models=') && calls++);
     await page.addInitScript(() => {
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 8 }));
       localStorage.setItem('charly-reduce-motion', 'true');

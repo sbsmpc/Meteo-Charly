@@ -1437,6 +1437,157 @@
       '.';
   }
 
+  /* ---------- #192 : indice de confiance : les grands modèles météo sont-ils d'accord ? ---------- */
+  // Seulement au verdict « Bouge ! », pour ici et le spot gagnant : une requête (2 lieux × 4 modèles), en cache une
+  // heure, lancée après l'affichage. Chaque modèle refait le calcul de Bouger ; l'indice informe, il ne décide pas.
+  const MODELS = [
+    { id: 'ecmwf_ifs025', flag: '🇪🇺', key: 'eu' },
+    { id: 'icon_seamless', flag: '🇩🇪', key: 'de' },
+    { id: 'gfs_seamless', flag: '🇺🇸', key: 'us' },
+    { id: 'meteofrance_seamless', flag: '🇫🇷', key: 'fr' }
+  ];
+  const MODEL_VARS = [
+    'temperature_2m',
+    'weather_code',
+    'wind_gusts_10m',
+    'precipitation_probability',
+    'precipitation',
+    'cloud_cover',
+    'is_day'
+  ];
+  const confCache = new Map();
+  // La réponse donne chaque variable suffixée par le modèle (temperature_2m_icon_seamless…) : une prévision par modèle,
+  // au format habituel. Un modèle qui ne couvre pas le lieu (valeurs vides) est écarté. Sans probabilité de pluie
+  // (certains modèles n'en ont pas), on la déduit de la pluie prévue.
+  function perModel(j, id) {
+    const H = j?.hourly;
+    if (!H || !Array.isArray(H.time)) return null;
+    const hourly = { time: H.time };
+    for (const v of MODEL_VARS) {
+      const a = H[v + '_' + id] ?? H[v];
+      if (Array.isArray(a)) hourly[v] = a;
+    }
+    if (!hourly.temperature_2m?.some(v => v != null)) return null;
+    if (!hourly.precipitation_probability?.some(v => v != null))
+      hourly.precipitation_probability = (hourly.precipitation || []).map(r =>
+        r == null ? null : r >= 1 ? 80 : r >= 0.3 ? 60 : r > 0 ? 30 : 5
+      );
+    return { hourly, offset: j.utc_offset_seconds ?? 0 };
+  }
+  async function modelForecasts(a, z, signal) {
+    const k = key(a) + '|' + key(z),
+      c = confCache.get(k);
+    if (c && Date.now() - c.at < FRESH_MOVE) return c.list;
+    const q = new URLSearchParams({
+      latitude: [a, z].map(c => c.lat.toFixed(4)).join(','),
+      longitude: [a, z].map(c => c.lon.toFixed(4)).join(','),
+      hourly: MODEL_VARS.join(','),
+      models: MODELS.map(m => m.id).join(','),
+      forecast_days: '3',
+      timezone: 'auto'
+    });
+    const r = await fetch(API + '?' + q, { signal: withTimeout(signal, 20000) });
+    if (!r.ok) throw Error('HTTP ' + r.status);
+    const raw = await r.json(),
+      list = (Array.isArray(raw) ? raw : [raw])
+        .slice(0, 2)
+        .map(j => Object.fromEntries(MODELS.map(m => [m.id, perModel(j, m.id)])));
+    confCache.set(k, { at: Date.now(), list });
+    return list;
+  }
+  async function showConfidence(p, id) {
+    const b = p.best;
+    if (!b || !p.from || navigator.onLine === false) return;
+    let list;
+    try {
+      list = await modelForecasts(p.from, b.d, controller?.signal);
+    } catch {
+      return; // hors connexion, quota (429) : pas d'indice, sans message d'erreur
+    }
+    if (id !== runId || lastPlan !== p || !dlg.open) return;
+    const runs = MODELS.map(m => {
+      const hd = list[0]?.[m.id],
+        sd = list[1]?.[m.id];
+      if (!hd || !sd) return { m, gain: null };
+      const q = M.plan({
+        here: { data: hd },
+        spots: [{ ...b, data: sd }],
+        date: p.date,
+        today: p.today,
+        now: p.now,
+        want: p.want,
+        ideal: p.ideal,
+        hourIndex: ForecastTime.hourIndex,
+        bias: p.bias
+      });
+      const row = q.error ? null : q.best || q.runnerUp;
+      if (!row) return { m, gain: null };
+      return {
+        m,
+        verdict: q.verdict,
+        gain: row.gain,
+        series: M.series(sd, p.date, Math.ceil(p.depart), p.want, p.ideal, ForecastTime.hourIndex)
+      };
+    });
+    const c = M.confidence(runs);
+    if (!c) return;
+    const at =
+      c.level === 'sure' || c.split
+        ? null
+        : M.divergeAt(
+            runs.filter(r => r.series).map(r => r.series),
+            p.want,
+            b.arrive
+          );
+    const why =
+      c.level === 'sure'
+        ? tr('move.conf.allAgree', { n: c.n })
+        : c.split
+          ? tr('move.conf.gainsDiffer')
+          : c.level === 'likely'
+            ? tr('move.conf.most', { agree: c.agree, n: c.n })
+            : at != null
+              ? tr('move.conf.from', { h: hourLabel(at) })
+              : tr('move.conf.disagree');
+    const pill = h('button', 'move-conf');
+    pill.type = 'button';
+    pill.dataset.level = c.level;
+    pill.setAttribute('aria-expanded', 'false');
+    pill.setAttribute('aria-controls', 'moveConfDetail');
+    pill.append(
+      h('span', 'move-conf-ico', { sure: '✅', likely: '🟡', doubt: '❔' }[c.level]),
+      h('strong', null, tr('move.conf.' + c.level)),
+      h('small', null, why + ' · ' + tr('move.conf.detail'))
+    );
+    const detail = h('div', 'move-conf-detail');
+    detail.id = 'moveConfDetail';
+    detail.hidden = true;
+    detail.append(h('p', null, tr('move.conf.title')));
+    const max = Math.max(1, ...runs.map(r => r.gain || 0));
+    for (const r of runs) {
+      if (!Number.isFinite(r.gain)) continue;
+      const bar = h('span', 'move-conf-bar'),
+        fill = h('i'),
+        g = Math.round(r.gain);
+      fill.style.width = Math.round((Math.max(0, r.gain) / max) * 100) + '%';
+      bar.append(fill);
+      const row = h('div', 'move-conf-row');
+      row.append(
+        h('span', null, r.m.flag + ' ' + tr('move.model.' + r.m.key)),
+        bar,
+        h('b', null, g >= 1 ? '+' + tr('time.h', { h: g }) : tr('move.conf.nothing'))
+      );
+      detail.append(row);
+    }
+    detail.append(h('small', null, tr('move.conf.note.' + c.level)));
+    pill.onclick = () => {
+      detail.hidden = !detail.hidden;
+      pill.setAttribute('aria-expanded', String(!detail.hidden));
+    };
+    verdictEl.querySelector('.move-conf, .move-conf-detail')?.remove();
+    verdictEl.querySelector('.move-sentence')?.after(pill, detail);
+  }
+
   /* ---------- #187 : les aires intégrées comme candidates (utile dès le premier lancement) ---------- */
   // Règle du propriétaire, pour le quota Open-Meteo : au plus les 50 aires les plus proches du départ, en plus de
   // tes spots. Aires et parkings autorisés seulement (pas les vidanges), gabarit du véhicule respecté, à plus de
@@ -1541,9 +1692,13 @@
     const compute = w =>
       Object.assign(planFor(w), {
         hereData: cached.get(key(here))?.data,
+        from: here,
         date: isoDay(w),
+        today: w === 0,
+        now: now.getHours() + now.getMinutes() / 60,
         want: crit,
-        ideal: ideal()
+        ideal: ideal(),
+        bias
       });
     const planFor = w =>
       M.plan({
@@ -1600,6 +1755,7 @@
       status.textContent = critStatus(crit) + ' · ' + tr('move.todayEnding');
       return;
     }
+    if (p.verdict === 'move') showConfidence(p, id);
     status.textContent =
       note +
       critStatus(crit) +
