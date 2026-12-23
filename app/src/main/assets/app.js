@@ -961,6 +961,7 @@ function pickWeatherAt(e) {
         layers ? { layers } : undefined
       );
   if (showSpots && spotLayers().length && near(16, spotLayers()).length) return; // un spot : géré plus haut
+  if (typeof MapPlaces !== 'undefined' && MapPlaces.at(p)) return; // #208 : une aire, un point d'eau
   const labels = near(28).filter(
     f => f.layer.type === 'symbol' && f.sourceLayer === 'place' && f.geometry.type === 'Point'
   );
@@ -1650,6 +1651,7 @@ function updateSpots() {
   if (map && map.getStyle() && map.getSource('charly-spots'))
     map.getSource('charly-spots').setData({ type: 'FeatureCollection', features: spotFeatures() });
   highlightSpot();
+  if (typeof MapPlaces !== 'undefined') MapPlaces.update(); // une aire adoptée perd son point
 }
 // Source et couches des spots : à refaire après chaque changement de fond (setStyle les efface).
 function addSpotLayers() {
@@ -1736,6 +1738,7 @@ function addSpotLayers() {
     }
   applySpotsVisibility();
   highlightSpot();
+  if (typeof MapPlaces !== 'undefined') MapPlaces.add(); // #208 : aires et eau, sous les spots
 }
 // Gestionnaires d'événements : une seule fois (ils survivent aux changements de style).
 function addSpots() {
@@ -1790,12 +1793,14 @@ function applySpotsVisibility() {
   for (const id of ['charly-dots', 'charly-icons', 'charly-halo', 'charly-labels'])
     if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', showSpots ? 'visible' : 'none');
 }
-$('spotsFab').onclick = () => {
-  showSpots = !showSpots;
+// #208 : aussi l'interrupteur « Mes spots » du menu Calques.
+Charly.setShowSpots = v => {
+  showSpots = !!v;
   store.set('charly-show-spots', showSpots);
   applySpotsVisibility();
   status(showSpots ? tr('app.spotsShown') : tr('app.spotsHidden'), 1500);
 };
+$('spotsFab').onclick = () => Charly.setShowSpots(!showSpots);
 
 /* ---------- Recherche ---------- */
 // 3.3 : texte normalisé mémorisé par spot (persist() crée de nouveaux objets quand un spot change).

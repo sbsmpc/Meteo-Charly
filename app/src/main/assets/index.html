@@ -668,9 +668,13 @@
           <div id="layerPreviewPills" class="layer-preview-pills" aria-hidden="true"></div>
           <figcaption id="layerPreviewCaption" aria-live="polite"></figcaption>
         </figure>
+        <h3 class="layer-group" data-i18n="layers.criterion">Critère météo</h3>
+        <p class="layer-group-sub" data-i18n="layers.criterion.sub">Un seul à la fois · à l’heure choisie</p>
         <div id="layerChoices" class="layer-dots"></div>
         <p id="layerMoveCrit" class="layer-move-crit" hidden></p>
-        <p class="layer-note" data-i18n="layers.note">Météo à l’heure choisie sur la carte · soleil et solaire sur la journée.</p>
+        <h3 class="layer-group" data-i18n="layers.onMap">Sur la carte</h3>
+        <p class="layer-group-sub" data-i18n="layers.onMap.sub">S’ajoutent à la météo</p>
+        <div id="layerSwitches" class="layer-switches"></div>
         <button id="layerDone" class="primary layer-done" type="button" data-i18n="layers.done">Voir la carte</button>
       </div>
     </dialog>
@@ -1547,6 +1551,7 @@
     <script src="./water.js"></script>
     <script src="./aires-data.js"></script>
     <script src="./aires.js"></script>
+    <script src="./map-places.js"></script>
     <script src="./ux.js"></script>
     <script src="./around-data.js"></script>
     <script src="./around.js"></script>

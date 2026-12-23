@@ -4148,9 +4148,33 @@ msgctxt "layer.short.solar"
 msgid "Solaire"
 msgstr "Solar"
 
-msgctxt "layers.note"
-msgid "Météo à l’heure choisie sur la carte · soleil et solaire sur la journée."
-msgstr "Tiempo a la hora elegida en el mapa · sol y solar para el día."
+msgctxt "layers.criterion"
+msgid "Critère météo"
+msgstr "Criterio meteo"
+
+msgctxt "layers.criterion.sub"
+msgid "Un seul à la fois · à l’heure choisie"
+msgstr "Uno a la vez · a la hora elegida"
+
+msgctxt "layers.onMap"
+msgid "Sur la carte"
+msgstr "En el mapa"
+
+msgctxt "layers.onMap.sub"
+msgid "S’ajoutent à la météo"
+msgstr "Se añaden al tiempo"
+
+msgctxt "layers.spots.none"
+msgid "Aucun spot pour l’instant"
+msgstr "Aún no hay spots"
+
+msgctxt "layers.aires.sub"
+msgid "Petits points dès qu’on zoome sur une ville"
+msgstr "Puntitos en cuanto te acercas a una ciudad"
+
+msgctxt "layers.water.sub"
+msgid "Eau potable, en petits points bleus"
+msgstr "Agua potable, en puntitos azules"
 
 msgctxt "layers.done"
 msgid "Voir la carte"

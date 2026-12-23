@@ -331,6 +331,7 @@
       refresh(true);
     }
   };
+  Charly.waterDetail = detail; // #208 : un point d'eau touché sur la carte météo
   registerUniverse('waterpoints', {
     refresh: () => refresh(),
     draw: () => refresh(),

@@ -424,6 +424,7 @@
   if (typeof Vehicle === 'object') Vehicle.onChange(() => refresh());
   Charly.aires = {
     load,
+    blocked,
     detail,
     adopt,
     adopted,

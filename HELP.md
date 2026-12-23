@@ -56,17 +56,26 @@ Dans les prévisions détaillées :
 
 Le bouton rond aux deux losanges, à droite de la carte, ouvre les calques : ce que la carte affiche sur les villes.
 
-En haut, un **aperçu** montre le calque sur le lieu que tu regardes, avec la même étiquette que sur la carte (sans lieu choisi, un exemple). En dessous, huit pastilles :
+En haut, un **aperçu** montre le calque sur le lieu que tu regardes, avec la même étiquette que sur la carte (sans lieu choisi, un exemple). En dessous, deux blocs.
+
+**Critère météo**, un seul à la fois, à l'heure choisie sur la carte :
 
 - 🌤️ **Météo** : le pictogramme du ciel et la température.
-- 🌡️ **Temp.**, 💧 **Pluie** (probabilité en %), ↑ **Vent** (la flèche montre où il souffle), 💨 **Rafales**, ☁️ **Nuages** : à l'heure choisie sur la carte.
-- ☀️ **Soleil** (heures d'ensoleillement) et ⚡ **Solaire** (production de tes panneaux : renseigne leur puissance dans **Plus › Mon solaire**) : sur la journée.
+- 🌡️ **Temp.**, 💧 **Pluie** (probabilité en %), ↑ **Vent** (la flèche montre où il souffle), 💨 **Rafales**, ☁️ **Nuages**.
 
-Touche une pastille : la carte change tout de suite derrière, et l'aperçu aussi. **Voir la carte** referme.
+Touche une pastille : la carte change tout de suite derrière, et l'aperçu aussi.
+
+**Sur la carte**, des interrupteurs qui s'ajoutent à la météo :
+
+- ⭐ **Mes spots** : les afficher ou les cacher (comme le bouton étoile de la carte).
+- 🚐 **Aires & vidange** : les aires, parkings et vidanges intégrés à l'appli, en **petits points** dès que tu zoomes sur une ville. Une aire déjà dans tes spots n'a pas de point ; une aire interdite au gabarit de ton véhicule est grise. Touche un point pour sa fiche : **📍 J'y suis**, **＋ Adopter**, Naviguer.
+- 🚰 **Points d'eau** : l'eau potable connue de la carte et de tes recherches d'eau, en petits points bleus.
+
+Rien de tout cela ne demande de réseau. **Voir la carte** referme. La production de tes panneaux solaires est dans **Plus › Mon solaire**.
 
 La pastille au-dessus des prévisions rappelle toujours le calque affiché ; touche-la pour en changer.
 
-**Le bouton Météo suit le calque.** Son icône prend celle du calque (vent, pluie, solaire…), et la fiche d'un lieu met ce critère en grand : avec **Vent**, la vitesse et la direction ; avec **Pluie**, la probabilité, le cumul et le créneau ; avec **Solaire**, la production du jour. La température passe dans les tuiles, la frise des heures montre le même critère, et la pastille **Calque Vent ›** rouvre les calques. **Météo** et **Temp.** gardent la température en grand ; Découvrir, Points d'eau et Aires gardent le dernier calque météo. Au premier toucher sur Météo, un petit écran d'accueil le rappelle.
+**Le bouton Météo suit le calque.** Son icône prend celle du calque (vent, pluie, solaire…), et la fiche d'un lieu met ce critère en grand : avec **Vent**, la vitesse et la direction ; avec **Pluie**, la probabilité, le cumul et le créneau. La température passe dans les tuiles, la frise des heures montre le même critère, et la pastille **Calque Vent ›** rouvre les calques. **Météo** et **Temp.** gardent la température en grand. Au premier toucher sur Météo, un petit écran d'accueil le rappelle.
 
 ## 📏 Agrandir ou réduire un panneau {#panneau}
 
