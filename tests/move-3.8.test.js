@@ -115,15 +115,18 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.match(await page.locator('.move-card').first().innerText(), /arrivée vers 11 h/);
     // Refonte : le meilleur spot est dans le bloc « Bouge ! », avec ici / là-bas et une boussole qui pointe vers lui.
     assert.equal(await page.locator('#moveVerdict .move-card.best .move-name').innerText(), 'Plage proche');
-    assert.equal(await page.locator('#moveVerdict .move-bars .move-bar').count(), 6);
-    assert.deepEqual(await page.$$eval('#moveVerdict .move-bar small', els => els.map(e => e.textContent)), [
-      '0 h',
-      '9 h',
-      '90 %',
-      '5 %',
-      '18 km/h',
-      '18 km/h'
-    ]);
+    // #188 : la frise « Ici / Là-bas » remplace les barres : pluie ici toute la journée, route puis soleil là-bas.
+    assert.equal(await page.locator('#moveVerdict .move-frise').getAttribute('data-crit'), 'sun');
+    const rows = await page.$$eval('#moveVerdict .move-frise-cell', els =>
+      els.map(e => e.className.split(' ')[1] + ':' + e.textContent)
+    );
+    assert.equal(rows.length, 20, '10 h → 20 h, deux rangées');
+    assert.deepEqual([...new Set(rows.slice(0, 10))], ['bad:🌧️']);
+    assert.deepEqual(rows.slice(10), ['road:🚐', ...Array(9).fill('good:☀️')]);
+    assert.equal(
+      await page.locator('#moveVerdict .move-frise-say').innerText(),
+      '🚐 Arrivée vers 11 h · soleil jusqu’à 20 h +9 h de soleil'
+    );
     assert.equal(await page.getAttribute('.move-compass', 'aria-label'), 'Cap est vers Plage proche');
     assert.equal(await page.locator('#moveCards .move-others').innerText(), 'AUTRES BONS PLANS');
 
