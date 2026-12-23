@@ -949,6 +949,7 @@ CharlyI18n.add('en', {
   "spots.err.name": "Give this spot a name.",
   "layer.short.temperature": "Temp.",
   "layer.short.solar": "Solar",
+  "layer.short.aires": "Areas",
   "layers.note": "Weather at the time chosen on the map · sunshine and solar over the whole day.",
   "layers.done": "Show the map",
   "layers.example": "example",

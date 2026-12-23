@@ -95,7 +95,7 @@
     Charly.updateOverview?.();
     legend.title = m.desc;
     legend.setAttribute('aria-label', m.name + ' · ' + m.desc + ' · ' + tr('ui.layerLegend.aria'));
-    for (const el of choices.querySelectorAll('[data-mode]'))
+    for (const el of dlg.querySelectorAll('.layer-dot[data-mode]'))
       el.setAttribute('aria-pressed', String(el.dataset.mode === mode));
   }
   function choose(next, keep = false) {
@@ -224,6 +224,15 @@
     b.append(h('b', 'layer-dot-ic', m.icon), h('span', null, tr(SHORT[id])));
     choices.append(b);
   }
+  // #208 : les calques de services, perdus avec la barre des univers en 4.0 (seule la recherche y menait encore).
+  const SERVICE_SHORT = { waterpoints: 'layer.waterpoints', aires: 'layer.short.aires' };
+  for (const id of groups.water) {
+    const m = WeatherLayers.modes.find(x => x.id === id);
+    const b = btn('layer-dot', null, () => choose(id, true), m.name + ' · ' + m.desc);
+    b.dataset.mode = id;
+    b.append(h('b', 'layer-dot-ic', m.icon), h('span', null, tr(SERVICE_SHORT[id])));
+    $('layerServices').append(b);
+  }
   $('layerDone').onclick = close;
   // Aperçu : jusqu'à trois lieux en cache (le lieu choisi d'abord), placés comme sur la carte ; sinon un exemple.
   const SAMPLE = [
@@ -275,10 +284,12 @@
   function preview() {
     const real = places(),
       m = WeatherLayers.modes.find(x => x.id === mode);
-    $('layerPreviewPills').replaceChildren(...(real || SAMPLE).map(pill));
+    // #208 : pas de valeur météo pour un calque de services, l'aperçu le décrit seulement.
+    const service = getGroup(mode) === 'water';
+    $('layerPreviewPills').replaceChildren(...(service ? [] : (real || SAMPLE).map(pill)));
     $('layerPreview').dataset.layer = mode;
     $('layerPreviewCaption').textContent =
-      m.icon + ' ' + m.name + ' · ' + m.desc + (real ? '' : ' · ' + tr('layers.example'));
+      m.icon + ' ' + m.name + ' · ' + m.desc + (real || service ? '' : ' · ' + tr('layers.example'));
     // #147 : quand le calque change le critère de Bouger, on le dit (rien pour le critère par défaut).
     const M = typeof CharlyMove === 'undefined' ? null : CharlyMove, // chargé après ce fichier
       crit = M?.layerWant(mode) || 'sun';

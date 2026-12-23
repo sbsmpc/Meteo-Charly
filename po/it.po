@@ -4148,6 +4148,10 @@ msgctxt "layer.short.solar"
 msgid "Solaire"
 msgstr "Solare"
 
+msgctxt "layer.short.aires"
+msgid "Aires"
+msgstr "Aree"
+
 msgctxt "layers.note"
 msgid "Météo à l’heure choisie sur la carte · soleil et solaire sur la journée."
 msgstr "Meteo all’ora scelta sulla mappa · sole e solare sulla giornata."

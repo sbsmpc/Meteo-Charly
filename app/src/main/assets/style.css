@@ -7524,3 +7524,19 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
   color: #e8f1f8;
   background: color-mix(in srgb, var(--c) 28%, #13233a);
 }
+
+/* #208 : rangée Services du menu Calques. */
+.layer-group {
+  margin: 2px 0 -4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.layer-dot[data-mode='waterpoints'] .layer-dot-ic {
+  background: linear-gradient(135deg, #36b6e8, #1373b8);
+}
+.layer-dot[data-mode='aires'] .layer-dot-ic {
+  background: linear-gradient(135deg, #2fae74, #17795a);
+}

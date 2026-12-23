@@ -949,6 +949,7 @@ CharlyI18n.add('de', {
   "spots.err.name": "Gib diesem Spot einen Namen.",
   "layer.short.temperature": "Temp.",
   "layer.short.solar": "Solar",
+  "layer.short.aires": "Stellplätze",
   "layers.note": "Wetter zur gewählten Uhrzeit auf der Karte · Sonne und Solar für den ganzen Tag.",
   "layers.done": "Karte ansehen",
   "layers.example": "Beispiel",

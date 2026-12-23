@@ -25,7 +25,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // Sans lieu choisi : trois villes d'exemple, signalées comme telles.
     await page.locator('#layersFab').click();
-    assert.equal(await page.locator('.layer-dot').count(), 8);
+    assert.equal(await page.locator('#layerChoices .layer-dot').count(), 8);
     assert.equal(await page.locator('.layer-dot[aria-pressed=true]').getAttribute('data-mode'), 'weather');
     assert.match(await caption(), /exemple$/);
     assert.equal((await pills()).length, 3);

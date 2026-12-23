@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 5.0 (en préparation)
+- **Calques de services retrouvés** (#208) : depuis la 4.0, le menu Calques ne proposait plus que la météo et l'énergie. Les calques **🚐 Aires & vidange** (les ~30 000 aires, parkings et vidanges intégrés, avec filtres, liste et mise à jour OpenStreetMap) et **🚰 Points d'eau** n'étaient plus accessibles que par la recherche. Une rangée **Services** les remet dans le menu ; une pastille météo ramène à la carte météo.
+
 ## 4.8.9 — Bouger voit plus loin, Charly parle 5 langues
 - **Catégorie de spot dans ta langue** : en anglais, en allemand, en espagnol ou en italien, toucher la pastille « Motorhome area » écrivait « Aire de camping-car » dans le champ en dessous. Le champ, les suggestions, la liste Mes spots, son filtre et la fiche du lieu montrent maintenant le nom traduit. La valeur enregistrée reste la même (en français) : icônes, Dormir et Eau continuent de reconnaître le type, et tes spots existants n'ont rien à changer. Un nom traduit tapé à la main (« car park ») est reconnu aussi.
 - **Recherche, champ vide** (#197) : toucher le champ sans rien taper affiche une ligne d'aide (« Tape une ville, une adresse, un nom de spot ou des coordonnées GPS »). Sans favori ni spot vu récemment, Charly montre **tes 3 spots les plus proches** (hors lieux à éviter) avec leur météo express ; le bouton devient « Voir mes N spots ». Sans aucun spot, « 📍 Ajouter mon premier spot » ouvre l'éditeur. Avant, une installation neuve n'affichait qu'un « Mon spot · 1 » solitaire.

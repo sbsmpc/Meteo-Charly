@@ -103,9 +103,10 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.evaluate(() => Charly.layerMode), 'weather', 'ancien univers Découvrir oublié');
     assert.equal(await current(), 'weather');
 
-    // Calques : bouton sur la carte, seulement Météo et Énergie.
+    // Calques : bouton sur la carte, Météo et Énergie ; #208 : les services à part, sous « Services ».
     await page.locator('#layersFab').click();
-    assert.deepEqual(await page.locator('.layer-dot > span').allInnerTexts(), [
+    assert.deepEqual(await page.locator('#layerServices .layer-dot > span').allInnerTexts(), ['Points d’eau', 'Aires']);
+    assert.deepEqual(await page.locator('#layerChoices .layer-dot > span').allInnerTexts(), [
       'Météo',
       'Temp.',
       'Pluie',

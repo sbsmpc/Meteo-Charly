@@ -1030,6 +1030,7 @@ CharlyI18n.add('fr', {
   // #144 : écran Calques en aperçu et pastilles.
   'layer.short.temperature': 'Temp.',
   'layer.short.solar': 'Solaire',
+  'layer.short.aires': 'Aires',
   'layers.note': 'Météo à l’heure choisie sur la carte · soleil et solaire sur la journée.',
   'layers.done': 'Voir la carte',
   'layers.example': 'exemple',
