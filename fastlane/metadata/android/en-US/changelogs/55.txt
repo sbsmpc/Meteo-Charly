@@ -1,0 +1,5 @@
+• Bouger also compares the 50 nearest built-in aires: it answers even with no spots.
+• On "Bouge !", the map draws your trip and a Here / There strip shows the gain.
+• Confidence pill: do 4 weather models agree?
+• Settings: your ideal temperature and how you feel about wind.
+• The app speaks German, Spanish and Italian.
