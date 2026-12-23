@@ -143,6 +143,7 @@
     verdictEl.hidden = true;
     cardsEl.replaceChildren();
     clearWaterPins();
+    revealed = false;
     setReduced(store.get(REDUCED, false), false);
     // Panneau posé au-dessus de la barre des onglets (non modal), qui reste utilisable.
     if (!dlg.open) dlg.show();
@@ -153,6 +154,8 @@
     gpsToken++;
     if (!$('moveIntro').hidden) dismissIntro();
     clearWaterPins();
+    clearTrip();
+    endReveal();
     dlg.close();
   }
 
@@ -161,11 +164,15 @@
     grip = $('moveGrip');
   let reduced = false;
   function setReduced(on, refit = true) {
+    clearTimeout(revealTimer);
+    dlg.classList.remove('move-reveal');
     reduced = !!on;
     dlg.classList.toggle('reduced', reduced);
     grip.setAttribute('aria-expanded', String(!reduced));
     grip.setAttribute('aria-label', reduced ? tr('night.expand') : tr('common.collapsePanel'));
     store.set(REDUCED, reduced);
+    if (refit && dlg.open && reduced && tripMarkers.length && lastPlan?.best)
+      requestAnimationFrame(() => frameTrip(lastPlan.best));
     if (!refit || !dlg.open || !waterPins.length) return;
     requestAnimationFrame(() => (focusedPin >= 0 ? flyToOption(focusedPin) : fitWater()));
   }
@@ -493,7 +500,9 @@
     selectSpot(i, { from: origin }); // #182 : le spot et le point de départ, ensemble sur la carte
   }
 
+  let lastPlan = null;
   function render(p) {
+    lastPlan = p;
     verdictEl.hidden = false;
     verdictEl.dataset.verdict = p.verdict;
     const here = h(
@@ -536,6 +545,7 @@
       );
       renderCards(p);
       heroize(p, here);
+      showTrip(p);
       return;
     } else {
       const r = p.runnerUp;
@@ -558,6 +568,272 @@
     renderCards(p);
   }
 
+  /* ---------- #188 : frise « Ici / Là-bas », heure par heure, selon le critère du calque ---------- */
+  // Soleil : le ciel en pictogramme ; pluie : le risque en % ; vent : les rafales ; température : les degrés.
+  function cellText(r, want) {
+    if (want === 'dry') return String(Math.round(r.prob));
+    if (want === 'calm') return String(Math.round(r.gust));
+    if (want === 'mild') return Math.round(r.t) + '°';
+    if (r.code >= 51 || r.rain >= 0.3) return '🌧️';
+    return r.sun >= 0.6 ? '☀️' : r.sun >= 0.3 ? '⛅' : '☁️';
+  }
+  function friseGain(p, b) {
+    const from = Math.ceil(p.depart),
+      here = M.series(p.hereData, p.date, from, p.want, p.ideal, ForecastTime.hourIndex),
+      there = M.series(b.data, p.date, from, p.want, p.ideal, ForecastTime.hourIndex);
+    // Soleil : le même compte que la phrase du verdict (« +7 h de soleil »), pour ne pas dire deux chiffres.
+    const n =
+      p.want === 'sun'
+        ? Math.round(b.stats.sunHours - p.here.sunHours)
+        : M.goodHours(there, p.want, b.arrive) - M.goodHours(here, p.want, from);
+    return {
+      from,
+      here,
+      there,
+      n,
+      text:
+        n >= 1 ? tr(p.want === 'sun' ? 'move.fact.sun' : 'move.frise.gain.' + p.want, { n }) : '+' + fmtHours(b.gain)
+    };
+  }
+  function frise(p, b) {
+    if (!p.hereData || !b.data) return null;
+    const { from, here, there, n, text } = friseGain(p, b),
+      want = p.want,
+      key = M.part(want);
+    if (!here.length || here.length !== there.length) return null;
+    const wrap = h('div', 'move-frise');
+    wrap.dataset.crit = want;
+    const grid = h('div', 'move-frise-grid');
+    grid.style.setProperty('--n', here.length);
+    grid.setAttribute('role', 'img');
+    grid.setAttribute(
+      'aria-label',
+      tr('move.frise.aria', {
+        here: M.goodHours(here, want, from),
+        there: M.goodHours(there, want, b.arrive),
+        h: hourLabel(b.arrive)
+      })
+    );
+    const row = (label, rows, road) => {
+      grid.append(h('b', 'move-frise-label', label));
+      let van = false;
+      for (const x of rows) {
+        const c = h('span', 'move-frise-cell');
+        if (road && x.h < b.arrive) {
+          c.classList.add('road');
+          if (!van) c.textContent = '🚐';
+          van = true;
+          c.title = hourLabel(x.h) + ' · ' + tr('move.frise.road');
+        } else if (x.night || !x.r) {
+          c.classList.add('off');
+          c.textContent = '·';
+        } else {
+          const v = x.r[key];
+          c.classList.add(v >= M.GOOD ? 'good' : v >= 0.3 ? 'mid' : 'bad');
+          c.textContent = cellText(x.r, want);
+          c.title = hourLabel(x.h) + ' · ' + c.textContent;
+        }
+        grid.append(c);
+      }
+    };
+    row(tr('move.here'), here, false);
+    row(tr('move.there'), there, true);
+    grid.append(h('span', 'move-frise-hour'));
+    for (const x of here) grid.append(h('small', 'move-frise-hour', x.h % 2 ? '' : tr('time.hourShort', { h: x.h })));
+    const end = M.goodUntil(there, want, b.arrive);
+    const say = h(
+      'p',
+      'move-frise-say',
+      '🚐 ' +
+        tr('move.frise.arrive', { h: hourLabel(b.arrive) }) +
+        (end ? ' · ' + tr('move.frise.until.' + want, { h: hourLabel(end) }) : '') +
+        ' '
+    );
+    say.append(h('span', 'move-frise-gain' + (n >= 1 ? '' : ' generic'), text));
+    wrap.append(h('small', 'move-frise-title', tr('move.frise.title.' + want)), grid, say);
+    return wrap;
+  }
+
+  /* ---------- #188 : le trajet sur la carte (flèche qui se dessine du départ vers le spot gagnant) ---------- */
+  const TRIP = 'move-trip';
+  let tripMarkers = [],
+    tripAnim = 0;
+  function clearTrip() {
+    cancelAnimationFrame(tripAnim);
+    for (const m of tripMarkers) m.remove();
+    tripMarkers = [];
+    if (!map) return;
+    try {
+      for (const l of [TRIP + '-halo', TRIP + '-from', TRIP + '-casing', TRIP + '-line'])
+        if (map.getLayer(l)) map.removeLayer(l);
+      if (map.getSource(TRIP)) map.removeSource(TRIP);
+      if (map.getSource(TRIP + '-pts')) map.removeSource(TRIP + '-pts');
+    } catch {
+      /* style en cours de rechargement */
+    }
+  }
+  // Une courbe douce (Bézier) plutôt qu'une ligne droite : on lit mieux le sens, et ce n'est pas un itinéraire.
+  function curve(a, z, steps = 48) {
+    const dx = z.lon - a.lon,
+      dy = z.lat - a.lat,
+      c = { lon: (a.lon + z.lon) / 2 - dy * 0.22, lat: (a.lat + z.lat) / 2 + dx * 0.22 };
+    const out = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps,
+        u = 1 - t;
+      out.push([u * u * a.lon + 2 * u * t * c.lon + t * t * z.lon, u * u * a.lat + 2 * u * t * c.lat + t * t * z.lat]);
+    }
+    return out;
+  }
+  const line = pts => ({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts }, properties: {} });
+  function frameTrip(b) {
+    if (!map || !origin || !b) return;
+    const band = visibleBand();
+    watchMoves();
+    ownMove = true;
+    map.fitBounds(
+      [
+        [Math.min(origin.lon, b.d.lon), Math.min(origin.lat, b.d.lat)],
+        [Math.max(origin.lon, b.d.lon), Math.max(origin.lat, b.d.lat)]
+      ],
+      {
+        padding: { top: band.top - band.r.top + 60, bottom: band.r.bottom - band.bottom + 50, left: 70, right: 70 },
+        maxZoom: 13,
+        pitch: 0,
+        duration: motion() ? 700 : 0
+      }
+    );
+  }
+  function drawTrip(p, label) {
+    clearTrip();
+    const b = p.best;
+    if (!map || !origin || !b || !map.isStyleLoaded?.()) return;
+    const pts = curve(origin, b.d);
+    try {
+      map.addSource(TRIP, { type: 'geojson', data: line(pts.slice(0, 2)) });
+      map.addSource(TRIP + '-pts', {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', geometry: { type: 'Point', coordinates: [b.d.lon, b.d.lat] }, properties: { k: 'to' } },
+            {
+              type: 'Feature',
+              geometry: { type: 'Point', coordinates: [origin.lon, origin.lat] },
+              properties: { k: 'from' }
+            }
+          ]
+        }
+      });
+      map.addLayer({
+        id: TRIP + '-halo',
+        type: 'circle',
+        source: TRIP + '-pts',
+        filter: ['==', ['get', 'k'], 'to'],
+        paint: { 'circle-radius': 38, 'circle-color': '#ffd75e', 'circle-opacity': 0.55, 'circle-blur': 0.9 }
+      });
+      map.addLayer({
+        id: TRIP + '-from',
+        type: 'circle',
+        source: TRIP + '-pts',
+        filter: ['==', ['get', 'k'], 'from'],
+        paint: { 'circle-radius': 26, 'circle-color': '#5b6b80', 'circle-opacity': 0.28, 'circle-blur': 0.4 }
+      });
+      map.addLayer({
+        id: TRIP + '-casing',
+        type: 'line',
+        source: TRIP,
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#fff', 'line-width': 7, 'line-opacity': 0.9 }
+      });
+      map.addLayer({
+        id: TRIP + '-line',
+        type: 'line',
+        source: TRIP,
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#e8508a', 'line-width': 4, 'line-dasharray': [2, 1.6] }
+      });
+    } catch {
+      clearTrip();
+      return;
+    }
+    // Le ciel au bout de la flèche, et l'étiquette « 35 min · +5 h de soleil » au milieu de la courbe.
+    const sky = h('span', 'move-trip-sky', skyOf(b.stats));
+    sky.setAttribute('aria-hidden', 'true');
+    const chip = h('span', 'move-trip-chip', M.duration(b.drive) + ' · ' + label);
+    chip.setAttribute('aria-hidden', 'true');
+    const mid = pts[Math.floor(pts.length / 2)];
+    // Ciel au départ, et pointe de flèche orientée selon la fin de la courbe (cap vers le nord).
+    const fromSky = h('span', 'move-trip-sky from', skyOf(p.here));
+    fromSky.setAttribute('aria-hidden', 'true');
+    const tip = h('span', 'move-trip-tip');
+    tip.setAttribute('aria-hidden', 'true');
+    const [a1, a2] = pts.slice(-2).map(([lon, lat]) => ({ lon, lat })),
+      rot = (Math.atan2((a2.lon - a1.lon) * Math.cos((a2.lat * Math.PI) / 180), a2.lat - a1.lat) * 180) / Math.PI;
+    tripMarkers = [
+      new maplibregl.Marker({ element: fromSky, anchor: 'bottom', offset: [0, -12] })
+        .setLngLat([origin.lon, origin.lat])
+        .addTo(map),
+      new maplibregl.Marker({ element: tip, rotation: rot, rotationAlignment: 'map' })
+        .setLngLat(pts[pts.length - 1])
+        .addTo(map),
+      new maplibregl.Marker({ element: sky, anchor: 'bottom', offset: [0, -14] })
+        .setLngLat([b.d.lon, b.d.lat])
+        .addTo(map),
+      new maplibregl.Marker({ element: chip, anchor: 'top', offset: [0, 10] }).setLngLat(mid).addTo(map)
+    ];
+    const src = map.getSource(TRIP);
+    if (!motion()) {
+      src.setData(line(pts));
+      return;
+    }
+    chip.classList.add('later');
+    tip.classList.add('later');
+    const t0 = performance.now(),
+      DUR = 900;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / DUR),
+        e = 1 - (1 - k) ** 3;
+      if (!map.getSource(TRIP)) return;
+      src.setData(line(pts.slice(0, Math.max(2, Math.ceil(e * pts.length)))));
+      if (k < 1) tripAnim = requestAnimationFrame(step);
+      else {
+        chip.classList.remove('later');
+        tip.classList.remove('later');
+      }
+    };
+    tripAnim = requestAnimationFrame(step);
+  }
+  // Le « moment carte » : à la première réponse « Bouge ! » d'une ouverture, le panneau s'abaisse le temps de voir
+  // la flèche, puis remonte (sauf si l'utilisateur a choisi le panneau réduit, ou touche quelque chose entre-temps).
+  let revealed = false,
+    revealTimer = 0;
+  function endReveal() {
+    clearTimeout(revealTimer);
+    if (!dlg.classList.contains('move-reveal')) return;
+    dlg.classList.remove('move-reveal');
+    if (!reduced) dlg.classList.remove('reduced');
+  }
+  dlg.addEventListener('pointerdown', endReveal, true);
+  function showTrip(p) {
+    const b = p.best;
+    if (!map || !origin || !b) return;
+    const label = friseGain(p, b).text;
+    const go = () => {
+      frameTrip(b);
+      drawTrip(p, label);
+    };
+    if (revealed || reduced || !motion()) {
+      if (reduced) requestAnimationFrame(go);
+      else drawTrip(p, label);
+      return;
+    }
+    revealed = true;
+    dlg.classList.add('move-reveal', 'reduced');
+    setTimeout(go, 320); // le panneau a fini de descendre : la bande visible est la bonne
+    revealTimer = setTimeout(endReveal, 2600);
+  }
+
   /* ---------- Refonte : la meilleure destination dans le bloc « Bouge ! » ---------- */
   // La carte du meilleur spot rejoint le verdict (même élément, mêmes boutons), avec la comparaison ici / là-bas
   // et une petite boussole dont l'aiguille cherche puis pointe vers lui. Les autres suivent, sous un titre.
@@ -565,26 +841,34 @@
     const card = cardsEl.querySelector('.move-card.best'),
       b = p.best;
     if (!card || !b?.stats) return;
-    const H = p.here,
-      T = b.stats,
-      sunMax = Math.max(1, H.sunHours, T.sunHours),
-      gustMax = Math.max(40, H.gustMax, T.gustMax);
-    const bars = h('div', 'move-bars');
-    bars.append(h('span'), h('span', 'move-bars-head', tr('move.here')), h('span', 'move-bars-head', tr('move.there')));
-    const bar = (v, max, text) => {
-      const el = h('span', 'move-bar');
-      const fill = h('i');
-      fill.style.width = Math.round(Math.max(0, Math.min(1, v / max)) * 100) + '%';
-      el.append(fill, h('small', null, text));
-      return el;
-    };
-    for (const [label, a, z, max, fmt] of [
-      ['☀️ ' + tr('app.sun'), H.sunHours, T.sunHours, sunMax, v => tr('time.h', { h: Math.round(v) })],
-      ['💧 ' + tr('wx.rain'), H.probMax, T.probMax, 100, v => tr('move.pct', { n: Math.round(v) })],
-      ['💨 ' + tr('alert.gusts'), H.gustMax, T.gustMax, gustMax, v => Math.round(v) + ' km/h']
-    ])
-      bars.append(h('span', 'move-bars-label', label), bar(a, max, fmt(a)), bar(z, max, fmt(z)));
-    card.querySelector('.move-actions').before(bars);
+    const grid = frise(p, b);
+    if (grid) card.querySelector('.move-actions').before(grid);
+    else {
+      const H = p.here,
+        T = b.stats,
+        sunMax = Math.max(1, H.sunHours, T.sunHours),
+        gustMax = Math.max(40, H.gustMax, T.gustMax);
+      const bars = h('div', 'move-bars');
+      bars.append(
+        h('span'),
+        h('span', 'move-bars-head', tr('move.here')),
+        h('span', 'move-bars-head', tr('move.there'))
+      );
+      const bar = (v, max, text) => {
+        const el = h('span', 'move-bar');
+        const fill = h('i');
+        fill.style.width = Math.round(Math.max(0, Math.min(1, v / max)) * 100) + '%';
+        el.append(fill, h('small', null, text));
+        return el;
+      };
+      for (const [label, a, z, max, fmt] of [
+        ['☀️ ' + tr('app.sun'), H.sunHours, T.sunHours, sunMax, v => tr('time.h', { h: Math.round(v) })],
+        ['💧 ' + tr('wx.rain'), H.probMax, T.probMax, 100, v => tr('move.pct', { n: Math.round(v) })],
+        ['💨 ' + tr('alert.gusts'), H.gustMax, T.gustMax, gustMax, v => Math.round(v) + ' km/h']
+      ])
+        bars.append(h('span', 'move-bars-label', label), bar(a, max, fmt(a)), bar(z, max, fmt(z)));
+      card.querySelector('.move-actions').before(bars);
+    }
     card.classList.add('move-hero-card');
     verdictEl.insertBefore(card, here);
     if (origin && typeof CharlyHeading === 'object') {
@@ -1135,6 +1419,7 @@
 
   async function run(auto = false) {
     stop();
+    clearTrip();
     if (!origin) {
       status.textContent = tr('move.noOriginHelp');
       return;
@@ -1177,6 +1462,13 @@
       cap = heading(),
       bias = biasFrom(cap);
     const compute = w =>
+      Object.assign(planFor(w), {
+        hereData: cached.get(key(here))?.data,
+        date: isoDay(w),
+        want: crit,
+        ideal: ideal()
+      });
+    const planFor = w =>
       M.plan({
         here: { data: cached.get(key(here))?.data },
         spots: spots.map(x => ({ ...x, data: cached.get(key(x.d))?.data })).filter(x => x.data),

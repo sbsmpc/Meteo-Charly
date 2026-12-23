@@ -2564,6 +2564,72 @@ msgctxt "move.fact.sun"
 msgid "+{n} h de soleil"
 msgstr ""
 
+msgctxt "move.frise.title.sun"
+msgid "Le ciel, heure par heure"
+msgstr ""
+
+msgctxt "move.frise.title.dry"
+msgid "Risque de pluie (%), heure par heure"
+msgstr ""
+
+msgctxt "move.frise.title.calm"
+msgid "Rafales (km/h), heure par heure"
+msgstr ""
+
+msgctxt "move.frise.title.mild"
+msgid "Température (°C), heure par heure"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.arrive"
+msgid "Arrivée vers {h}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.sun"
+msgid "soleil jusqu’à {h}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.dry"
+msgid "au sec jusqu’à {h}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.calm"
+msgid "à l’abri jusqu’à {h}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.mild"
+msgid "agréable jusqu’à {h}"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.gain.dry"
+msgid "+{n} h au sec"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.gain.calm"
+msgid "+{n} h sans rafales"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.gain.mild"
+msgid "+{n} h agréables"
+msgstr ""
+
+msgctxt "move.frise.road"
+msgid "sur la route"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "move.frise.aria"
+msgid "Heure par heure : {here} bonnes heures ici ; là-bas, {there} bonnes heures après l’arrivée vers {h}."
+msgstr ""
+
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "move.fact.rain"
 msgid "pluie {there} % au lieu de {here} %"

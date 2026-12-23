@@ -95,6 +95,39 @@ const CharlyMove = (() => {
     return s;
   }
 
+  /* #188 : la frise « Ici / Là-bas » : le détail heure par heure de `from` à END (heures du téléphone).
+     Chaque heure : { h, night, r } (r = hourScore, null si une donnée manque). La frise colore selon le seul
+     critère du calque (part), pas selon la note pondérée : une heure « bonne » y vaut au moins GOOD. */
+  const PART = { sun: 'sun', dry: 'dry', calm: 'calm', mild: 'warm' };
+  const GOOD = 0.6;
+  const part = want => PART[want] || 'sun';
+  function series(data, date, from, want, ideal, hourIndex) {
+    const H = data?.hourly,
+      out = [];
+    if (!H || !Array.isArray(H.time)) return out;
+    for (let h = Math.max(0, Math.floor(from)); h < END; h++) {
+      const i = hourIndex(data, date, h),
+        day = i < 0 ? null : H.is_day?.[i];
+      out.push({
+        h,
+        night: day === 0 || (day == null && (h < 9 || h > 18)),
+        r: i < 0 ? null : hourScore(H, i, want, ideal)
+      });
+    }
+    return out;
+  }
+  const isGood = (x, want) => !x.night && !!x.r && x.r[part(want)] >= GOOD;
+  // Bonnes heures (selon le critère) à partir de l'heure `from`.
+  const goodHours = (rows, want, from) => rows.filter(x => x.h >= from && isGood(x, want)).length;
+  // Fin de la première belle série à partir de `from` (heure de fin, exclue), ou null.
+  function goodUntil(rows, want, from) {
+    const start = rows.findIndex(x => x.h >= from && isGood(x, want));
+    if (start < 0) return null;
+    let i = start;
+    while (i + 1 < rows.length && isGood(rows[i + 1], want)) i++;
+    return rows[i].h + 1;
+  }
+
   // Ce que le spot apporte de plus qu'ici, en mots.
   // #147 : le fait qui compte pour le critère passe en premier, et son seuil est plus fin.
   const ORDER = {
@@ -291,6 +324,12 @@ const CharlyMove = (() => {
     water,
     stats,
     hourScore,
+    series,
+    part,
+    isGood,
+    goodHours,
+    goodUntil,
+    GOOD,
     facts,
     distance,
     drive,

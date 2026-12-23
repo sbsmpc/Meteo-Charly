@@ -155,6 +155,8 @@ Tap **Bouger**. Charly compares the weather here with your spots up to 3 h 30 aw
 - **"Bouge !"** (move!): one of your spots is worth the drive, and Charly tells you how many good-weather hours you gain.
 - **"Reste."** (stay): the road would bring you nothing, enjoy.
 
+On "Bouge !", the map first shows **the trip**: an arrow goes from you (and your sky) to the winning spot, with the drive time and the gain. Then the panel comes back up with **the Here / There strip**, hour by hour until the evening: sky, chance of rain, gusts or temperature depending on the layer, the drive hatched 🚐, and the arrival time. Collapse the panel to see the arrow again. With "Reduce animations", the arrow appears without the little show.
+
 Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explains it again.
 
 **The layer decides what Charly looks for.** Under the title, the **🧭 Critère** (criterion) line reminds you; tap it to switch layers.

@@ -2564,6 +2564,72 @@ msgctxt "move.fact.sun"
 msgid "+{n} h de soleil"
 msgstr "+{n} h de sol"
 
+msgctxt "move.frise.title.sun"
+msgid "Le ciel, heure par heure"
+msgstr "El cielo, hora a hora"
+
+msgctxt "move.frise.title.dry"
+msgid "Risque de pluie (%), heure par heure"
+msgstr "Riesgo de lluvia (%), hora a hora"
+
+msgctxt "move.frise.title.calm"
+msgid "Rafales (km/h), heure par heure"
+msgstr "Rachas (km/h), hora a hora"
+
+msgctxt "move.frise.title.mild"
+msgid "Température (°C), heure par heure"
+msgstr "Temperatura (°C), hora a hora"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.arrive"
+msgid "Arrivée vers {h}"
+msgstr "Llegada hacia las {h}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.sun"
+msgid "soleil jusqu’à {h}"
+msgstr "sol hasta las {h}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.dry"
+msgid "au sec jusqu’à {h}"
+msgstr "seco hasta las {h}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.calm"
+msgid "à l’abri jusqu’à {h}"
+msgstr "al abrigo hasta las {h}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.until.mild"
+msgid "agréable jusqu’à {h}"
+msgstr "agradable hasta las {h}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.gain.dry"
+msgid "+{n} h au sec"
+msgstr "+{n} h sin lluvia"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.gain.calm"
+msgid "+{n} h sans rafales"
+msgstr "+{n} h sin rachas"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.frise.gain.mild"
+msgid "+{n} h agréables"
+msgstr "+{n} h agradables"
+
+msgctxt "move.frise.road"
+msgid "sur la route"
+msgstr "en la carretera"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "move.frise.aria"
+msgid "Heure par heure : {here} bonnes heures ici ; là-bas, {there} bonnes heures après l’arrivée vers {h}."
+msgstr "Hora a hora: {here} buenas horas aquí; allí, {there} buenas horas tras llegar hacia las {h}."
+
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "move.fact.rain"
 msgid "pluie {there} % au lieu de {here} %"

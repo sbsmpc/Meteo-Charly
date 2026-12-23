@@ -153,6 +153,8 @@ Touche **Bouger**. Charly compare la météo d'ici avec celle de tes spots, jusq
 - **« Bouge ! »** : un de tes spots vaut la route, et Charly dit combien d'heures de beau temps tu y gagnes.
 - **« Reste. »** : la route ne t'apporterait rien, profite.
 
+Sur « Bouge ! », la carte montre d'abord **le trajet** : une flèche part de toi (et de ton ciel) vers le spot gagnant, avec le temps de route et le gain. Puis le panneau remonte avec **la frise Ici / Là-bas**, heure par heure jusqu'au soir : le ciel, le risque de pluie, les rafales ou la température selon le calque, la route hachurée 🚐, et l'heure d'arrivée. Réduis le panneau pour revoir la flèche. Avec « Réduire les animations », la flèche s'affiche sans le petit spectacle.
+
 Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 
 **Le calque choisit ce que Charly cherche.** Sous le titre, la ligne **🧭 Critère** le rappelle ; touche-la pour changer de calque.

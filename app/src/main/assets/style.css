@@ -5541,6 +5541,155 @@ body[data-sheet='immersive'] .sheet {
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
+/* #188 : frise « Ici / Là-bas », heure par heure, colorée selon le critère du calque. */
+.move-frise {
+  margin-top: 12px;
+  --good: #ffd75e;
+  --good-ink: #6b3a00;
+  --mid: rgba(255, 255, 255, 0.45);
+  --bad: rgba(255, 255, 255, 0.2);
+  --bad-ink: #fff;
+}
+.move-frise[data-crit='dry'] {
+  --good: #e9f4ff;
+  --good-ink: #1d4f91;
+  --mid: #9cc4ff;
+  --bad: #3f7fe0;
+}
+.move-frise[data-crit='calm'],
+.move-frise[data-crit='mild'] {
+  --good: #c3f2d2;
+  --good-ink: #155c33;
+  --mid: #ffc27a;
+  --bad: #ff5a4f;
+}
+.move-frise[data-crit='calm'] .mid,
+.move-frise[data-crit='mild'] .mid {
+  color: #6b3a00;
+}
+.move-frise-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+.move-frise-grid {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), minmax(0, 1fr));
+  gap: 4px 3px;
+  align-items: center;
+}
+.move-frise-label {
+  padding-right: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.move-frise-cell {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  overflow: hidden;
+  background: var(--mid);
+  color: var(--bad-ink);
+}
+.move-frise-cell.good {
+  background: var(--good);
+  color: var(--good-ink);
+}
+.move-frise[data-crit='sun'] .move-frise-cell.good {
+  box-shadow: 0 0 9px rgba(255, 215, 94, 0.75);
+}
+.move-frise-cell.bad {
+  background: var(--bad);
+}
+.move-frise-cell.off {
+  background: rgba(0, 0, 0, 0.12);
+  opacity: 0.7;
+}
+.move-frise-cell.road {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0 4px, transparent 4px 8px);
+  outline: 1px dashed rgba(255, 255, 255, 0.7);
+  outline-offset: -1px;
+}
+.move-frise-hour {
+  font-size: 9.5px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0.88;
+}
+.move-frise-say {
+  margin: 9px 0 0;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.move-frise-gain {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: #fff;
+  color: #b9467e;
+  font-weight: 900;
+  white-space: nowrap;
+}
+/* Panneau moyen : la frise se resserre (sans titre ni heures) pour tenir sans défilement (#148). */
+#compareDialog.reduced :is(.move-frise-title, .move-frise-hour) {
+  display: none;
+}
+/* #188 : le trajet sur la carte. */
+/* Le « moment carte » : panneau abaissé au plus court, le temps de voir la flèche. */
+#compareDialog.move-reveal[open] {
+  max-height: 34dvh;
+}
+#compareDialog.move-reveal
+  :is(.move-frise, .move-hero-card .move-actions, .move-meta, .move-compass, .move-verdict-actions) {
+  display: none;
+}
+.move-trip-sky {
+  font-size: 26px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+.move-trip-chip {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #fff;
+  color: #b9467e;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.move-trip-sky.from {
+  font-size: 22px;
+}
+.move-trip-tip {
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 16px solid #e8508a;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+:is(.move-trip-chip, .move-trip-tip).later {
+  opacity: 0;
+}
 .move-hero-card .move-actions button.primary,
 :root[data-theme='dark'] .move-hero-card .move-actions button.primary {
   color: #b9467e;
