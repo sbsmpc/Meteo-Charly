@@ -20,6 +20,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.clock.setFixedTime(now);
     await mockNetwork(page, { offset: 7200, now });
     await page.addInitScript(() => {
+      localStorage.setItem('charly-move-aires', 'false'); // #187 : ce test porte sur tes spots seuls
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 8 }));
       localStorage.setItem('charly-reduce-motion', 'true');
       localStorage.setItem('charly-move-intro-seen', 'true');

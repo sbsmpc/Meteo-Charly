@@ -858,6 +858,10 @@
             Gratuit
           </button>
         </div>
+        <!-- #187 : les 50 aires intégrées les plus proches entrent dans la comparaison (réglage gardé). -->
+        <button id="moveAires" type="button" class="move-gps move-aires" aria-pressed="true" data-i18n="ui.moveAires">
+          🚐 + aires
+        </button>
         <button id="moveGps" type="button" class="move-gps" hidden data-i18n="ui.moveGps">📍 Depuis ma position</button>
       </div>
       <!-- 4.5 (#88) : de nuit, partir en un geste (délogé, lieu bruyant…). -->
@@ -881,6 +885,12 @@
         <p data-i18n="ui.compareDialog.3">
           « Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes
           OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange.
+        </p>
+        <p data-i18n="ui.compareDialog.4">
+          Sans spot, ou pour aller plus loin : avec « 🚐 + aires », Charly compare aussi les 50 aires et parkings intégrés
+          les plus proches (OpenStreetMap, gabarit de ton véhicule respecté). À gain égal, tes spots passent devant ; une
+          aire qui gagne se signale, et « ＋ Adopter » l’ajoute à tes spots. Touche « 🚐 + aires » pour t’en tenir à tes
+          spots.
         </p>
       </details>
     </dialog>

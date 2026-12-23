@@ -156,12 +156,15 @@ CharlyI18n.add('fr', {
   'ui.waterNeed.2': '♻️ Vidange',
   'ui.waterFree': 'Gratuit',
   'ui.moveGps': '📍 Depuis ma position',
+  'ui.moveAires': '🚐 + aires',
   'ui.moveNightGo.html': '🌙 Délogé ? <b>Partir maintenant</b>',
   'ui.compareDialog.1': 'Comment Charly décide ?',
   'ui.compareDialog.2':
     'Chaque heure de jour jusqu’à 20 h reçoit une note de 0 à 1 selon le critère du calque (soleil, pluie, rafales, température proche de ton idéal). Rester, c’est profiter d’ici tout de suite ; partir, c’est perdre le temps de ranger le camp et de rouler, puis profiter du spot à l’arrivée. Charly compare ces « bonnes heures » et ne te fait bouger que si le gain vaut la route : au moins 1 h de mieux tout près, 1 h 30 à une heure de route, 3 h pour le grand saut. Route estimée à vol d’oiseau × 1,3 à 65 km/h, au plus 3 h 30. Tes lieux à éviter sont exclus. Consulte les alertes officielles avant de prendre la route.',
   'ui.compareDialog.3':
     '« Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange.',
+  'ui.compareDialog.4':
+    'Sans spot, ou pour aller plus loin : avec « 🚐 + aires », Charly compare aussi les 50 aires et parkings intégrés les plus proches (OpenStreetMap, gabarit de ton véhicule respecté). À gain égal, tes spots passent devant ; une aire qui gagne se signale, et « ＋ Adopter » l’ajoute à tes spots. Touche « 🚐 + aires » pour t’en tenir à tes spots.',
   'ui.welcomeTitle': 'Bienvenue à bord !',
   'ui.welcome.1':
     'Météo Charly garde tes spots (aires, criques, parkings, maisons d’amis) et te dit où le ciel sera le plus clément. Ta liste démarre vide et reste sur ton téléphone : elle n’est ni envoyée ni partagée.',
@@ -580,6 +583,11 @@ CharlyI18n.add('fr', {
   'move.crit.status': 'Critère : {crit} (calque {layer})',
   'move.todayEnding': 'aujourd’hui touche à sa fin.',
   'move.compared': { one: '{n} spot comparé', other: '{n} spots comparés' },
+  'move.withAires': { one: '(dont {n} aire intégrée)', other: '(dont {n} aires intégrées)' },
+  'move.introAires': '<b>Tes spots et les 50 aires les plus proches</b>, jusqu’à 3 h 30 de route, aujourd’hui ou demain.',
+  'move.found.aire': '🚐 Aire découverte par Charly',
+  'move.found.parking': '🅿️ Parking découvert par Charly',
+  'move.adopt.aria': 'Ajouter « {name} » à tes spots',
   // #81 : textes de travel.js
   'alert.goal': '🧭 Ma destination',
   'alert.lastPosition': '📍 Ma dernière position',

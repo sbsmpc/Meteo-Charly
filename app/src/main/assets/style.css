@@ -4145,8 +4145,32 @@ body.reduce-motion .map-modes {
   stroke-linejoin: round;
 }
 /* Dormir, Eau, Bouger : un panneau posé au-dessus de la barre, qui reste toujours visible. */
-#compareDialog[data-want='water'] #moveWhen {
+#compareDialog[data-want='water'] :is(#moveWhen, #moveAires) {
   display: none;
+}
+/* #187 : « + aires » allumé ou éteint ; une aire gagnante se signale. */
+.move-aires[aria-pressed='false'] {
+  color: var(--muted);
+  background: transparent;
+  text-decoration: line-through;
+}
+.move-found {
+  display: block;
+  width: fit-content;
+  margin: 2px 0 2px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--teal-soft);
+}
+.move-hero-card .move-found {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+}
+.move-actions .move-adopt {
+  grid-column: 1 / -1;
 }
 /* 4.0.2 : puces de l'onglet Eau — Eau ou Vidange, et Gratuit. */
 .water-need {
@@ -4738,7 +4762,7 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   padding-bottom: 4px;
 }
 /* Retours 4.3 : même réduit, on bascule Eau / Vidange et on force « Je dois partir ». */
-#compareDialog.reduced :is(#moveWhen, #moveGps),
+#compareDialog.reduced :is(#moveWhen, #moveGps, #moveAires),
 #compareDialog.reduced:not([data-want='water']) .move-options {
   display: none;
 }
@@ -5441,10 +5465,8 @@ body[data-sheet='immersive'] .sheet {
   font-size: 15px;
 }
 .move-options {
-  flex-wrap: nowrap;
+  flex-wrap: wrap; /* #187 : « 🚐 + aires » passe à la ligne plutôt que de sortir de l'écran */
   justify-content: flex-start;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .move-options > * {
   flex: none;

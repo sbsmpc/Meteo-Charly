@@ -648,6 +648,10 @@ msgctxt "ui.moveGps"
 msgid "📍 Depuis ma position"
 msgstr ""
 
+msgctxt "ui.moveAires"
+msgid "🚐 + aires"
+msgstr ""
+
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveNightGo.html"
 msgid "🌙 Délogé ? <b>Partir maintenant</b>"
@@ -663,6 +667,10 @@ msgstr ""
 
 msgctxt "ui.compareDialog.3"
 msgid "« Besoin d’eau » : pas de pari météo, Charly cherche les lieux avec eau les plus proches : aires et bornes OpenStreetMap avec eau (disponibles hors connexion) et tes spots qui mentionnent l’eau ou une vidange."
+msgstr ""
+
+msgctxt "ui.compareDialog.4"
+msgid "Sans spot, ou pour aller plus loin : avec « 🚐 + aires », Charly compare aussi les 50 aires et parkings intégrés les plus proches (OpenStreetMap, gabarit de ton véhicule respecté). À gain égal, tes spots passent devant ; une aire qui gagne se signale, et « ＋ Adopter » l’ajoute à tes spots. Touche « 🚐 + aires » pour t’en tenir à tes spots."
 msgstr ""
 
 msgctxt "ui.welcomeTitle"
@@ -2306,6 +2314,32 @@ msgid "{n} spot comparé"
 msgid_plural "{n} spots comparés"
 msgstr[0] ""
 msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.withAires"
+msgid "(dont {n} aire intégrée)"
+msgid_plural "(dont {n} aires intégrées)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "move.introAires"
+msgid "<b>Tes spots et les 50 aires les plus proches</b>, jusqu’à 3 h 30 de route, aujourd’hui ou demain."
+msgstr ""
+
+msgctxt "move.found.aire"
+msgid "🚐 Aire découverte par Charly"
+msgstr ""
+
+msgctxt "move.found.parking"
+msgid "🅿️ Parking découvert par Charly"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "move.adopt.aria"
+msgid "Ajouter « {name} » à tes spots"
+msgstr ""
 
 msgctxt "alert.goal"
 msgid "🧭 Ma destination"

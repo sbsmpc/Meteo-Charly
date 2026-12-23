@@ -11,6 +11,9 @@ const CharlyMove = (() => {
   const ROAD = 1.3, // détour route / vol d'oiseau
     SPEED = 65; // km/h moyens en van, pauses comprises
   const MAX_DRIVE = 3.5; // au-delà, ce n'est plus « bouger », c'est un voyage
+  // #187 : les aires intégrées entrent dans la comparaison ; à gain égal, ton spot passe devant
+  // (une aire doit rapporter un quart de bonne heure de plus).
+  const AIRE_HANDICAP = 0.25;
   const BANDS = [
     { id: 'near', max: 0.75, min: 1 }, // libellés : move.band.<id> (locales)
     { id: 'hour', max: 1.5, min: 1.5 },
@@ -182,7 +185,16 @@ const CharlyMove = (() => {
       const band = BANDS.find(b => hours <= b.max),
         gain = S.value - H.value,
         { points, side } = sideOf(bias, x.d);
-      rows.push({ ...x, band, drive: hours, arrive, stats: S, gain, side, score: gain + points / 16 });
+      rows.push({
+        ...x,
+        band,
+        drive: hours,
+        arrive,
+        stats: S,
+        gain,
+        side,
+        score: gain + points / 16 - (x.d.aire ? AIRE_HANDICAP : 0)
+      });
     }
     rows.sort((a, b) => b.score - a.score || a.km - b.km);
     const options = [];
@@ -199,7 +211,8 @@ const CharlyMove = (() => {
       verdict: options.length ? 'move' : 'stay',
       best: options.length ? options.reduce((a, b) => (b.score > a.score ? b : a)) : null,
       runnerUp: top,
-      compared: rows.length
+      compared: rows.length,
+      comparedAires: rows.filter(r => r.d.aire).length
     };
   }
 
@@ -340,6 +353,7 @@ const CharlyMove = (() => {
     layerWant,
     critName,
     MAX_KM,
+    AIRE_HANDICAP,
     END
   };
 })();
