@@ -512,6 +512,25 @@
         <h3 data-i18n="settings.language">Langue</h3>
         <select id="langSelect" aria-label="Langue" data-i18n-aria="settings.language"></select>
       </section>
+      <!-- #193 : mes goûts météo (Bouger s'en sert pour noter les heures). -->
+      <section class="settings-group taste-setting">
+        <h3 data-i18n="settings.tastes">Mes goûts météo</h3>
+        <label class="taste-temp" for="tasteTemp"
+          ><span data-i18n="settings.tasteTemp">Température idéale</span> <output id="tasteTempValue">22°</output></label
+        >
+        <input id="tasteTemp" type="range" min="10" max="32" step="1" value="22" />
+        <div class="taste-scale" aria-hidden="true"><span>10°</span><span>32°</span></div>
+        <p class="taste-label" data-i18n="settings.tasteWind">Le vent</p>
+        <div class="theme-options" role="group" aria-label="Le vent" data-i18n-aria="settings.tasteWind">
+          <button data-wind-choice="low" type="button" data-i18n="settings.wind.low">🍃 Je l’évite</button
+          ><button data-wind-choice="normal" type="button" data-i18n="settings.wind.normal">Ça va</button
+          ><button data-wind-choice="high" type="button" data-i18n="settings.wind.high">🪁 J’adore</button>
+        </div>
+        <p class="taste-note" data-i18n="settings.tasteNote">
+          Bouger s’en sert pour noter les heures : la douceur (calque Temp.) vise ta température, et le vent compte
+          plus ou moins selon ton choix.
+        </p>
+      </section>
       <section class="settings-group settings-switches">
         <h3 data-i18n="settings.mapMotion">Carte et animations</h3>
         <label class="compare-check"
@@ -1508,6 +1527,7 @@
     <script src="./spots.js"></script>
     <script src="./vehicle.js"></script>
     <script src="./travel.js"></script>
+    <script src="./tastes.js"></script>
     <script src="./move-score.js"></script>
     <script src="./move.js"></script>
     <script src="./explorer.js"></script>

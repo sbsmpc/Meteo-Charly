@@ -166,6 +166,8 @@ Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 | Vent, Rafales | **à l'abri du vent** |
 | Temp. | la **douceur** (proche de ta température idéale, 22° par défaut) |
 
+**Tes goûts** : dans **Plus › Réglages › Mes goûts météo**, règle ta **température idéale** (de 10 à 32°) et ton rapport au **vent** (« Je l'évite », « Ça va », « J'adore »). Bouger s'en sert pour noter chaque heure : la douceur vise ta température (la ligne Critère l'affiche, « douceur (24°) »), et les rafales comptent plus ou moins. Tout reste sur ton téléphone.
+
 **Cap du voyage** : comme Dormir, Bouger, « Je dois partir » et le départ de nuit font passer devant les spots **dans ton sens** ; un spot **en arrière** doit rapporter une demi-bonne heure de plus. Le statut l'indique (« 🧭 Cap sud ↓ »).
 
 La phrase du verdict met en premier ce qui compte pour ce critère (« rafales 25 au lieu de 60 km/h »). « Je dois partir », Eau et le départ de nuit ne dépendent pas du calque.

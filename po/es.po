@@ -144,6 +144,34 @@ msgctxt "settings.reduceMotion"
 msgid "Réduire les animations"
 msgstr "Reducir las animaciones"
 
+msgctxt "settings.tastes"
+msgid "Mes goûts météo"
+msgstr "Mis gustos del tiempo"
+
+msgctxt "settings.tasteTemp"
+msgid "Température idéale"
+msgstr "Temperatura ideal"
+
+msgctxt "settings.tasteWind"
+msgid "Le vent"
+msgstr "El viento"
+
+msgctxt "settings.wind.low"
+msgid "🍃 Je l’évite"
+msgstr "🍃 Lo evito"
+
+msgctxt "settings.wind.normal"
+msgid "Ça va"
+msgstr "Me da igual"
+
+msgctxt "settings.wind.high"
+msgid "🪁 J’adore"
+msgstr "🪁 Me encanta"
+
+msgctxt "settings.tasteNote"
+msgid "Bouger s’en sert pour noter les heures : la douceur (calque Temp.) vise ta température, et le vent compte plus ou moins selon ton choix."
+msgstr "Moverse lo usa para puntuar cada hora: la suavidad (capa Temp.) apunta a tu temperatura, y el viento cuenta más o menos según tu elección."
+
 msgctxt "settings.textSize"
 msgid "Taille du texte"
 msgstr "Tamaño del texto"
@@ -2293,6 +2321,11 @@ msgstr "resguardado del viento"
 msgctxt "move.crit.mild"
 msgid "douceur"
 msgstr "suavidad"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "move.crit.mildAt"
+msgid "douceur ({t}°)"
+msgstr "suavidad ({t}°)"
 
 #. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
 msgctxt "move.crit.line"
