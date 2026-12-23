@@ -80,6 +80,9 @@
     if (r === 'copied') notice(tr('spots.listCopied'));
     else if (r === 'failed') notice(tr('spots.shareFailed'));
   };
+  /* #142 : catégories en pastilles (SpotTypes.CATS) ; « Autre catégorie… » en dessous garde la saisie libre. */
+  const { CATS, catLabel, catValue } = SpotTypes;
+  const sameCat = (a, b) => SpotTypes.norm(a).trim() === SpotTypes.norm(b).trim();
   function render() {
     const countries = [...new Set(SPOTS.map(d => d.country))].sort((a, b) => a.localeCompare(b, 'fr'));
     const select = $('spotCountryFilter'),
@@ -99,7 +102,9 @@
         opts = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
       el.replaceChildren(
         new Option(title, ''),
-        ...opts.map(v => new Option((id === 'spotCategoryFilter' ? SpotTypes.ofCategory(v).emoji + ' ' : '') + v, v))
+        ...opts.map(
+          v => new Option(id === 'spotCategoryFilter' ? SpotTypes.ofCategory(v).emoji + ' ' + catLabel(v) : v, v)
+        )
       );
       el.value = opts.includes(old) ? old : '';
     }
@@ -161,7 +166,7 @@
       row.dataset.id = d.id;
       const meta = h('small', 'spot-meta');
       if (from) meta.append(h('b', 'spot-km', km(d._km)), ' · ');
-      meta.append([d.category, ...(d.lists || [])].filter(Boolean).join(' · ') || d.country);
+      meta.append([catLabel(d.category), ...(d.lists || [])].filter(Boolean).join(' · ') || d.country);
       text.append(name, meta);
       if (d.avoid) text.append(h('small', 'avoid-tag', tr('spots.avoidTag')));
       if (d.description) text.append(h('small', 'spot-desc', d.description));
@@ -406,26 +411,15 @@
     backupReminder();
     if (!manager.open) manager.showModal();
   }
-  /* #142 : catégories en pastilles. La valeur reste le texte libre (en français, reconnu par SpotTypes) ;
-     « Autre catégorie… » en dessous garde la saisie libre. */
-  const CATS = [
-    ['Nature', '🌲', 'discovery.cat.nature'],
-    ['Aire de camping-car', '🚐', 'spots.cat.aire'],
-    ['Camping', '⛺', 'night.kind.camping'],
-    ['Parking', '🅿️', 'spots.cat.parking'],
-    ['Visite', '🏛️', 'spots.cat.visit'],
-    ['Service', '🔧', 'spots.cat.service']
-  ];
-  const sameCat = (a, b) => SpotTypes.norm(a).trim() === SpotTypes.norm(b).trim();
   function syncChips() {
     const v = $('spotCategory').value;
     $('spotCatChips').replaceChildren(
       ...CATS.map(([value, emoji, key]) => {
         const b = btn('add-chip', emoji + ' ' + tr(key), () => {
-          $('spotCategory').value = sameCat(v, value) ? '' : value;
+          $('spotCategory').value = sameCat(catValue(v), value) ? '' : catLabel(value);
           syncChips();
         });
-        b.setAttribute('aria-pressed', String(sameCat(v, value)));
+        b.setAttribute('aria-pressed', String(sameCat(catValue(v), value)));
         return b;
       })
     );
@@ -468,7 +462,7 @@
     $('spotLat').value = d?.lat ?? '';
     $('spotLon').value = d?.lon ?? '';
     $('spotDescription').value = d?.description || '';
-    $('spotCategory').value = d?.category || '';
+    $('spotCategory').value = catLabel(d?.category);
     $('spotLists').value = (d?.lists || []).join(', ');
     $('spotFavorite').checked = !!d?.favorite;
     $('spotAvoid').checked = !!d?.avoid;
@@ -484,7 +478,10 @@
           'Visite',
           ...SPOTS.map(x => x.category).filter(Boolean)
         ])
-      ].map(v => new Option(v, v))
+      ]
+        .map(catLabel)
+        .filter((v, i, a) => a.indexOf(v) === i)
+        .map(v => new Option(v, v))
     );
     $('spotError').textContent = '';
     for (const id of ['spotName', 'spotLat', 'spotLon']) $(id).removeAttribute('aria-invalid');
@@ -532,7 +529,7 @@
       lat: num('spotLat'),
       lon: num('spotLon'),
       description: $('spotDescription').value,
-      category: $('spotCategory').value,
+      category: catValue($('spotCategory').value),
       lists: $('spotLists').value.split(','),
       favorite: $('spotFavorite').checked,
       avoid: $('spotAvoid').checked,
