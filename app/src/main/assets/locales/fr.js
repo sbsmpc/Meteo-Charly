@@ -1209,10 +1209,10 @@ CharlyI18n.add('fr', {
   'hint.enable': 'Charly me prévient la veille au soir',
   'hint.hour': 'Vers',
   'hint.note':
-    'Une notification au plus par soir, seulement si l’un de tes spots à portée sera nettement plus beau demain que là où tu es. Une seule vérification météo par soir ; ta position n’est pas suivie.',
+    'Une notification au plus par soir, seulement si l’un de tes spots, ou une aire intégrée, à portée sera nettement plus beau demain que là où tu es. Une seule vérification météo par soir ; ta position n’est pas suivie.',
   'hint.blocked': 'Les notifications de Météo Charly sont bloquées dans Android : autorise-les pour recevoir l’alerte.',
   'hint.noPlace': 'Pas de position récente : touche le bouton « Ma position » de la carte, Charly partira de là ce soir.',
-  'hint.noSpot': 'Aucun de tes spots n’est à portée (3 h 30 de route) de ta dernière position.',
+  'hint.noSpot': 'Aucun de tes spots ni aucune aire intégrée n’est à portée (3 h 30 de route) de ta dernière position.',
   'native.alerts.title': 'Météo Charly · seuils dépassés',
   'native.alerts.next24': 'Prévisions · prochaines 24 h',
   'native.alerts.more': { one: '+{n} lieu', other: '+{n} lieux' },

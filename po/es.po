@@ -4804,8 +4804,8 @@ msgid "Vers"
 msgstr "Hacia las"
 
 msgctxt "hint.note"
-msgid "Une notification au plus par soir, seulement si l’un de tes spots à portée sera nettement plus beau demain que là où tu es. Une seule vérification météo par soir ; ta position n’est pas suivie."
-msgstr "Como mucho una notificación por tarde, solo si uno de tus spots a tu alcance va a estar claramente mejor mañana que donde estás. Una sola consulta del tiempo por tarde; tu ubicación no se sigue."
+msgid "Une notification au plus par soir, seulement si l’un de tes spots, ou une aire intégrée, à portée sera nettement plus beau demain que là où tu es. Une seule vérification météo par soir ; ta position n’est pas suivie."
+msgstr "Como mucho una notificación por tarde, solo si uno de tus spots, o un área integrada, a tu alcance va a estar claramente mejor mañana que donde estás. Una sola consulta del tiempo por tarde; tu ubicación no se sigue."
 
 msgctxt "hint.blocked"
 msgid "Les notifications de Météo Charly sont bloquées dans Android : autorise-les pour recevoir l’alerte."
@@ -4816,8 +4816,8 @@ msgid "Pas de position récente : touche le bouton « Ma position » de la carte
 msgstr "Sin posición reciente: toca el botón «Mi posición» del mapa, Charly partirá de ahí esta tarde."
 
 msgctxt "hint.noSpot"
-msgid "Aucun de tes spots n’est à portée (3 h 30 de route) de ta dernière position."
-msgstr "Ninguno de tus spots está a tu alcance (3 h 30 de carretera) desde tu última posición."
+msgid "Aucun de tes spots ni aucune aire intégrée n’est à portée (3 h 30 de route) de ta dernière position."
+msgstr "Ninguno de tus spots ni ningún área integrada está a tu alcance (3 h 30 de ruta) de tu última posición."
 
 msgctxt "native.alerts.title"
 msgid "Météo Charly · seuils dépassés"

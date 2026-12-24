@@ -81,12 +81,19 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // Une position (Ma position) : origine, 19 spots à portée, les plus proches d'abord, goûts.
     await page.evaluate(() => CharlyHeading.record(43, 3));
+    // #217 : les aires intégrées complètent la liste après tes spots les plus proches (une fois chargées).
+    await page.waitForFunction(() => window.sent.at(-1).spots.some(s => s.aire));
     c = await page.evaluate(() => window.sent.at(-1));
     assert.deepEqual([c.origin.lat, c.origin.lon], [43, 3]);
     const now = await page.evaluate(() => Date.now());
     assert.ok(Math.abs(c.origin.until * 1000 - (now + 48 * 3600e3)) < 5000, 'valable 48 h');
     assert.equal(c.spots.length, 19);
     assert.equal(c.spots[0].id, 'r0');
+    assert.deepEqual(
+      c.spots.filter(s => !s.aire).map(s => s.id),
+      Array.from({ length: 12 }, (_, i) => 'r' + i),
+      'tes 12 spots les plus proches, puis 7 aires'
+    );
     assert.ok(!c.spots.some(s => ['near', 'avoid', 'far'].includes(s.id)));
     assert.deepEqual([c.hour, c.temp, c.wind], [19, 22, 'normal']);
     await page.locator('#moveHintHour').selectOption('21');

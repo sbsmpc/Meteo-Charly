@@ -20,7 +20,7 @@ Au premier lancement, un écran explique à quoi sert la position avant qu'Andro
 | Service | Ce qu'il reçoit | Pourquoi |
 |---|---|---|
 | [OpenFreeMap](https://openfreemap.org/) | Zones de carte affichées | Fond de carte |
-| [Open-Meteo](https://open-meteo.com/) (prévisions) | Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises ; si tu actives « Bouge demain », une fois par soir, ta dernière position connue et au plus 19 de tes spots à portée | Prévisions météo |
+| [Open-Meteo](https://open-meteo.com/) (prévisions) | Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises ; si tu actives « Bouge demain », une fois par soir, ta dernière position connue et au plus 19 lieux à portée (tes spots, et des aires intégrées publiques) | Prévisions météo |
 | [Open-Meteo](https://open-meteo.com/) (géocodage) | Texte des recherches de villes | Recherche de lieux |
 | [Photon (komoot)](https://photon.komoot.io/) (données OpenStreetMap) | Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches | Recherche d'adresses et de lieux |
 | [Postpass / Geofabrik](https://postpass.geofabrik.de/) (données OpenStreetMap) | Rectangle de la zone recherchée | Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête) |
@@ -32,7 +32,7 @@ Comme pour toute requête réseau, ces fournisseurs reçoivent l'adresse IP et l
 ## Autorisations Android
 - **Internet** : cartes, prévisions, recherches.
 - **Localisation (précise ou approximative)** : fonctions listées plus haut, à ta demande.
-- **Notifications** : demandées seulement si tu actives **Bouge demain** (Plus › Réglages, désactivé par défaut). Le soir, à l'heure choisie, l'app fait alors une seule requête météo en arrière-plan, pour ta dernière position connue (celle que l'app a déjà eue, jamais relue en arrière-plan, oubliée après 48 h) et tes spots à portée, et ne te prévient que si un spot sera nettement plus beau demain. Le calcul se fait sur le téléphone.
+- **Notifications** : demandées seulement si tu actives **Bouge demain** (Plus › Réglages, désactivé par défaut). Le soir, à l'heure choisie, l'app fait alors une seule requête météo en arrière-plan, pour ta dernière position connue (celle que l'app a déjà eue, jamais relue en arrière-plan, oubliée après 48 h) et 19 lieux à portée au plus (tes spots et des aires intégrées), et ne te prévient que si un spot sera nettement plus beau demain. Le calcul se fait sur le téléphone.
 - **Démarrage du téléphone** : permet à Android de garder cette vérification du soir après un redémarrage.
 
 ## Contact

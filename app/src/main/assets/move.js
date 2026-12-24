@@ -482,7 +482,12 @@
       return reduced;
     },
     setReduced,
-    toggleSize: () => setReduced(!reduced)
+    toggleSize: () => setReduced(!reduced),
+    // #217 : Bouge demain ! compare les mêmes aires intégrées, avec le même choix « 🚐 + aires ».
+    nearestAires: from => nearestAires(from).map(x => x.d),
+    get withAires() {
+      return withAires;
+    }
   };
   $('compareClose').onclick = close;
   dlg.addEventListener('cancel', e => {
