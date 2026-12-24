@@ -1,5 +1,6 @@
-• Welcoming new users: layers on the first tap on Weather, a screen for "I must leave" and one for leaving at night.
-• My location: ＋ Spot within thumb's reach, named after the nearest village.
-• Second launch: your logbook, or why add a spot.
-• Move on tomorrow! also compares the built-in aires.
+• 📍 I'm here: log your visits, the logbook keeps your stays.
+• 🚐 Move on tomorrow!: the evening before, a notification if one of your spots will be much nicer tomorrow (opt-in).
+• Charly learns your weather tastes.
+• Redesigned layers: a weather criterion, then spots, aires and water points.
+• Welcoming new users, ＋ Spot in My location.
 • Living sky off by default.

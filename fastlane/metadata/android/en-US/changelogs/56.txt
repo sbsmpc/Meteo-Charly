@@ -1,5 +1,0 @@
-• 📍 I'm here: log your visits, the logbook keeps your stays.
-• 🚐 Move on tomorrow!: the evening before, a notification if one of your spots will be much nicer tomorrow (opt-in).
-• Charly learns your tastes and offers to adjust temperature and wind.
-• Redesigned layers: a weather criterion, then your spots, aires and water points on the map.
-• I must leave: the chosen place stays centred.

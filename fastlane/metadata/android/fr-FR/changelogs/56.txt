@@ -1,5 +1,0 @@
-• 📍 J'y suis : note tes visites, le carnet garde tes passages.
-• 🚐 Bouge demain ! : la veille au soir, une notification si un de tes spots sera bien plus beau demain (option).
-• Charly apprend tes goûts et propose d'ajuster température et vent.
-• Calques repensés : critère météo, puis tes spots, aires et points d'eau sur la carte.
-• Je dois partir : le lieu choisi reste au centre.
