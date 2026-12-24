@@ -152,6 +152,61 @@ msgctxt "settings.tasteTemp"
 msgid "Température idéale"
 msgstr "Temperatura ideale"
 
+msgctxt "learn.title"
+msgid "💡 Charly a remarqué"
+msgstr "💡 Charly ha notato"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.temp"
+msgid "Tu choisis souvent des endroits autour de {t}° ({n} choix). Ta température idéale est à {now}° : je la règle sur {t}° ?"
+msgid_plural "Tu choisis souvent des endroits autour de {t}° ({n} choix). Ta température idéale est à {now}° : je la règle sur {t}° ?"
+msgstr[0] "Scegli spesso posti intorno ai {t}° ({n} scelta). La tua temperatura ideale è {now}°: la imposto su {t}°?"
+msgstr[1] "Scegli spesso posti intorno ai {t}° ({n} scelte). La tua temperatura ideale è {now}°: la imposto su {t}°?"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.wind"
+msgid "Tu vas souvent sur des spots venteux ({n} choix). Je deviens moins strict sur les rafales ?"
+msgid_plural "Tu vas souvent sur des spots venteux ({n} choix). Je deviens moins strict sur les rafales ?"
+msgstr[0] "Vai spesso in spot ventosi ({n} scelta). Divento meno severo con le raffiche?"
+msgstr[1] "Vai spesso in spot ventosi ({n} scelte). Divento meno severo con le raffiche?"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.yesTemp"
+msgid "Oui, {t}°"
+msgstr "Sì, {t}°"
+
+msgctxt "learn.yesWind"
+msgid "Oui, j’adore le vent"
+msgstr "Sì, adoro il vento"
+
+msgctxt "learn.no"
+msgid "Non merci"
+msgstr "No, grazie"
+
+msgctxt "learn.done"
+msgid "✓ C’est réglé. Tu peux le changer dans Réglages › Mes goûts météo."
+msgstr "✓ Fatto. Puoi cambiarlo in Impostazioni › I miei gusti meteo."
+
+msgctxt "learn.none"
+msgid "Charly n’a encore rien noté : tes visites « J’y suis » et tes « Y aller » l’aideront à te proposer un réglage."
+msgstr "Charly non ha ancora annotato nulla: le tue visite «Sono qui» e i tuoi «Andiamoci» lo aiuteranno a proporti un’impostazione."
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.summary"
+msgid "Charly a noté {n} choix (visites et « Y aller »)"
+msgid_plural "Charly a noté {n} choix (visites et « Y aller »)"
+msgstr[0] "Charly ha annotato {n} scelta (visite e «Andiamoci»)"
+msgstr[1] "Charly ha annotato {n} scelte (visite e «Andiamoci»)"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.around"
+msgid "autour de {t}°"
+msgstr "intorno ai {t}°"
+
+msgctxt "learn.clear"
+msgid "Oublier mes « Y aller »"
+msgstr "Dimentica i miei «Andiamoci»"
+
 msgctxt "settings.tasteWind"
 msgid "Le vent"
 msgstr "Il vento"

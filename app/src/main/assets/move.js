@@ -8,7 +8,9 @@
     status = $('moveStatus'),
     progress = $('moveProgress'),
     verdictEl = $('moveVerdict'),
-    cardsEl = $('moveCards');
+    cardsEl = $('moveCards'),
+    // #193 : la proposition de réglage (« Tu choisis souvent… »), sous le verdict.
+    tasteEl = $('moveTaste');
   const FRESH_MOVE = 60 * 60e3; // une prévision de moins d'une heure suffit pour décider
   // 3.9 : deux envies seulement (#8) ; un ancien choix « au sec », « calme » ou « douceur » revient à « meilleur temps ».
   let want = ['sun', 'water'].includes(store.get('charly-move-want')) ? store.get('charly-move-want') : 'sun',
@@ -1168,7 +1170,15 @@
         facts.append(
           h('span', 'move-vs ' + (o.vs || 'none'), tr(o.nextDay ? 'move.vs.tomorrow' : 'move.vs.' + (o.vs || 'none')))
         );
-      const go = btn('primary', tr('app.goThere'), () => navigateTo(o.d), tr('move.goTo', { name: o.d.name }));
+      const go = btn(
+        'primary',
+        tr('app.goThere'),
+        () => {
+          CharlyLearn.recordGo(o.stats); // #193 : un choix, avec la météo prévue à l'arrivée
+          navigateTo(o.d);
+        },
+        tr('move.goTo', { name: o.d.name })
+      );
       const see = btn(
         '',
         tr('move.seeWeather'),
@@ -1666,6 +1676,7 @@
 
   async function run(auto = false) {
     stop();
+    tasteEl.hidden = true;
     clearTrip();
     M.setWind(CharlyTastes.get().wind);
     if (!origin) {
@@ -1756,6 +1767,7 @@
         bias
       });
       renderForced(f);
+      CharlyLearn.offer(tasteEl, () => run());
       status.textContent =
         tr('move.forced.status', { n: f.compared }) +
         capNote(cap) +
@@ -1777,6 +1789,7 @@
       return;
     }
     render(p);
+    CharlyLearn.offer(tasteEl, () => run());
     if (p.ending) {
       status.textContent = critStatus(crit) + ' · ' + tr('move.todayEnding');
       return;

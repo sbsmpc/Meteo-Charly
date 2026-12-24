@@ -530,6 +530,7 @@
           Bouger s’en sert pour noter les heures : la douceur (calque Temp.) vise ta température, et le vent compte
           plus ou moins selon ton choix.
         </p>
+        <p id="tasteLearned" class="taste-learned"></p>
       </section>
       <section class="settings-group settings-switches">
         <h3 data-i18n="settings.mapMotion">Carte et animations</h3>
@@ -894,6 +895,8 @@
       <p id="moveStatus" class="move-status" role="status" aria-live="polite"></p>
       <progress id="moveProgress" max="1" value="0" hidden></progress>
       <section id="moveVerdict" class="move-verdict" hidden></section>
+      <!-- #193 : Charly propose un réglage de tes goûts, d’après tes visites et tes « Y aller ». -->
+      <section id="moveTaste" class="taste-offer" role="status" hidden></section>
       <div id="moveCards" class="move-cards"></div>
       <details class="compare-method">
         <summary data-i18n="ui.compareDialog.1">Comment Charly décide ?</summary>
@@ -1542,6 +1545,7 @@
     <script src="./vehicle.js"></script>
     <script src="./travel.js"></script>
     <script src="./tastes.js"></script>
+    <script src="./learn.js"></script>
     <script src="./move-score.js"></script>
     <script src="./move.js"></script>
     <script src="./explorer.js"></script>
