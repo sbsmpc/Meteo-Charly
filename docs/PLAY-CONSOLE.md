@@ -88,7 +88,7 @@ Rappel de la règle de Google : une donnée est **collectée** dès qu'elle quit
 
 « Partagé : non » s'appuie sur les exceptions de Google : chaque envoi suit une demande de l'utilisateur (« quelle météo ici ? », « où trouver de l'eau ? »), et ces services ne font que répondre à la requête. « Éphémère : oui » : l'app ne conserve pas ces données au-delà de la réponse (seuls le cache météo et le trajet récent restent **sur le téléphone**). Si tu préfères la prudence, cocher « Partagé : oui » pour la position n'a aucune conséquence sur la publication ; c'est seulement moins flatteur sur la fiche.
 
-Rien ne part en arrière-plan : les alertes météo sont en pause (#165), sans aucune vérification Android.
+Les alertes météo sont en pause (#165). Seule l'option **Bouge demain** (#189), désactivée par défaut, fait une requête météo en arrière-plan : une fois par soir, à la demande de l'utilisateur qui l'a activée, pour sa dernière position connue (jamais relue en arrière-plan) et ses spots. Elle relève de la même déclaration que la position : à la demande de l'utilisateur, éphémère.
 
 ## 3. Classification du contenu (questionnaire IARC) (#45)
 

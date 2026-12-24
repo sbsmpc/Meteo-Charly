@@ -81,6 +81,7 @@ const CharlyHeading = (() => {
     if (hasStore()) store.set(KEY, add(trail(), lat, lon, Date.now(), kind));
     // 4.7 : les alertes surveillent aussi ce dernier point (« là où je dors »).
     if (typeof Charly === 'object') Charly.syncAlerts?.();
+    if (typeof CharlyMoveHint === 'object') CharlyMoveHint.sync(); // #189 : le dernier lieu connu
   }
   const current = () => compute(trail(), Date.now());
   const enabled = () => !hasStore() || store.get('charly-heading-use', true) !== false;

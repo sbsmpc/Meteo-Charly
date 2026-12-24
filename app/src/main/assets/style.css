@@ -7891,3 +7891,35 @@ body[data-sheet='compact'] .place .visit-last b::before {
   font: inherit;
   font-weight: 700;
 }
+
+/* #189 : « Bouge demain ! » dans Réglages. */
+.move-hint-hour {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+.move-hint-hour select {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+.move-hint-state {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff4df;
+  color: #6b4a1a;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+:root[data-theme='dark'] .move-hint-state {
+  background: #3a2c22;
+  color: #f6e2c6;
+}

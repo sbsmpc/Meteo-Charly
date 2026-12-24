@@ -120,7 +120,7 @@
   }
   // 4.0 : deux onglets de la barre, « Eau » et « Bouger », ouvrent ce panneau avec l'envie fixée.
   const title = w => tr('move.title.' + w);
-  function open(next, night = false) {
+  function open(next, night = false, opts = {}) {
     if (next === 'sun' || next === 'water') {
       want = next;
       store.set('charly-move-want', want);
@@ -136,6 +136,7 @@
     // En fin de journée, la vraie question porte sur demain (voir aussi run). L'eau, elle, se cherche maintenant :
     // 4.0, pas de choix du jour dans l'onglet Eau.
     when = want === 'water' ? 0 : now.getHours() >= 17 ? 1 : 0;
+    if (want !== 'water' && (opts.when === 0 || opts.when === 1)) when = opts.when; // #189 : notification « Bouge demain »
     press('moveWant', 'want', want);
     press('moveWhen', 'when', String(when));
     setOrigin();

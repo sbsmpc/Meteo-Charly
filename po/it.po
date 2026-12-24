@@ -4778,6 +4778,47 @@ msgctxt "native.test.text"
 msgid "Les alertes météo arrivent bien sur ce téléphone."
 msgstr "Le allerte meteo arrivano correttamente su questo telefono."
 
+msgctxt "native.hint.title"
+msgid "🚐 Bouge demain !"
+msgstr "🚐 Domani si parte!"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "native.hint.text"
+msgid "{name}, à {drive} : {facts}"
+msgstr "{name}, a {drive}: {facts}"
+
+msgctxt "native.hint.channelDesc"
+msgid "Le soir, quand un de tes spots à portée sera bien plus beau demain."
+msgstr "La sera, quando uno dei tuoi spot a portata sarà molto più bello domani."
+
+msgctxt "hint.title"
+msgid "Bouge demain"
+msgstr "Domani si parte"
+
+msgctxt "hint.enable"
+msgid "Charly me prévient la veille au soir"
+msgstr "Charly mi avvisa la sera prima"
+
+msgctxt "hint.hour"
+msgid "Vers"
+msgstr "Verso le"
+
+msgctxt "hint.note"
+msgid "Une notification au plus par soir, seulement si l’un de tes spots à portée sera nettement plus beau demain que là où tu es. Une seule vérification météo par soir ; ta position n’est pas suivie."
+msgstr "Al massimo una notifica per sera, solo se uno dei tuoi spot a portata sarà nettamente più bello domani di dove sei. Un solo controllo meteo per sera; la tua posizione non viene seguita."
+
+msgctxt "hint.blocked"
+msgid "Les notifications de Météo Charly sont bloquées dans Android : autorise-les pour recevoir l’alerte."
+msgstr "Le notifiche di Météo Charly sono bloccate in Android: consentile per ricevere l’avviso."
+
+msgctxt "hint.noPlace"
+msgid "Pas de position récente : touche le bouton « Ma position » de la carte, Charly partira de là ce soir."
+msgstr "Nessuna posizione recente: tocca il pulsante «La mia posizione» sulla mappa, Charly partirà da lì stasera."
+
+msgctxt "hint.noSpot"
+msgid "Aucun de tes spots n’est à portée (3 h 30 de route) de ta dernière position."
+msgstr "Nessuno dei tuoi spot è a portata (3 h 30 di strada) dalla tua ultima posizione."
+
 msgctxt "native.alerts.title"
 msgid "Météo Charly · seuils dépassés"
 msgstr "Météo Charly · soglie superate"
