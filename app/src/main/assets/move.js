@@ -342,12 +342,38 @@
     const b = visibleBand(cover);
     watchMoves();
     ownMove = true;
+    const goal = (b.top + b.bottom) / 2 + 24; // la goutte s'élève au-dessus du point
+    if (map.getPitch()) map.jumpTo({ pitch: 0 }); // Dormir incline la carte : à plat, le décalage est exact
     map.flyTo({
       center: [p.o.d.lon, p.o.d.lat],
       zoom: Math.max(map.getZoom(), 15),
-      offset: [0, (b.top + b.bottom) / 2 + 24 - (b.r.top + b.r.height / 2)], // la goutte s'élève au-dessus du point
+      offset: [0, goal - (b.r.top + b.r.height / 2)],
       duration: motion() ? 700 : 0
     });
+    settlePin(p, i, cover);
+  }
+  // #210 : sur certains téléphones, la goutte finissait derrière la barre de recherche (taille de la carte vue par
+  // MapLibre différente de l'écran, panneau qui bouge pendant le vol…). Une fois arrivée, on mesure où elle est
+  // vraiment affichée et on recale la carte pour la mettre au milieu de la partie visible.
+  let settleToken = 0;
+  function settlePin(p, i, cover) {
+    const token = ++settleToken;
+    const check = () => {
+      if (token !== settleToken || !dlg.open || focusedPin !== i || waterPins[i] !== p) return;
+      const b = visibleBand(cover),
+        pt = p.marker.getElement().getBoundingClientRect(),
+        y = pt.bottom, // la pointe de la goutte (repère ancré par le bas), sur le lieu
+        x = (pt.left + pt.right) / 2,
+        goalY = (b.top + b.bottom) / 2 + 24,
+        goalX = b.r.left + b.r.width / 2,
+        dy = y - goalY,
+        dx = x - goalX;
+      if (Math.abs(dy) < 16 && Math.abs(dx) < 24) return;
+      ownMove = true;
+      map.panBy([dx, dy], { duration: motion() ? 250 : 0 });
+    };
+    if (map.isMoving()) map.once('moveend', () => requestAnimationFrame(check));
+    else requestAnimationFrame(check);
   }
   function focusOption(i, cover, scroll = true) {
     focusedPin = i;
