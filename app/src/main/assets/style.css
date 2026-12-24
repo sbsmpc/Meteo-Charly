@@ -6313,6 +6313,7 @@ body.spot-picking :is(.sheet, .tools, .immersive-label, .bottom-nav, #status) {
 }
 .layer-preview {
   position: relative;
+  isolation: isolate; /* #208 : la légende ne passe plus par-dessus l'en-tête quand on fait défiler */
   margin: 0;
   height: 196px;
   border-radius: 20px;
@@ -7708,4 +7709,95 @@ body[data-sheet='compact'] .place .visit-last br {
 }
 body[data-sheet='compact'] .place .visit-last b::before {
   content: ' ';
+}
+
+/* #208 : menu Calques, critère météo et interrupteurs « Sur la carte ». */
+.layer-group {
+  margin: 2px 0 -6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.layer-group-sub {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.layer-switches {
+  display: grid;
+  gap: 8px;
+}
+.spot-dialog .layer-switch {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--teal-soft);
+  color: var(--ink);
+  text-align: left;
+}
+.layer-switch-ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-size: 22px;
+}
+.layer-switch[data-switch='spots'] .layer-switch-ic {
+  background: linear-gradient(135deg, #2fae74, #17795a);
+}
+.layer-switch[data-switch='aires'] .layer-switch-ic {
+  background: linear-gradient(135deg, #f2a23a, #c8661a);
+}
+.layer-switch[data-switch='water'] .layer-switch-ic {
+  background: linear-gradient(135deg, #36b6e8, #1373b8);
+}
+.layer-switch-text b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+.layer-switch-text small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.layer-switch-knob {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  border-radius: 999px;
+  background: #c9d6e2;
+  transition: background 0.15s;
+}
+.layer-switch-knob::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: left 0.15s;
+}
+.layer-switch[aria-checked='true'] .layer-switch-knob {
+  background: #17795a;
+}
+.layer-switch[aria-checked='true'] .layer-switch-knob::after {
+  left: 23px;
+}
+:root[data-theme='dark'] .layer-switch-knob {
+  background: #3b5876;
 }

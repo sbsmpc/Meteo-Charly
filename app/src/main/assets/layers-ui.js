@@ -26,6 +26,8 @@
   const getGroup = m => Object.keys(groups).find(k => groups[k].includes(m)) || 'weather';
   // 4.0 : on rouvre toujours sur une carte météo (ou soleil), jamais sur un ancien univers Découvrir/Services.
   if (getGroup(mode) === 'discover' || getGroup(mode) === 'water') mode = 'weather';
+  // #208 : Soleil et Solaire ne sont plus des calques du menu (doublon de Météo, peu compris) : retour à Météo.
+  if (getGroup(mode) === 'energy') mode = 'weather';
   const defaults = {
     weather: store.get('charly-ux-weather', 'weather'),
     water: store.get('charly-ux-water', 'waterpoints'),
@@ -69,6 +71,7 @@
     // 3.9 : points d'eau et aires partagent la mise en page de l'univers Services.
     document.body.classList.toggle('water-mode', mode === 'waterpoints' || mode === 'aires');
     for (const universe of Charly.universes.values()) universe.setMode(mode);
+    if (typeof MapPlaces !== 'undefined') MapPlaces.update(); // #208 : pas de petits points sous un calque de services
     const m = WeatherLayers.modes.find(x => x.id === mode);
     legend.hidden = false;
     const group = getGroup(mode);
@@ -168,6 +171,7 @@
   function open() {
     if ($('menuDialog').open) $('menuDialog').close();
     preview();
+    syncSwitches();
     dlg.showModal();
   }
   function close() {
@@ -217,12 +221,60 @@
     solar: 'layer.short.solar'
   };
   Charly.layerShort = id => (SHORT[id] ? tr(SHORT[id]) : ''); // #147 : nom court, dans le statut de Bouger
-  for (const id of [...groups.weather, ...groups.energy]) {
+  // #208 : six critères météo, un seul à la fois. Soleil et Solaire ont quitté le menu.
+  for (const id of groups.weather) {
     const m = WeatherLayers.modes.find(x => x.id === id);
     const b = btn('layer-dot', null, () => choose(id, true), m.name + ' · ' + m.desc);
     b.dataset.mode = id;
     b.append(h('b', 'layer-dot-ic', m.icon), h('span', null, tr(SHORT[id])));
     choices.append(b);
+  }
+  /* #208 : « Sur la carte » : des interrupteurs qui s'ajoutent au critère météo (tes spots, les aires, l'eau). */
+  const SWITCHES = [
+    {
+      id: 'spots',
+      icon: '⭐',
+      name: () => tr('menu.spots'),
+      sub: () => (SPOTS.length ? tr('common.spots', { n: SPOTS.length }) : tr('layers.spots.none')),
+      get: () => showSpots,
+      set: v => Charly.setShowSpots(v)
+    },
+    {
+      id: 'aires',
+      icon: '🚐',
+      name: () => tr('layer.aires'),
+      sub: () => tr('layers.aires.sub'),
+      get: () => MapPlaces.get('aires'),
+      set: v => MapPlaces.set('aires', v)
+    },
+    {
+      id: 'water',
+      icon: '🚰',
+      name: () => tr('layer.waterpoints'),
+      sub: () => tr('layers.water.sub'),
+      get: () => MapPlaces.get('water'),
+      set: v => MapPlaces.set('water', v)
+    }
+  ];
+  const switches = $('layerSwitches');
+  function syncSwitches() {
+    for (const s of SWITCHES) {
+      const row = switches.querySelector('[data-switch="' + s.id + '"]');
+      row.setAttribute('aria-checked', String(!!s.get()));
+      row.querySelector('small').textContent = s.sub();
+    }
+  }
+  for (const s of SWITCHES) {
+    const row = btn('layer-switch', null, () => {
+      s.set(!s.get());
+      syncSwitches();
+    });
+    row.setAttribute('role', 'switch');
+    row.dataset.switch = s.id;
+    const text = h('span', 'layer-switch-text');
+    text.append(h('b', null, s.name()), h('small'));
+    row.append(h('span', 'layer-switch-ic', s.icon), text, h('span', 'layer-switch-knob'));
+    switches.append(row);
   }
   $('layerDone').onclick = close;
   // Aperçu : jusqu'à trois lieux en cache (le lieu choisi d'abord), placés comme sur la carte ; sinon un exemple.

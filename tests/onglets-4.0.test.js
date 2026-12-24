@@ -103,7 +103,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.evaluate(() => Charly.layerMode), 'weather', 'ancien univers Découvrir oublié');
     assert.equal(await current(), 'weather');
 
-    // Calques : bouton sur la carte, seulement Météo et Énergie.
+    // Calques : bouton sur la carte, six critères météo (#208 : Soleil et Solaire hors du menu) et « Sur la carte ».
     await page.locator('#layersFab').click();
     assert.deepEqual(await page.locator('.layer-dot > span').allInnerTexts(), [
       'Météo',
@@ -111,10 +111,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       'Pluie',
       'Vent',
       'Rafales',
-      'Nuages',
-      'Soleil',
-      'Solaire'
+      'Nuages'
     ]);
+    assert.equal(await page.locator('.layer-switch').count(), 3);
     await page.locator('#layerClose').click();
 
     // Dormir : la recherche part toute seule, la barre reste là.

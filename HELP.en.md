@@ -58,17 +58,26 @@ In the detailed forecast:
 
 The round button with two diamonds, on the right of the map, opens the layers: what the map shows on towns.
 
-At the top, a **preview** shows the layer on the place you are looking at, with the same label as on the map (an example when no place is chosen). Below, eight round buttons:
+At the top, a **preview** shows the layer on the place you are looking at, with the same label as on the map (an example when no place is chosen). Below, two blocks.
+
+**Weather criterion**, one at a time, at the time chosen on the map:
 
 - 🌤️ **Weather**: sky pictogram and temperature.
-- 🌡️ **Temp.**, 💧 **Rain** (chance in %), ↑ **Wind** (the arrow shows where it blows), 💨 **Gusts**, ☁️ **Clouds**: at the time chosen on the map.
-- ☀️ **Sunshine** (hours of sun) and ⚡ **Solar** (what your panels produce: enter their power in **More › My solar**): over the whole day.
+- 🌡️ **Temp.**, 💧 **Rain** (chance in %), ↑ **Wind** (the arrow shows where it blows), 💨 **Gusts**, ☁️ **Clouds**.
 
-Tap one: the map changes right away behind it, and so does the preview. **Show the map** closes.
+Tap one: the map changes right away behind it, and so does the preview.
+
+**On the map**, switches added on top of the weather:
+
+- ⭐ **My spots**: show or hide them (like the star button on the map).
+- 🚐 **Aires & dump stations**: the areas, car parks and dump stations built into the app, as **small dots** once you zoom in on a town. An area already in your spots has no dot; one your vehicle is too big for is grey. Tap a dot for its card: **📍 I'm here**, **＋ Adopt**, Navigate.
+- 🚰 **Water points**: drinking water known from the map and your water searches, as small blue dots.
+
+None of this needs a network. **Show the map** closes. Your solar panels' output is in **More › My solar**.
 
 The label above the forecast always tells you which layer is shown; tap it to change.
 
-**The Weather button follows the layer.** Its icon becomes the layer's (wind, rain, solar…), and a place's card shows that criterion in large type: with **Wind**, speed and direction; with **Rain**, probability, amount and time window; with **Solar**, the day's output. Temperature moves to the tiles, the hourly strip shows the same criterion, and the **Wind layer ›** label reopens the layers. **Weather** and **Temp.** keep the temperature large; Discover, Water points and Aires keep the last weather layer. The first time you tap Weather, a short welcome screen explains it.
+**The Weather button follows the layer.** Its icon becomes the layer's (wind, rain, solar…), and a place's card shows that criterion in large type: with **Wind**, speed and direction; with **Rain**, probability, amount and time window. Temperature moves to the tiles, the hourly strip shows the same criterion, and the **Wind layer ›** label reopens the layers. **Weather** and **Temp.** keep the temperature large. The first time you tap Weather, a short welcome screen explains it.
 
 ## 📏 Expand or shrink a panel {#panneau}
 
