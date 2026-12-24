@@ -7,36 +7,77 @@ const CharlyMoveHint = (() => {
   const KEY = 'charly-move-hint',
     HOURS = [17, 18, 19, 20, 21],
     FRESH = 48 * 3600e3, // une position de plus de deux jours ne dit plus où tu dors
-    MAX_SPOTS = 19; // + le lieu de départ : 20 lieux, une seule requête
+    MAX_SPOTS = 19, // + le lieu de départ : 20 lieux, une seule requête
+    // #217 : comme Bouger, les aires intégrées s'ajoutent à tes spots. Tes spots les plus proches d'abord, mais au
+    // moins 7 places pour les aires quand il y en a (et toutes s'il n'y a aucun spot).
+    MIN_AIRES = 7;
   const prefs = () => ({ enabled: false, hour: 19, ...(store.get(KEY, {}) || {}) });
 
-  /* Partie pure. trail : [{ lat, lon, t, kind }] (CharlyHeading) ; spots : SPOTS. */
+  /* Partie pure. trail : [{ lat, lon, t, kind }] (CharlyHeading) ; spots : SPOTS ; aires : [{ id, name, lat, lon }]. */
   function origin(trail, now) {
     const p = [...(trail || [])].reverse().find(x => x && x.kind !== 'goal' && Number.isFinite(x.lat));
     return p && now - p.t < FRESH ? { lat: p.lat, lon: p.lon, until: Math.round((p.t + FRESH) / 1000) } : null;
   }
-  function config(p, from, spots, tastes) {
-    const near = from
-      ? (spots || [])
-          .filter(d => d && !d.avoid && Number.isFinite(d.lat) && Number.isFinite(d.lon))
-          .map(d => ({ d, km: CharlyMove.distance(from, d) }))
-          .filter(x => x.km >= 3 && x.km <= CharlyMove.MAX_KM)
-          .sort((a, b) => a.km - b.km)
-          .slice(0, MAX_SPOTS)
-          .map(({ d }) => ({ id: d.id, name: String(d.name || '').slice(0, 80), lat: d.lat, lon: d.lon }))
-      : [];
-    return { enabled: !!p.enabled, hour: p.hour, temp: tastes.temp, wind: tastes.wind, origin: from, spots: near };
+  function config(p, from, spots, tastes, aires = []) {
+    const near = list =>
+      from
+        ? (list || [])
+            .filter(d => d && !d.avoid && Number.isFinite(d.lat) && Number.isFinite(d.lon))
+            .map(d => ({ d, km: CharlyMove.distance(from, d) }))
+            .filter(x => x.km >= 3 && x.km <= CharlyMove.MAX_KM)
+            .sort((a, b) => a.km - b.km)
+            .map(x => x.d)
+        : [];
+    const own = near(spots),
+      pub = near(aires),
+      nOwn = Math.min(own.length, Math.max(MAX_SPOTS - pub.length, MAX_SPOTS - MIN_AIRES)),
+      place = (d, aire) => ({
+        id: d.id,
+        name: String(d.name || '').slice(0, 80),
+        lat: d.lat,
+        lon: d.lon,
+        ...(aire ? { aire: true } : {})
+      });
+    const list = [
+      ...own.slice(0, nOwn).map(d => place(d, false)),
+      ...pub.slice(0, MAX_SPOTS - nOwn).map(d => place(d, true))
+    ];
+    return { enabled: !!p.enabled, hour: p.hour, temp: tastes.temp, wind: tastes.wind, origin: from, spots: list };
   }
 
   /* Partie téléphone. */
   const bridge = () => window.CharlyBridge;
   const available = () => typeof bridge()?.configureMoveHint === 'function';
-  function sync(request = false) {
+  // Les aires intégrées, si Bouger les compare (puce « 🚐 + aires »), et une fois chargées.
+  const aires = from => (from && Charly.move?.withAires && Charly.aires ? Charly.move.nearestAires(from) : []);
+  const current = () => {
+    const from = origin(CharlyHeading.trail(), Date.now());
+    return config(prefs(), from, SPOTS, CharlyTastes.get(), aires(from));
+  };
+  // Envoyée tout de suite (l'autorisation des notifications ne fait pas attendre), puis de nouveau une fois les
+  // aires chargées si elles manquaient.
+  async function sync(request = false) {
     if (!available()) return;
+    const send = ask => {
+      try {
+        bridge().configureMoveHint(JSON.stringify(current()), ask);
+      } catch {}
+    };
+    send(request);
+    const need =
+      prefs().enabled &&
+      Charly.move?.withAires &&
+      Charly.aires &&
+      !Charly.aires.places.length &&
+      origin(CharlyHeading.trail(), Date.now());
+    if (!need) return;
     try {
-      const c = config(prefs(), origin(CharlyHeading.trail(), Date.now()), SPOTS, CharlyTastes.get());
-      bridge().configureMoveHint(JSON.stringify(c), request);
-    } catch {}
+      await Charly.aires.load();
+    } catch {
+      return;
+    }
+    send(false);
+    render();
   }
   const section = $('moveHintSetting'),
     box = $('moveHintEnabled'),
@@ -54,8 +95,7 @@ const CharlyMoveHint = (() => {
       const blocked = bridge()?.notificationsAllowed && !bridge().notificationsAllowed();
       if (blocked) text = tr('hint.blocked');
       else if (!origin(CharlyHeading.trail(), Date.now())) text = tr('hint.noPlace');
-      else if (!config(p, origin(CharlyHeading.trail(), Date.now()), SPOTS, CharlyTastes.get()).spots.length)
-        text = tr('hint.noSpot');
+      else if (!current().spots.length) text = tr('hint.noSpot');
     }
     state.textContent = text;
     state.hidden = !text;
@@ -91,5 +131,5 @@ const CharlyMoveHint = (() => {
   render();
   sync();
   openFromNotification();
-  return { origin, config, sync, openFromNotification, HOURS, KEY };
+  return { origin, config, sync, openFromNotification, HOURS, KEY, MIN_AIRES };
 })();
