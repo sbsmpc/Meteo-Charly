@@ -215,7 +215,7 @@ Dans **Plus**, la carte **Réglages** ouvre :
 
 - **Apparence** : ☀ Jour, ☾ Nuit, ou ◐ Auto (suit ton téléphone).
 - **Taille du texte** : Normal, Grand ou Très grand.
-- **Ciel vivant** (soleil, vent et pluie animés) et **Réduire les animations** si l'écran bouge trop.
+- **Ciel vivant** (soleil, vent et pluie animés, décoché au départ) et **Réduire les animations** si l'écran bouge trop.
 - **Langue** : celle du téléphone (Automatique) ou celle de ton choix.
 - **Météo sur toutes les villes** : la carte affiche la météo partout, au lieu du seul lieu touché.
 

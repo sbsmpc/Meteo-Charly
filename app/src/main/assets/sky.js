@@ -61,7 +61,8 @@ const Sky = (() => {
   const rgb = c => 'rgb(' + c.map(Math.round).join(',') + ')';
 
   /* ---------- État ---------- */
-  let enabled = store.get('charly-sky', true),
+  // #224 : décoché par défaut (carte plus calme, moins de batterie) ; un choix déjà fait est gardé.
+  let enabled = store.get('charly-sky', false),
     lightCanvas = null,
     flowCanvas = null,
     lctx = null,

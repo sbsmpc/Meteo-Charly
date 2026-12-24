@@ -4299,7 +4299,8 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 
 /* ---------- 4.0.2 : accueil illustré de Bouger ---------- */
 #compareDialog.move-intro-on > :not(#moveIntro),
-#compareDialog.force-intro-on > :not(#forceIntro) {
+#compareDialog.force-intro-on > :not(#forceIntro),
+#compareDialog.night-intro-on > :not(#nightIntro) {
   display: none !important;
 }
 .move-intro {
@@ -4337,6 +4338,13 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   border-radius: 26px 26px 0 0;
   background: linear-gradient(160deg, #38bdf8, #fde68a);
   font-size: 46px;
+}
+.night-intro .force-intro-pic {
+  background: linear-gradient(160deg, #13294b, #3b3f8f);
+  color: #fde68a;
+}
+.night-intro .force-intro-road {
+  border-top-color: rgba(253, 230, 138, 0.6);
 }
 .force-intro-road {
   width: 70px;

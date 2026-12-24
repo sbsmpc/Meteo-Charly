@@ -551,7 +551,7 @@
       <section class="settings-group settings-switches">
         <h3 data-i18n="settings.mapMotion">Carte et animations</h3>
         <label class="compare-check"
-          ><input id="skySetting" type="checkbox" checked />
+          ><input id="skySetting" type="checkbox" />
           <span data-i18n="settings.sky">Ciel vivant · soleil, vent et pluie animés</span></label
         >
         <label class="compare-check"
@@ -886,6 +886,50 @@
             </li>
           </ul>
           <button id="forceIntroGo" type="button" class="primary" data-i18n="force.go">Voir les propositions</button>
+          <button type="button" class="help-link" data-help="bouger" data-i18n="ui.moveIntro.6">
+            📖 Tout savoir sur Bouger
+          </button>
+        </div>
+      </section>
+      <!-- #225 : accueil du départ de nuit, à la première utilisation (revu avec le bouton ?). -->
+      <section id="nightIntro" class="move-intro force-intro night-intro" aria-labelledby="nightIntroTitle" hidden>
+        <div class="force-intro-pic" aria-hidden="true">
+          <span>🌙</span><span class="force-intro-road"></span><span>🚐</span>
+        </div>
+        <div class="move-intro-body">
+          <small class="move-intro-kicker" data-i18n="nightIntro.kicker">PARTIR DE NUIT</small>
+          <h2 id="nightIntroTitle" data-i18n="nightIntro.title">Délogé en pleine nuit ? Charly trouve où aller.</h2>
+          <p data-i18n="nightIntro.lead">
+            De 21 h à 6 h, Bouger devient Partir : plus de soleil à chercher, mais le lieu de nuit le plus proche, à plus
+            de 3 km.
+          </p>
+          <ul class="move-intro-steps">
+            <li>
+              <span aria-hidden="true">⭐</span
+              ><span data-i18n-html="nightIntro.step.places"
+                ><b>Tes spots de nuit d’abord</b> (bivouac, aire, parking, favoris), puis les aires et parkings
+                intégrés.</span
+              >
+            </li>
+            <li>
+              <span aria-hidden="true">📶</span
+              ><span data-i18n-html="nightIntro.step.offline"
+                ><b>Sans réseau, ça marche</b> ; avec, la météo de la nuit se met à jour et une nuit agitée passe
+                derrière.</span
+              >
+            </li>
+            <li>
+              <span aria-hidden="true">🧭</span
+              ><span data-i18n-html="nightIntro.step.go"><b>Un gros Y aller</b> pour partir tout de suite.</span>
+            </li>
+            <li>
+              <span aria-hidden="true">☀️</span
+              ><span data-i18n-html="nightIntro.step.day"
+                ><b>Le jour</b>, Bouger redevient la question du soleil.</span
+              >
+            </li>
+          </ul>
+          <button id="nightIntroGo" type="button" class="primary" data-i18n="nightIntro.go">Voir les lieux</button>
           <button type="button" class="help-link" data-help="bouger" data-i18n="ui.moveIntro.6">
             📖 Tout savoir sur Bouger
           </button>

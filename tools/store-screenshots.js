@@ -177,6 +177,8 @@ if (require.main === module)
           localStorage.setItem('charly-move-reduced', 'false');
           localStorage.setItem('charly-move-intro-seen', 'true');
           localStorage.setItem('charly-force-intro-seen', 'true');
+          localStorage.setItem('charly-night-intro-seen', 'true'); // #225
+          localStorage.setItem('charly-sky', 'true'); // #224 : décoché par défaut, montré allumé ici
           localStorage.setItem('charly-tab', JSON.stringify('weather'));
           // #193 : pas de proposition « Tu choisis souvent… » d'après les visites d'exemple.
           const no = { at: Date.now(), answer: 'no' };

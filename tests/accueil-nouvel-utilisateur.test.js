@@ -129,7 +129,45 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.waitForTimeout(2500);
     assert.equal(await page.evaluate(() => !!$('secondIntro')), false);
     await ctx.close();
-    console.log('Nouvel utilisateur (#220, #221, #222) : Ma position + Spot, accueil Je dois partir, 2e lancement OK');
+
+    /* ---------- #225 : départ de nuit, première fois ---------- */
+    {
+      const night = new Date('2026-07-14T03:00:00+02:00');
+      const nctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/Paris' });
+      const np = await nctx.newPage(),
+        nerr = [];
+      np.on('pageerror', e => nerr.push(e.message));
+      await np.clock.setFixedTime(night);
+      await mockNetwork(np, { offset: 7200, now: night });
+      await np.addInitScript(() => {
+        for (const k of ['charly-reduce-motion', 'charly-loc-intro-done', 'charly-welcome-done'])
+          localStorage.setItem(k, 'true');
+      });
+      await load(np);
+      await np.locator('#compareOpen').click();
+      await np.waitForFunction(() => !$('nightIntro').hidden);
+      assert.match(await np.locator('#nightIntroTitle').innerText(), /Délogé en pleine nuit/);
+      assert.equal(await np.locator('#moveIntro').isVisible(), false, 'pas l’accueil du jour');
+      assert.equal(await np.locator('#forceIntro').isVisible(), false);
+      // Le calcul tourne derrière : « Voir les lieux » montre déjà le résultat.
+      await np.waitForFunction(() => $('moveVerdict').dataset.verdict === 'night', null, { timeout: 20000 });
+      await np.click('#nightIntroGo');
+      assert.equal(await np.locator('#moveVerdict').isVisible(), true);
+      assert.equal(await np.evaluate(() => store.get('charly-night-intro-seen')), true);
+      // Le bouton ? le remontre ; puis plus d'accueil à la réouverture.
+      await np.evaluate(() => $('moveHelp').click());
+      assert.equal(await np.locator('#nightIntro').isVisible(), true);
+      await np.keyboard.press('Escape');
+      await np.evaluate(() => Charly.move.close());
+      await np.locator('#compareOpen').click();
+      await np.waitForFunction(() => $('moveVerdict').dataset.verdict === 'night', null, { timeout: 20000 });
+      assert.equal(await np.locator('#nightIntro').isVisible(), false);
+      assert.deepEqual(nerr, []);
+      await nctx.close();
+    }
+    console.log(
+      'Nouvel utilisateur (#220, #221, #222, #225) : Ma position + Spot, accueils Je dois partir et nuit, 2e lancement OK'
+    );
   } catch (e) {
     failed = true;
     console.error(e);

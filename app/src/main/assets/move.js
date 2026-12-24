@@ -130,6 +130,7 @@
     // 4.0.2 : la première fois, l'accueil illustré ; le calcul tourne déjà derrière.
     showIntro(want === 'sun' && !night && !store.get(INTRO_SEEN, false)); // la nuit, pas d'accueil : on part
     showForceIntro(false);
+    showNightIntro(false);
     if (want === 'water') syncNeed();
     stop();
     gpsToken++;
@@ -159,6 +160,7 @@
       store.set(FORCE_SEEN, true);
       showForceIntro(false);
     }
+    if (!$('nightIntro').hidden) dismissNightIntro();
     clearWaterPins();
     clearTrip();
     endReveal();
@@ -474,10 +476,28 @@
     run();
   }
   $('forceIntroGo').onclick = dismissForceIntro;
+  /* ---------- #225 : accueil du départ de nuit ---------- */
+  const NIGHT_SEEN = 'charly-night-intro-seen';
+  function showNightIntro(on) {
+    $('nightIntro').hidden = !on;
+    dlg.classList.toggle('night-intro-on', on);
+    if (on) dlg.scrollTop = 0;
+  }
+  function dismissNightIntro() {
+    store.set(NIGHT_SEEN, true);
+    showNightIntro(false);
+  }
+  $('nightIntroGo').onclick = dismissNightIntro;
   $('moveIntroGo').onclick = dismissIntro;
-  $('moveHelp').onclick = () => (forced ? showForceIntro(true) : showIntro(true));
+  $('moveHelp').onclick = () =>
+    forced && isNight() ? showNightIntro(true) : forced ? showForceIntro(true) : showIntro(true);
   // Échap / retour : on quitte l'accueil pour le verdict, sans fermer le panneau.
   addEventListener('keydown', e => {
+    if (e.key === 'Escape' && dlg.open && !$('nightIntro').hidden) {
+      e.stopImmediatePropagation();
+      dismissNightIntro();
+      return;
+    }
     if (e.key === 'Escape' && dlg.open && !$('forceIntro').hidden) {
       e.stopImmediatePropagation();
       dismissForceIntro();
@@ -525,6 +545,10 @@
     }
     if (!$('forceIntro').hidden) {
       dismissForceIntro();
+      return true;
+    }
+    if (!$('nightIntro').hidden) {
+      dismissNightIntro();
       return true;
     }
     // #55 : le retour réduit d'abord le panneau, puis le ferme.
@@ -972,8 +996,8 @@
       tr('move.mustLeave'),
       () => {
         forced = true;
-        // #220 : la première fois, un écran explique ce mode avant les propositions.
-        if (!store.get(FORCE_SEEN, false)) showForceIntro(true);
+        // #220 : la première fois, un écran explique ce mode avant les propositions (la nuit : celui de #225).
+        if (!store.get(FORCE_SEEN, false) && !isNight()) showForceIntro(true);
         else run();
       },
       tr('move.mustLeave.aria')
@@ -1086,6 +1110,8 @@
     );
   };
   async function runNight() {
+    // #225 : la première fois, un écran explique le départ de nuit ; le calcul continue derrière.
+    if (!store.get(NIGHT_SEEN, false)) showNightIntro(true);
     const id = runId;
     status.textContent = tr('move.night.searching');
     if (Charly.aires) await Charly.aires.load();

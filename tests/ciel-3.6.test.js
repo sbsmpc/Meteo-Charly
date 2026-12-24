@@ -19,7 +19,15 @@ const NOW = new Date('2026-12-16T10:30:00+01:00').getTime();
     page.on('pageerror', e => errors.push(e.message));
     await page.clock.install({ time: NOW });
     await mockNetwork(page, { now: NOW });
+    // #224 : décoché par défaut ; ce test l'allume (et vérifie le défaut sur une autre page).
+    const fresh = await browser.newPage();
+    await mockNetwork(fresh);
+    await fresh.goto('http://127.0.0.1:' + server.address().port);
+    await fresh.waitForFunction(() => typeof Charly === 'object' && Charly.sky);
+    assert.deepEqual(await fresh.evaluate(() => [Charly.sky.enabled, $('skySetting').checked]), [false, false]);
+    await fresh.close();
     await page.addInitScript(() => {
+      if (localStorage.getItem('charly-sky') === null) localStorage.setItem('charly-sky', 'true');
       window.ticks = 0;
       window.CharlyBridge = { configureAlerts() {}, appearance() {}, haptic: () => window.ticks++ };
     });
