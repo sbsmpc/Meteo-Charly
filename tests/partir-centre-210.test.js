@@ -110,7 +110,24 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     for (const i of [0, 1]) {
       await page.locator('.move-card').nth(i).click();
       await page.waitForFunction(i => document.querySelectorAll('.water-pin')[i].classList.contains('focused'), i);
-      await page.waitForTimeout(300);
+      // Le repère se pose au milieu de la carte visible (recalé après le vol si besoin), et y reste : un recadrage
+      // tardif (taille du panneau) peut le déplacer, puis le recalage suivant le remet en place.
+      const centered = () =>
+        page
+          .waitForFunction(
+            i => {
+              const top = document.querySelector('.top').getBoundingClientRect().bottom + 10,
+                bottom = $('compareDialog').getBoundingClientRect().top - 10,
+                y = document.querySelectorAll('.water-pin-wrap')[i].getBoundingClientRect().bottom;
+              return Math.abs(y - ((top + bottom) / 2 + 24)) < 20;
+            },
+            i,
+            { timeout: 5000 }
+          )
+          .catch(() => {});
+      await centered();
+      await page.waitForTimeout(700);
+      await centered();
       const w = await where(i);
       assert.ok(Math.abs(w.y - w.goal) < 20, 'repère ' + (i + 1) + ' centré : ' + JSON.stringify(w));
       assert.ok(Math.abs(w.x - 412 / 2) < 30, 'centré en largeur : ' + JSON.stringify(w));

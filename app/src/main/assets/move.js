@@ -361,8 +361,10 @@
   let settleToken = 0;
   function settlePin(p, i, cover) {
     const token = ++settleToken;
-    const check = () => {
+    const check = (tries = 0) => {
       if (token !== settleToken || !dlg.open || focusedPin !== i || waterPins[i] !== p) return;
+      // Carte encore en mouvement (vol, autre recadrage) : on regarde un peu plus tard, sans attendre un « moveend ».
+      if (map.isMoving()) return tries < 20 && setTimeout(() => check(tries + 1), 150);
       const b = visibleBand(cover),
         pt = p.marker.getElement().getBoundingClientRect(),
         y = pt.bottom, // la pointe de la goutte (repère ancré par le bas), sur le lieu
@@ -375,8 +377,8 @@
       ownMove = true;
       map.panBy([dx, dy], { duration: motion() ? 250 : 0 });
     };
-    if (map.isMoving()) map.once('moveend', () => requestAnimationFrame(check));
-    else requestAnimationFrame(check);
+    requestAnimationFrame(() => check());
+    setTimeout(() => check(), 400); // un second regard : le panneau a pu bouger entre-temps
   }
   function focusOption(i, cover, scroll = true) {
     focusedPin = i;
