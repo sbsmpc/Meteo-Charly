@@ -532,6 +532,22 @@
         </p>
         <p id="tasteLearned" class="taste-learned"></p>
       </section>
+      <!-- #189 : « Bouge demain ! », la veille au soir (appli Android seulement). -->
+      <section id="moveHintSetting" class="settings-group settings-switches move-hint-setting" hidden>
+        <h3 data-i18n="hint.title">Bouge demain</h3>
+        <label class="compare-check"
+          ><input id="moveHintEnabled" type="checkbox" />
+          <span data-i18n="hint.enable">Charly me prévient la veille au soir</span></label
+        >
+        <label class="move-hint-hour" for="moveHintHour"
+          ><span data-i18n="hint.hour">Vers</span> <select id="moveHintHour"></select
+        ></label>
+        <p class="taste-note" data-i18n="hint.note">
+          Une notification au plus par soir, seulement si l’un de tes spots à portée sera nettement plus beau demain que
+          là où tu es. Une seule vérification météo par soir ; ta position n’est pas suivie.
+        </p>
+        <p id="moveHintState" class="move-hint-state" hidden></p>
+      </section>
       <section class="settings-group settings-switches">
         <h3 data-i18n="settings.mapMotion">Carte et animations</h3>
         <label class="compare-check"
@@ -1548,6 +1564,7 @@
     <script src="./learn.js"></script>
     <script src="./move-score.js"></script>
     <script src="./move.js"></script>
+    <script src="./move-hint.js"></script>
     <script src="./explorer.js"></script>
     <script src="./photos.js"></script>
     <script src="./discovery-data.js"></script>

@@ -38,7 +38,7 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 <thead><tr><th>Service</th><th>What it receives</th><th>Why</th></tr></thead>
 <tbody>
 <tr><td><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a></td><td>Map areas displayed</td><td>Base map</td></tr>
-<tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (forecasts)</td><td>Coordinates of the places viewed, of your spots compared or downloaded for offline use, of your position when you use it</td><td>Weather forecasts</td></tr>
+<tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (forecasts)</td><td>Coordinates of the places viewed, of your spots compared or downloaded for offline use, of your position when you use it; if you turn on &quot;Move on tomorrow&quot;, once per evening, your last known position and up to 19 of your spots within reach</td><td>Weather forecasts</td></tr>
 <tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (geocoding)</td><td>Text of town searches</td><td>Place search</td></tr>
 <tr><td><a href="https://photon.komoot.io/" rel="noopener">Photon (komoot)</a> (OpenStreetMap data)</td><td>Text of searches, and the map centre rounded to about 100 m to rank nearby results first</td><td>Address and place search</td></tr>
 <tr><td><a href="https://postpass.geofabrik.de/" rel="noopener">Postpass / Geofabrik</a> (OpenStreetMap data)</td><td>Rectangle of the area searched</td><td>Water points (Water tab), motorhome areas and campsites of &quot;Where do we sleep tonight?&quot;, &quot;Update this area&quot; button of the areas (the European areas built into the app are shown without any request)</td></tr>
@@ -51,7 +51,8 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 <ul>
 <li><strong>Internet</strong>: maps, forecasts, searches.</li>
 <li><strong>Location (precise or approximate)</strong>: features listed above, when you ask.</li>
-<li><strong>Notifications</strong> and <strong>phone start-up</strong>: declared by the app, but never requested or used in this version.</li>
+<li><strong>Notifications</strong>: requested only if you turn on <strong>Move on tomorrow</strong> (More › Settings, off by default). In the evening, at the time you choose, the app then makes a single weather request in the background, for your last known position (the one the app already had, never read in the background, forgotten after 48 h) and your spots within reach, and only notifies you if a spot will be clearly nicer tomorrow. The calculation is done on the phone.</li>
+<li><strong>Phone start-up</strong>: lets Android keep this evening check after a restart.</li>
 </ul>
 <h2>Contact</h2>
 <p>Questions or requests: open an issue on <a href="https://github.com/sbsmpc/Meteo-Charly/issues" rel="noopener">the project repository</a>.</p>

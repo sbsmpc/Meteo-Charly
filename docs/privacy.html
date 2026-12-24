@@ -38,7 +38,7 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 <thead><tr><th>Service</th><th>Ce qu'il reçoit</th><th>Pourquoi</th></tr></thead>
 <tbody>
 <tr><td><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a></td><td>Zones de carte affichées</td><td>Fond de carte</td></tr>
-<tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (prévisions)</td><td>Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises</td><td>Prévisions météo</td></tr>
+<tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (prévisions)</td><td>Coordonnées des lieux consultés, de tes spots comparés ou téléchargés pour le hors-ligne, de ta position quand tu l'utilises ; si tu actives « Bouge demain », une fois par soir, ta dernière position connue et au plus 19 de tes spots à portée</td><td>Prévisions météo</td></tr>
 <tr><td><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (géocodage)</td><td>Texte des recherches de villes</td><td>Recherche de lieux</td></tr>
 <tr><td><a href="https://photon.komoot.io/" rel="noopener">Photon (komoot)</a> (données OpenStreetMap)</td><td>Texte des recherches, et le centre de la carte arrondi à environ 100 m pour classer d'abord les résultats proches</td><td>Recherche d'adresses et de lieux</td></tr>
 <tr><td><a href="https://postpass.geofabrik.de/" rel="noopener">Postpass / Geofabrik</a> (données OpenStreetMap)</td><td>Rectangle de la zone recherchée</td><td>Points d'eau (onglet Eau), aires et campings de « Où dort-on ce soir ? », bouton « Mettre à jour cette zone » des aires (les aires d'Europe intégrées à l'app s'affichent sans aucune requête)</td></tr>
@@ -51,7 +51,8 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 <ul>
 <li><strong>Internet</strong> : cartes, prévisions, recherches.</li>
 <li><strong>Localisation (précise ou approximative)</strong> : fonctions listées plus haut, à ta demande.</li>
-<li><strong>Notifications</strong> et <strong>démarrage du téléphone</strong> : déclarées par l'app, mais jamais demandées ni utilisées dans cette version.</li>
+<li><strong>Notifications</strong> : demandées seulement si tu actives <strong>Bouge demain</strong> (Plus › Réglages, désactivé par défaut). Le soir, à l'heure choisie, l'app fait alors une seule requête météo en arrière-plan, pour ta dernière position connue (celle que l'app a déjà eue, jamais relue en arrière-plan, oubliée après 48 h) et tes spots à portée, et ne te prévient que si un spot sera nettement plus beau demain. Le calcul se fait sur le téléphone.</li>
+<li><strong>Démarrage du téléphone</strong> : permet à Android de garder cette vérification du soir après un redémarrage.</li>
 </ul>
 <h2>Contact</h2>
 <p>Questions ou demandes : ouvre une issue sur <a href="https://github.com/sbsmpc/Meteo-Charly/issues" rel="noopener">le dépôt du projet</a>.</p>

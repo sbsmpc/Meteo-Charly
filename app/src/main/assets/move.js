@@ -120,7 +120,7 @@
   }
   // 4.0 : deux onglets de la barre, « Eau » et « Bouger », ouvrent ce panneau avec l'envie fixée.
   const title = w => tr('move.title.' + w);
-  function open(next, night = false) {
+  function open(next, night = false, opts = {}) {
     if (next === 'sun' || next === 'water') {
       want = next;
       store.set('charly-move-want', want);
@@ -136,6 +136,7 @@
     // En fin de journée, la vraie question porte sur demain (voir aussi run). L'eau, elle, se cherche maintenant :
     // 4.0, pas de choix du jour dans l'onglet Eau.
     when = want === 'water' ? 0 : now.getHours() >= 17 ? 1 : 0;
+    if (want !== 'water' && (opts.when === 0 || opts.when === 1)) when = opts.when; // #189 : notification « Bouge demain »
     press('moveWant', 'want', want);
     press('moveWhen', 'when', String(when));
     setOrigin();
@@ -360,8 +361,10 @@
   let settleToken = 0;
   function settlePin(p, i, cover) {
     const token = ++settleToken;
-    const check = () => {
+    const check = (tries = 0) => {
       if (token !== settleToken || !dlg.open || focusedPin !== i || waterPins[i] !== p) return;
+      // Carte encore en mouvement (vol, autre recadrage) : on regarde un peu plus tard, sans attendre un « moveend ».
+      if (map.isMoving()) return tries < 20 && setTimeout(() => check(tries + 1), 150);
       const b = visibleBand(cover),
         pt = p.marker.getElement().getBoundingClientRect(),
         y = pt.bottom, // la pointe de la goutte (repère ancré par le bas), sur le lieu
@@ -374,8 +377,8 @@
       ownMove = true;
       map.panBy([dx, dy], { duration: motion() ? 250 : 0 });
     };
-    if (map.isMoving()) map.once('moveend', () => requestAnimationFrame(check));
-    else requestAnimationFrame(check);
+    requestAnimationFrame(() => check());
+    setTimeout(() => check(), 400); // un second regard : le panneau a pu bouger entre-temps
   }
   function focusOption(i, cover, scroll = true) {
     focusedPin = i;

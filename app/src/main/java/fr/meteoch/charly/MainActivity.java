@@ -84,6 +84,22 @@ public class MainActivity extends Activity {
           requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 18);
       });
     }
+    /** #189 : « Bouge demain ! » (Réglages) : config du soir, et demande d'autorisation des notifications. */
+    @JavascriptInterface public void configureMoveHint(String config, boolean request) {
+      if (config == null || config.length() > 200000) return;
+      runOnUiThread(() -> {
+        MoveHintJob.configure(MainActivity.this, config);
+        if(request && android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
+          requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 19);
+      });
+    }
+    /** #189 : notification « Bouge demain » touchée : { id, date } du spot, rendu une seule fois. */
+    @JavascriptInterface public String takeMoveHint() {
+      synchronized (MainActivity.this) { String p = moveHint; moveHint = null; return p == null ? "" : p; }
+    }
+    @JavascriptInterface public boolean notificationsAllowed() {
+      return getSystemService(android.app.NotificationManager.class).areNotificationsEnabled();
+    }
     /** 4.7 (#99) : état réel des alertes (notifications permises, dernière vérification, dernière alerte). */
     /** #81 : textes de Java dans la langue de l'appli (voir Texts). */
     @JavascriptInterface public void texts(String json) {
@@ -215,9 +231,12 @@ public class MainActivity extends Activity {
   }
 
   private String alertPlace;
+  private String moveHint;
   private void readAlertPlace(Intent i) {
     String p = i == null ? null : i.getStringExtra(WeatherAlertJob.EXTRA_PLACE);
     if (p != null && p.length() < 2000) synchronized (this) { alertPlace = p; }
+    String m = i == null ? null : i.getStringExtra(MoveHintJob.EXTRA);
+    if (m != null && m.length() < 2000) synchronized (this) { moveHint = m; }
   }
   /** 4.7 (#99) : notification touchée alors que l'app tourne déjà ; charlyResume (onResume) la lit ensuite. */
   @Override protected void onNewIntent(Intent i) {
