@@ -102,6 +102,8 @@ const SHOTS = {
           localStorage.setItem('charly-move-reduced', 'false');
           localStorage.setItem('charly-move-intro-seen', 'true');
           localStorage.setItem('charly-force-intro-seen', 'true');
+          localStorage.setItem('charly-night-intro-seen', 'true'); // #225
+          localStorage.setItem('charly-sky', 'true'); // #224 : décoché par défaut, montré allumé ici
           localStorage.setItem('charly-tab', JSON.stringify('weather'));
           localStorage.setItem('charly-backup-nag', String(Date.now()));
         },

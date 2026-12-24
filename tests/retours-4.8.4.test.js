@@ -20,6 +20,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await mockNetwork(page, { offset: 7200, now: new Date('2026-07-14T10:00:00+02:00') });
     await page.addInitScript(() => {
       localStorage.setItem('charly-force-intro-seen', 'true'); // #220 : accueil de « Je dois partir » vu
+      localStorage.setItem('charly-night-intro-seen', 'true'); // #225
       localStorage.setItem('charly-move-aires', 'false'); // #187 : ce test porte sur tes spots seuls
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 8 }));
       localStorage.setItem('charly-reduce-motion', 'true');

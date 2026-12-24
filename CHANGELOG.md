@@ -1,6 +1,8 @@
 # Historique des versions publiques
 
 ## 5.0.1 (en préparation)
+- **Ciel vivant décoché par défaut** (#224) : une carte plus calme au premier contact, et moins de batterie consommée. Il s'active dans Plus › Réglages › Carte et animations, et un choix déjà fait est gardé.
+- **Accueil du départ de nuit** (#225) : la première fois que Bouger s'ouvre de 21 h à 6 h (bouton Partir, « Délogé ? Partir maintenant » ou « Je dois partir » la nuit), un écran explique le départ de nuit : le lieu de nuit le plus proche à plus de 3 km, tes spots de nuit puis les aires intégrées, sans réseau, le gros Y aller. Le calcul tourne derrière, et le bouton **?** le remontre.
 - **Accompagner le nouvel utilisateur** :
   - **Premier toucher sur Météo : les calques** (#219). Plutôt qu'un écran qui en parle, l'écran des calques s'ouvre directement, avec un mot d'accueil : « Bienvenue ! Que regarde Charly en premier ? ». Une seule fois.
   - **Accueil de « Je dois partir »** (#220). La première fois, un écran explique ce mode : pas de verdict, les propositions numérotées, les cartes à glisser, Y aller et Voir la météo, le soir pour dormir, et Revenir au verdict. Le bouton **?** de Bouger le remontre.

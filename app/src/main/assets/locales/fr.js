@@ -199,6 +199,17 @@ CharlyI18n.add('fr', {
   'second.none.4': '<b>J’y suis</b> note tes visites, et Charly apprend tes goûts.',
   'second.none.how':
     'Pour en ajouter : un appui long sur la carte, « ＋ Spot » à ta position, ou touche une aire (petit point) puis « ＋ Adopter ».',
+  'nightIntro.kicker': 'PARTIR DE NUIT',
+  'nightIntro.title': 'Délogé en pleine nuit ? Charly trouve où aller.',
+  'nightIntro.lead':
+    'De 21 h à 6 h, Bouger devient Partir : plus de soleil à chercher, mais le lieu de nuit le plus proche, à plus de 3 km.',
+  'nightIntro.step.places':
+    '<b>Tes spots de nuit d’abord</b> (bivouac, aire, parking, favoris), puis les aires et parkings intégrés.',
+  'nightIntro.step.offline':
+    '<b>Sans réseau, ça marche</b> ; avec, la météo de la nuit se met à jour et une nuit agitée passe derrière.',
+  'nightIntro.step.go': '<b>Un gros Y aller</b> pour partir tout de suite.',
+  'nightIntro.step.day': '<b>Le jour</b>, Bouger redevient la question du soleil.',
+  'nightIntro.go': 'Voir les lieux',
   'force.kicker': 'JE DOIS PARTIR',
   'force.title': 'Tu pars quoi qu’il arrive ? Charly choisit où.',
   'force.lead':

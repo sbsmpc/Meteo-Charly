@@ -788,6 +788,42 @@ msgctxt "second.none.how"
 msgid "Pour en ajouter : un appui long sur la carte, « ＋ Spot » à ta position, ou touche une aire (petit point) puis « ＋ Adopter »."
 msgstr "Per aggiungerne uno: una pressione lunga sulla mappa, «＋ Spot» alla tua posizione, o tocca un'area (puntino) e poi «＋ Adotta»."
 
+msgctxt "nightIntro.kicker"
+msgid "PARTIR DE NUIT"
+msgstr "PARTIRE DI NOTTE"
+
+msgctxt "nightIntro.title"
+msgid "Délogé en pleine nuit ? Charly trouve où aller."
+msgstr "Cacciato in piena notte? Charly trova dove andare."
+
+msgctxt "nightIntro.lead"
+msgid "De 21 h à 6 h, Bouger devient Partir : plus de soleil à chercher, mais le lieu de nuit le plus proche, à plus de 3 km."
+msgstr "Dalle 21 alle 6, Muoversi diventa Partire: niente più sole da cercare, ma il posto per la notte più vicino, a più di 3 km."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "nightIntro.step.places"
+msgid "<b>Tes spots de nuit d’abord</b> (bivouac, aire, parking, favoris), puis les aires et parkings intégrés."
+msgstr "<b>Prima i tuoi spot per la notte</b> (bivacco, area sosta, parcheggio, preferiti), poi le aree e i parcheggi integrati."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "nightIntro.step.offline"
+msgid "<b>Sans réseau, ça marche</b> ; avec, la météo de la nuit se met à jour et une nuit agitée passe derrière."
+msgstr "<b>Funziona offline</b>; con la rete, il meteo della notte si aggiorna e una notte agitata fa scendere un luogo."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "nightIntro.step.go"
+msgid "<b>Un gros Y aller</b> pour partir tout de suite."
+msgstr "<b>Un grande Andiamoci</b> per partire subito."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "nightIntro.step.day"
+msgid "<b>Le jour</b>, Bouger redevient la question du soleil."
+msgstr "<b>Di giorno</b>, Muoversi torna a cercare il sole."
+
+msgctxt "nightIntro.go"
+msgid "Voir les lieux"
+msgstr "Vedi i luoghi"
+
 msgctxt "force.kicker"
 msgid "JE DOIS PARTIR"
 msgstr "DEVO PARTIRE"
