@@ -75,6 +75,7 @@ assert.equal(L.goSignal({ tMax: null }, NOW), null);
 
     // Réglages : rien de noté au départ.
     await page.evaluate(() => $('settingsDialog').showModal());
+    await page.waitForFunction(() => $('tasteLearned').textContent.length > 0);
     assert.match(await page.locator('#tasteLearned').innerText(), /n’a encore rien noté/);
     await page.evaluate(() => $('settingsDialog').close());
 
@@ -185,6 +186,7 @@ assert.equal(L.goSignal({ tMax: null }, NOW), null);
 
     // 5. Réglages : ce que Charly a noté, et l'oubli des « Y aller ».
     await page.evaluate(() => $('settingsDialog').showModal());
+    await page.waitForFunction(() => /a noté/.test($('tasteLearned').textContent)); // résumé mis à jour à l'ouverture
     assert.match(
       await page.locator('#tasteLearned').innerText(),
       /Charly a noté 6 choix \(visites et « Y aller »\) · autour de 27°/
