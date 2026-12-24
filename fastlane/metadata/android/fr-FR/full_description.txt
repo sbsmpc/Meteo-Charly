@@ -1,18 +1,22 @@
-<p><b>La météo qui suit ton van.</b> Application libre, sans compte ni publicité, pensée pour les vanlifers, camping-caristes et nomades. Une carte météo vivante, tes spots à toi, et des réponses franches aux questions du soir.</p>
+<p><b>La météo qui suit ton van.</b> Application libre, sans compte ni publicité, pensée pour les vanlifers, camping-caristes et nomades. Une carte météo vivante, tes spots à toi, et des réponses franches aux questions du soir. Disponible en français, anglais, allemand, espagnol et italien.</p>
 
 <p><b>Une seule barre, quatre questions</b></p>
 <ul>
-<li>☀️ <b>Météo</b> : prévisions heure par heure et sur 7 jours (température, pluie, vent, rafales, nuages, soleil), carte qui prend la lumière de l'heure, vent animé, calques d'ensoleillement et de potentiel solaire.</li>
+<li>☀️ <b>Météo</b> : prévisions heure par heure et sur 7 jours (température, pluie, vent, rafales, nuages, soleil), carte qui prend la lumière de l'heure, vent animé, calques d'ensoleillement et de potentiel solaire. Le menu Calques choisit le critère et ce qui s'affiche sur la carte : tes spots, les aires et vidanges, les points d'eau.</li>
 <li>🌙 <b>Dormir</b> : « Où dort-on ce soir ? » Charly cherche aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et propose un podium de trois. Il favorise les lieux dans la direction de ton voyage.</li>
 <li>💧 <b>Eau</b> : les trois points d'eau ou vidanges les plus proches, numérotés sur la carte, avec un filtre « Gratuit ». Les aires, parkings et vidanges de toute l'Europe sont intégrés à l'app et consultables sans réseau.</li>
 <li>🧭 <b>Bouger</b> : un verdict plutôt qu'un classement. La météo d'ici sert de référence, chaque spot doit « payer » sa route : « Bouge ! À 35 min, +6 h de soleil » ou « Reste. ». Et quand il faut partir quoi qu'il arrive : « Je dois partir », avec les propositions sur la carte.</li>
+<li>🚐 <b>Bouge demain !</b> : si tu l'actives, Charly vérifie la veille au soir, une seule fois, et te prévient seulement quand un de tes spots à portée sera nettement plus beau demain.</li>
 </ul>
 
 <p><b>Tes spots</b></p>
 <ul>
 <li>Ajout par appui long sur la carte, à ta position ou par coordonnées (tous formats, liens Google Maps compris) ; catégories, listes, favoris et lieux à éviter.</li>
 <li>Une icône et une couleur par type (aire, camping, parking, nature…), un badge € sur les spots payants.</li>
+<li>📍 <b>J'y suis</b> : un toucher note ta visite, avec la météo du jour. Le carnet garde tes passages et « Mes spots » se trie par dernière visite. Sur une aire intégrée, Charly propose de l'ajouter à tes spots.</li>
+<li>Mes goûts météo : à force de visites et de « Y aller », Charly remarque la température que tu choisis et ta tolérance au vent, et te propose d'ajuster ses réglages. Tu dis oui ou non, rien ne change sans toi.</li>
 <li>Jusqu'à 6 photos par spot, gardées sur le téléphone ; partage d'un spot par WhatsApp, Signal ou SMS.</li>
+<li>Recherche autour d'un lieu : eau, vidange ou aire à 2 à 20 km d'une ville ou d'un spot, parmi les lieux intégrés et tes spots.</li>
 <li>Import et export GPX, prévisions de tes spots gardées pour le hors connexion.</li>
 <li>Hauteur et poids de ton véhicule : avertissement quand une barrière ou une limite gêne.</li>
 </ul>
