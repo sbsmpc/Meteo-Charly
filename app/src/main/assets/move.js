@@ -129,6 +129,7 @@
     dlg.dataset.want = want;
     // 4.0.2 : la première fois, l'accueil illustré ; le calcul tourne déjà derrière.
     showIntro(want === 'sun' && !night && !store.get(INTRO_SEEN, false)); // la nuit, pas d'accueil : on part
+    showForceIntro(false);
     if (want === 'water') syncNeed();
     stop();
     gpsToken++;
@@ -154,6 +155,10 @@
     stop();
     gpsToken++;
     if (!$('moveIntro').hidden) dismissIntro();
+    if (!$('forceIntro').hidden) {
+      store.set(FORCE_SEEN, true);
+      showForceIntro(false);
+    }
     clearWaterPins();
     clearTrip();
     endReveal();
@@ -456,10 +461,28 @@
     store.set(INTRO_SEEN, true);
     showIntro(false);
   }
+  /* ---------- #220 : accueil de « Je dois partir » ---------- */
+  const FORCE_SEEN = 'charly-force-intro-seen';
+  function showForceIntro(on) {
+    $('forceIntro').hidden = !on;
+    dlg.classList.toggle('force-intro-on', on);
+    if (on) dlg.scrollTop = 0;
+  }
+  function dismissForceIntro() {
+    store.set(FORCE_SEEN, true);
+    showForceIntro(false);
+    run();
+  }
+  $('forceIntroGo').onclick = dismissForceIntro;
   $('moveIntroGo').onclick = dismissIntro;
-  $('moveHelp').onclick = () => showIntro(true);
+  $('moveHelp').onclick = () => (forced ? showForceIntro(true) : showIntro(true));
   // Échap / retour : on quitte l'accueil pour le verdict, sans fermer le panneau.
   addEventListener('keydown', e => {
+    if (e.key === 'Escape' && dlg.open && !$('forceIntro').hidden) {
+      e.stopImmediatePropagation();
+      dismissForceIntro();
+      return;
+    }
     if (e.key === 'Escape' && dlg.open && !$('moveIntro').hidden) {
       e.stopImmediatePropagation();
       dismissIntro();
@@ -498,6 +521,10 @@
     if (!dlg.open) return false;
     if (!$('moveIntro').hidden) {
       dismissIntro();
+      return true;
+    }
+    if (!$('forceIntro').hidden) {
+      dismissForceIntro();
       return true;
     }
     // #55 : le retour réduit d'abord le panneau, puis le ferme.
@@ -945,7 +972,9 @@
       tr('move.mustLeave'),
       () => {
         forced = true;
-        run();
+        // #220 : la première fois, un écran explique ce mode avant les propositions.
+        if (!store.get(FORCE_SEEN, false)) showForceIntro(true);
+        else run();
       },
       tr('move.mustLeave.aria')
     );

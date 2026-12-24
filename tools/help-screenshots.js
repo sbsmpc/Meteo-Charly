@@ -101,6 +101,7 @@ const SHOTS = {
           if (!noLocation) localStorage.setItem('charly-loc-intro-done', 'true');
           localStorage.setItem('charly-move-reduced', 'false');
           localStorage.setItem('charly-move-intro-seen', 'true');
+          localStorage.setItem('charly-force-intro-seen', 'true');
           localStorage.setItem('charly-tab', JSON.stringify('weather'));
           localStorage.setItem('charly-backup-nag', String(Date.now()));
         },

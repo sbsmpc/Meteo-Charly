@@ -36,6 +36,7 @@ const BUNDLE = {
     let forecasts = 0;
     page.on('request', r => r.url().includes('api.open-meteo.com') && forecasts++);
     await page.addInitScript(() => {
+      localStorage.setItem('charly-force-intro-seen', 'true'); // #220 : accueil de « Je dois partir » vu
       localStorage.setItem('charly-view', JSON.stringify({ c: [3, 43], z: 9 }));
       localStorage.setItem('charly-reduce-motion', 'true');
       window.bars = [];

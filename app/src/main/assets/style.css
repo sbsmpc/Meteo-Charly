@@ -4014,6 +4014,23 @@ body.reduce-motion .map-modes {
   color: var(--muted);
   font-weight: 600;
 }
+.second-intro {
+  text-align: left;
+}
+.second-intro .move-intro-kicker {
+  display: block;
+  margin: 2px 0 6px;
+}
+.second-intro .move-intro-steps {
+  margin: 0 0 14px;
+}
+.second-intro .second-intro-how {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--teal-soft);
+  color: var(--ink);
+}
 .welcome-tip {
   display: block;
   margin-top: 10px;
@@ -4281,7 +4298,8 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
 }
 
 /* ---------- 4.0.2 : accueil illustré de Bouger ---------- */
-#compareDialog.move-intro-on > :not(#moveIntro) {
+#compareDialog.move-intro-on > :not(#moveIntro),
+#compareDialog.force-intro-on > :not(#forceIntro) {
   display: none !important;
 }
 .move-intro {
@@ -4291,6 +4309,56 @@ body:is([data-tab='water'], [data-tab='move']) :is(.sheet, .tools, .immersive-la
   height: 150px;
   overflow: hidden;
   border-radius: 26px 26px 0 0;
+}
+.layer-welcome {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #e6f6ee;
+  color: #13294b;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.layer-welcome b {
+  font-size: 16px;
+}
+:root[data-theme='dark'] .layer-welcome {
+  background: #12392d;
+  color: #e7f2ec;
+}
+.force-intro-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 130px;
+  border-radius: 26px 26px 0 0;
+  background: linear-gradient(160deg, #38bdf8, #fde68a);
+  font-size: 46px;
+}
+.force-intro-road {
+  width: 70px;
+  border-top: 4px dashed rgba(19, 41, 75, 0.45);
+}
+.force-intro-pins {
+  display: flex;
+  gap: 8px;
+}
+.force-intro-pins b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 3px #fff;
+  font-size: 15px;
+  color: #13294b;
+}
+.force-intro-pins b:first-child {
+  background: #22c55e;
 }
 .move-intro-art {
   display: block;

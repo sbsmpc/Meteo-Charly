@@ -1,6 +1,11 @@
 # Historique des versions publiques
 
 ## 5.0.1 (en préparation)
+- **Accompagner le nouvel utilisateur** :
+  - **Premier toucher sur Météo : les calques** (#219). Plutôt qu'un écran qui en parle, l'écran des calques s'ouvre directement, avec un mot d'accueil : « Bienvenue ! Que regarde Charly en premier ? ». Une seule fois.
+  - **Accueil de « Je dois partir »** (#220). La première fois, un écran explique ce mode : pas de verdict, les propositions numérotées, les cartes à glisser, Y aller et Voir la météo, le soir pour dormir, et Revenir au verdict. Le bouton **?** de Bouger le remontre.
+  - **« ＋ Spot » à portée de pouce dans Ma position** (#221). Sous le titre, visible même panneau réduit, avec « Un beau coin ? Garde-le ». Le nom est proposé d'après la ville ou le village le plus proche affiché par la carte, sans service extérieur.
+  - **Deuxième lancement** (#222), une seule fois. Avec au moins un spot : « Ton carnet de route » (📍 J'y suis, Mes visites, tri 🗓️ Visités, goûts appris), et « Voir mes spots » ouvre la liste triée par visite. Sans spot : « Garde tes coins préférés », avec à quoi servent les spots et comment en ajouter (appui long, ＋ Spot, adopter une aire, import GPX). Les utilisateurs déjà installés ne le voient pas, et il attend que rien d'autre ne soit ouvert.
 - **🚐 Bouge demain ! compare aussi les aires intégrées** (#217), comme Bouger : sans aucun spot, la notification du soir peut désormais venir. Mêmes règles que Bouger : aires et parkings seulement (pas les vidanges), gabarit du véhicule respecté, entre 3 km et 3 h 30 de route, aires déjà adoptées écartées, et la puce **🚐 + aires** de Bouger les retire aussi le soir. Toujours une seule requête de 20 lieux au plus : ta dernière position, tes spots les plus proches, puis des aires, avec au moins 7 places pour elles (les 19 s'il n'y a aucun spot). À gain égal, tes spots passent devant. Réglage, aide et confidentialité mis à jour.
 - **Import GPX : la météo des visites complète celles déjà là**. Réimporter un GPX où une visite déjà notée a gagné sa météo du jour (par exemple d'anciennes visites enrichies après coup) l'ajoutait jusqu'ici… sans la météo : à jour égal, Charly gardait la version d'origine. La visite qui a la météo l'emporte maintenant ; rien d'autre ne change, et une visite n'est toujours comptée qu'une fois par jour.
 

@@ -168,8 +168,9 @@
     return true;
   });
   syncFold();
-  function open() {
+  function open(opts = {}) {
     if ($('menuDialog').open) $('menuDialog').close();
+    $('layerWelcome').hidden = !opts.welcome; // #219
     preview();
     syncSwitches();
     dlg.showModal();
@@ -194,6 +195,7 @@
     return true;
   });
   $('layersFab').onclick = () => open();
+  dlg.addEventListener('close', () => ($('layerWelcome').hidden = true));
   $('solarOpen').onclick = openSolar;
   legend.onclick = () => open();
   $('layerClose').onclick = close;
