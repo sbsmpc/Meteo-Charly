@@ -152,6 +152,61 @@ msgctxt "settings.tasteTemp"
 msgid "Température idéale"
 msgstr ""
 
+msgctxt "learn.title"
+msgid "💡 Charly a remarqué"
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.temp"
+msgid "Tu choisis souvent des endroits autour de {t}° ({n} choix). Ta température idéale est à {now}° : je la règle sur {t}° ?"
+msgid_plural "Tu choisis souvent des endroits autour de {t}° ({n} choix). Ta température idéale est à {now}° : je la règle sur {t}° ?"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.wind"
+msgid "Tu vas souvent sur des spots venteux ({n} choix). Je deviens moins strict sur les rafales ?"
+msgid_plural "Tu vas souvent sur des spots venteux ({n} choix). Je deviens moins strict sur les rafales ?"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.yesTemp"
+msgid "Oui, {t}°"
+msgstr ""
+
+msgctxt "learn.yesWind"
+msgid "Oui, j’adore le vent"
+msgstr ""
+
+msgctxt "learn.no"
+msgid "Non merci"
+msgstr ""
+
+msgctxt "learn.done"
+msgid "✓ C’est réglé. Tu peux le changer dans Réglages › Mes goûts météo."
+msgstr ""
+
+msgctxt "learn.none"
+msgid "Charly n’a encore rien noté : tes visites « J’y suis » et tes « Y aller » l’aideront à te proposer un réglage."
+msgstr ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.summary"
+msgid "Charly a noté {n} choix (visites et « Y aller »)"
+msgid_plural "Charly a noté {n} choix (visites et « Y aller »)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.around"
+msgid "autour de {t}°"
+msgstr ""
+
+msgctxt "learn.clear"
+msgid "Oublier mes « Y aller »"
+msgstr ""
+
 msgctxt "settings.tasteWind"
 msgid "Le vent"
 msgstr ""

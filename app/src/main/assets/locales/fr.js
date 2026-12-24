@@ -36,6 +36,26 @@ CharlyI18n.add('fr', {
   'settings.reduceMotion': 'Réduire les animations',
   'settings.tastes': 'Mes goûts météo',
   'settings.tasteTemp': 'Température idéale',
+  'learn.title': '💡 Charly a remarqué',
+  'learn.temp': {
+    one: 'Tu choisis souvent des endroits autour de {t}° ({n} choix). Ta température idéale est à {now}° : je la règle sur {t}° ?',
+    other: 'Tu choisis souvent des endroits autour de {t}° ({n} choix). Ta température idéale est à {now}° : je la règle sur {t}° ?'
+  },
+  'learn.wind': {
+    one: 'Tu vas souvent sur des spots venteux ({n} choix). Je deviens moins strict sur les rafales ?',
+    other: 'Tu vas souvent sur des spots venteux ({n} choix). Je deviens moins strict sur les rafales ?'
+  },
+  'learn.yesTemp': 'Oui, {t}°',
+  'learn.yesWind': 'Oui, j’adore le vent',
+  'learn.no': 'Non merci',
+  'learn.done': '✓ C’est réglé. Tu peux le changer dans Réglages › Mes goûts météo.',
+  'learn.none': 'Charly n’a encore rien noté : tes visites « J’y suis » et tes « Y aller » l’aideront à te proposer un réglage.',
+  'learn.summary': {
+    one: 'Charly a noté {n} choix (visites et « Y aller »)',
+    other: 'Charly a noté {n} choix (visites et « Y aller »)'
+  },
+  'learn.around': 'autour de {t}°',
+  'learn.clear': 'Oublier mes « Y aller »',
   'settings.tasteWind': 'Le vent',
   'settings.wind.low': '🍃 Je l’évite',
   'settings.wind.normal': 'Ça va',

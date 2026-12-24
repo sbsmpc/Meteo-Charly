@@ -187,6 +187,8 @@ Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 
 **Tes goûts** : dans **Plus › Réglages › Mes goûts météo**, règle ta **température idéale** (de 10 à 32°) et ton rapport au **vent** (« Je l'évite », « Ça va », « J'adore »). Bouger s'en sert pour noter chaque heure : la douceur vise ta température (la ligne Critère l'affiche, « douceur (24°) »), et les rafales comptent plus ou moins. Tout reste sur ton téléphone.
 
+**Charly apprend tes goûts, sans décider à ta place.** Il regarde la météo de tes visites **📍 J'y suis** et celle prévue à l'arrivée de tes **🧭 Y aller** depuis Bouger (six derniers mois). Après au moins cinq choix, si tu vas souvent vers une autre température que ta température idéale (3° d'écart ou plus), ou souvent sur des spots venteux, il te le propose dans Bouger : « Tu choisis souvent des endroits autour de 26°… je la règle sur 26° ? ». **Oui** règle et recalcule, **Non merci** n'est pas reproposé avant 60 jours. Il ne change jamais rien en silence. Réglages › Mes goûts météo dit ce qu'il a noté, et **Oublier mes « Y aller »** l'efface (aussi dans À propos, avec la trace du voyage). Rien n'est envoyé.
+
 **Cap du voyage** : comme Dormir, Bouger, « Je dois partir » et le départ de nuit font passer devant les spots **dans ton sens** ; un spot **en arrière** doit rapporter une demi-bonne heure de plus. Le statut l'indique (« 🧭 Cap sud ↓ »).
 
 La phrase du verdict met en premier ce qui compte pour ce critère (« rafales 25 au lieu de 60 km/h »). « Je dois partir », Eau et le départ de nuit ne dépendent pas du calque.

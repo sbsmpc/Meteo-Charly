@@ -722,6 +722,7 @@ function openAbout() {
     route.append(
       btn('about-clear', tr('common.clear'), () => {
         CharlyHeading.clear();
+        CharlyLearn.clear(); // #193 : les « Y aller » gardés pour tes goûts partent avec la trace
         route.textContent = tr('about.trailCleared');
       })
     );

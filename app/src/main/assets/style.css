@@ -7801,3 +7801,93 @@ body[data-sheet='compact'] .place .visit-last b::before {
 :root[data-theme='dark'] .layer-switch-knob {
   background: #3b5876;
 }
+
+/* #193 étape 2 : Charly propose un réglage de tes goûts (Bouger), et dit ce qu'il a noté (Réglages). */
+.taste-offer {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff4df, #ffe7ef);
+  border: 1px solid #f6cf9c;
+  color: #3b2a4a;
+}
+.taste-offer[hidden] {
+  display: none;
+}
+.taste-offer-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #b4466a;
+}
+.taste-offer-text {
+  margin: 6px 0 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.taste-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.taste-offer-actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #e3c29a;
+  background: #fff;
+  color: #3b2a4a;
+  font: inherit;
+  font-weight: 700;
+}
+.taste-offer-actions button.primary {
+  border-color: transparent;
+  background: #26286b;
+  color: #fff;
+}
+.taste-offer-done {
+  margin: 0;
+  font-weight: 700;
+}
+:root[data-theme='dark'] .taste-offer {
+  background: linear-gradient(135deg, #3a2c22, #3a2230);
+  border-color: #6b4a3a;
+  color: #f6e8ee;
+}
+:root[data-theme='dark'] .taste-offer-title {
+  color: #ff9fc0;
+}
+:root[data-theme='dark'] .taste-offer-actions button {
+  background: #2a2030;
+  border-color: #6b4a3a;
+  color: #f6e8ee;
+}
+:root[data-theme='dark'] .taste-offer-actions button.primary {
+  background: #ffd27a;
+  color: #26286b;
+}
+.taste-learned {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.taste-learned:empty {
+  display: none;
+}
+.learn-clear {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}

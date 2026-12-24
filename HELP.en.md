@@ -189,6 +189,8 @@ Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explai
 
 **Your tastes**: in **Plus › Réglages › My weather tastes**, set your **ideal temperature** (10 to 32°) and how you feel about **wind** ("I avoid it", "It's fine", "I love it"). Bouger uses them to rate each hour: mildness aims at your temperature (the Criterion line shows it, "mild temperatures (24°)"), and gusts count more or less. Everything stays on your phone.
 
+**Charly learns your tastes, without deciding for you.** It looks at the weather of your **📍 I'm here** visits and the weather forecast on arrival for your **🧭 Go there** choices from Bouger (last six months). After at least five choices, if you often head for a temperature other than your ideal one (3° apart or more), or often to windy spots, it suggests it in Bouger: "You often pick places around 26°… shall I set it to 26°?". **Yes** sets it and recalculates, **No thanks** is not suggested again for 60 days. It never changes anything silently. Settings › My weather tastes shows what it has noted, and **Forget my "Go there"** erases it (also in About, along with the trip trail). Nothing is sent.
+
 **Travel direction**: like Dormir, Bouger, "Je dois partir" and the night departure put spots **dans ton sens** (ahead of you) first; a spot **en arrière** (behind you) must bring half a good hour more. The status line shows it ("🧭 Cap sud ↓").
 
 The verdict sentence puts first what matters for that criterion ("gusts 25 instead of 60 km/h"). "Je dois partir", Water and the night departure do not depend on the layer.
