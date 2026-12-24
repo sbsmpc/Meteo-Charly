@@ -42,6 +42,22 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.deepEqual(data.n, [{ d: '2026-08-12', wx: { t: 21.4, code: 1 } }, { d: '2025-05-03' }]);
     assert.deepEqual(data.back, data.n, 'le GPX garde les visites et leur météo');
     assert.deepEqual(data.old, [], 'un spot sans visite (ancien format) en a zéro');
+    // Réimport d'un GPX enrichi (météo retrouvée des anciennes visites) : à jour égal, la visite qui a la météo gagne.
+    const merged = await page.evaluate(() => [
+      SpotData.mergeVisits(
+        [{ d: '2018-07-14' }, { d: '2026-08-12', wx: { t: 25 } }],
+        [
+          { d: '2018-07-14', wx: { t: 27.2, code: 0, wind: 9 } },
+          { d: '2026-08-12', wx: { t: 18 } }
+        ]
+      ),
+      SpotData.mergeVisits([{ d: '2018-07-14' }], [{ d: '2018-07-14' }])
+    ]);
+    assert.deepEqual(merged[0], [
+      { d: '2026-08-12', wx: { t: 25 } },
+      { d: '2018-07-14', wx: { t: 27.2, code: 0, wind: 9 } }
+    ]);
+    assert.deepEqual(merged[1], [{ d: '2018-07-14' }]);
 
     await page.evaluate(() => {
       const next = [

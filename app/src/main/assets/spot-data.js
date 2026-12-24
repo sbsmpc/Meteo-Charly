@@ -42,15 +42,18 @@ const SpotData = (() => {
     const by = new Map();
     for (const v of a) {
       const day = typeof v === 'string' ? v : v && v.d;
-      if (typeof day !== 'string' || !DAY.test(day) || by.has(day)) continue;
+      if (typeof day !== 'string' || !DAY.test(day) || by.get(day)?.wx) continue;
       const w = v && typeof v === 'object' && v.wx && typeof v.wx === 'object' ? v.wx : null,
         wx = w ? { t: num(w.t), code: num(w.code), wind: num(w.wind), rainP: num(w.rainP) } : null;
       if (wx) for (const k of Object.keys(wx)) if (wx[k] === undefined) delete wx[k];
-      by.set(day, wx && Object.keys(wx).length ? { d: day, wx } : { d: day });
+      // Même jour noté deux fois (import d'un GPX) : la version qui a la météo l'emporte, pour qu'un export enrichi
+      // (météo retrouvée des anciennes visites) complète les visites déjà là.
+      if (wx && Object.keys(wx).length) by.set(day, { d: day, wx });
+      else if (!by.has(day)) by.set(day, { d: day });
     }
     return [...by.values()].sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 1000);
   }
-  // Fusion à l'import (GPX) : les visites des deux côtés, sans doublon de jour.
+  // Fusion à l'import (GPX) : les visites des deux côtés, sans doublon de jour (celle qui a la météo est gardée).
   const mergeVisits = (a, b) => visits([...(a || []), ...(b || [])]);
   // 3.5 : jusqu'en 3.4, UN seul spot illisible faisait recharger les spots d'origine, puis écraser
   // la sauvegarde : ajouts, favoris, catégories et lieux à éviter étaient perdus sans message.
