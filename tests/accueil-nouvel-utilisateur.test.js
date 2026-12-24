@@ -18,12 +18,16 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const ctx = await browser.newContext({
       viewport: { width: 390, height: 844 },
       geolocation: { latitude: 43.4, longitude: 3.65 },
-      permissions: ['geolocation']
+      permissions: ['geolocation'],
+      timezoneId: 'Europe/Paris'
     });
     const page = await ctx.newPage();
     page.errors = [];
     page.on('pageerror', e => page.errors.push(e.message));
-    await mockNetwork(page);
+    // En journée, quelle que soit l'heure de la CI (la nuit, Bouger part droit au départ de nuit).
+    const day = new Date('2026-07-14T10:00:00+02:00');
+    await page.clock.setFixedTime(day);
+    await mockNetwork(page, { offset: 7200, now: day });
     await page.addInitScript(init => {
       localStorage.setItem('charly-reduce-motion', 'true');
       localStorage.setItem('charly-loc-intro-done', 'true');
