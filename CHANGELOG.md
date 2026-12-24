@@ -1,5 +1,8 @@
 # Historique des versions publiques
 
+## 5.0.1 (en préparation)
+- **Import GPX : la météo des visites complète celles déjà là**. Réimporter un GPX où une visite déjà notée a gagné sa météo du jour (par exemple d'anciennes visites enrichies après coup) l'ajoutait jusqu'ici… sans la météo : à jour égal, Charly gardait la version d'origine. La visite qui a la météo l'emporte maintenant ; rien d'autre ne change, et une visite n'est toujours comptée qu'une fois par jour.
+
 ## 5.0 — J'y suis, Bouge demain !, Charly apprend tes goûts
 - **🚐 Bouge demain !** (#189). Nouvelle option dans Plus › Réglages, désactivée par défaut : la veille au soir, à l'heure choisie (17 h à 21 h), Charly regarde la météo de demain là où tu es et sur tes spots à portée, et t'envoie une notification seulement si Bouger dirait « Bouge ! » : « Crique abritée, à 45 min : +6 h de soleil ». La toucher ouvre Bouger sur Demain. Une notification au plus par soir, une seule requête météo groupée, aucun suivi GPS (la dernière position connue, oubliée après 48 h). Le calcul de Bouger tourne en Java sur le téléphone, vérifié contre celui de l'appli. Confidentialité mise à jour.
 - **Charly apprend tes goûts** (#193, étape 2). D'après la météo de tes visites « 📍 J'y suis » et de tes « 🧭 Y aller » depuis Bouger, Charly te propose, après au moins cinq choix, d'ajuster ta température idéale (« Tu choisis souvent des endroits autour de 26°… je la règle sur 26° ? ») ou de devenir moins strict sur le vent. Une proposition à la fois, dans Bouger : « Oui » règle et recalcule, « Non merci » n'est pas reproposé avant 60 jours, et rien ne change en silence. Réglages › Mes goûts météo dit ce qu'il a noté et permet de l'oublier. Tout reste sur le téléphone.
