@@ -1,0 +1,5 @@
+• Welcoming new users: layers on the first tap on Weather, a screen for "I must leave" and one for leaving at night.
+• My location: ＋ Spot within thumb's reach, named after the nearest village.
+• Second launch: your logbook, or why add a spot.
+• Move on tomorrow! also compares the built-in aires.
+• Living sky off by default.

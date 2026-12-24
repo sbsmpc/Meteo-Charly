@@ -1,0 +1,5 @@
+• Accueil du nouvel utilisateur : les calques au premier toucher sur Météo, un écran pour « Je dois partir » et un pour Partir la nuit.
+• Ma position : ＋ Spot à portée de pouce, nom proposé d'après le village le plus proche.
+• Deuxième lancement : ton carnet de route, ou pourquoi ajouter un spot.
+• Bouge demain ! compare aussi les aires intégrées.
+• Ciel vivant décoché par défaut.

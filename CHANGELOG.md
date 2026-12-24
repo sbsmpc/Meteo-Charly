@@ -1,6 +1,6 @@
 # Historique des versions publiques
 
-## 5.0.1 (en préparation)
+## 5.0.1 — Accueillir le nouvel utilisateur, Partir de nuit expliqué
 - **Ciel vivant décoché par défaut** (#224) : une carte plus calme au premier contact, et moins de batterie consommée. Il s'active dans Plus › Réglages › Carte et animations, et un choix déjà fait est gardé.
 - **Accueil du départ de nuit** (#225) : la première fois que Bouger s'ouvre de 21 h à 6 h (bouton Partir, « Délogé ? Partir maintenant » ou « Je dois partir » la nuit), un écran explique le départ de nuit : le lieu de nuit le plus proche à plus de 3 km, tes spots de nuit puis les aires intégrées, sans réseau, le gros Y aller. Le calcul tourne derrière, et le bouton **?** le remontre.
 - **Accompagner le nouvel utilisateur** :
