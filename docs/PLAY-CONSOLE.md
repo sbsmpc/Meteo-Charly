@@ -132,7 +132,7 @@ Les textes et les images viennent de `fastlane/metadata/android/` : les copier d
 | Description complète | `full_description.txt` (HTML simple accepté) | 4000 | fr ≈ 2 350, en ≈ 1 500 |
 | Icône | `images/icon.png` | 512 × 512, PNG 32 bits sRGB, carré plein (#77, généré par `design/icones/render-a.js`) | ✓ |
 | Image de présentation | `images/featureGraphic.png` | 1024 × 500 | ✓ |
-| Captures téléphone | `images/phoneScreenshots/1.png` à `6.png` | 2 à 8, rapport ≤ 2:1 | 6, en 1080 × 1920 |
+| Captures téléphone | `images/phoneScreenshots/1.png` à `8.png` | 2 à 8, rapport ≤ 2:1 | 8, en 1080 × 1920 |
 
 - **Captures** : `node tools/store-screenshots.js` les refait, avec de vraies données réseau et des spots fictifs (« Spot exemple ») ; `--en` produit celles de la fiche anglaise, app et spots d'exemple en anglais (« Sample spot »). L'image de présentation se refait avec `node design/fiche/render.js`, dans les deux langues. Ordre : 1 météo d'un spot, 2 Dormir, 3 Bouger, 4 Eau sur la carte, 5 thème sombre, 6 « Je dois partir » sur la carte.
 - **Captures tablette** : facultatives ; sans elles, la fiche ne met pas l'app en avant sur tablette, rien de plus.
