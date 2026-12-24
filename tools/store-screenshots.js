@@ -176,6 +176,7 @@ if (require.main === module)
           localStorage.setItem('charly-loc-intro-done', 'true');
           localStorage.setItem('charly-move-reduced', 'false');
           localStorage.setItem('charly-move-intro-seen', 'true');
+          localStorage.setItem('charly-force-intro-seen', 'true');
           localStorage.setItem('charly-tab', JSON.stringify('weather'));
           // #193 : pas de proposition « Tu choisis souvent… » d'après les visites d'exemple.
           const no = { at: Date.now(), answer: 'no' };

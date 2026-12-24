@@ -681,6 +681,14 @@
       </div>
       <!-- #144 : l'aperçu montre le calque sur tes vraies villes (ou un exemple), huit pastilles le changent. -->
       <div class="layer-body">
+        <!-- #219 : au premier toucher sur Météo, ces calques s'ouvrent avec ce mot d'accueil. -->
+        <p id="layerWelcome" class="layer-welcome" hidden>
+          <b data-i18n="layers.welcome.title">Bienvenue ! Que regarde Charly en premier ?</b>
+          <span data-i18n="layers.welcome.text"
+            >Choisis un critère : le bouton Météo et la fiche des lieux le mettront en avant. Plus bas, ce que tu veux voir
+            sur la carte.</span
+          >
+        </p>
         <figure id="layerPreview" class="layer-preview">
           <div id="layerPreviewPills" class="layer-preview-pills" aria-hidden="true"></div>
           <figcaption id="layerPreviewCaption" aria-live="polite"></figcaption>
@@ -828,6 +836,56 @@
             <div class="stay" data-i18n-html="ui.moveIntro.5"><strong>Reste.</strong>La route n’apporterait rien</div>
           </div>
           <button id="moveIntroGo" type="button" class="primary" data-i18n="ui.moveIntroGo">C’est parti !</button>
+          <button type="button" class="help-link" data-help="bouger" data-i18n="ui.moveIntro.6">
+            📖 Tout savoir sur Bouger
+          </button>
+        </div>
+      </section>
+      <!-- #220 : accueil de « Je dois partir », à la première utilisation (revu avec le bouton ?). -->
+      <section id="forceIntro" class="move-intro force-intro" aria-labelledby="forceIntroTitle" hidden>
+        <div class="force-intro-pic" aria-hidden="true">
+          <span>🚐</span><span class="force-intro-road"></span><span class="force-intro-pins"><b>1</b><b>2</b><b>3</b></span>
+        </div>
+        <div class="move-intro-body">
+          <small class="move-intro-kicker" data-i18n="force.kicker">JE DOIS PARTIR</small>
+          <h2 id="forceIntroTitle" data-i18n="force.title">Tu pars quoi qu’il arrive ? Charly choisit où.</h2>
+          <p data-i18n="force.lead">
+            Ici, pas de verdict : tu dois bouger de toute façon. Charly classe les endroits à portée selon la météo, même
+            si aucun n’est plus beau qu’ici.
+          </p>
+          <ul class="move-intro-steps">
+            <li>
+              <span aria-hidden="true">🔢</span
+              ><span data-i18n-html="force.step.pins"
+                ><b>Les propositions numérotées</b> sur la carte, la meilleure en 1.</span
+              >
+            </li>
+            <li>
+              <span aria-hidden="true">👆</span
+              ><span data-i18n-html="force.step.cards"
+                ><b>Glisse les cartes</b> : la carte suit et centre le lieu choisi.</span
+              >
+            </li>
+            <li>
+              <span aria-hidden="true">🧭</span
+              ><span data-i18n-html="force.step.go"
+                ><b>Y aller</b> lance la navigation, <b>Voir la météo</b> ouvre la fiche du lieu.</span
+              >
+            </li>
+            <li>
+              <span aria-hidden="true">🌙</span
+              ><span data-i18n-html="force.step.night"
+                ><b>Le soir</b>, Charly cherche plutôt où dormir.</span
+              >
+            </li>
+            <li>
+              <span aria-hidden="true">↩️</span
+              ><span data-i18n-html="force.step.back"
+                ><b>Revenir au verdict</b> te ramène à « Bouge ! / Reste. ».</span
+              >
+            </li>
+          </ul>
+          <button id="forceIntroGo" type="button" class="primary" data-i18n="force.go">Voir les propositions</button>
           <button type="button" class="help-link" data-help="bouger" data-i18n="ui.moveIntro.6">
             📖 Tout savoir sur Bouger
           </button>
@@ -1578,6 +1636,7 @@
     <script src="./around.js"></script>
     <script src="./location.js"></script>
     <script src="./welcome.js"></script>
+    <script src="./second-launch.js"></script>
     <script src="./sky.js"></script>
     <script src="./night-score.js"></script>
     <script src="./night.js"></script>

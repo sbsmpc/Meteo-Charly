@@ -988,6 +988,32 @@ function pickWeatherAt(e) {
   const { lat, lng } = e.lngLat;
   selectPlace({ name: tr('app.mapPoint'), lat: +lat.toFixed(5), lon: +lng.toFixed(5), kind: 'point' }, { fly: false });
 }
+// #221 : nom proposé pour un spot posé à ta position : la ville ou le village le plus proche affiché par la carte
+// (à moins de 10 km), sinon rien. Hors ligne et sans service extérieur.
+function townNear(p) {
+  if (!map?.getStyle()) return '';
+  let best = '',
+    km = 10;
+  for (const [id, s] of Object.entries(map.getStyle().sources || {})) {
+    if (s.type !== 'vector') continue;
+    let list = [];
+    try {
+      list = map.querySourceFeatures(id, { sourceLayer: 'place' });
+    } catch {}
+    for (const f of list) {
+      if (f.geometry?.type !== 'Point' || !/^(city|town|village|hamlet|suburb)$/.test(f.properties?.class || ''))
+        continue;
+      const name = f.properties['name:fr'] || f.properties.name || f.properties['name:latin'];
+      const [lon, lat] = f.geometry.coordinates,
+        d = CharlyMove.distance(p, { lat, lon });
+      if (name && d < km) {
+        km = d;
+        best = name;
+      }
+    }
+  }
+  return String(best).slice(0, 80);
+}
 // 3.3 : les repères météo sont réutilisés d'un rendu à l'autre. Le curseur horaire ne détruit et ne recrée
 // plus ~35 éléments DOM et marqueurs MapLibre à chaque image : seuls leurs textes et couleurs changent.
 const markerPool = new Map(); // clé du lieu → { marker, el, ico, temp, name, c }
@@ -1338,6 +1364,15 @@ function renderPlace(message) {
     const d = SPOTS.find(x => x.id === p.spotId);
     if (d) parts.push(Visits.row(d));
   }
+  // #221 : à ta position, garder l'endroit doit se faire d'un geste, même panneau réduit (sous le titre).
+  if (p.kind === 'me' && Charly.addSpotAt) {
+    const row = h('div', 'visit-row here-add');
+    row.append(
+      btn('visit-btn', tr('ui.spotAdd'), () => Charly.addSpotAt(p.lat, p.lon, townNear(p)), tr('app.addHere.aria')),
+      h('span', 'visit-last', tr('app.addHere'))
+    );
+    parts.push(row);
+  }
   if (p.kind === 'spot' && Charly.photos) parts.push(Charly.photos.strip(p.spotId)); // #34
   if (rec) {
     const old = Date.now() - rec.at > FRESH;
@@ -1480,7 +1515,9 @@ function renderPlace(message) {
     actions.append(btn('', tr('app.edit'), () => Charly.editSpot(p.spotId)));
     if (Charly.spotContext) actions.append(btn('', tr('app.spotActions'), () => Charly.spotContext(p.spotId)));
   } else if (Charly.addSpotAt) {
-    actions.append(btn('', tr('ui.spotAdd'), () => Charly.addSpotAt(p.lat, p.lon, p.name)));
+    actions.append(
+      btn('', tr('ui.spotAdd'), () => Charly.addSpotAt(p.lat, p.lon, p.kind === 'me' ? townNear(p) : p.name))
+    );
     actions.append(btn('avoid-button', tr('app.avoid'), () => Charly.addSpotAt(p.lat, p.lon, p.name, '', '', true)));
   }
   // #35 : un spot partage aussi sa note ; un lieu quelconque, son nom et ses coordonnées.

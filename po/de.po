@@ -705,6 +705,130 @@ msgctxt "ui.moveIntro.6"
 msgid "📖 Tout savoir sur Bouger"
 msgstr "📖 Alles über Weiter"
 
+msgctxt "layers.welcome.title"
+msgid "Bienvenue ! Que regarde Charly en premier ?"
+msgstr "Willkommen! Worauf soll Charly zuerst schauen?"
+
+msgctxt "layers.welcome.text"
+msgid "Choisis un critère : le bouton Météo et la fiche des lieux le mettront en avant. Plus bas, ce que tu veux voir sur la carte."
+msgstr "Wähle ein Kriterium: Die Wetter-Taste und die Ortskarten heben es hervor. Weiter unten, was du auf der Karte sehen willst."
+
+msgctxt "second.ok"
+msgid "Compris"
+msgstr "Verstanden"
+
+msgctxt "second.spots.kicker"
+msgid "TON CARNET DE ROUTE"
+msgstr "DEIN FAHRTENBUCH"
+
+msgctxt "second.spots.title"
+msgid "Tu es sur place ? Dis-le à Charly."
+msgstr "Bist du vor Ort? Sag es Charly."
+
+msgctxt "second.spots.lead"
+msgid "Sur la fiche d’un de tes spots, « 📍 J’y suis » note ta visite du jour, avec sa météo."
+msgstr "Auf der Karte eines deiner Spots notiert „📍 Ich bin da“ den heutigen Besuch, mit dem Wetter."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "second.spots.1"
+msgid "<b>Mes visites</b> garde tes passages ; ＋ pour en noter un d’avant."
+msgstr "<b>Meine Besuche</b> bewahrt deine Aufenthalte; ＋ trägt einen früheren nach."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "second.spots.2"
+msgid "<b>🗓️ Visités</b> trie Mes spots du plus récent au jamais vu."
+msgstr "<b>🗓️ Besucht</b> sortiert Meine Spots vom neuesten bis nie besucht."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "second.spots.3"
+msgid "<b>Charly apprend tes goûts</b> : la météo de tes visites l’aide à te connaître."
+msgstr "<b>Charly lernt deinen Geschmack</b>: Das Wetter deiner Besuche hilft ihm, dich kennenzulernen."
+
+msgctxt "second.spots.4"
+msgid "À moins de 300 m d’un de tes spots, Charly te demande « Tu es à … ? »."
+msgstr "Weniger als 300 m von einem deiner Spots entfernt fragt Charly „Bist du bei …?“."
+
+msgctxt "second.spots.go"
+msgid "🗓️ Voir mes spots"
+msgstr "🗓️ Meine Spots ansehen"
+
+msgctxt "second.none.kicker"
+msgid "TES SPOTS"
+msgstr "DEINE SPOTS"
+
+msgctxt "second.none.title"
+msgid "Garde tes coins préférés : Charly s’en occupe."
+msgstr "Behalte deine Lieblingsorte: Charly kümmert sich darum."
+
+msgctxt "second.none.lead"
+msgid "Un spot, c’est un endroit à toi : une crique, une aire, la maison d’amis."
+msgstr "Ein Spot ist ein Ort für dich: eine Bucht, ein Stellplatz, das Haus von Freunden."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "second.none.1"
+msgid "<b>Bouger</b> les compare à là où tu es, pour savoir si la route vaut le coup."
+msgstr "<b>Weiter</b> vergleicht sie mit deinem Standort, damit du weißt, ob sich die Fahrt lohnt."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "second.none.2"
+msgid "<b>Bouge demain !</b> te prévient la veille au soir quand l’un d’eux sera bien plus beau."
+msgstr "<b>Morgen weiterziehen!</b> sagt dir am Vorabend, wenn einer davon deutlich schöner wird."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "second.none.3"
+msgid "<b>Leur météo</b> reste lisible hors connexion."
+msgstr "<b>Ihr Wetter</b> bleibt offline lesbar."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "second.none.4"
+msgid "<b>J’y suis</b> note tes visites, et Charly apprend tes goûts."
+msgstr "<b>Ich bin da</b> notiert deine Besuche, und Charly lernt deinen Geschmack."
+
+msgctxt "second.none.how"
+msgid "Pour en ajouter : un appui long sur la carte, « ＋ Spot » à ta position, ou touche une aire (petit point) puis « ＋ Adopter »."
+msgstr "Zum Hinzufügen: lange auf die Karte drücken, „＋ Spot“ an deinem Standort, oder einen Stellplatz (kleiner Punkt) antippen, dann „＋ Übernehmen“."
+
+msgctxt "force.kicker"
+msgid "JE DOIS PARTIR"
+msgstr "ICH MUSS LOS"
+
+msgctxt "force.title"
+msgid "Tu pars quoi qu’il arrive ? Charly choisit où."
+msgstr "Du fährst sowieso? Charly sucht aus, wohin."
+
+msgctxt "force.lead"
+msgid "Ici, pas de verdict : tu dois bouger de toute façon. Charly classe les endroits à portée selon la météo, même si aucun n’est plus beau qu’ici."
+msgstr "Hier kein Urteil: Du musst ohnehin weiter. Charly ordnet die Orte in Reichweite nach dem Wetter, auch wenn keiner schöner ist als hier."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "force.step.pins"
+msgid "<b>Les propositions numérotées</b> sur la carte, la meilleure en 1."
+msgstr "<b>Nummerierte Vorschläge</b> auf der Karte, der beste ist die 1."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "force.step.cards"
+msgid "<b>Glisse les cartes</b> : la carte suit et centre le lieu choisi."
+msgstr "<b>Wische durch die Karten</b>: Die Karte folgt und zentriert den gewählten Ort."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "force.step.go"
+msgid "<b>Y aller</b> lance la navigation, <b>Voir la météo</b> ouvre la fiche du lieu."
+msgstr "<b>Route</b> startet die Navigation, <b>Wetter ansehen</b> öffnet die Ortskarte."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "force.step.night"
+msgid "<b>Le soir</b>, Charly cherche plutôt où dormir."
+msgstr "<b>Am Abend</b> sucht Charly eher einen Schlafplatz."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "force.step.back"
+msgid "<b>Revenir au verdict</b> te ramène à « Bouge ! / Reste. »."
+msgstr "<b>Zurück zum Urteil</b> bringt dich zu „Fahr los! / Bleib.“ zurück."
+
+msgctxt "force.go"
+msgid "Voir les propositions"
+msgstr "Vorschläge ansehen"
+
 #. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
 msgctxt "ui.moveWant.1"
 msgid "<span>☀️</span>Meilleur temps"
@@ -4060,6 +4184,15 @@ msgstr "Noch ein Buchstabe, um Orte zu suchen…"
 msgctxt "app.hereNow"
 msgid "Ici et maintenant"
 msgstr "Hier und jetzt"
+
+msgctxt "app.addHere"
+msgid "Un beau coin ? Garde-le : Charly le comparera et notera tes visites."
+msgstr "Ein schöner Ort? Behalte ihn: Charly vergleicht ihn und notiert deine Besuche."
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "app.addHere.aria"
+msgid "Ajouter ma position à mes spots"
+msgstr "Meinen Standort zu meinen Spots hinzufügen"
 
 #. Lu par le lecteur d’écran (aria-label), invisible.
 msgctxt "app.myVan.aria"

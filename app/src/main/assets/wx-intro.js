@@ -1,6 +1,8 @@
 'use strict';
 /* #176 : au premier toucher sur le bouton Météo, un accueil explique qu'il suit le calque choisi
-   (icône du bouton, critère en grand dans la fiche, frise des heures). Il ne revient plus ensuite. */
+   (icône du bouton, critère en grand dans la fiche, frise des heures). Il ne revient plus ensuite.
+   #219 : ce premier toucher ouvre maintenant les calques eux-mêmes (avec un mot d'accueil) ; cet écran reste
+   disponible (Charly.wxIntro.open). */
 (() => {
   const dlg = $('wxIntro'),
     SEEN = 'charly-wx-intro-seen';
@@ -48,7 +50,9 @@
         e.preventDefault();
         e.stopPropagation();
       }
-      setTimeout(open, 0);
+      // #219 : plutôt qu'un écran qui en parle, les calques eux-mêmes, avec un mot d'accueil.
+      store.set(SEEN, true);
+      setTimeout(() => (Charly.openLayers ? Charly.openLayers({ welcome: true }) : open()), 0);
     },
     true
   );
