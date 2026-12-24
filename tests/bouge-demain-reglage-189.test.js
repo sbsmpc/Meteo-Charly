@@ -98,6 +98,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       $('settingsDialog').close();
       $('settingsDialog').showModal();
     });
+    await page.waitForFunction(() => /bloquées/.test($('moveHintState').textContent)); // mis à jour à l'ouverture
     assert.match(await page.locator('#moveHintState').innerText(), /bloquées/);
     await page.evaluate(() => $('settingsDialog').close());
 
