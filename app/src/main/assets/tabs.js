@@ -135,27 +135,14 @@
   );
   Charly.swipeTab = swipe;
 
-  /* #233 : le dock contextuel. Quelques raccourcis propres à l'onglet, posés sur un îlot au-dessus de la barre :
-     Météo : Mes spots, Ajouter un spot ici. Partout : la destination (🎯 J'y vais). */
-  const dock = $('contextDock'),
-    dockActions = $('contextDockActions');
-  const chip = (label, fn) => btn('dock-chip', label, fn);
+  /* #233 : le dock contextuel, un îlot au-dessus de la barre. Pour l'instant : la destination (🎯 J'y vais), sur
+     tous les onglets. Des raccourcis Spots / Spot ici ont été essayés : ils doublaient l'étoile de la recherche et
+     l'appui long, pour 54 px de carte en moins. #contextDockActions reste prêt pour de vrais raccourcis d'onglet. */
+  const dock = $('contextDock');
   function renderDock() {
     if (!dock) return;
-    const list = [];
-    if (tab === 'weather') {
-      list.push(chip(tr('dock.spots'), () => $('manageSpots').click()));
-      if (Charly.addSpotAt)
-        list.push(
-          chip(tr('dock.addHere'), () => {
-            const c = map?.getCenter?.();
-            if (c) Charly.addSpotAt(+c.lat.toFixed(5), +c.lng.toFixed(5));
-          })
-        );
-    }
-    dockActions.replaceChildren(...list);
     const pill = $('goalPill'),
-      on = list.length > 0 || (pill && !pill.hidden);
+      on = !!$('contextDockActions')?.children.length || (pill && !pill.hidden);
     dock.hidden = !on;
     document.body.classList.toggle('has-dock', on);
     dock.dataset.tab = tab;

@@ -96,7 +96,7 @@ assert.equal(L.seasons([...history, ...recentWinter], NOW).winter.t, 10);
       /^D’après tes 15 choix, sur toutes tes années de route : l’hiver plutôt 15°, l’été plutôt 24°\./
     );
     await page.evaluate(() => document.querySelector('#moveTaste .primary').click());
-    const t = await page.evaluate(() => CharlyTastes.get());
+    const t = await page.evaluate(() => CharlyTastes.info());
     assert.deepEqual([t.bySeason, t.season, t.temp, t.seasons.winter], [true, 'summer', 24, 15]);
     // Réglages : les quatre saisons (sans valeur apprise : la température d'avant), et ce que Charly a noté.
     await page.evaluate(() => $('settingsDialog').showModal());
@@ -112,9 +112,9 @@ assert.equal(L.seasons([...history, ...recentWinter], NOW).winter.t, 10);
       $('tasteTemp').value = 26;
       $('tasteTemp').dispatchEvent(new Event('change'));
     });
-    assert.deepEqual(await page.evaluate(() => [CharlyTastes.get().temp, CharlyTastes.get().seasons.winter]), [26, 15]);
+    assert.deepEqual(await page.evaluate(() => [CharlyTastes.info().temp, CharlyTastes.info().seasons.winter]), [26, 15]);
     await page.locator('#tasteSeasons button').click();
-    assert.deepEqual(await page.evaluate(() => [CharlyTastes.get().bySeason, CharlyTastes.get().temp]), [false, 26]);
+    assert.deepEqual(await page.evaluate(() => [CharlyTastes.info().bySeason, CharlyTastes.info().temp]), [false, 26]);
     assert.equal(await page.locator('#tasteSeasons').isHidden(), true);
     assert.deepEqual(errors, []);
     console.log('✓ #232 goûts par saison : tout l’historique, proposition, saison en cours, Réglages');

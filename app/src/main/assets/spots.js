@@ -263,22 +263,22 @@
   const missing = d => !d.avoid && !cached.get(key(d))?.data;
   async function fetchSome(list) {
     const token = aheadToken,
-      todo = list.filter(missing).slice(0, AHEAD);
-    if (!todo.length || navigator.onLine === false || Charly.net?.offline) return;
+      wanted = list.filter(missing).slice(0, AHEAD);
+    if (!wanted.length || navigator.onLine === false || Charly.net?.offline) return;
     if (busy) {
-      for (const d of todo) pending.set(d.id, d); // repris après l'envoi en cours
+      for (const d of wanted) pending.set(d.id, d); // repris après l'envoi en cours
       return;
     }
     busy = true;
     try {
-      await fetchMany(todo);
+      await fetchMany(wanted);
     } catch {
       return;
     } finally {
       busy = false;
     }
     if (token !== aheadToken || !manager.open) return;
-    for (const d of todo) {
+    for (const d of wanted) {
       const row = $('spotList').querySelector(`.spot-row[data-id="${CSS.escape(d.id)}"] .spot-main`),
         wx = weatherNow(d);
       if (row && wx && !row.querySelector('.spot-wx')) row.append(nowChip(wx));

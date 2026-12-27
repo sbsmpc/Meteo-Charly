@@ -52,15 +52,8 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(look.bg, 'rgba(0, 0, 0, 0)');
     assert.match(look.blur, /blur\(18px\)/);
     assert.equal(look.radius, '24px');
-    assert.deepEqual(look.dock, ['⭐ Spots', '➕ Spot ici']);
-    assert.equal(look.hasDock, true);
-    // Le dock ne chevauche ni la barre ni le panneau du bas.
-    const boxes = await page.evaluate(() => {
-      const r = s => document.querySelector(s).getBoundingClientRect();
-      return { dock: r('#contextDock'), bar: r('.bottom-nav.tabs'), sheet: r('.sheet') };
-    });
-    assert.ok(boxes.dock.bottom <= boxes.bar.top, 'dock au-dessus de la barre');
-    assert.ok(boxes.sheet.bottom <= boxes.dock.top + 1, 'panneau au-dessus du dock');
+    assert.deepEqual(look.dock, []);
+    assert.equal(look.hasDock, false, 'sans destination, pas de dock');
 
     // Glisser vers la gauche sur la barre : Météo → Dormir ; le clic qui suit n'ouvre pas Météo.
     const swipe = async (from, to) => {
@@ -98,6 +91,47 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.evaluate(() => CharlyHeading.setGoal({ name: 'Lac du Salagou', lat: 43.65, lon: 3.38 }));
     await page.waitForFunction(() => !$('contextDock').hidden && !$('goalPill').hidden, null, { polling: 100 });
     assert.equal(await page.evaluate(() => $('goalPill').parentElement.id), 'contextDock');
+    await page.evaluate(() => $('exploreNav').click());
+    await page.waitForFunction(() => document.body.dataset.tab === 'weather', null, { polling: 100 });
+    if ((await page.evaluate(() => document.body.dataset.sheet)) === 'immersive')
+      await page.evaluate(() => $('exploreNav').click());
+    // Le dock ne chevauche ni la barre ni le panneau du bas.
+    const boxes = await page.evaluate(() => {
+      const r = s => document.querySelector(s).getBoundingClientRect();
+      return { dock: r('#contextDock'), bar: r('.bottom-nav.tabs'), sheet: r('.sheet') };
+    });
+    assert.ok(boxes.dock.bottom <= boxes.bar.top, 'dock au-dessus de la barre');
+    assert.ok(boxes.sheet.bottom <= boxes.dock.top + 1, 'panneau au-dessus du dock');
+    // Carte plein écran : la barre fond en goutte Bouger ; un toucher sort les bulles, la goutte reste Bouger.
+    await page.evaluate(() => CharlyHeading.clearGoal());
+    await page.evaluate(() => $('exploreNav').click());
+    await page.waitForFunction(() => document.body.dataset.tab === 'weather', null, { polling: 100 });
+    if ((await page.evaluate(() => document.body.dataset.sheet)) !== 'immersive')
+      await page.evaluate(() => $('exploreNav').click());
+    await page.waitForFunction(() => !$('jellyFab').hidden, null, { polling: 100 });
+    assert.equal(await page.locator('.bottom-nav.tabs').isHidden(), true);
+    await page.evaluate(() => $('jellyFabMain').click());
+    assert.equal(await page.evaluate(() => Charly.jellyFab.open), true);
+    assert.deepEqual(
+      await page.evaluate(() => [...document.querySelectorAll('.jfab-item span')].map(b => b.textContent)),
+      ['Météo', 'Dormir', 'Eau', 'Plus']
+    );
+    // Une bulle : Dormir s'ouvre, la goutte disparaît (on n'est plus en plein écran sur Météo).
+    await page.evaluate(() => document.querySelector('.jfab-item[data-tab="night"]').click());
+    await page.waitForFunction(() => document.body.dataset.tab === 'night' && $('jellyFab').hidden, null, {
+      polling: 100
+    });
+    // Retour au plein écran, goutte ouverte puis retouchée : Bouger.
+    await page.evaluate(() => $('exploreNav').click());
+    await page.waitForFunction(() => document.body.dataset.tab === 'weather', null, { polling: 100 });
+    if ((await page.evaluate(() => document.body.dataset.sheet)) !== 'immersive')
+      await page.evaluate(() => $('exploreNav').click());
+    await page.waitForFunction(() => !$('jellyFab').hidden, null, { polling: 100 });
+    await page.evaluate(() => {
+      $('jellyFabMain').click();
+      $('jellyFabMain').click();
+    });
+    await page.waitForFunction(() => document.body.dataset.tab === 'move', null, { polling: 100 });
     assert.deepEqual(errors, []);
     console.log(
       '✓ #233 îlots flottants, dock contextuel, glisser pour changer d’onglet (premier glissé = premier toucher)'

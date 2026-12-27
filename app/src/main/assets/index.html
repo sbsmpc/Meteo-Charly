@@ -190,15 +190,15 @@
         </button>
       </div>
     </div>
+    <svg class="nav-goo-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="charlyGoo" x="-20%" y="-60%" width="140%" height="220%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+      </filter>
+    </svg>
     <!-- 4.0 : une seule barre, un onglet = une réponse. 4.6 : cinq boutons, Bouger au centre, ☰ devenu « Plus ». -->
     <nav class="bottom-nav tabs" aria-label="Navigation principale" data-i18n-aria="nav.aria">
       <!-- #233 : la goutte liquide (metaball) sous l'onglet actif, qui fusionne avec la pastille Bouger. -->
-      <svg class="nav-goo-defs" width="0" height="0" aria-hidden="true" focusable="false">
-        <filter id="charlyGoo" x="-20%" y="-60%" width="140%" height="220%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
-        </filter>
-      </svg>
       <span class="nav-goo" aria-hidden="true"><i class="nav-blob"></i><i class="nav-goo-fab"></i></span>
       <button id="exploreNav" type="button" data-tab="weather" aria-current="page">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1702,6 +1702,7 @@
     <script src="./night-score.js"></script>
     <script src="./night.js"></script>
     <script src="./tabs.js"></script>
+    <script src="./jelly-fab.js"></script>
     <script src="./help.js"></script>
     <script src="./wx-intro.js"></script>
   </body>

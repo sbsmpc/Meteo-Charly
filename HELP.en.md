@@ -17,6 +17,10 @@ The screen reads from top to bottom:
 - **The round buttons** on the right of the map: layers, show or hide your spots, and **◎ My location**.
 - **The white panel** at the bottom: the forecast or Charly's answers.
 - **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Bouger** (move, the big round button in the middle), **Eau** (water) and **Plus** (more). Each tab answers one question; the active tab colours its icon (sun, moon, drop). **Plus** opens the menu: your van, your solar setup, help, settings. From 9 pm to 6 am, **Bouger** becomes **Partir** (leave, a van with its headlights on) and suggests a place to sleep straight away.
+  **Swipe** left or right on the bar to move between tabs. Just above it, a small **dock** gives the tab's shortcuts (on Météo: **⭐ Spots** and **➕ Spot here**, at the map centre) and your destination if you picked one.
+- **Full-screen map** (tap **Météo** a second time): the bar melts into a single **Bouger** drop at the bottom right. Tap it and **Météo**, **Dormir**, **Eau** and **Plus** burst out as bubbles. Tap the drop again to move on, or tap elsewhere to tuck them away.
+- **🎯 Heading there**: on a place card (spot, area, water point, search), this button sets your **destination**, as the crow flies. Sleep, Bouger, I have to leave, leaving at night and Water then favour what brings you closer, without ruling out the rest. The **🎯 To…** pill reminds you (tap it to see or clear it); it clears itself when you arrive (under 1 km, or 📍 I'm here).
+- **📴 Offline**: with no network, or when the weather server doesn't answer, a pill under the search bar says so, with the time of the forecasts shown. Tap it to see what works without a network.
 
 > 💡 Charly always reopens on the tab you used last.
 
@@ -127,7 +131,7 @@ On a **built-in area**, I'm here opens adding the place to your spots, with toda
 
 ![The Mes spots list](aide/mes-spots.jpg)
 
-The green **★** in the search bar opens **Mes spots** (my spots), your whole list. It starts with what is around you: the spots **nearest** to your position (otherwise to the chosen place or the map centre), numbered, with their distance and, when the forecast is already loaded, the weather for this hour. The **mini-map** at the top places the first six around you: tap a number to find that spot in the list. Tap the empty search field on the map: your nearest favourites and recently viewed spots show up too, ready to open.
+The green **★** in the search bar opens **Mes spots** (my spots), your whole list. It starts with what is around you: the spots **nearest** to your position (otherwise to the chosen place or the map centre), numbered, with their distance and the **weather right now** (☀️ 16° pill). Charly loads it for the first 20, then as you scroll; the line above the list says how many spots have it. The weather of your last visit shows next to the date ("📍 seen on 12 August · ☀️ 16°"). The **mini-map** at the top places the first six around you: tap a number to find that spot in the list. Tap the empty search field on the map: your nearest favourites and recently viewed spots show up too, ready to open.
 
 The chips sort (**🗓️ Visited** from the latest visit down to spots never visited, **Near me**, **A → Z** by country then name) or filter in one tap (**★ Favourites**, **⛔ To be avoided**). **Search and filter** unfolds the name search and the country, category and list filters; it shows how many filters are on. A spot's **⋮** shows its actions: favourite, open in the GPS app, edit, delete.
 
@@ -189,7 +193,7 @@ Choose **Aujourd'hui** (today) or **Demain** (tomorrow). The **?** button explai
 
 **Your tastes**: in **Plus › Réglages › My weather tastes**, set your **ideal temperature** (10 to 32°) and how you feel about **wind** ("I avoid it", "It's fine", "I love it"). Bouger uses them to rate each hour: mildness aims at your temperature (the Criterion line shows it, "mild temperatures (24°)"), and gusts count more or less. Everything stays on your phone.
 
-**Charly learns your tastes, without deciding for you.** It looks at the weather of your **📍 I'm here** visits and the weather forecast on arrival for your **🧭 Go there** choices from Bouger (last six months). After at least five choices, if you often head for a temperature other than your ideal one (3° apart or more), or often to windy spots, it suggests it in Bouger: "You often pick places around 26°… shall I set it to 26°?". **Yes** sets it and recalculates, **No thanks** is not suggested again for 60 days. It never changes anything silently. Settings › My weather tastes shows what it has noted, and **Forget my "Go there"** erases it (also in About, along with the trip trail). Nothing is sent.
+**Charly learns your tastes, without deciding for you.** It looks at the weather of your **📍 I'm here** visits and the weather forecast on arrival for your **🧭 Go there** choices from Bouger (last six months). **By season**, it reads your whole visit history, even old visits: as soon as it knows at least two seasons (five choices each) 3° or more apart, it suggests "winter around 15°, summer around 24°". With **Yes, by season**, the ideal temperature follows the season (the slider sets the current one), and **One temperature** goes back to the simple setting. After at least five choices, if you often head for a temperature other than your ideal one (3° apart or more), or often to windy spots, it suggests it in Bouger: "You often pick places around 26°… shall I set it to 26°?". **Yes** sets it and recalculates, **No thanks** is not suggested again for 60 days. It never changes anything silently. Settings › My weather tastes shows what it has noted, and **Forget my "Go there"** erases it (also in About, along with the trip trail). Nothing is sent.
 
 **Travel direction**: like Dormir, Bouger, "Je dois partir" and the night departure put spots **dans ton sens** (ahead of you) first; a spot **en arrière** (behind you) must bring half a good hour more. The status line shows it ("🧭 Cap sud ↓").
 
@@ -237,7 +241,7 @@ Tap **◎ My location**. If Charly explains that it needs your location, tap **�
 
 ### Does it work without a network? {#faq-hors-ligne}
 
-Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and the forecasts of your spots you have already viewed stay available. The map and fresh forecasts need Internet.
+Partly. Your spots, the built-in motorhome areas and dump stations, the water taps already looked up or saved (with their date) and the forecasts of your spots you have already viewed stay available. The map and fresh forecasts need Internet. The **📴 Offline** pill under the search bar shows it, with the time of the forecasts shown.
 
 ### How do I keep my spots when I change phone? {#faq-sauvegarde}
 

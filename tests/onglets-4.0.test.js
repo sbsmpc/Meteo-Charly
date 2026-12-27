@@ -167,7 +167,11 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     // Météo, déjà actif : agrandit la carte, puis rouvre les prévisions.
     await page.locator('#exploreNav').click();
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'immersive');
-    await page.locator('#exploreNav').click();
+    // #233 : en plein écran, la barre se fond en goutte Bouger ; sa bulle Météo rouvre les prévisions.
+    assert.equal(await page.locator('.bottom-nav.tabs').isHidden(), true);
+    await page.locator('#jellyFabMain').click();
+    // (bulles encore en mouvement : un toucher direct)
+    await page.evaluate(() => document.querySelector('.jfab-item[data-tab="weather"]').click());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
 
     // ☰ : plus de Mes spots dans le menu (#129) ; la ★ de la recherche ouvre le gestionnaire,

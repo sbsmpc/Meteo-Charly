@@ -1,5 +1,18 @@
 # Historique des versions publiques
 
+## 5.0 — Retours du test réel : J'y vais, hors ligne, goûts par saison, nouvelle barre
+- **🎯 J'y vais** (#229) : sur la fiche d'un lieu (spot, aire, point d'eau, recherche), un bouton fixe ta destination. À vol d'oiseau, pas d'itinéraire : soit j'y suis, soit j'y vais. Dormir, Bouger, Je dois partir, le départ de nuit et Eau favorisent ce qui te rapproche de la destination (+8 en route, −8 si ça t'en éloigne), sans écarter le reste ; la puce du cap devient « 🎯 Vers Lac du Salagou ». La pastille **🎯 Vers … · 85 km** la rappelle et l'efface d'un toucher. Elle s'efface seule à l'arrivée (moins d'1 km, ou 📍 J'y suis).
+- **📴 Fonctionnement hors ligne** (#228) : sans réseau, ou quand le serveur météo ne répond pas, une pastille sous la recherche le dit (« 📴 Hors ligne · prévisions de 14:20 »). Un toucher explique ce qui marche sans réseau et ce qui attend le réseau. Au retour du réseau, la météo se remet à jour seule.
+- **Mes spots : la météo de maintenant** (#231). La pastille d'un spot est la météo de l'heure (survol : « Météo de maintenant ») ; Charly la charge pour les 20 premiers, puis au fil du défilement, et la ligne au-dessus de la liste dit pour combien de spots elle est là. La météo de ta dernière visite s'affiche à côté de sa date (« 📍 vu le 12 août · ☀️ 16° »).
+- **Mes goûts météo par saison** (#232) : Charly lit maintenant tout l'historique de tes visites, pas seulement les six derniers mois. Dès qu'il connaît deux saisons (cinq choix chacune) avec 3° d'écart, il propose « l'hiver plutôt 15°, l'été plutôt 24° ». Avec **Oui, selon la saison**, la température idéale suit la saison ; l'année écoulée compte double. Réglages › Mes goûts météo affiche ce qu'il sait de chaque saison, et **Une seule température** revient au réglage simple.
+- **Points d'eau au lancement** (#230) : le calque 🚰 Points d'eau semblait se décocher à chaque retour dans l'app. Il restait coché, mais la carte n'avait pas encore ses tuiles quand Charly comptait les robinets. Il recompte maintenant dès qu'elles arrivent, et au retour dans l'app.
+- **Nouvelle barre du bas** (#233) :
+  - **îlots flottants translucides**, les quatre onglets d'un côté et Plus de l'autre, sur la carte floutée ;
+  - une **goutte liquide** qui suit l'onglet actif en s'étirant comme une gelée, et se fond dans la pastille Bouger ; chaque toucher fait rebondir le bouton ;
+  - **glisser le doigt** vers la gauche ou la droite pour changer d'onglet : le premier glissé fait exactement ce que fait le premier toucher (mêmes écrans d'accueil) ;
+  - un **dock** au-dessus : les raccourcis de l'onglet (Météo : ⭐ Spots, ➕ Spot ici) et ta destination ;
+  - **en carte plein écran**, la barre se fond en une seule goutte Bouger en bas à droite : un toucher fait jaillir Météo, Dormir, Eau et Plus en bulles (metaball), et retoucher la goutte, c'est Bouger.
+
 ## 4.9 — J'y suis, Bouge demain !, Charly apprend tes goûts, accueil du nouvel utilisateur
 - **Ciel vivant décoché par défaut** (#224) : une carte plus calme au premier contact, et moins de batterie consommée. Il s'active dans Plus › Réglages › Carte et animations, et un choix déjà fait est gardé.
 - **Accueil du départ de nuit** (#225) : la première fois que Bouger s'ouvre de 21 h à 6 h (bouton Partir, « Délogé ? Partir maintenant » ou « Je dois partir » la nuit), un écran explique le départ de nuit : le lieu de nuit le plus proche à plus de 3 km, tes spots de nuit puis les aires intégrées, sans réseau, le gros Y aller. Le calcul tourne derrière, et le bouton **?** le remontre.

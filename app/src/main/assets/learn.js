@@ -116,7 +116,7 @@ const CharlyLearn = (() => {
     store.set(KEY, [s, ...recent(saved(), s.at)].slice(0, MAX));
   }
   const all = () => [...saved(), ...visitSignals(typeof SPOTS === 'object' ? SPOTS : [])];
-  const current = () => suggest(all(), CharlyTastes.get(), store.get(ASKED, {}) || {}, Date.now());
+  const current = () => suggest(all(), CharlyTastes.info(), store.get(ASKED, {}) || {}, Date.now());
   function answer(kind, yes) {
     store.set(ASKED, { ...(store.get(ASKED, {}) || {}), [kind]: { at: Date.now(), answer: yes ? 'yes' : 'no' } });
   }

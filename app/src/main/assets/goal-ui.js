@@ -29,7 +29,7 @@
     document.body.classList.toggle('has-goal', !!g);
     if (!g) return;
     const km = kmTo(g);
-    pill.textContent = tr(km == null ? 'goal.pill.noKm' : 'goal.pill', { name: g.name || tr('goal.unnamed'), km });
+    pill.textContent = tr(km == null ? 'goal.chip' : 'goal.pill', { name: g.name || tr('goal.unnamed'), km });
     pill.setAttribute('aria-label', pill.textContent + ' · ' + tr('goal.pill.aria'));
   }
   function info() {
@@ -44,7 +44,7 @@
     const km = kmTo(g),
       actions = h('div', 'welcome-actions');
     actions.append(
-      btn('primary', tr('goal.see'), () => {
+      btn('primary', tr('move.seeOnMap'), () => {
         dlg.close();
         const n = g.spotId ? SPOTS.findIndex(x => x.id === g.spotId) : -1;
         if (n >= 0) selectSpot(n);

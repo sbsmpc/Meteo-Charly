@@ -300,10 +300,11 @@ const server = http.createServer((req, res) => {
     await page.reload();
     await page.locator('#menuOpen').click();
     await page.locator('#travelOpen').click();
-    await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.startsWith('1 / 24'));
+    // #231 : Mes spots, ouvert plus haut, a chargé la météo de maintenant de tous les spots : elle est gardée aussi.
+    await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.startsWith('24 / 24'));
     await page.locator('#alertsTabOffline').click();
     await page.locator('#offlineBox summary').click();
-    await page.locator('#offlineList button').click();
+    await page.locator('#offlineList button').first().click();
     await page.waitForFunction(() => document.querySelector('#place').textContent.includes('Prévision enregistrée'));
     await page.locator('#menuOpen').click();
     await page.locator('#travelOpen').click();

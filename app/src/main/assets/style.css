@@ -8070,15 +8070,10 @@ body[data-sheet='compact'] .place .visit-last b::before {
 
 /* ---------- #233 : îlots flottants translucides et dock contextuel ---------- */
 :root {
-  --bar-h: 68px;
+  --bar-h: 64px; /* = --nav-h sans le dock (3.0 : 64 px) */
   --dock-h: 54px;
 }
-@media (max-height: 520px) {
-  :root {
-    --bar-h: 49px;
-  }
-}
-body.has-dock {
+body.has-dock:not(.typing) {
   --nav-h: calc(var(--bar-h) + var(--dock-h));
 }
 /* La barre ne peint plus de fond : deux îlots flottent sur la carte (les quatre onglets, puis « Plus »). */
@@ -8325,4 +8320,131 @@ body.typing .context-dock {
   .bottom-nav.tabs .nav-more.wobble {
     animation: none !important;
   }
+}
+
+/* ---------- #233 : la goutte FAB de la carte plein écran (Jelly FAB) ---------- */
+body.fab-mode {
+  --nav-h: 0px; /* plus de barre : la bande du bas descend, la goutte se pose à sa droite */
+}
+body.fab-mode .sheet {
+  right: 92px;
+  border-top-right-radius: 26px;
+}
+/* Bulles sorties : les outils de la carte s'effacent le temps du choix. */
+body.fab-open :is(.tools, .context-dock) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+body.fab-mode :is(.bottom-nav.tabs, .context-dock) {
+  display: none;
+}
+.jfab {
+  position: fixed;
+  z-index: 8;
+  right: 16px;
+  bottom: calc(16px + var(--safe-b));
+  width: 64px;
+  height: 64px;
+}
+.jfab[hidden] {
+  display: none;
+}
+.jfab-goo {
+  position: absolute;
+  inset: -200px -20px -20px -200px;
+  pointer-events: none;
+  filter: url(#charlyGoo);
+}
+/* Bulles posées en éventail, du côté gauche jusqu'au-dessus (la zone du pouce droit). */
+.jfab-blob,
+.jfab-item {
+  --k: 0;
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  transform: translate(calc(var(--dx) * var(--k)), calc(var(--dy) * var(--k)));
+  transition: transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1);
+  transition-delay: calc(var(--i) * 45ms);
+}
+.jfab-blob {
+  display: block;
+  right: 26px;
+  bottom: 26px;
+}
+.jfab-blob-main {
+  width: 64px;
+  height: 64px;
+  right: 20px;
+  bottom: 20px;
+  background: linear-gradient(135deg, #b9467e, #f08a5d);
+  transform: none;
+}
+.jfab-item {
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.jfab-item svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.jfab-item span {
+  position: absolute;
+  top: 100%;
+  margin-top: 2px;
+  font: 750 11px/1 inherit;
+  font-family: inherit;
+  color: var(--ink, #183b3d);
+  text-shadow:
+    0 0 3px var(--card, #fff),
+    0 0 6px var(--card, #fff);
+  white-space: nowrap;
+}
+.jfab.open :is(.jfab-blob, .jfab-item):not(.jfab-blob-main) {
+  --k: 1;
+}
+.jfab.open .jfab-item {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--i) * 45ms),
+    opacity 0.2s calc(var(--i) * 45ms + 0.12s);
+}
+.jfab-main {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(185, 70, 126, 0.35);
+}
+.jfab-main svg {
+  width: 46px;
+  height: 46px;
+}
+.jfab-main .nav-night,
+body.night-hours .jfab-main .nav-day {
+  display: none;
+}
+body.night-hours .jfab-main .nav-night {
+  display: block;
+}
+.jfab.jelly .jfab-main,
+.jfab.jelly .jfab-blob-main {
+  animation: jelly-press 0.55s cubic-bezier(0.3, 0.7, 0.4, 1.4);
 }
