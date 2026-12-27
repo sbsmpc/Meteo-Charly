@@ -322,6 +322,8 @@
     a.rel = 'noopener';
     content.append(a);
     const actions = h('div', 'water-actions');
+    const goal = Charly.goal?.button({ name: p.name, lat: p.lat, lon: p.lon, spotId: mine?.id }, () => detail(p));
+    if (goal) actions.append(goal); // #229
     // #202 : « J'y suis » sur une aire intégrée : la visite d'un spot déjà adopté, sinon l'ajout à tes spots.
     const here = mine && Visits.visitedToday(mine);
     actions.append(

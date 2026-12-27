@@ -65,6 +65,7 @@ const CharlyHeading = (() => {
   /* Bonus de classement pour un lieu vu depuis `origin` : devant (+8 / +4), sur le côté (0), derrière (−4 / −8).
      Rien sous 5 km : tout près, la direction ne veut rien dire. */
   function bias(heading, origin, place) {
+    if (heading?.goal && origin) return goalBias(heading.goal, origin, place);
     if (!heading || !origin || distance(origin, place) < 5) return { points: 0, side: null };
     const d = gap(heading.deg, bearing(origin, place));
     if (d <= 45) return { points: 8, side: 'ahead' };
@@ -74,20 +75,95 @@ const CharlyHeading = (() => {
     return { points: 0, side: null };
   }
 
+  /* #229 : « 🎯 J'y vais ». Une destination choisie remplace le cap deviné : les lieux qui en rapprochent passent
+     devant, ceux qui en éloignent derrière. À vol d'oiseau (pas d'itinéraire) : on compare la distance à la
+     destination depuis le départ et depuis le lieu, et le détour par rapport à la ligne droite. */
+  function goalBias(g, origin, place) {
+    if (distance(place, g) < 2) return { points: 12, side: 'goal' }; // c'est la destination (ou juste à côté)
+    const direct = distance(origin, g),
+      gain = direct - distance(place, g),
+      detour = distance(origin, place) + distance(place, g) - direct;
+    if (distance(origin, place) < 5) return { points: 0, side: null };
+    if (gain > 0 && detour <= Math.max(5, 0.25 * distance(origin, place))) return { points: 8, side: 'ahead' };
+    if (gain > 0) return { points: 4, side: 'ahead' };
+    if (gain < -15) return { points: -8, side: 'behind' };
+    if (gain < -5) return { points: -4, side: 'behind' };
+    return { points: 0, side: null };
+  }
+
   /* ---------- Stockage (dans l'app) ---------- */
   const hasStore = () => typeof store === 'object' && store;
   const trail = () => (hasStore() ? store.get(KEY, []) : []);
+  const GOAL = 'charly-goal';
+  const goal = () => {
+    const g = hasStore() ? store.get(GOAL, null) : null;
+    return g && Number.isFinite(g.lat) && Number.isFinite(g.lon) ? g : null;
+  };
+  const announce = () => typeof document === 'object' && document.dispatchEvent(new Event('charly-goal'));
+  function setGoal(p) {
+    if (!hasStore() || !Number.isFinite(p?.lat) || !Number.isFinite(p?.lon)) return;
+    store.set(GOAL, { name: p.name || '', lat: p.lat, lon: p.lon, spotId: p.spotId || null, at: Date.now() });
+    announce();
+  }
+  function clearGoal() {
+    if (!hasStore() || !store.get(GOAL, null)) return;
+    store.set(GOAL, null);
+    announce();
+  }
+  // Arrivé (moins d'1 km), ou 📍 J'y suis sur ce spot : la destination s'efface d'elle-même.
+  function arrived(lat, lon, spotId) {
+    const g = goal();
+    if (g && ((spotId && g.spotId === spotId) || distance({ lat, lon }, g) < 1)) clearGoal();
+  }
   function record(lat, lon, kind = 'gps') {
     if (hasStore()) store.set(KEY, add(trail(), lat, lon, Date.now(), kind));
+    if (kind === 'gps') arrived(lat, lon);
     // 4.7 : les alertes surveillent aussi ce dernier point (« là où je dors »).
     if (typeof Charly === 'object') Charly.syncAlerts?.();
     if (typeof CharlyMoveHint === 'object') CharlyMoveHint.sync(); // #189 : le dernier lieu connu
   }
-  const current = () => compute(trail(), Date.now());
+  // Avec une destination : le cap vers elle (depuis le dernier point connu), sinon le cap deviné.
+  function current() {
+    const g = goal();
+    if (g) {
+      const t = trail(),
+        last = t[t.length - 1],
+        deg = last ? bearing(last, g) : 0,
+        s = sector(deg);
+      return {
+        goal: g,
+        deg,
+        km: last ? Math.round(distance(last, g)) : null,
+        name: g.name,
+        arrow: last ? ARROWS[s] : '',
+        label: tr('goal.chip', { name: g.name })
+      };
+    }
+    return compute(trail(), Date.now());
+  }
   const enabled = () => !hasStore() || store.get('charly-heading-use', true) !== false;
   function clear() {
     if (hasStore()) store.set(KEY, []);
     if (typeof Charly === 'object') Charly.syncAlerts?.();
   }
-  return { add, compute, bias, bearing, distance, gap, record, trail, current, enabled, clear, NAMES, ARROWS };
+  return {
+    add,
+    compute,
+    bias,
+    goalBias,
+    bearing,
+    distance,
+    gap,
+    record,
+    trail,
+    current,
+    enabled,
+    clear,
+    goal,
+    setGoal,
+    clearGoal,
+    arrived,
+    NAMES,
+    ARROWS
+  };
 })();

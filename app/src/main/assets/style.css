@@ -8044,3 +8044,26 @@ body[data-sheet='compact'] .place .visit-last b::before {
   font: inherit;
   font-weight: 650;
 }
+
+/* #229 : la destination (« 🎯 J'y vais »). */
+.goal-pill {
+  display: block;
+  margin: 8px auto 0;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #1f6f4a;
+  color: #fff;
+  font: 650 13px/1.25 inherit;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.goal-btn.done {
+  background: #1f6f4a;
+  color: #fff;
+  border-color: #1f6f4a;
+}

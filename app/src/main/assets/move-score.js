@@ -319,13 +319,15 @@ const CharlyMove = (() => {
 
   /* 3.9 : « Besoin d'eau » — pas de pari météo : les trois lieux avec eau les plus proches en route,
      à plus de 300 m les uns des autres. places : [{ lat, lon, name, ... }]. */
-  function water({ origin, places, limit = 3 }) {
+  // #229 : avec un cap ou une destination (bias), ce qui est en route passe devant, ce qui est derrière recule.
+  const WATER_FACTOR = { 12: 0.5, 8: 0.6, 4: 0.8, 0: 1, '-4': 1.3, '-8': 1.6 };
+  function water({ origin, places, limit = 3, bias = null }) {
     const rows = [];
     for (const d of places) {
       const km = distance(origin, d);
-      if (km <= MAX_KM) rows.push({ d, km });
+      if (km <= MAX_KM) rows.push({ d, km, rank: km * (bias ? (WATER_FACTOR[bias(d).points] ?? 1) : 1) });
     }
-    rows.sort((a, b) => a.km - b.km);
+    rows.sort((a, b) => a.rank - b.rank);
     const options = [];
     for (const r of rows) {
       if (options.length >= limit) break;

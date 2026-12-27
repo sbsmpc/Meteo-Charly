@@ -1529,6 +1529,9 @@ function renderPlace(message) {
       sharePlace(d || p);
     })
   );
+  // #229 : « 🎯 J'y vais », la destination qui oriente Dormir, Bouger, Eau…
+  const goal = !p.avoid && Charly.goal?.button(p, () => renderPlace());
+  if (goal) actions.append(goal);
   if (p.kind !== 'me' && !p.avoid) actions.append(btn('primary', tr('app.goThere'), () => navigateTo(p)));
   else if (p.kind === 'me') actions.append(btn('primary', tr('app.recenter'), () => flyToPlace(p, true)));
   parts.push(actions);

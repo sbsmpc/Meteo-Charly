@@ -267,7 +267,8 @@
         dlg.close();
         Charly.addSpotAt(p.lat, p.lon, p.name, 'Point d’eau', tr('water.sourceLine', { url, label: c.label }));
       }),
-      btn('', tr('app.share'), () => sharePlace({ ...p, description: c.label })) // retours 4.3 : à la place de Météo
+      btn('', tr('app.share'), () => sharePlace({ ...p, description: c.label })), // retours 4.3 : à la place de Météo
+      ...[Charly.goal?.button(p, () => detail(p))].filter(Boolean) // #229
     );
     content.append(actions);
     if (!dlg.open) dlg.showModal();

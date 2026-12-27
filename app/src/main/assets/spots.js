@@ -612,8 +612,10 @@
       visits = had
         ? d.visits.filter(v => v.d !== today)
         : SpotData.visits([{ d: today, wx: wx || Charly.wxSnapshot?.(d) }, ...(d.visits || [])]);
-    if (persist(SPOTS.map(x => (x.id === id ? { ...x, visits } : x))))
+    if (persist(SPOTS.map(x => (x.id === id ? { ...x, visits } : x)))) {
       status(had ? tr('visits.removed') : tr('visits.added'), 3000);
+      if (!had) CharlyHeading.arrived(d.lat, d.lon, d.id); // #229 : arrivé à destination
+    }
   };
   function openEditor(d = null, fromManager = false) {
     editing = d?.id || null;

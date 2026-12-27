@@ -547,9 +547,11 @@
       chip = $('nightHeading');
     chip.hidden = !cap;
     if (cap) {
-      chip.textContent = tr('night.heading', { dir: cap.name, arrow: cap.arrow });
+      chip.textContent = cap.label || tr('night.heading', { dir: cap.name, arrow: cap.arrow });
       chip.setAttribute('aria-pressed', String(CharlyHeading.enabled()));
-      chip.title = tr('night.heading.title', { km: cap.km, dir: cap.name });
+      chip.title = cap.goal
+        ? tr('goal.title', { name: cap.name })
+        : tr('night.heading.title', { km: cap.km, dir: cap.name });
     }
   }
   $('nightHeading').onclick = () => {
