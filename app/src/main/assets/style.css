@@ -8360,3 +8360,7 @@ body.fab-nav.fab-left[data-sheet='detail'] .tools,
 body.fab-nav.fab-left:is([data-night], [data-tab='night'], [data-tab='water'], [data-tab='move']) .tools {
   right: 12px;
 }
+/* La card flotte au-dessus de la goutte : plus besoin des 40 px de marge du bas prévus pour la barre. */
+body.fab-nav #compareDialog[open] {
+  padding-bottom: 22px;
+}
