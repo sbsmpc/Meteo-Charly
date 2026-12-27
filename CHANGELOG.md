@@ -10,7 +10,7 @@
   - **îlots flottants translucides**, les quatre onglets d'un côté et Plus de l'autre, sur la carte floutée ;
   - une **goutte liquide** qui suit l'onglet actif en s'étirant comme une gelée, et se fond dans la pastille Bouger ; chaque toucher fait rebondir le bouton ;
   - **glisser le doigt** vers la gauche ou la droite pour changer d'onglet : le premier glissé fait exactement ce que fait le premier toucher (mêmes écrans d'accueil) ;
-  - un **dock** au-dessus : les raccourcis de l'onglet (Météo : ⭐ Spots, ➕ Spot ici) et ta destination ;
+  - un **dock** au-dessus de la barre, pour ta destination 🎯 (des raccourcis d'onglet ont été essayés, puis retirés : ils doublaient l'étoile de la recherche et l'appui long, pour 54 px de carte en moins) ;
   - **en carte plein écran**, la barre se fond en une seule goutte Bouger en bas à droite : un toucher fait jaillir Météo, Dormir, Eau et Plus en bulles (metaball), et retoucher la goutte, c'est Bouger.
 
 ## 4.9 — J'y suis, Bouge demain !, Charly apprend tes goûts, accueil du nouvel utilisateur
