@@ -8335,3 +8335,12 @@ body.fab-left .jfab-badge {
     transform: scale(1, 1);
   }
 }
+/* La card Bouger descend jusqu'à 4 px du haut de la goutte : on garde le même haut qu'avec la barre, et un peu
+   d'en-tête en moins, pour que « Bouge ! » et Y aller tiennent sans défiler sur un petit téléphone. */
+body.fab-nav
+  #compareDialog[open]:not([data-want='water']):has(#moveVerdict:is([data-verdict='move'], [data-verdict='stay'])) {
+  max-height: calc(100dvh - var(--nav-h) - var(--safe-b) - 52px);
+}
+body.fab-nav #compareDialog .spot-head {
+  padding-bottom: 6px;
+}

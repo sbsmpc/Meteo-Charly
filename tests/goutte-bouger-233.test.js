@@ -43,6 +43,15 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.ok(box.fab.right > 360 && box.fab.bottom > 800, 'goutte en bas à droite');
     assert.ok(box.sheet.right <= box.fab.left, 'la card laisse la place à la goutte');
     assert.equal(box.badge, '☀️');
+    // La pastille suit le calque (retour du test) : Rafales 💨, Pluie 🌧️, puis Météo ☀️.
+    for (const [layer, icon] of [
+      ['gust', '💨'],
+      ['rain', '🌧️'],
+      ['weather', '☀️']
+    ]) {
+      await page.evaluate(l => Charly.chooseLayer(l), layer);
+      await page.waitForFunction(i => document.querySelector('.jfab-badge').textContent === i, icon, { polling: 100 });
+    }
 
     // Un toucher : les 4 bulles, dans l'ordre.
     await page.locator('#jellyFabMain').click();
@@ -97,8 +106,14 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       /^Cette option place le bouton en bas à gauche/
     );
     await page.locator('#fabLeft').check();
+    await page.evaluate(() => {
+      $('settingsDialog').close();
+      Charly.move.close(); // rouvrir sur Météo : la card du bas est visible
+    });
+    await page.waitForFunction(() => document.body.dataset.tab === 'weather', null, poll);
     await page.reload();
     await page.waitForFunction(() => window.map && map.loaded());
+    await page.waitForFunction(() => document.querySelector('.sheet').getBoundingClientRect().width > 0, null, poll);
     const left = await page.evaluate(() => {
       const r = s => document.querySelector(s).getBoundingClientRect();
       return { fab: r('#jellyFab'), sheet: r('.sheet'), on: document.body.classList.contains('fab-left') };

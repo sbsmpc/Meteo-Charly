@@ -127,11 +127,19 @@
     return true;
   });
 
+  // Retour du test : sur Météo, la pastille suit le critère du calque (Temp., Pluie, Vent, Rafales, Nuages).
+  // (💧 reste à Eau : la pluie prend 🌧️.)
+  const LAYER_BADGE = { weather: '☀️', temperature: '🌡️', rain: '🌧️', wind: '🍃', gust: '💨', cloud: '☁️' };
   // La pastille de l'onglet actif, et la bulle de l'onglet marquée.
   function mark() {
     const tab = document.body.dataset.tab || 'weather',
-      it = ITEMS.find(x => x.tab === tab);
-    badge.textContent = it?.badge || '';
+      it = ITEMS.find(x => x.tab === tab),
+      layer = $('exploreNav').dataset.layer || 'weather';
+    // La bulle Météo reprend l'icône du calque, comme le bouton d'origine.
+    const wxIcon = bubbles[0].querySelector('svg'),
+      navIcon = $('exploreNav').querySelector('svg');
+    if (wxIcon && navIcon && wxIcon.innerHTML !== navIcon.innerHTML) wxIcon.innerHTML = navIcon.innerHTML;
+    badge.textContent = tab === 'weather' ? LAYER_BADGE[layer] || '☀️' : it?.badge || '';
     badge.hidden = !it?.badge;
     root.dataset.tab = tab;
     for (const b of bubbles)
@@ -139,6 +147,7 @@
       else b.removeAttribute('aria-current');
   }
   new MutationObserver(mark).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
+  new MutationObserver(mark).observe($('exploreNav'), { attributes: true, attributeFilter: ['data-layer'] });
   mark();
 
   // Option « Bouton à gauche » (Réglages) : la goutte et la card échangent leur place.
