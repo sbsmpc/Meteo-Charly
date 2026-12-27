@@ -177,7 +177,7 @@
       if (d.description) text.append(h('small', 'spot-desc', d.description));
       main.append(ic, text);
       const wx = weatherNow(d);
-      if (wx) main.append(h('span', 'spot-wx', wx));
+      if (wx) main.append(nowChip(wx));
       // Les actions (favori, GPS, modifier, supprimer) se déplient par ⋮ : la liste reste lisible.
       const more = btn(
         'spot-dots',
@@ -226,6 +226,8 @@
       row.append(main, more, actions);
       list.append(row);
     });
+    coverage(filtered);
+    if (manager.open) loadAhead(filtered);
   }
   /* ---------- #161 : autour de moi ---------- */
   const PINS = 6; // numérotés sur la mini-carte et dans la liste
@@ -244,6 +246,103 @@
   }
   const km = v =>
     v < 10 ? CharlyI18n.num(v, { maximumFractionDigits: 1 }) + ' km' : CharlyI18n.num(Math.round(v)) + ' km';
+  // #231 : la pastille dit ce qu'elle est (la météo de maintenant, pas celle d'une visite).
+  function nowChip(wx) {
+    const c = h('span', 'spot-wx', wx);
+    c.title = tr('spots.wxNow');
+    c.setAttribute('aria-label', tr('spots.wxNow') + ' : ' + wx);
+    return c;
+  }
+  // #231 : les spots sans prévision en mémoire la reçoivent en arrière-plan : ceux du haut de la liste à l'ouverture,
+  // puis ceux qui défilent à l'écran, par envois groupés (20 au plus). Leur pastille apparaît. Hors ligne : rien.
+  const AHEAD = 20,
+    pending = new Map();
+  let aheadToken = 0,
+    flushTimer = 0,
+    busy = false;
+  const missing = d => !d.avoid && !cached.get(key(d))?.data;
+  async function fetchSome(list) {
+    const token = aheadToken,
+      wanted = list.filter(missing).slice(0, AHEAD);
+    if (!wanted.length || navigator.onLine === false || Charly.net?.offline) return;
+    if (busy) {
+      for (const d of wanted) pending.set(d.id, d); // repris après l'envoi en cours
+      return;
+    }
+    busy = true;
+    try {
+      await fetchMany(wanted);
+    } catch {
+      return;
+    } finally {
+      busy = false;
+    }
+    if (token !== aheadToken || !manager.open) return;
+    for (const d of wanted) {
+      const row = $('spotList').querySelector(`.spot-row[data-id="${CSS.escape(d.id)}"] .spot-main`),
+        wx = weatherNow(d);
+      if (row && wx && !row.querySelector('.spot-wx')) row.append(nowChip(wx));
+    }
+    coverage(shown);
+    inView();
+    if (pending.size) flush();
+  }
+  function flush() {
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(() => {
+      const list = [...pending.values()];
+      pending.clear();
+      fetchSome(list);
+    }, 400);
+  }
+  // Les lignes à l'écran (± une demi-hauteur) dont le spot n'a pas encore de prévision.
+  function inView() {
+    const H = innerHeight;
+    for (const row of $('spotList').querySelectorAll('.spot-row')) {
+      if (row.querySelector('.spot-wx')) continue;
+      const r = row.getBoundingClientRect();
+      if (r.bottom < -H / 2 || r.top > H * 1.5) continue;
+      const d = byIdNow.get(row.dataset.id);
+      if (d && missing(d)) pending.set(d.id, d);
+    }
+  }
+  let byIdNow = new Map();
+  function loadAhead(list) {
+    aheadToken++;
+    pending.clear();
+    byIdNow = new Map(list.map(d => [d.id, d]));
+    fetchSome(list);
+  }
+  // En faisant défiler (même d'un coup jusqu'en bas) : les lignes arrivées à l'écran.
+  manager.addEventListener(
+    'scroll',
+    () => {
+      if (!manager.open) return;
+      inView();
+      if (pending.size) flush();
+    },
+    { capture: true, passive: true }
+  );
+  // #231 : combien de spots ont leur pastille, et comment l'avoir pour tous (Hors connexion › Tous).
+  function coverage(list) {
+    const note = $('spotWxNote');
+    if (!note) return;
+    const n = list.filter(d => !d.avoid).length,
+      withWx = list.filter(d => !d.avoid && weatherNow(d)).length;
+    note.hidden = !n || withWx >= n;
+    if (note.hidden) return;
+    note.replaceChildren(h('span', null, tr('spots.wxCoverage', { n: withWx, total: n })));
+    // Enregistrer tout pour le hors ligne : seulement quand l'écran Alertes est ouvert (#165 : en pause sinon).
+    if (!Charly.alertsPaused)
+      note.append(
+        btn('spot-wx-all', tr('spots.wxAll'), () => {
+          manager.close();
+          $('travelOpen')?.click();
+          setTimeout(() => Charly.alertsTab?.('offline'), 0);
+        })
+      );
+    else if (navigator.onLine !== false) note.append(h('span', null, tr('spots.wxScroll')));
+  }
   // Météo de l'heure, si la prévision du spot est déjà là (hors ligne compris) : pas de requête ici.
   function weatherNow(d) {
     const rec = cached.get(key(d));
@@ -419,6 +518,7 @@
     notice(SpotData.issue ? '⚠ ' + SpotData.issue + '.' : '');
     backupReminder();
     if (!manager.open) manager.showModal();
+    loadAhead(shown); // #231
   }
   function syncChips() {
     const v = $('spotCategory').value;
@@ -512,8 +612,10 @@
       visits = had
         ? d.visits.filter(v => v.d !== today)
         : SpotData.visits([{ d: today, wx: wx || Charly.wxSnapshot?.(d) }, ...(d.visits || [])]);
-    if (persist(SPOTS.map(x => (x.id === id ? { ...x, visits } : x))))
+    if (persist(SPOTS.map(x => (x.id === id ? { ...x, visits } : x)))) {
       status(had ? tr('visits.removed') : tr('visits.added'), 3000);
+      if (!had) CharlyHeading.arrived(d.lat, d.lon, d.id); // #229 : arrivé à destination
+    }
   };
   function openEditor(d = null, fromManager = false) {
     editing = d?.id || null;

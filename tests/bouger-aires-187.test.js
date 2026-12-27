@@ -90,13 +90,13 @@ const SUNNY = ['A1', 'V1'];
       for (const p of Charly.aires.places) weather(p, sunny.includes(p.id) ? 'sun' : 'rain');
     }, SUNNY);
     const openMove = async () => {
-      await page.locator('#compareOpen').click();
+      await page.evaluate(() => $('compareOpen').click());
       await page.waitForFunction(() => !$('moveVerdict').hidden && !$('compareDialog').classList.contains('move-busy'));
     };
 
     // 1. Aucun spot : l'accueil annonce les aires, et Bouger propose une aire réelle, avec son gain.
     await page.evaluate(() => store.set('charly-move-intro-seen', false));
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     assert.equal(
       await page.locator('#moveIntroSpots').innerText(),
       '◆\nTes spots et les 50 aires les plus proches, jusqu’à 3 h 30 de route, aujourd’hui ou demain.'

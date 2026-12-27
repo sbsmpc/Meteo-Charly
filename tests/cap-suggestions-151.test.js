@@ -87,7 +87,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
     const best = () => page.locator('#moveVerdict .move-card.best');
 
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !document.querySelector('#moveVerdict').hidden);
     assert.equal(await best().locator('.move-name').innerText(), 'Plage est');
     assert.equal(await best().locator('.night-side.ahead').innerText(), 'dans ton sens');

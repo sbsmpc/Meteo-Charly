@@ -67,7 +67,7 @@ const OSM = {
       }));
     const visible = sel => page.locator(sel).first().isVisible();
 
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length === 3, null, { timeout: 20000 });
     const big = await state();
     assert.equal(big.reduced, false, 'ouvert en grand la première fois');
@@ -87,9 +87,9 @@ const OSM = {
     assert.equal(await page.getAttribute('#nightGrip', 'aria-label'), 'Agrandir le panneau');
 
     // Toucher de nouveau l'onglet Dormir : agrandit, puis réduit.
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     assert.equal((await state()).reduced, false, 'onglet : agrandit');
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     assert.equal((await state()).reduced, true, 'onglet : réduit');
     assert.equal(await page.evaluate(() => Charly.night.isOpen), true, 'sans fermer');
 
@@ -121,14 +121,14 @@ const OSM = {
 
     // La hauteur est gardée : réouvert, le panneau revient réduit.
     await page.evaluate(() => Charly.night.close());
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length === 3, null, { timeout: 20000 });
     assert.equal((await state()).reduced, true, 'réouvert réduit');
 
     // Retour Android : réduit → ferme ; grand → réduit, puis ferme.
     assert.equal(await page.evaluate(() => window.charlyBack()), true);
     assert.equal((await state()).open, false, 'retour depuis réduit : ferme');
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await page.click('#nightGrip');
     assert.equal((await state()).reduced, false);
     assert.equal(await page.evaluate(() => window.charlyBack()), true);

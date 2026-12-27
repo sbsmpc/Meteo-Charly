@@ -40,7 +40,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
-    assert.equal(await page.locator('#compareOpen').innerText(), 'Bouger');
+    assert.equal(await page.evaluate(() => $('compareOpen').querySelector(document.body.classList.contains('night-hours') ? 'span.nav-night' : 'span.nav-day').textContent), 'Bouger');
 
     // Pluie ici (centre de carte 43 N, 3 E) ; soleil à 30 km, à 100 km, à 300 km (trop loin) et sur un lieu à éviter.
     await page.evaluate(() => {
@@ -102,7 +102,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // #148 : Bouge ! en panneau moyen : pas de défilement interne, la réponse et « Y aller » sont visibles.
     await page.setViewportSize({ width: 360, height: 640 });
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'move');
     await page.evaluate(() => Charly.move.setReduced(true));
     await page.waitForTimeout(400);
@@ -123,7 +123,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       for (const s of SPOTS) weather(s, 'rain');
     });
     await page.locator('#compareDialog .spot-head button', { hasText: '✕' }).click();
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'stay');
     await page.evaluate(() => Charly.move.setReduced(true));
     await page.waitForTimeout(400);
@@ -202,7 +202,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.evaluate(() => $('layersFab').click());
     assert.equal(await page.locator('#layerDialog #solarSettings').count(), 0);
     await page.locator('#layerClose').click();
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#solarOpen').click();
     assert.equal(await page.locator('#solarDialog').isVisible(), true);
     assert.equal(await page.evaluate(() => $('menuDialog').open), true, '#160 : Plus reste dessous');

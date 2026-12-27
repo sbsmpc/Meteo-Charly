@@ -99,7 +99,7 @@ const BUNDLE = {
       );
 
     // #53 : trois gouttes numérotées sur la carte, dans l'ordre des cartes, toutes visibles au-dessus du panneau.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.deepEqual(await names(), ['Borne du port', 'Aire des Sources', 'Aire au prix inconnu']);
     assert.deepEqual(await pins(), ['💧1', '💧2', '💧3']);
@@ -174,7 +174,7 @@ const BUNDLE = {
     assert.equal(await page.evaluate(() => Charly.move.reduced), false, 'glissé annulé par le téléphone : agrandit');
     await page.locator('#moveGrip').click();
     // Toucher de nouveau l'onglet Eau déplie le panneau (et relance la recherche).
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.equal(await page.evaluate(() => Charly.move.reduced), false);
     assert.deepEqual(await pins(), ['💧1', '💧2', '💧3']);
@@ -213,7 +213,7 @@ const BUNDLE = {
     assert.equal(await page.locator('.water-pin').count(), 0);
 
     // Dans Bouger (meilleur temps), pas de gouttes.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !$('moveVerdict').hidden || /spot/.test($('moveStatus').textContent));
     assert.equal(await page.locator('.water-pin').count(), 0);
 

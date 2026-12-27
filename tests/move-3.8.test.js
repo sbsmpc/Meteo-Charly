@@ -41,7 +41,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
-    assert.equal(await page.locator('#compareOpen').innerText(), 'Bouger');
+    assert.equal(await page.evaluate(() => $('compareOpen').querySelector(document.body.classList.contains('night-hours') ? 'span.nav-night' : 'span.nav-day').textContent), 'Bouger');
 
     // Pluie ici (centre de carte 43 N, 3 E) ; soleil à 30 km, à 100 km, à 300 km (trop loin) et sur un lieu à éviter.
     await page.evaluate(() => {
@@ -95,7 +95,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
 
     // Aucun formulaire : le verdict arrive tout seul.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !document.querySelector('#moveVerdict').hidden);
     assert.equal(await page.locator('#moveFrom').innerText(), 'Depuis le centre de la carte');
     assert.equal(await page.locator('.move-word').innerText(), 'Bouge !');
@@ -134,15 +134,15 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.locator('#moveCards .move-others').innerText(), 'AUTRES BONS PLANS');
 
     // Envie et jour changent le verdict sans autre clic.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     assert.equal(await page.evaluate(() => store.get('charly-move-want')), 'water');
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.locator('#moveWhen [data-when="1"]').click();
     await page.waitForFunction(() => /ici demain/i.test(document.querySelector('.move-here').textContent));
 
     // Il fait beau ici aussi : « Reste. »
     await page.evaluate(() => weather({ lat: 43, lon: 3 }, 'sun'));
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Reste.');
     assert.match(await page.locator('.move-sentence').innerText(), /Nulle part mieux à portée de volant/);
     assert.equal(await page.locator('.move-card').count(), 0);
@@ -198,7 +198,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.evaluate(() => {
       for (const s of SPOTS) weather(s, 'sun');
     });
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Reste.');
 
     // De nouveau la pluie : « Y aller » lance la navigation, « Voir la météo » ouvre la fiche du spot.
@@ -213,7 +213,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
 
     // Retour Android : réduit d'abord le panneau (#55), puis le ferme.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !document.querySelector('#moveVerdict').hidden);
     assert.equal(await page.evaluate(() => window.charlyBack()), true);
     assert.deepEqual(await page.evaluate(() => [$('compareDialog').open, Charly.move.reduced]), [true, true]);

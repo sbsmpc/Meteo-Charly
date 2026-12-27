@@ -89,14 +89,14 @@ const OSM = {
 
     // Par défaut : aucune limitation, l'aire basse est proposée.
     assert.deepEqual(await page.evaluate(() => Vehicle.get()), { height: null, weight: null });
-    await page.locator('#compareOpen').click();
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('compareOpen').click());
+    await page.evaluate(() => $('waterTab').click());
     await page.waitForFunction(() => document.querySelector('.move-card .move-name'), null, { timeout: 15000 });
     assert.equal(await page.locator('.move-card .move-name').first().innerText(), 'Aire du tunnel');
     await page.keyboard.press('Escape');
 
     // Plus › Mon véhicule : 2,90 m. Une saisie absurde est refusée sans rien effacer.
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#vehicleOpen').click();
     assert.equal(await page.evaluate(() => $('menuDialog').open), true, '#160 : Plus reste dessous');
     await page.fill('#vehicleHeight', '29');
@@ -116,7 +116,7 @@ const OSM = {
     await page.evaluate(() => $('menuDialog').close());
 
     // Besoin d'eau : l'aire à 2,20 m est écartée.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await page.waitForFunction(
       () => document.querySelector('.move-card .move-name')?.textContent === 'Borne haute',
       null,
@@ -136,7 +136,7 @@ const OSM = {
     await page.evaluate(() => $('airesDialog').close());
 
     // Où dort-on : l'aire sous le pont (2,10 m) n'est pas proposée, et c'est dit.
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await page.waitForFunction(() => /écarté pour ton gabarit/.test($('nightStatus').textContent), null, {
       timeout: 20000
     });

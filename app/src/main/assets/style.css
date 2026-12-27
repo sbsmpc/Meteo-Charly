@@ -7999,3 +7999,368 @@ body[data-sheet='compact'] .place .visit-last b::before {
   background: #3a2c22;
   color: #f6e2c6;
 }
+
+/* #228 : pastille « Hors ligne », sous la barre de recherche, tant que le réseau manque. */
+.net-badge {
+  display: block;
+  margin: 8px auto 0;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #33373d;
+  color: #fff;
+  font: 600 13px/1.25 inherit;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.net-info .net-head {
+  margin: 10px 0 4px;
+  font-weight: 700;
+}
+.net-info .net-no {
+  opacity: 0.85;
+}
+
+/* #231 : couverture des pastilles météo de Mes spots. */
+.spot-wx-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 4px 2px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.spot-wx-all {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--soft, #e8f1f8);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+}
+
+/* #229 : la destination (« 🎯 J'y vais »). */
+.goal-pill {
+  display: block;
+  margin: 8px auto 0;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #1f6f4a;
+  color: #fff;
+  font: 650 13px/1.25 inherit;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.goal-btn.done {
+  background: #1f6f4a;
+  color: #fff;
+  border-color: #1f6f4a;
+}
+
+/* ---------- #233 : la goutte Bouger seule, plus de barre (Jelly FAB) ---------- */
+/* La barre d'origine reste dans la page (ses boutons portent les onglets), mais ne s'affiche plus. */
+body.fab-nav .bottom-nav.tabs {
+  display: none;
+}
+.nav-goo-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+body.fab-nav {
+  --nav-h: 84px; /* la zone de la goutte : les panneaux ouverts (Dormir, Bouger, Eau) se posent au-dessus */
+  --fab-gap: 86px; /* largeur laissée à la goutte à côté de la card */
+}
+/* Le panneau du bas devient une card flottante, à côté de la goutte ; agrandie, elle passe au-dessus. */
+body.fab-nav .sheet {
+  left: 10px;
+  right: var(--fab-gap);
+  bottom: calc(14px + var(--safe-b));
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(22, 62, 101, 0.22);
+}
+body.fab-nav[data-sheet='detail'] .sheet {
+  right: 10px;
+  bottom: calc(var(--nav-h) + var(--safe-b));
+}
+body.fab-nav.fab-left .sheet {
+  left: var(--fab-gap);
+  right: 10px;
+}
+body.fab-nav.fab-left[data-sheet='detail'] .sheet {
+  left: 10px;
+}
+body.fab-nav:not([data-sheet='detail']) .tools {
+  bottom: calc(var(--sheet-h) + var(--safe-b) + 28px);
+}
+/* Dormir, Bouger et Eau : des cards aussi, posées au-dessus de la goutte. */
+/* Retour du test : de vraies cards, arrondies aux quatre coins (le bas de Bouger restait carré). */
+body.fab-nav :is(.night-panel, #compareDialog[open]) {
+  border-radius: 26px;
+  bottom: calc(var(--nav-h) + var(--safe-b) - 4px);
+  box-shadow: 0 12px 32px rgba(16, 30, 60, 0.24);
+}
+body.fab-nav :is(.night-panel, #compareDialog) {
+  left: 10px;
+  right: 10px;
+  width: auto;
+  max-width: none;
+  box-shadow: 0 12px 32px rgba(22, 62, 101, 0.22);
+}
+@media (min-width: 760px) {
+  body.fab-nav .sheet {
+    right: auto;
+    width: min(430px, 46vw);
+  }
+  body.fab-nav.fab-left .sheet {
+    left: var(--fab-gap);
+  }
+}
+.jfab {
+  position: fixed;
+  z-index: 8;
+  right: 16px;
+  bottom: calc(16px + var(--safe-b));
+  width: 64px;
+  height: 64px;
+}
+body.fab-left .jfab {
+  right: auto;
+  left: 16px;
+}
+body:is(.typing, .spot-picking) .jfab {
+  display: none;
+}
+.jfab-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  background: rgba(15, 35, 55, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+body.fab-open .jfab-scrim {
+  opacity: 1;
+}
+.jfab-goo {
+  position: absolute;
+  inset: -220px -20px -20px -220px;
+  pointer-events: none;
+  filter: url(#charlyGoo);
+}
+body.fab-left .jfab-goo {
+  inset: -220px -220px -20px -20px;
+}
+/* Les bulles, en éventail (vers la gauche et le haut ; en miroir pour les gauchers). */
+.jfab-blob,
+.jfab-item {
+  --k: 0;
+  --sx: 1;
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  transform: translate(calc(var(--dx) * var(--k) * var(--sx)), calc(var(--dy) * var(--k)));
+  transition: transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1);
+  transition-delay: calc(var(--i) * 45ms);
+}
+body.fab-left :is(.jfab-blob, .jfab-item) {
+  --sx: -1;
+}
+.jfab-blob {
+  display: block;
+  right: 26px;
+  bottom: 26px;
+}
+body.fab-left .jfab-blob {
+  right: auto;
+  left: 26px;
+}
+.jfab-blob-main {
+  width: 64px;
+  height: 64px;
+  right: 20px;
+  bottom: 20px;
+  background: linear-gradient(135deg, #b9467e, #f08a5d);
+  transform: none;
+}
+body.fab-left .jfab-blob-main {
+  right: auto;
+  left: 20px;
+}
+.jfab-item {
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+body.fab-left .jfab-item {
+  right: auto;
+  left: 6px;
+}
+.jfab-item svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.jfab-item span {
+  position: absolute;
+  top: 100%;
+  margin-top: 2px;
+  font: 750 12px/1 inherit;
+  font-family: inherit;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+.jfab-item[aria-current='page'] span {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+.jfab.open :is(.jfab-blob, .jfab-item):not(.jfab-blob-main) {
+  --k: 1;
+}
+.jfab.open .jfab-item {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--i) * 45ms),
+    opacity 0.2s calc(var(--i) * 45ms + 0.12s);
+}
+.jfab-main {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px rgba(185, 70, 126, 0.35);
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.jfab-main svg {
+  width: 46px;
+  height: 46px;
+}
+.jfab-main .nav-night,
+body.night-hours .jfab-main .nav-day {
+  display: none;
+}
+body.night-hours .jfab-main .nav-night {
+  display: block;
+}
+/* La pastille de l'onglet actif (☀️ 🌙 💧), accrochée à la goutte. */
+.jfab-badge {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  box-shadow: 0 2px 8px rgba(22, 62, 101, 0.25);
+  font-size: 14px;
+  line-height: 1;
+}
+body.fab-left .jfab-badge {
+  left: auto;
+  right: -4px;
+}
+.jfab-badge[hidden] {
+  display: none;
+}
+/* Le maintien : un anneau se remplit autour de la goutte. */
+.jfab::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  pointer-events: none;
+}
+.jfab.holding::after {
+  border-color: rgba(185, 70, 126, 0.25);
+  border-top-color: #b9467e;
+  animation: fab-hold 0.45s linear forwards;
+}
+@keyframes fab-hold {
+  to {
+    transform: rotate(360deg);
+    border-color: #b9467e;
+  }
+}
+.jfab.jelly .jfab-main,
+.jfab.jelly .jfab-blob-main {
+  animation: jelly-press 0.55s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+@keyframes jelly-press {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.18, 0.84);
+  }
+  55% {
+    transform: scale(0.9, 1.1);
+  }
+  78% {
+    transform: scale(1.04, 0.97);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+/* La card Bouger descend jusqu'à 4 px du haut de la goutte : on garde le même haut qu'avec la barre, et un peu
+   d'en-tête en moins, pour que « Bouge ! » et Y aller tiennent sans défiler sur un petit téléphone. */
+body.fab-nav
+  #compareDialog[open]:not([data-want='water']):has(#moveVerdict:is([data-verdict='move'], [data-verdict='stay'])) {
+  max-height: calc(100dvh - var(--nav-h) - var(--safe-b) - 52px);
+}
+body.fab-nav #compareDialog .spot-head {
+  padding-bottom: 6px;
+}
+/* Retour du test : card agrandie, les boutons de la carte (calques, mes spots, ma position) ne se tassent plus
+   contre la recherche : ils se rangent en ligne dans la bande du bas, à côté de la goutte (en miroir si gaucher). */
+body.fab-nav[data-sheet='detail'] .tools,
+body.fab-nav:is([data-night], [data-tab='night'], [data-tab='water'], [data-tab='move']) .tools {
+  display: grid;
+  top: auto;
+  bottom: calc(18px + var(--safe-b));
+  right: 96px;
+  left: auto;
+  grid-auto-flow: column;
+  gap: 10px;
+}
+body.fab-nav.fab-left[data-sheet='detail'] .tools,
+body.fab-nav.fab-left:is([data-night], [data-tab='night'], [data-tab='water'], [data-tab='move']) .tools {
+  right: 12px;
+}
+/* La card flotte au-dessus de la goutte : plus besoin des 40 px de marge du bas prévus pour la barre. */
+body.fab-nav #compareDialog[open] {
+  padding-bottom: 22px;
+}

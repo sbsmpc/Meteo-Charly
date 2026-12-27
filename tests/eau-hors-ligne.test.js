@@ -82,15 +82,15 @@ const tap = (id, km, name) => ({
     await page.evaluate(() => WaterOffline.clear());
 
     // En ligne : les robinets viennent d'OpenStreetMap, et la zone est gardée.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.deepEqual((await names()).slice(0, 2), ['Fontaine de la place', 'Robinet du stade']);
     assert.equal(postpass, 1);
     assert.equal(await page.evaluate(() => WaterOffline.summary().points), 2);
 
     // Une seconde recherche dans les 7 jours ne redemande rien.
-    await page.locator('#compareOpen').click();
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('compareOpen').click());
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.equal(postpass, 1, 'zone enregistrée récente : pas de nouvelle requête');
     assert.deepEqual((await names()).slice(0, 2), ['Fontaine de la place', 'Robinet du stade']);
@@ -111,7 +111,7 @@ const tap = (id, km, name) => ({
       window.testOffline = true;
       Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => !window.testOffline });
     });
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.deepEqual((await names()).slice(0, 2), ['Fontaine de la place', 'Robinet du stade']);
     assert.match(await page.locator('#moveStatus').innerText(), /robinets enregistrés le /);
@@ -119,8 +119,8 @@ const tap = (id, km, name) => ({
 
     // Rien d'enregistré et pas de réseau : on dit quoi faire.
     await page.evaluate(() => WaterOffline.clear());
-    await page.locator('#compareOpen').click();
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('compareOpen').click());
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.match(await page.locator('#compareDialog').innerText(), /Plus › Alertes & hors connexion/);
 

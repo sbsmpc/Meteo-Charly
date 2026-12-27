@@ -4,7 +4,7 @@ Météo Charly répond aux questions du voyage en van : quel temps va-t-il faire
 
 ## 🚀 Premiers pas {#premiers-pas}
 
-![La carte et la barre du bas](aide/carte.jpg)
+![La carte et la goutte Bouger](aide/carte.jpg)
 
 Au premier lancement, Charly te demande ta position. Touche **« Autoriser la localisation »**, puis **« Lorsque vous utilisez l'appli »** quand Android te pose la question. Sans ta position, l'app marche quand même, mais elle ne peut pas te dire ce qu'il y a autour de toi.
 
@@ -13,8 +13,10 @@ L'écran se lit de haut en bas :
 - **La barre de recherche**, en haut : tape une ville, une adresse, le nom d'un de tes spots ou des coordonnées GPS. Elle cherche aussi [autour d'un lieu](#autour).
 - **La carte**, au milieu : déplace-la avec un doigt, zoome en écartant deux doigts.
 - **Les boutons ronds** à droite de la carte : les calques, afficher ou masquer tes spots, et **◎ Ma position**.
-- **Le panneau** blanc, en bas : les prévisions ou les réponses de Charly.
-- **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Bouger** (la grosse pastille au centre), **Eau** et **Plus**. Chaque onglet répond à une question ; l'onglet actif colore son icône (soleil, lune, goutte). **Plus** ouvre le menu : ton véhicule, ton solaire, l'aide, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** (un van phares allumés) et propose tout de suite un lieu de nuit.
+- **La card**, en bas : les prévisions ou les réponses de Charly. Glisse-la vers le haut (ou touche sa poignée) pour l'agrandir.
+- **La goutte Bouger**, ronde, en bas à droite : c'est tout le menu. **Touche-la** : **Météo**, **Dormir**, **Eau** et **Plus** en jaillissent en bulles. **Retouche la goutte, ou maintiens-la**, pour **Bouger**. Une petite pastille (☀️, 🌙 ou 💧) dit sur quel onglet tu es. **Plus** ouvre le menu : ton véhicule, ton solaire, l'aide, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** et propose tout de suite un lieu de nuit. Gaucher ? **Plus › Réglages › Bouton à gauche** place la goutte en bas à gauche, et la card passe à droite.
+- **🎯 J'y vais** : sur la fiche d'un lieu (spot, aire, point d'eau, recherche), ce bouton fixe ta **destination**, à vol d'oiseau. Dormir, Bouger, Je dois partir, le départ de nuit et Eau favorisent alors ce qui te rapproche, sans écarter le reste. La pastille **🎯 Vers…** la rappelle (touche-la pour la voir ou l'effacer) ; elle s'efface seule à l'arrivée (moins d'1 km, ou 📍 J'y suis).
+- **📴 Hors ligne** : sans réseau, ou si le serveur météo ne répond pas, une pastille sous la recherche le dit, avec l'heure des prévisions affichées. Touche-la pour voir ce qui marche sans réseau.
 
 > 💡 Charly rouvre toujours sur l'onglet que tu utilisais la dernière fois.
 
@@ -48,7 +50,7 @@ Dans les prévisions détaillées :
 - **Le curseur Heure** : fais-le glisser pour voir la carte et la fiche à une autre heure.
 - **Maintenant** ramène à l'heure actuelle.
 
-> 💡 Touche de nouveau **Météo** dans la barre du bas pour fermer la fiche et revoir toute la carte.
+> 💡 Touche de nouveau **Météo** (dans les bulles de la goutte) pour fermer la fiche et revoir toute la carte.
 
 ## 🗺️ Les calques de la carte {#calques}
 
@@ -83,7 +85,7 @@ Chaque panneau (prévisions, Dormir, Eau, Bouger) a trois tailles : **réduit** 
 
 - **Glisse** la petite barre grise, en haut du panneau, vers le haut pour l'agrandir, vers le bas pour le réduire.
 - Ou **touche le titre** d'un panneau réduit pour l'agrandir.
-- Ou touche de nouveau l'onglet de la barre du bas.
+- Ou touche de nouveau l'onglet dans les bulles de la goutte.
 
 > 💡 Même réduit, le panneau garde l'essentiel : dans Eau, tu bascules entre Eau et Vidange ; dans Bouger, « Je dois partir » reste là.
 
@@ -125,7 +127,7 @@ Sur une **aire intégrée**, J'y suis ouvre l'ajout du lieu à tes spots, avec l
 
 ![La liste Mes spots](aide/mes-spots.jpg)
 
-La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. Elle commence par ce qui t'entoure : les spots **les plus proches** de ta position (à défaut, du lieu choisi ou du centre de la carte), numérotés, avec leur distance et, si la prévision est déjà là, la météo de l'heure. La **mini-carte** du haut place les six premiers autour de toi : touche un numéro pour retrouver le spot dans la liste. Touche le champ de recherche vide de la carte : tes favoris les plus proches et tes spots vus récemment s'affichent aussi, prêts à ouvrir.
+La **★** verte de la barre de recherche ouvre **Mes spots**, toute ta liste. Elle commence par ce qui t'entoure : les spots **les plus proches** de ta position (à défaut, du lieu choisi ou du centre de la carte), numérotés, avec leur distance et la **météo de maintenant** (pastille ☀️ 16°). Charly la charge pour les 20 premiers, puis au fil du défilement ; la ligne au-dessus de la liste dit pour combien de spots elle est là. La météo de ta dernière visite s'affiche à côté de la date (« 📍 vu le 12 août · ☀️ 16° »). La **mini-carte** du haut place les six premiers autour de toi : touche un numéro pour retrouver le spot dans la liste. Touche le champ de recherche vide de la carte : tes favoris les plus proches et tes spots vus récemment s'affichent aussi, prêts à ouvrir.
 
 Les pastilles trient (**🗓️ Visités** de la plus récente visite aux spots jamais visités, **Près de moi**, **A → Z** par pays puis par nom) ou filtrent d'un toucher (**★ Favoris**, **⛔ À éviter**). **Rechercher et filtrer** déplie la recherche par nom et les filtres par pays, catégorie ou liste ; le nombre de filtres actifs s'y affiche. Le **⋮** d'un spot montre ses actions : favori, ouvrir dans le GPS, modifier, supprimer.
 
@@ -137,7 +139,7 @@ Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX
 
 ![Dormir : le podium de la nuit](aide/dormir.jpg)
 
-Touche **Dormir** dans la barre du bas. Charly cherche les aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et te propose **un podium de trois**.
+Touche la goutte, puis **Dormir**. Charly cherche les aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et te propose **un podium de trois**.
 
 - Choisis **Ce soir** ou **Demain soir**, et la distance : **30**, **60** ou **120 km**.
 - **Gratuit seulement** écarte les lieux payants.
@@ -150,7 +152,7 @@ Touche **Dormir** dans la barre du bas. Charly cherche les aires, campings et pa
 
 ![Eau : les points les plus proches](aide/eau.jpg)
 
-Touche **Eau** dans la barre du bas. Charly montre **les trois points d'eau les plus proches**, numérotés 💧1, 💧2, 💧3 sur la carte et dans le panneau.
+Touche la goutte, puis **Eau**. Charly montre **les trois points d'eau les plus proches**, numérotés 💧1, 💧2, 💧3 sur la carte et dans le panneau.
 
 - **💧 Eau** ou **♻️ Vidange** : choisis ce que tu cherches.
 - **Gratuit** n'affiche que les points gratuits.
@@ -187,7 +189,7 @@ Choisis **Aujourd'hui** ou **Demain**. Le bouton **?** réexplique le principe.
 
 **Tes goûts** : dans **Plus › Réglages › Mes goûts météo**, règle ta **température idéale** (de 10 à 32°) et ton rapport au **vent** (« Je l'évite », « Ça va », « J'adore »). Bouger s'en sert pour noter chaque heure : la douceur vise ta température (la ligne Critère l'affiche, « douceur (24°) »), et les rafales comptent plus ou moins. Tout reste sur ton téléphone.
 
-**Charly apprend tes goûts, sans décider à ta place.** Il regarde la météo de tes visites **📍 J'y suis** et celle prévue à l'arrivée de tes **🧭 Y aller** depuis Bouger (six derniers mois). Après au moins cinq choix, si tu vas souvent vers une autre température que ta température idéale (3° d'écart ou plus), ou souvent sur des spots venteux, il te le propose dans Bouger : « Tu choisis souvent des endroits autour de 26°… je la règle sur 26° ? ». **Oui** règle et recalcule, **Non merci** n'est pas reproposé avant 60 jours. Il ne change jamais rien en silence. Réglages › Mes goûts météo dit ce qu'il a noté, et **Oublier mes « Y aller »** l'efface (aussi dans À propos, avec la trace du voyage). Rien n'est envoyé.
+**Charly apprend tes goûts, sans décider à ta place.** Il regarde la météo de tes visites **📍 J'y suis** et celle prévue à l'arrivée de tes **🧭 Y aller** depuis Bouger (six derniers mois). **Par saison**, il lit tout ton historique de visites, même ancien : dès qu'il connaît au moins deux saisons (cinq choix chacune) avec 3° d'écart ou plus, il propose « l'hiver plutôt 15°, l'été plutôt 24° ». Avec **Oui, selon la saison**, la température idéale suit la saison (le curseur règle celle en cours), et **Une seule température** revient au réglage simple. Après au moins cinq choix, si tu vas souvent vers une autre température que ta température idéale (3° d'écart ou plus), ou souvent sur des spots venteux, il te le propose dans Bouger : « Tu choisis souvent des endroits autour de 26°… je la règle sur 26° ? ». **Oui** règle et recalcule, **Non merci** n'est pas reproposé avant 60 jours. Il ne change jamais rien en silence. Réglages › Mes goûts météo dit ce qu'il a noté, et **Oublier mes « Y aller »** l'efface (aussi dans À propos, avec la trace du voyage). Rien n'est envoyé.
 
 **Cap du voyage** : comme Dormir, Bouger, « Je dois partir » et le départ de nuit font passer devant les spots **dans ton sens** ; un spot **en arrière** doit rapporter une demi-bonne heure de plus. Le statut l'indique (« 🧭 Cap sud ↓ »).
 
@@ -235,7 +237,7 @@ Touche **◎ Ma position**. Si Charly t'explique qu'il a besoin de ta position, 
 
 ### Ça marche sans réseau ? {#faq-hors-ligne}
 
-En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date) et les prévisions déjà consultées de tes spots restent consultables. La carte et les prévisions fraîches ont besoin d'Internet.
+En partie. Tes spots, les aires et vidanges intégrées, les robinets déjà cherchés ou enregistrés (avec leur date), le départ de nuit et les prévisions déjà consultées restent consultables. La carte et les prévisions fraîches ont besoin d'Internet. La pastille **📴 Hors ligne** sous la recherche le signale, avec l'heure des prévisions affichées.
 
 ### Comment garder mes spots si je change de téléphone ? {#faq-sauvegarde}
 

@@ -73,7 +73,7 @@ const OSM = {
     const ready = () =>
       page.waitForFunction(() => document.querySelectorAll('.night-card').length === 2, null, { timeout: 20000 });
 
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await ready();
     assert.equal(await page.isVisible('#nightHeading'), true, 'puce du cap');
     assert.match(await page.innerText('#nightHeading'), /^🧭 Cap sud/);
@@ -110,7 +110,7 @@ const OSM = {
     assert.equal(await page.innerText('.about-trail'), 'Trajet récent effacé');
     assert.deepEqual(await page.evaluate(() => CharlyHeading.trail()), []);
     await page.evaluate(() => $('about').close());
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await ready();
     assert.equal(await page.isVisible('#nightHeading'), false);
     assert.deepEqual(await names(), ['Aire du Nord', 'Aire du Sud']);

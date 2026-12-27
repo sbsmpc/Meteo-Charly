@@ -47,7 +47,7 @@
   // Même réglage que la puce 🧭 de Dormir (charly-heading-use).
   const heading = () => (CharlyHeading.enabled() ? CharlyHeading.current() : null);
   const biasFrom = cap => (cap && origin ? p => CharlyHeading.bias(cap, origin, p) : null);
-  const capNote = cap => (cap ? ' · ' + tr('night.heading', { dir: cap.name, arrow: cap.arrow }) : '');
+  const capNote = cap => (cap ? ' · ' + (cap.label || tr('night.heading', { dir: cap.name, arrow: cap.arrow })) : '');
   function metaLine(text, o) {
     const el = h('small', 'move-meta', text);
     if (o.side) el.append(' ', h('span', 'night-side ' + o.side, tr('night.' + o.side)));
@@ -1484,7 +1484,7 @@
     status.textContent = tr('move.' + need + '.searching.' + origin.kind, { name: origin.name });
     const offlinePlaces = await waterPlaces();
     if (id !== runId) return;
-    let p = M.water({ origin, places: offlinePlaces }),
+    let p = M.water({ origin, places: offlinePlaces, bias: biasFrom(heading()) }),
       online = 'skipped',
       storedAt = null;
     // Les robinets en ligne ne servent que pour l'eau : les vidanges d'Europe sont déjà toutes embarquées.
@@ -1499,7 +1499,7 @@
       controller = null;
       online = r.state;
       storedAt = r.at || null;
-      if (r.places.length) p = M.water({ origin, places: [...offlinePlaces, ...r.places] });
+      if (r.places.length) p = M.water({ origin, places: [...offlinePlaces, ...r.places], bias: biasFrom(heading()) });
     }
     const why = waterWhy(online, !!Charly.aires?.failed);
     // Météo sur place pour les trois cartes, en bonus (et jamais bloquante).

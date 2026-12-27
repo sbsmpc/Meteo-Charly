@@ -48,10 +48,51 @@ const CharlyLearn = (() => {
   function recent(signals, now) {
     return signals.filter(s => s && finite(s.at) && now - s.at < KEEP && s.at <= now + DAY);
   }
+
+  /* #232 : apprendre par saison, sur tout l'historique des visites (2017…), pas seulement six mois.
+     Hiver = déc.–févr., printemps = mars–mai, été = juin–août, automne = sept.–nov. L'année écoulée compte double,
+     pour suivre l'évolution des goûts. */
+  const SEASONS = ['winter', 'spring', 'summer', 'autumn'],
+    SEASON_MIN = 5;
+  const seasonOf = at => SEASONS[Math.floor(((new Date(at).getMonth() + 1) % 12) / 3)];
+  function weightedMedian(items) {
+    const s = [...items].sort((a, b) => a.t - b.t),
+      total = s.reduce((n, x) => n + x.w, 0);
+    let acc = 0;
+    for (const x of s) if ((acc += x.w) >= total / 2) return x.t;
+    return s.length ? s[s.length - 1].t : null;
+  }
+  function seasons(signals, now) {
+    const by = Object.fromEntries(SEASONS.map(k => [k, []]));
+    for (const s of signals || [])
+      if (s && finite(s.at) && finite(s.t) && s.at <= now + DAY)
+        by[seasonOf(s.at)].push({ t: s.t, w: now - s.at < 365 * DAY ? 2 : 1 });
+    const out = {};
+    for (const k of SEASONS) out[k] = { n: by[k].length, t: by[k].length ? Math.round(weightedMedian(by[k])) : null };
+    return out;
+  }
+  // La proposition de saison : au moins deux saisons avec assez de choix, et 3° d'écart ou plus entre elles.
+  function seasonSuggest(signals, tastes, asked, now) {
+    if (tastes.bySeason || blocked(asked?.season, now)) return null;
+    const s = seasons(signals, now),
+      known = SEASONS.filter(k => s[k].n >= SEASON_MIN);
+    if (known.length < 2) return null;
+    const temps = known.map(k => s[k].t),
+      spread = Math.max(...temps) - Math.min(...temps);
+    if (spread < GAP) return null;
+    const value = {};
+    for (const k of known) value[k] = Math.max(T_MIN, Math.min(T_MAX, s[k].t));
+    return { kind: 'season', value, n: known.reduce((n, k) => n + s[k].n, 0), seasons: s };
+  }
   // asked : { temp: { at, answer }, wind: { at, answer } } (answer 'yes' ou 'no').
   const blocked = (a, now) => a && now - a.at < (a.answer === 'yes' ? ACCEPTED : REFUSED);
   function suggest(signals, tastes, asked, now) {
-    const s = recent(signals, now),
+    const season = seasonSuggest(signals, tastes, asked, now);
+    if (season) return season;
+    // Charly suit déjà les saisons : la température se compare à celle de la saison, sur les saisons passées aussi.
+    const s = tastes.bySeason
+        ? signals.filter(x => x && finite(x.at) && x.at <= now + DAY && seasonOf(x.at) === seasonOf(now))
+        : recent(signals, now),
       temps = s.map(x => x.t).filter(finite);
     if (temps.length >= MIN && !blocked(asked?.temp, now)) {
       const t = Math.max(T_MIN, Math.min(T_MAX, Math.round(median(temps))));
@@ -75,7 +116,7 @@ const CharlyLearn = (() => {
     store.set(KEY, [s, ...recent(saved(), s.at)].slice(0, MAX));
   }
   const all = () => [...saved(), ...visitSignals(typeof SPOTS === 'object' ? SPOTS : [])];
-  const current = () => suggest(all(), CharlyTastes.get(), store.get(ASKED, {}) || {}, Date.now());
+  const current = () => suggest(all(), CharlyTastes.info(), store.get(ASKED, {}) || {}, Date.now());
   function answer(kind, yes) {
     store.set(ASKED, { ...(store.get(ASKED, {}) || {}), [kind]: { at: Date.now(), answer: yes ? 'yes' : 'no' } });
   }
@@ -94,13 +135,31 @@ const CharlyLearn = (() => {
     const s = current();
     el.hidden = !s;
     if (!s) return el.replaceChildren();
+    const seasonList = v =>
+      SEASONS.filter(k => v[k] != null)
+        .map(k => tr('learn.seasonItem.' + k, { t: v[k] }))
+        .join(', ');
     const text =
-      s.kind === 'temp'
-        ? tr('learn.temp', { t: s.value, n: s.n, now: CharlyTastes.get().temp })
-        : tr('learn.wind', { n: s.n });
-    const yes = btn('primary', s.kind === 'temp' ? tr('learn.yesTemp', { t: s.value }) : tr('learn.yesWind'), () => {
+      s.kind === 'season'
+        ? tr('learn.season', { n: s.n, list: seasonList(s.value) })
+        : s.kind === 'temp'
+          ? tr('learn.temp', { t: s.value, n: s.n, now: CharlyTastes.get().temp })
+          : tr('learn.wind', { n: s.n });
+    const yesLabel =
+      s.kind === 'season'
+        ? tr('learn.yesSeason')
+        : s.kind === 'temp'
+          ? tr('learn.yesTemp', { t: s.value })
+          : tr('learn.yesWind');
+    const yes = btn('primary', yesLabel, () => {
       answer(s.kind, true);
-      CharlyTastes.set(s.kind === 'temp' ? { temp: s.value } : { wind: s.value });
+      CharlyTastes.set(
+        s.kind === 'season'
+          ? { bySeason: true, seasons: s.value }
+          : s.kind === 'temp'
+            ? { temp: s.value }
+            : { wind: s.value }
+      );
       el.replaceChildren(h('p', 'taste-offer-done', tr('learn.done')));
       justDone = !!onChange;
       onChange?.();
@@ -118,17 +177,23 @@ const CharlyLearn = (() => {
   // Réglages › Mes goûts météo : ce que Charly a noté, et l'effacer.
   function summary(el) {
     const s = recent(all(), Date.now()),
-      temps = s.map(x => x.t).filter(finite);
+      temps = s.map(x => x.t).filter(finite),
+      by = seasons(all(), Date.now()); // #232 : ce que Charly sait de chaque saison, sur tout l'historique
     el.replaceChildren();
-    if (!s.length) return el.append(h('span', null, tr('learn.none')));
-    el.append(
-      h(
-        'span',
-        null,
-        tr('learn.summary', { n: s.length }) +
-          (temps.length ? ' · ' + tr('learn.around', { t: Math.round(median(temps)) }) : '')
-      )
+    if (!s.length && !Object.values(by).some(x => x.n)) return el.append(h('span', null, tr('learn.none')));
+    if (s.length)
+      el.append(
+        h(
+          'span',
+          null,
+          tr('learn.summary', { n: s.length }) +
+            (temps.length ? ' · ' + tr('learn.around', { t: Math.round(median(temps)) }) : '')
+        )
+      );
+    const parts = SEASONS.filter(k => by[k].n).map(k =>
+      tr('learn.seasonCount', { season: tr('season.' + k), n: by[k].n, t: by[k].t })
     );
+    if (parts.length) el.append(h('span', 'learn-seasons', tr('learn.seasons', { list: parts.join(' · ') })));
     if (saved().length)
       el.append(
         btn('learn-clear', tr('learn.clear'), () => {
@@ -141,6 +206,21 @@ const CharlyLearn = (() => {
     const el = $('tasteLearned');
     $('settingsDialog').addEventListener('toggle', () => summary(el));
   }
-  return { goSignal, visitSignals, suggest, recordGo, current, offer, answer, clear, summary, MIN, KEY, ASKED };
+  return {
+    goSignal,
+    visitSignals,
+    suggest,
+    seasons,
+    seasonOf,
+    recordGo,
+    current,
+    offer,
+    answer,
+    clear,
+    summary,
+    MIN,
+    KEY,
+    ASKED
+  };
 })();
 if (typeof module === 'object') module.exports = CharlyLearn;

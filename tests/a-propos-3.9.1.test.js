@@ -97,7 +97,7 @@ const BUNDLE = {
     assert.equal(await page.evaluate(() => $('about').open), false);
 
     // #123 / #125 / #129 / #134 : Plus, cartes couleur (Mon véhicule, Aide, Réglages…) qui disent où on en est.
-    await page.click('#menuOpen');
+    await page.evaluate(() => $('menuOpen').click());
     assert.deepEqual(
       await page.$$eval('.menu-grid .menu-tile:not([hidden])', els =>
         els.map(e => [e.id, e.querySelector('strong').textContent, e.querySelector('small').textContent])

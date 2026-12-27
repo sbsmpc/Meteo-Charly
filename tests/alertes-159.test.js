@@ -66,7 +66,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.waitForFunction(() => typeof map !== 'undefined' && map.getStyle());
     const config = () => page.evaluate(() => window.bridgeLog.at(-1)[0]);
     const open = async () => {
-      await page.locator('#menuOpen').click();
+      await page.evaluate(() => $('menuOpen').click());
       await page.locator('#travelOpen').click();
     };
 

@@ -32,7 +32,7 @@ const shots = process.env.CHARLY_SHOTS;
     assert.match(await page.locator('#menuOpen').getAttribute('aria-label'), /^Plus/); // 4.6 : « Plus » dans la barre
 
     // Bouger ? après 17 h : ouvre sur demain, mais « Aujourd'hui » reste choisi quand on le touche.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !document.querySelector('#moveVerdict').hidden, null, { timeout: 30000 });
     const pressed = () => page.locator('#moveWhen [aria-pressed=true]').innerText();
     assert.equal(await pressed(), 'Demain');

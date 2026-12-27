@@ -87,7 +87,7 @@ async function openPage(browser, server, { layer, motion = false, reduced = fals
   return { page, errors };
 }
 const openMove = async page => {
-  await page.locator('#compareOpen').click();
+  await page.evaluate(() => $('compareOpen').click());
   await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Bouge !');
 };
 const cells = (page, from, to) =>

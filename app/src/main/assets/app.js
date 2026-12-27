@@ -936,11 +936,13 @@ async function refresh() {
   status(tr('app.status.refreshing'));
   try {
     await fetchMany(missing);
+    Charly.net?.ok(); // #228
     if (ticket === generation) {
       draw();
       status('');
     }
   } catch (e) {
+    if (navigator.onLine !== false) Charly.net?.fail(); // #228 : réseau là, météo muette
     if (ticket === generation)
       status(navigator.onLine === false ? tr('app.status.offlineLast') : tr('app.status.unreachableLast'), 6000);
   }
@@ -1527,6 +1529,9 @@ function renderPlace(message) {
       sharePlace(d || p);
     })
   );
+  // #229 : « 🎯 J'y vais », la destination qui oriente Dormir, Bouger, Eau…
+  const goal = !p.avoid && Charly.goal?.button(p, () => renderPlace());
+  if (goal) actions.append(goal);
   if (p.kind !== 'me' && !p.avoid) actions.append(btn('primary', tr('app.goThere'), () => navigateTo(p)));
   else if (p.kind === 'me') actions.append(btn('primary', tr('app.recenter'), () => flyToPlace(p, true)));
   parts.push(actions);

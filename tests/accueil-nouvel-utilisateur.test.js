@@ -66,7 +66,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
 
     /* ---------- #220 : Je dois partir ---------- */
-    await page.click('#compareOpen');
+    await page.evaluate(() => $('compareOpen').click());
     await page.evaluate(() => $('moveIntroGo').click());
     await page.waitForSelector('.move-force', { timeout: 60000 });
     await page.click('.move-force');
@@ -148,7 +148,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
           localStorage.setItem(k, 'true');
       });
       await load(np);
-      await np.locator('#compareOpen').click();
+      await np.evaluate(() => $('compareOpen').click());
       await np.waitForFunction(() => !$('nightIntro').hidden);
       assert.match(await np.locator('#nightIntroTitle').innerText(), /Délogé en pleine nuit/);
       assert.equal(await np.locator('#moveIntro').isVisible(), false, 'pas l’accueil du jour');
@@ -163,7 +163,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       assert.equal(await np.locator('#nightIntro').isVisible(), true);
       await np.keyboard.press('Escape');
       await np.evaluate(() => Charly.move.close());
-      await np.locator('#compareOpen').click();
+      await np.evaluate(() => $('compareOpen').click());
       await np.waitForFunction(() => $('moveVerdict').dataset.verdict === 'night', null, { timeout: 20000 });
       assert.equal(await np.locator('#nightIntro').isVisible(), false);
       assert.deepEqual(nerr, []);

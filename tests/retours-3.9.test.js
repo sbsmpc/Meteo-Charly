@@ -107,12 +107,12 @@ const BUNDLE = {
     });
 
     // Deux envies seulement ; l'ancien « calme » retombe sur « meilleur temps ».
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     assert.deepEqual(await page.$$eval('#moveWant button', els => els.map(e => e.dataset.want)), ['sun', 'water']);
     assert.equal(await page.getAttribute('#moveWant [data-want=sun]', 'aria-pressed'), 'true');
 
     // Besoin d'eau : borne à 12 km, ton spot à 25 km, aire payante à 40 km ; l'aire sans eau et le lieu à éviter exclus.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await page.waitForFunction(() => document.querySelectorAll('.move-card').length === 3, null, { timeout: 15000 });
     const names = await page.$$eval('.move-card .move-name', els => els.map(e => e.textContent));
     assert.deepEqual(names, ['Borne du port', 'Fontaine du hameau', 'Aire des Sources']);
@@ -167,7 +167,7 @@ const BUNDLE = {
         map.jumpTo({ center: [3, 43], zoom: 8 });
         SPOTS.splice(0, SPOTS.length, { id: 'x', name: 'Col venteux', country: 'France', lat: 43.1, lon: 3.1 });
       });
-      await p2.locator('#waterTab').click(); // 4.0 : l'eau a son onglet
+      await p2.evaluate(() => $('waterTab').click()); // 4.0 : l'eau a son onglet
       await p2.waitForFunction(() => !$('moveVerdict').hidden, null, { timeout: 25000 });
       return p2;
     };

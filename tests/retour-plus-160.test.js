@@ -26,7 +26,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       ['solarOpen', 'solarDialog', 'solarClose'],
       ['travelOpen', 'travelDialog', 'travelClose']
     ]) {
-      await page.locator('#menuOpen').click();
+      await page.evaluate(() => $('menuOpen').click());
       await page.locator('#' + tile).click();
       assert.equal(await isOpen(dlg), true, dlg + ' ouvert');
       // ✕ : retour à Plus.
@@ -43,7 +43,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     }
 
     // Le résumé de la carte Mon véhicule suit le réglage, sans rouvrir Plus.
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#vehicleOpen').click();
     await page.locator('#vehicleHeight').fill('2.9');
     await page.locator('#vehicleClose').click();

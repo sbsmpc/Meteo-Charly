@@ -40,7 +40,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
-    assert.equal(await page.locator('#compareOpen').innerText(), 'Bouger');
+    assert.equal(await page.evaluate(() => $('compareOpen').querySelector(document.body.classList.contains('night-hours') ? 'span.nav-night' : 'span.nav-day').textContent), 'Bouger');
 
     // Pluie ici (centre de carte 43 N, 3 E) ; soleil à 30 km, à 100 km, à 300 km (trop loin) et sur un lieu à éviter.
     await page.evaluate(() => {
@@ -93,7 +93,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       for (const s of SPOTS) weather(s, 'sun');
     });
 
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => document.querySelector('.move-force'));
     await page.locator('.move-force').click();
     await page.waitForFunction(() => document.querySelectorAll('.water-pin').length === 2);

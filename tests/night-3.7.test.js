@@ -59,19 +59,19 @@ const OSM = {
     await page.evaluate(() => {
       SPOTS.find(d => d.name === 'Boutique des Embruns').avoid = true;
     });
-    assert.equal(await page.isVisible('#nightOpen'), true);
+    assert.equal(await page.isVisible('#jellyFab'), true);
     // 3.7.1 : « Me localiser » ouvre la fiche « Ma position » ; le bouton doit rester visible.
     await page.click('#locate');
     await page.waitForFunction(() => selected?.kind === 'me');
     await page.waitForTimeout(300);
-    assert.equal(await page.isVisible('#nightOpen'), true, 'bouton visible après « Me localiser »');
+    assert.equal(await page.isVisible('#jellyFab'), true, 'bouton visible après « Me localiser »');
     // 3.7.4 : la fiche « Ma position » s'ouvre en panneau moyen, pas en grand.
     assert.equal(
       await page.locator('body').getAttribute('data-sheet'),
       'compact',
       'panneau moyen après « Me localiser »'
     );
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     assert.equal(await page.isVisible('#nightPanel'), true);
     assert.equal(await page.isVisible('#sheet'), false, 'le panneau météo laisse la place');
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length === 3, null, { timeout: 20000 });
@@ -155,8 +155,8 @@ const OSM = {
     // Le bouton est là quel que soit le calque ; depuis Découvrir, la fermeture ramène Découvrir.
     await page.evaluate(() => $('activityMode').click());
     await page.waitForFunction(() => Charly.layerMode === 'discovery');
-    assert.equal(await page.isVisible('#nightOpen'), true, 'bouton visible dans Découvrir');
-    await page.click('#nightOpen');
+    assert.equal(await page.isVisible('#jellyFab'), true, 'bouton visible dans Découvrir');
+    await page.evaluate(() => $('nightOpen').click());
     assert.equal(
       await page.evaluate(() => Charly.layerMode),
       'weather',
@@ -166,7 +166,7 @@ const OSM = {
     await page.click('#nightClose');
     assert.equal(await page.evaluate(() => Charly.layerMode), 'discovery');
     await page.evaluate(() => $('energyMode').click());
-    assert.equal(await page.isVisible('#nightOpen'), true, 'bouton visible dans Énergie');
+    assert.equal(await page.isVisible('#jellyFab'), true, 'bouton visible dans Énergie');
     assert.deepEqual(errors, []);
     console.log('Où dort-on ce soir ? : recherche, podium, lieux à éviter, navigation, retour OK');
   } catch (e) {

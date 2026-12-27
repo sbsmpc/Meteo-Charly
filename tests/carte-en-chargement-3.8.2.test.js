@@ -45,7 +45,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       before,
       { timeout: 5000 }
     );
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length >= 1, null, { timeout: 20000 });
     assert.equal(await page.evaluate(() => map.isStyleLoaded()), false, 'la carte charge encore');
     assert.equal(await page.evaluate(() => !!map.getLayer('night-candidates')), true, 'points des candidats affichés');

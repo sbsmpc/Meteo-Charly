@@ -80,7 +80,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
 
     // Calque Vent : on cherche l'abri, et les rafales passent en premier.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !document.querySelector('#moveVerdict').hidden);
     assert.equal(await page.locator('#moveCrit').innerText(), '🧭 Critère : à l’abri du vent · changer ›');
     assert.equal(await page.locator('.move-word').innerText(), 'Bouge !');
@@ -111,7 +111,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.match(await page.locator('#moveStatus').innerText(), /^Envie : meilleur temps · 1 spot comparé\.$/);
 
     // L'eau n'a pas de critère météo.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     assert.equal(await page.locator('#moveCrit').isVisible(), false);
     assert.deepEqual(errors, []);
     console.log('bouger-calque-147: ok');

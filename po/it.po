@@ -788,6 +788,254 @@ msgctxt "second.none.how"
 msgid "Pour en ajouter : un appui long sur la carte, « ＋ Spot » à ta position, ou touche une aire (petit point) puis « ＋ Adopter »."
 msgstr "Per aggiungerne uno: una pressione lunga sulla mappa, «＋ Spot» alla tua posizione, o tocca un'area (puntino) e poi «＋ Adotta»."
 
+msgctxt "spots.wxNow"
+msgid "Météo de maintenant"
+msgstr "Meteo di adesso"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "spots.wxCoverage"
+msgid "Météo de maintenant pour {n} spots sur {total}"
+msgstr "Meteo di adesso per {n} spot su {total}"
+
+msgctxt "spots.wxAll"
+msgid "📥 Tout enregistrer"
+msgstr "📥 Salva tutto"
+
+msgctxt "spots.wxScroll"
+msgid "les autres arrivent en faisant défiler"
+msgstr "gli altri arrivano scorrendo"
+
+msgctxt "season.winter"
+msgid "hiver"
+msgstr "inverno"
+
+msgctxt "season.spring"
+msgid "printemps"
+msgstr "primavera"
+
+msgctxt "season.summer"
+msgid "été"
+msgstr "estate"
+
+msgctxt "season.autumn"
+msgid "automne"
+msgstr "autunno"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.season"
+msgid "D’après tes {n} choix, sur toutes tes années de route : {list}. Charly adapte ta température idéale à la saison ?"
+msgstr "In base alle tue {n} scelte, in tutti i tuoi anni di strada: {list}. Charly adatta la tua temperatura ideale alla stagione?"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.seasonItem.winter"
+msgid "l’hiver plutôt {t}°"
+msgstr "d’inverno circa {t}°"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.seasonItem.spring"
+msgid "le printemps plutôt {t}°"
+msgstr "in primavera circa {t}°"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.seasonItem.summer"
+msgid "l’été plutôt {t}°"
+msgstr "d’estate circa {t}°"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.seasonItem.autumn"
+msgid "l’automne plutôt {t}°"
+msgstr "in autunno circa {t}°"
+
+msgctxt "learn.yesSeason"
+msgid "Oui, selon la saison"
+msgstr "Sì, secondo la stagione"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.seasons"
+msgid "Par saison : {list}"
+msgstr "Per stagione: {list}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "learn.seasonCount"
+msgid "{season} {n} choix, autour de {t}°"
+msgstr "{season} {n} scelte, circa {t}°"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "tastes.bySeason"
+msgid "Selon la saison (en ce moment : {season})"
+msgstr "Secondo la stagione (ora: {season})"
+
+msgctxt "tastes.oneTemp"
+msgid "Une seule température"
+msgstr "Una sola temperatura"
+
+msgctxt "fab.open"
+msgid "Bouger, Météo, Dormir, Eau, Plus"
+msgstr "Muoversi, Meteo, Dormire, Acqua, Altro"
+
+msgctxt "settings.fabLeft"
+msgid "Bouton à gauche"
+msgstr "Pulsante a sinistra"
+
+msgctxt "settings.fabLeft.note"
+msgid "Cette option place le bouton en bas à gauche"
+msgstr "Questa opzione mette il pulsante in basso a sinistra"
+
+msgctxt "goal.btn"
+msgid "🎯 J’y vais"
+msgstr "🎯 Ci vado"
+
+msgctxt "goal.btn.on"
+msgid "🎯 Ma destination ✓"
+msgstr "🎯 La mia meta ✓"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "goal.chip"
+msgid "🎯 Vers {name}"
+msgstr "🎯 Verso {name}"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "goal.title"
+msgid "Les lieux sur la route de {name} passent devant"
+msgstr "I luoghi sulla strada per {name} vengono prima"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "goal.pill"
+msgid "🎯 Vers {name} · {km} km"
+msgstr "🎯 Verso {name} · {km} km"
+
+#. Lu par le lecteur d’écran (aria-label), invisible.
+msgctxt "goal.pill.aria"
+msgid "toucher pour la voir ou l’effacer"
+msgstr "tocca per vederla o cancellarla"
+
+msgctxt "goal.unnamed"
+msgid "ma destination"
+msgstr "la mia meta"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "goal.set"
+msgid "🎯 Destination : {name}. Charly favorise ce qui est sur ta route."
+msgstr "🎯 Meta: {name}. Charly favorisce ciò che è sulla tua strada."
+
+msgctxt "goal.cleared"
+msgid "Destination effacée"
+msgstr "Meta cancellata"
+
+msgctxt "goal.kicker"
+msgid "🎯 MA DESTINATION"
+msgstr "🎯 LA MIA META"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "goal.lead"
+msgid "À {km} km à vol d’oiseau."
+msgstr "A {km} km in linea d’aria."
+
+msgctxt "goal.lead.noKm"
+msgid "Touche Ma position pour voir la distance."
+msgstr "Tocca La mia posizione per vedere la distanza."
+
+msgctxt "goal.how"
+msgid "Dormir, Bouger, Je dois partir, le départ de nuit et Eau favorisent ce qui te rapproche de ta destination, sans écarter le reste. Elle s’efface toute seule à l’arrivée (moins d’1 km, ou 📍 J’y suis)."
+msgstr "Dormire, Muoversi, Devo partire, la partenza di notte e Acqua favoriscono ciò che ti avvicina alla meta, senza escludere il resto. Si cancella da sola all’arrivo (meno di 1 km, o 📍 Sono qui)."
+
+msgctxt "goal.clear"
+msgid "Effacer la destination"
+msgstr "Cancella la meta"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "net.offline"
+msgid "📴 Hors ligne · prévisions du {when}"
+msgstr "📴 Offline · previsioni delle {when}"
+
+msgctxt "net.offline.none"
+msgid "📴 Hors ligne"
+msgstr "📴 Offline"
+
+#. Variables entre accolades ({n}, {nom}…) : à garder telles quelles.
+msgctxt "net.unreachable"
+msgid "⚠️ Météo injoignable · prévisions du {when}"
+msgstr "⚠️ Meteo non raggiungibile · previsioni delle {when}"
+
+msgctxt "net.unreachable.none"
+msgid "⚠️ Météo injoignable"
+msgstr "⚠️ Meteo non raggiungibile"
+
+msgctxt "net.more"
+msgid "toucher pour savoir ce qui marche"
+msgstr "tocca per sapere cosa funziona"
+
+msgctxt "net.back"
+msgid "Réseau retrouvé · mise à jour de la météo"
+msgstr "Rete ritrovata · aggiornamento del meteo"
+
+msgctxt "net.kicker"
+msgid "FONCTIONNEMENT HORS LIGNE"
+msgstr "FUNZIONAMENTO OFFLINE"
+
+msgctxt "net.title.off"
+msgid "Pas de réseau : Charly continue avec ce qu’il a gardé."
+msgstr "Niente rete: Charly continua con ciò che ha salvato."
+
+msgctxt "net.title.unreachable"
+msgid "Le serveur météo ne répond pas : Charly continue avec ce qu’il a gardé."
+msgstr "Il server meteo non risponde: Charly continua con ciò che ha salvato."
+
+msgctxt "net.lead.off"
+msgid "Les prévisions affichées sont les dernières enregistrées. Elles se mettront à jour toutes seules au retour du réseau."
+msgstr "Le previsioni mostrate sono le ultime salvate. Si aggiorneranno da sole al ritorno della rete."
+
+msgctxt "net.lead.unreachable"
+msgid "Ton téléphone a du réseau, mais la météo ne répond pas (réseau faible ou serveur saturé). Charly réessaie tout seul."
+msgstr "Il telefono ha rete, ma il meteo non risponde (rete debole o server saturo). Charly riprova da solo."
+
+msgctxt "net.works"
+msgid "Ce qui marche sans réseau"
+msgstr "Cosa funziona senza rete"
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "net.works.forecasts"
+msgid "<b>Les prévisions enregistrées</b> de tes spots (7 jours, Plus › Alertes › Hors connexion)."
+msgstr "<b>Le previsioni salvate</b> dei tuoi spot (7 giorni, Altro › Allerte e offline)."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "net.works.seen"
+msgid "<b>La météo des lieux déjà consultés</b> : tes spots ouverts, affichés sur la carte ou dans Mes spots."
+msgstr "<b>Il meteo dei luoghi già consultati</b>: i tuoi spot aperti, mostrati sulla mappa o in I miei spot."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "net.works.water"
+msgid "<b>Les points d’eau enregistrés</b> autour de tes spots."
+msgstr "<b>I punti acqua salvati</b> intorno ai tuoi spot."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "net.works.night"
+msgid "<b>Partir de nuit</b> : le lieu de nuit le plus proche."
+msgstr "<b>Partire di notte</b>: il posto per la notte più vicino."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "net.works.map"
+msgid "<b>La carte</b>, simplifiée si le fond n’est pas en mémoire."
+msgstr "<b>La mappa</b>, semplificata se lo sfondo non è in memoria."
+
+msgctxt "net.not"
+msgid "Ce qui attend le réseau"
+msgstr "Cosa aspetta la rete"
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "net.not.search"
+msgid "<b>Chercher</b> une ville ou une adresse."
+msgstr "<b>Cercare</b> una città o un indirizzo."
+
+#. Balises HTML (<b>, <a href=…>, <br>) : à garder, seul le texte se traduit.
+msgctxt "net.not.new"
+msgid "<b>La météo d’un lieu</b> jamais consulté."
+msgstr "<b>Il meteo di un luogo</b> mai consultato."
+
+msgctxt "net.download"
+msgid "📥 Enregistrer pour le hors ligne"
+msgstr "📥 Salva per l’offline"
+
 msgctxt "nightIntro.kicker"
 msgid "PARTIR DE NUIT"
 msgstr "PARTIRE DI NOTTE"
