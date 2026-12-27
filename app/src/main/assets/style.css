@@ -8344,3 +8344,19 @@ body.fab-nav
 body.fab-nav #compareDialog .spot-head {
   padding-bottom: 6px;
 }
+/* Retour du test : card agrandie, les boutons de la carte (calques, mes spots, ma position) ne se tassent plus
+   contre la recherche : ils se rangent en ligne dans la bande du bas, à côté de la goutte (en miroir si gaucher). */
+body.fab-nav[data-sheet='detail'] .tools,
+body.fab-nav:is([data-night], [data-tab='night'], [data-tab='water'], [data-tab='move']) .tools {
+  display: grid;
+  top: auto;
+  bottom: calc(18px + var(--safe-b));
+  right: 96px;
+  left: auto;
+  grid-auto-flow: column;
+  gap: 10px;
+}
+body.fab-nav.fab-left[data-sheet='detail'] .tools,
+body.fab-nav.fab-left:is([data-night], [data-tab='night'], [data-tab='water'], [data-tab='move']) .tools {
+  right: 12px;
+}

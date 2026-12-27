@@ -15,20 +15,32 @@
     { tab: 'water', id: 'waterTab', label: 'nav.water', color: '#2386d1', badge: '💧' },
     { tab: 'more', id: 'menuOpen', label: 'nav.more', color: '#5b6b80' }
   ];
-  document.body.classList.add('fab-nav');
-  const root = h('div', 'jfab');
-  root.id = 'jellyFab';
+  document.body.classList.add('fab-nav'); // déjà dans la page (index.html) : rien ne clignote au lancement
+  // La goutte est déjà dans la page ; on la crée seulement si elle manque.
+  let root = $('jellyFab'),
+    main = $('jellyFabMain');
+  if (!root) {
+    root = h('div', 'jfab');
+    root.id = 'jellyFab';
+    document.body.append(root);
+  }
+  if (!main) {
+    main = h('button', 'jfab-main');
+    main.type = 'button';
+    main.id = 'jellyFabMain';
+    main.setAttribute('aria-expanded', 'false');
+    // La boussole de Bouger, reprise du bouton d'origine (jour et nuit).
+    main.innerHTML = $('compareOpen').querySelector('.nav-move-bubble').innerHTML;
+    root.append(main);
+  }
   const goo = h('span', 'jfab-goo');
   goo.setAttribute('aria-hidden', 'true');
-  const main = h('button', 'jfab-main');
-  main.type = 'button';
-  main.id = 'jellyFabMain';
-  main.setAttribute('aria-expanded', 'false');
-  // La boussole de Bouger, reprise du bouton d'origine (jour et nuit).
-  main.innerHTML = $('compareOpen').querySelector('.nav-move-bubble').innerHTML;
-  const badge = h('span', 'jfab-badge');
-  badge.setAttribute('aria-hidden', 'true');
-  main.append(badge);
+  let badge = main.querySelector('.jfab-badge');
+  if (!badge) {
+    badge = h('span', 'jfab-badge');
+    badge.setAttribute('aria-hidden', 'true');
+    main.append(badge);
+  }
   // En éventail, de la gauche (180°) jusqu'au-dessus (270°) ; en miroir pour les gauchers.
   const place = (el, i) => {
     const a = ((180 + i * 30) * Math.PI) / 180;
@@ -60,8 +72,8 @@
   goo.append(mainBlob);
   const scrim = h('div', 'jfab-scrim');
   scrim.setAttribute('aria-hidden', 'true');
-  root.append(goo, ...bubbles, main);
-  document.body.append(scrim, root);
+  root.prepend(goo, ...bubbles); // sous la goutte
+  root.before(scrim);
 
   let open = false;
   function jelly() {
