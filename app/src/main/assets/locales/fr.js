@@ -217,6 +217,8 @@ CharlyI18n.add('fr', {
   'learn.seasonCount': '{season} {n} choix, autour de {t}°',
   'tastes.bySeason': 'Selon la saison (en ce moment : {season})',
   'tastes.oneTemp': 'Une seule température',
+  'dock.spots': '⭐ Spots',
+  'dock.addHere': '➕ Spot ici',
   'goal.btn': '🎯 J’y vais',
   'goal.btn.on': '🎯 Ma destination ✓',
   'goal.chip': '🎯 Vers {name}',

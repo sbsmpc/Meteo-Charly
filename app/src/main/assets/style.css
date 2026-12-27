@@ -8067,3 +8067,262 @@ body[data-sheet='compact'] .place .visit-last b::before {
   color: #fff;
   border-color: #1f6f4a;
 }
+
+/* ---------- #233 : îlots flottants translucides et dock contextuel ---------- */
+:root {
+  --bar-h: 68px;
+  --dock-h: 54px;
+}
+@media (max-height: 520px) {
+  :root {
+    --bar-h: 49px;
+  }
+}
+body.has-dock {
+  --nav-h: calc(var(--bar-h) + var(--dock-h));
+}
+/* La barre ne peint plus de fond : deux îlots flottent sur la carte (les quatre onglets, puis « Plus »). */
+.bottom-nav.tabs {
+  height: calc(var(--bar-h) + var(--safe-b));
+  padding: 4px 10px calc(8px + var(--safe-b));
+  grid-template-columns: repeat(4, 1fr) 60px;
+  column-gap: 8px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  touch-action: pan-y; /* le glissé horizontal est pour nous */
+}
+.bottom-nav.tabs::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  bottom: calc(8px + var(--safe-b));
+  left: 10px;
+  right: 78px; /* 60 px d'îlot « Plus » + 8 px d'écart + 10 px de marge */
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: 0 8px 24px rgba(22, 62, 101, 0.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+.bottom-nav.tabs .nav-more,
+:root[data-theme='dark'] .bottom-nav.tabs .nav-more {
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: 0 8px 24px rgba(22, 62, 101, 0.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+.bottom-nav.tabs.swiped-left::before {
+  animation: island-nudge-left 0.28s ease-out;
+}
+.bottom-nav.tabs.swiped-right::before {
+  animation: island-nudge-right 0.28s ease-out;
+}
+@keyframes island-nudge-left {
+  40% {
+    transform: translateX(-6px);
+  }
+}
+@keyframes island-nudge-right {
+  40% {
+    transform: translateX(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav.tabs::before {
+    animation: none !important;
+  }
+}
+@media (min-width: 760px) {
+  .bottom-nav.tabs::before {
+    left: 20%;
+    right: calc(20% + 68px);
+  }
+}
+/* Le dock : un petit îlot centré juste au-dessus, propre à l'onglet. */
+.context-dock {
+  position: fixed;
+  z-index: 7;
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--bar-h) + var(--safe-b) + 16px);
+  height: calc(var(--dock-h) - 18px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.context-dock[hidden] {
+  display: none;
+}
+.context-dock-actions {
+  display: flex;
+  gap: 6px;
+}
+.context-dock-actions:empty {
+  display: none;
+}
+.context-dock :is(.dock-chip, .goal-pill) {
+  pointer-events: auto;
+  margin: 0;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font: 650 13px/1 inherit;
+  font-family: inherit;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(22, 62, 101, 0.16);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+.context-dock .dock-chip {
+  background: color-mix(in srgb, var(--card) 76%, transparent);
+  color: var(--ink, #183b3d);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.context-dock .dock-chip[aria-pressed='true'] {
+  background: var(--teal, #0f766e);
+  border-color: var(--teal, #0f766e);
+  color: #fff;
+}
+.context-dock .goal-pill {
+  background: color-mix(in srgb, #1f6f4a 88%, transparent);
+  max-width: 62vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.typing .context-dock {
+  visibility: hidden;
+}
+
+/* ---------- #233 : Liquid Metaball & Jelly Morphing ---------- */
+/* La goutte (metaball) : un calque filtré « goo » sous les boutons. La goutte de l'onglet actif et un disque
+   derrière la pastille Bouger fusionnent quand ils se rapprochent, comme deux gouttes de mercure. */
+.nav-goo-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.bottom-nav.tabs > button {
+  z-index: 1;
+}
+.nav-goo {
+  position: absolute;
+  inset: 4px 10px calc(8px + var(--safe-b)) 10px;
+  right: 78px;
+  z-index: 0;
+  pointer-events: none;
+  filter: url(#charlyGoo);
+}
+.nav-blob,
+.nav-goo-fab {
+  position: absolute;
+  top: 50%;
+  display: block;
+  background: var(--teal-soft, #d9f1ee);
+}
+.nav-blob {
+  left: calc(var(--blob-x, 40px) - 10px);
+  width: var(--blob-w, 60px);
+  height: 44px;
+  margin: -22px 0 0 calc(var(--blob-w, 60px) / -2);
+  border-radius: 22px;
+  transition:
+    left 0.55s cubic-bezier(0.45, 1.6, 0.4, 1),
+    width 0.3s ease;
+}
+.nav-goo-fab {
+  left: calc(var(--fab-x, 50%) - 10px);
+  width: 40px;
+  height: 40px;
+  margin: -34px 0 0 -20px;
+  border-radius: 50%;
+}
+/* Sur Bouger, la goutte se fond dans la pastille ; ailleurs, le disque reste caché sous la pastille. */
+.bottom-nav.tabs[data-active='move'] .nav-blob {
+  height: 40px;
+  margin-top: -26px;
+}
+:root[data-theme='dark'] :is(.nav-blob, .nav-goo-fab) {
+  background: #2b3a55;
+}
+.nav-blob.jelly {
+  animation: blob-jelly 0.6s cubic-bezier(0.3, 0.7, 0.4, 1.2);
+}
+@keyframes blob-jelly {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(1.45, 0.72);
+  }
+  50% {
+    transform: scale(0.86, 1.14);
+  }
+  72% {
+    transform: scale(1.07, 0.95);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+/* Jelly : chaque toucher fait trembler le bouton ; la pastille Bouger et l'îlot « Plus » se déforment. */
+.bottom-nav.tabs button.wobble svg,
+.bottom-nav.tabs button.wobble .nav-move-bubble {
+  animation: jelly-press 0.5s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+.bottom-nav.tabs .nav-more.wobble {
+  animation: jelly-press 0.5s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+@keyframes jelly-press {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.18, 0.84);
+  }
+  55% {
+    transform: scale(0.9, 1.1);
+  }
+  78% {
+    transform: scale(1.04, 0.97);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.bottom-nav.tabs button:active svg {
+  transform: scale(0.9);
+  transition: transform 0.12s;
+}
+.bottom-nav.tabs .nav-more[aria-expanded='true'] {
+  border-radius: 18px 18px 26px 26px;
+  transform: scaleY(1.04);
+  transition:
+    border-radius 0.35s cubic-bezier(0.45, 1.6, 0.4, 1),
+    transform 0.35s cubic-bezier(0.45, 1.6, 0.4, 1);
+}
+@media (min-width: 760px) {
+  .nav-goo {
+    left: 20%;
+    right: calc(20% + 68px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-blob,
+  .bottom-nav.tabs .nav-more {
+    transition: none !important;
+  }
+  .nav-blob.jelly,
+  .bottom-nav.tabs button.wobble svg,
+  .bottom-nav.tabs button.wobble .nav-move-bubble,
+  .bottom-nav.tabs .nav-more.wobble {
+    animation: none !important;
+  }
+}

@@ -192,6 +192,14 @@
     </div>
     <!-- 4.0 : une seule barre, un onglet = une réponse. 4.6 : cinq boutons, Bouger au centre, ☰ devenu « Plus ». -->
     <nav class="bottom-nav tabs" aria-label="Navigation principale" data-i18n-aria="nav.aria">
+      <!-- #233 : la goutte liquide (metaball) sous l'onglet actif, qui fusionne avec la pastille Bouger. -->
+      <svg class="nav-goo-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="charlyGoo" x="-20%" y="-60%" width="140%" height="220%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+        </filter>
+      </svg>
+      <span class="nav-goo" aria-hidden="true"><i class="nav-blob"></i><i class="nav-goo-fab"></i></span>
       <button id="exploreNav" type="button" data-tab="weather" aria-current="page">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
@@ -257,6 +265,10 @@
         ><span data-i18n="nav.more">Plus</span>
       </button>
     </nav>
+    <!-- #233 : le dock contextuel, au-dessus des îlots : 1 à 3 raccourcis de l'onglet, et la destination. -->
+    <div id="contextDock" class="context-dock" hidden>
+      <div id="contextDockActions" class="context-dock-actions"></div>
+    </div>
     <div id="status" role="status" aria-live="polite" data-i18n="ui.status">Chargement de la carte…</div>
     <!-- #143 : « Sur la carte » depuis Ajouter un spot : une cible au centre, la carte glisse dessous. -->
     <div id="spotPicker" class="spot-picker" hidden>
