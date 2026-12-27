@@ -8106,8 +8106,11 @@ body.fab-nav:not([data-sheet='detail']) .tools {
   bottom: calc(var(--sheet-h) + var(--safe-b) + 28px);
 }
 /* Dormir, Bouger et Eau : des cards aussi, posées au-dessus de la goutte. */
-body.fab-nav .night-panel {
-  border-radius: 24px;
+/* Retour du test : de vraies cards, arrondies aux quatre coins (le bas de Bouger restait carré). */
+body.fab-nav :is(.night-panel, #compareDialog[open]) {
+  border-radius: 26px;
+  bottom: calc(var(--nav-h) + var(--safe-b) - 4px);
+  box-shadow: 0 12px 32px rgba(16, 30, 60, 0.24);
 }
 body.fab-nav :is(.night-panel, #compareDialog) {
   left: 10px;
