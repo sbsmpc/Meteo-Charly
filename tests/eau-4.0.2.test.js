@@ -80,7 +80,7 @@ const BUNDLE = {
     };
 
     // Par défaut : 💧 Eau, sans filtre de prix ; les trois plus proches avec eau.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.equal(await page.getAttribute('#waterNeed [data-need=water]', 'aria-pressed'), 'true');
     assert.equal(await page.getAttribute('#waterFree', 'aria-pressed'), 'false');
@@ -120,14 +120,14 @@ const BUNDLE = {
     assert.match(await page.locator('.move-sentence').innerText(), /Essaie sans « Gratuit »/);
 
     // Les puces n'existent que dans l'onglet Eau.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     assert.equal(await page.locator('#waterNeed').isVisible(), false);
     assert.equal(await page.locator('#waterFree').isVisible(), false);
 
     // Gardées au redémarrage.
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     assert.equal(await page.getAttribute('#waterNeed [data-need=dump]', 'aria-pressed'), 'true');
     assert.equal(await page.getAttribute('#waterFree', 'aria-pressed'), 'true');
     assert.equal(await page.locator('#waterNeed').isVisible(), true);

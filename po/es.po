@@ -873,6 +873,14 @@ msgctxt "fab.open"
 msgid "Bouger, Météo, Dormir, Eau, Plus"
 msgstr "Moverse, Tiempo, Dormir, Agua, Más"
 
+msgctxt "settings.fabLeft"
+msgid "Bouton à gauche"
+msgstr "Botón a la izquierda"
+
+msgctxt "settings.fabLeft.note"
+msgid "Cette option place le bouton en bas à gauche"
+msgstr "Esta opción coloca el botón abajo a la izquierda"
+
 msgctxt "goal.btn"
 msgid "🎯 J’y vais"
 msgstr "🎯 Voy allí"

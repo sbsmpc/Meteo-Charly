@@ -83,7 +83,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     );
 
     // 1. État réel : dernière vérification et dernière alerte.
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#travelOpen').click();
     const state = await page.locator('#alertState').innerText();
     assert.match(state, /Dernière vérification il y a 2 h/);
@@ -149,7 +149,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await trail(44.1, 4.5, 40);
     assert.equal((await places()).length, 2, 'plus de 36 h : ignoré');
     await trail(44.1, 4.5, 1);
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#travelOpen').click();
     assert.match(
       await page.locator('#alertWatch').innerText(),

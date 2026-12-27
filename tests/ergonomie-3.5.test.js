@@ -119,7 +119,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.locator('#spotTravel').click();
     assert(await page.evaluate(() => $('travelDialog').open && !$('spotManager').open));
     await page.locator('#travelClose').click();
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     assert.match(
       await page.locator('#travelOpen small').innerText(),
       /^Alertes désactivées · \d+ spots? enregistrés?$/

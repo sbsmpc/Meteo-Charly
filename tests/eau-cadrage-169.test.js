@@ -63,7 +63,7 @@ const BUNDLE = {
       });
 
     // Panneau grand ouvert : la carte dézoome et les trois gouttes sont visibles au-dessus du panneau.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     await settle();
     assert.equal(await page.evaluate(() => Charly.move.reduced), false);
     assert.deepEqual(await visible(), [true, true, true], 'panneau ouvert : les 3 gouttes visibles');

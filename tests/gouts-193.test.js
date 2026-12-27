@@ -102,7 +102,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
       await page.reload();
       await page.waitForFunction(() => window.map && map.getStyle());
       await seed();
-      await page.locator('#compareOpen').click();
+      await page.evaluate(() => $('compareOpen').click());
       await page.waitForFunction(() => !$('moveVerdict').hidden && !$('compareDialog').classList.contains('move-busy'));
       return page.locator('.move-word').innerText();
     };

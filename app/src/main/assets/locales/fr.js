@@ -218,6 +218,8 @@ CharlyI18n.add('fr', {
   'tastes.bySeason': 'Selon la saison (en ce moment : {season})',
   'tastes.oneTemp': 'Une seule température',
   'fab.open': 'Bouger, Météo, Dormir, Eau, Plus',
+  'settings.fabLeft': 'Bouton à gauche',
+  'settings.fabLeft.note': 'Cette option place le bouton en bas à gauche',
   'goal.btn': '🎯 J’y vais',
   'goal.btn.on': '🎯 Ma destination ✓',
   'goal.chip': '🎯 Vers {name}',

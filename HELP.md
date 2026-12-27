@@ -4,7 +4,7 @@ Météo Charly répond aux questions du voyage en van : quel temps va-t-il faire
 
 ## 🚀 Premiers pas {#premiers-pas}
 
-![La carte et la barre du bas](aide/carte.jpg)
+![La carte et la goutte Bouger](aide/carte.jpg)
 
 Au premier lancement, Charly te demande ta position. Touche **« Autoriser la localisation »**, puis **« Lorsque vous utilisez l'appli »** quand Android te pose la question. Sans ta position, l'app marche quand même, mais elle ne peut pas te dire ce qu'il y a autour de toi.
 
@@ -13,10 +13,8 @@ L'écran se lit de haut en bas :
 - **La barre de recherche**, en haut : tape une ville, une adresse, le nom d'un de tes spots ou des coordonnées GPS. Elle cherche aussi [autour d'un lieu](#autour).
 - **La carte**, au milieu : déplace-la avec un doigt, zoome en écartant deux doigts.
 - **Les boutons ronds** à droite de la carte : les calques, afficher ou masquer tes spots, et **◎ Ma position**.
-- **Le panneau** blanc, en bas : les prévisions ou les réponses de Charly.
-- **La barre du bas**, toujours visible : **Météo**, **Dormir**, **Bouger** (la grosse pastille au centre), **Eau** et **Plus**. Chaque onglet répond à une question ; l'onglet actif colore son icône (soleil, lune, goutte). **Plus** ouvre le menu : ton véhicule, ton solaire, l'aide, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** (un van phares allumés) et propose tout de suite un lieu de nuit.
-  **Glisse le doigt** vers la gauche ou la droite sur la barre pour passer d'un onglet à l'autre. Juste au-dessus, un petit **dock** rappelle ta destination si tu en as choisi une.
-- **En carte plein écran** (touche **Météo** une 2e fois), la barre se fond en une seule goutte **Bouger** en bas à droite. Touche-la : **Météo**, **Dormir**, **Eau** et **Plus** en jaillissent en bulles. Retouche la goutte pour Bouger, ou touche ailleurs pour les rentrer.
+- **La card**, en bas : les prévisions ou les réponses de Charly. Glisse-la vers le haut (ou touche sa poignée) pour l'agrandir.
+- **La goutte Bouger**, ronde, en bas à droite : c'est tout le menu. **Touche-la** : **Météo**, **Dormir**, **Eau** et **Plus** en jaillissent en bulles. **Retouche la goutte, ou maintiens-la**, pour **Bouger**. Une petite pastille (☀️, 🌙 ou 💧) dit sur quel onglet tu es. **Plus** ouvre le menu : ton véhicule, ton solaire, l'aide, les réglages. De 21 h à 6 h, **Bouger** devient **Partir** et propose tout de suite un lieu de nuit. Gaucher ? **Plus › Réglages › Bouton à gauche** place la goutte en bas à gauche, et la card passe à droite.
 - **🎯 J'y vais** : sur la fiche d'un lieu (spot, aire, point d'eau, recherche), ce bouton fixe ta **destination**, à vol d'oiseau. Dormir, Bouger, Je dois partir, le départ de nuit et Eau favorisent alors ce qui te rapproche, sans écarter le reste. La pastille **🎯 Vers…** la rappelle (touche-la pour la voir ou l'effacer) ; elle s'efface seule à l'arrivée (moins d'1 km, ou 📍 J'y suis).
 - **📴 Hors ligne** : sans réseau, ou si le serveur météo ne répond pas, une pastille sous la recherche le dit, avec l'heure des prévisions affichées. Touche-la pour voir ce qui marche sans réseau.
 
@@ -52,7 +50,7 @@ Dans les prévisions détaillées :
 - **Le curseur Heure** : fais-le glisser pour voir la carte et la fiche à une autre heure.
 - **Maintenant** ramène à l'heure actuelle.
 
-> 💡 Touche de nouveau **Météo** dans la barre du bas pour fermer la fiche et revoir toute la carte.
+> 💡 Touche de nouveau **Météo** (dans les bulles de la goutte) pour fermer la fiche et revoir toute la carte.
 
 ## 🗺️ Les calques de la carte {#calques}
 
@@ -87,7 +85,7 @@ Chaque panneau (prévisions, Dormir, Eau, Bouger) a trois tailles : **réduit** 
 
 - **Glisse** la petite barre grise, en haut du panneau, vers le haut pour l'agrandir, vers le bas pour le réduire.
 - Ou **touche le titre** d'un panneau réduit pour l'agrandir.
-- Ou touche de nouveau l'onglet de la barre du bas.
+- Ou touche de nouveau l'onglet dans les bulles de la goutte.
 
 > 💡 Même réduit, le panneau garde l'essentiel : dans Eau, tu bascules entre Eau et Vidange ; dans Bouger, « Je dois partir » reste là.
 
@@ -141,7 +139,7 @@ Le **⋯** du haut regroupe le reste : **importer** ou **exporter un fichier GPX
 
 ![Dormir : le podium de la nuit](aide/dormir.jpg)
 
-Touche **Dormir** dans la barre du bas. Charly cherche les aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et te propose **un podium de trois**.
+Touche la goutte, puis **Dormir**. Charly cherche les aires, campings et parkings autorisés autour de toi, lit la météo de la nuit (rafales, pluie, froid, soleil au réveil) et te propose **un podium de trois**.
 
 - Choisis **Ce soir** ou **Demain soir**, et la distance : **30**, **60** ou **120 km**.
 - **Gratuit seulement** écarte les lieux payants.
@@ -154,7 +152,7 @@ Touche **Dormir** dans la barre du bas. Charly cherche les aires, campings et pa
 
 ![Eau : les points les plus proches](aide/eau.jpg)
 
-Touche **Eau** dans la barre du bas. Charly montre **les trois points d'eau les plus proches**, numérotés 💧1, 💧2, 💧3 sur la carte et dans le panneau.
+Touche la goutte, puis **Eau**. Charly montre **les trois points d'eau les plus proches**, numérotés 💧1, 💧2, 💧3 sur la carte et dans le panneau.
 
 - **💧 Eau** ou **♻️ Vidange** : choisis ce que tu cherches.
 - **Gratuit** n'affiche que les points gratuits.

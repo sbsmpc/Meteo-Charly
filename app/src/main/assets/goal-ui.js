@@ -9,7 +9,7 @@
   pill.type = 'button';
   pill.id = 'goalPill';
   pill.hidden = true;
-  ($('contextDock') || document.querySelector('header.top'))?.append(pill); // #233 : dans le dock contextuel
+  document.querySelector('header.top')?.append(pill);
   let dlg = null;
 
   const here = () => {
@@ -90,10 +90,7 @@
     b.setAttribute('aria-pressed', String(on));
     return b;
   }
-  document.addEventListener('charly-goal', () => {
-    render();
-    Charly.dock?.render();
-  });
+  document.addEventListener('charly-goal', render);
   setInterval(render, 60e3); // la distance suit la position
   Charly.goal = { button, render, info };
   render();

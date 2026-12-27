@@ -6,7 +6,7 @@ Météo Charly answers the questions of van life: what will the weather be, wher
 
 ## 🚀 Getting started {#premiers-pas}
 
-![The map and the bottom bar](aide/carte.jpg)
+![The map and the Bouger drop](aide/carte.jpg)
 
 On first launch, Charly asks for your location. Tap **« Autoriser la localisation »** (allow location), then **"While using the app"** when Android asks. Without your location the app still works, but it can't tell you what is around you.
 
@@ -16,9 +16,8 @@ The screen reads from top to bottom:
 - **The map**, in the middle: move it with one finger, zoom by spreading two fingers.
 - **The round buttons** on the right of the map: layers, show or hide your spots, and **◎ My location**.
 - **The white panel** at the bottom: the forecast or Charly's answers.
-- **The bottom bar**, always visible: **Météo** (weather), **Dormir** (sleep), **Bouger** (move, the big round button in the middle), **Eau** (water) and **Plus** (more). Each tab answers one question; the active tab colours its icon (sun, moon, drop). **Plus** opens the menu: your van, your solar setup, help, settings. From 9 pm to 6 am, **Bouger** becomes **Partir** (leave, a van with its headlights on) and suggests a place to sleep straight away.
-  **Swipe** left or right on the bar to move between tabs. Just above it, a small **dock** shows your destination if you picked one.
-- **Full-screen map** (tap **Météo** a second time): the bar melts into a single **Bouger** drop at the bottom right. Tap it and **Météo**, **Dormir**, **Eau** and **Plus** burst out as bubbles. Tap the drop again to move on, or tap elsewhere to tuck them away.
+- **The card**, at the bottom: the forecasts or Charly's answers. Swipe it up (or tap its handle) to enlarge it.
+- **The Bouger drop**, round, at the bottom right: it is the whole menu. **Tap it**: **Météo** (weather), **Dormir** (sleep), **Eau** (water) and **Plus** (more) burst out as bubbles. **Tap the drop again, or hold it**, for **Bouger** (move). A small badge (☀️, 🌙 or 💧) shows which tab you are on. **Plus** opens the menu: your van, your solar setup, help, settings. From 9 pm to 6 am, **Bouger** becomes **Partir** (leave) and suggests a place to sleep straight away. Left-handed? **Plus › Réglages › Button on the left** puts the drop at the bottom left, and the card moves to the right.
 - **🎯 Heading there**: on a place card (spot, area, water point, search), this button sets your **destination**, as the crow flies. Sleep, Bouger, I have to leave, leaving at night and Water then favour what brings you closer, without ruling out the rest. The **🎯 To…** pill reminds you (tap it to see or clear it); it clears itself when you arrive (under 1 km, or 📍 I'm here).
 - **📴 Offline**: with no network, or when the weather server doesn't answer, a pill under the search bar says so, with the time of the forecasts shown. Tap it to see what works without a network.
 
@@ -54,7 +53,7 @@ In the detailed forecast:
 - **The Heure (hour) slider**: drag it to see the map and the card at another time.
 - **Maintenant** (now) brings you back to the current time.
 
-> 💡 Tap **Météo** again in the bottom bar to close the card and see the whole map.
+> 💡 Tap **Météo** again (in the drop's bubbles) to close the card and see the whole map.
 
 ## 🗺️ Map layers {#calques}
 
@@ -89,7 +88,7 @@ Each panel (forecast, Dormir, Eau, Bouger) has three sizes: **small** to see the
 
 - **Slide** the small grey bar at the top of the panel up to expand it, down to shrink it.
 - Or **tap the title** of a small panel to expand it.
-- Or tap its tab in the bottom bar again.
+- Or tap its tab again in the drop's bubbles.
 
 > 💡 Even small, the panel keeps the essentials: in Eau you switch between water and dump station; in Bouger, "Je dois partir" (I must leave) stays there.
 
@@ -143,7 +142,7 @@ The **⋯** at the top holds the rest: **import** or **export a GPX file**, **sh
 
 ![Dormir: tonight's podium](aide/dormir.jpg)
 
-Tap **Dormir** in the bottom bar. Charly looks for motorhome areas, campsites and allowed car parks around you, reads tonight's weather (gusts, rain, cold, morning sun) and suggests **a podium of three**.
+Tap the drop, then **Dormir**. Charly looks for motorhome areas, campsites and allowed car parks around you, reads tonight's weather (gusts, rain, cold, morning sun) and suggests **a podium of three**.
 
 - Choose **Ce soir** (tonight) or **Demain soir** (tomorrow night), and the distance: **30**, **60** or **120 km**.
 - **Gratuit seulement** keeps free places only.
@@ -156,7 +155,7 @@ Tap **Dormir** in the bottom bar. Charly looks for motorhome areas, campsites an
 
 ![Eau: the nearest points](aide/eau.jpg)
 
-Tap **Eau** in the bottom bar. Charly shows **the three nearest water points**, numbered 💧1, 💧2, 💧3 on the map and in the panel.
+Tap the drop, then **Eau**. Charly shows **the three nearest water points**, numbered 💧1, 💧2, 💧3 on the map and in the panel.
 
 - **💧 Eau** (water) or **♻️ Vidange** (dump station): choose what you need.
 - **Gratuit** shows free points only.

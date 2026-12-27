@@ -199,6 +199,8 @@ CharlyI18n.add('de', {
   "tastes.bySeason": "Nach Jahreszeit (gerade: {season})",
   "tastes.oneTemp": "Eine Temperatur",
   "fab.open": "Weiter, Wetter, Schlafen, Wasser, Mehr",
+  "settings.fabLeft": "Knopf links",
+  "settings.fabLeft.note": "Diese Option setzt den Knopf nach unten links",
   "goal.btn": "🎯 Da will ich hin",
   "goal.btn.on": "🎯 Mein Ziel ✓",
   "goal.chip": "🎯 Nach {name}",

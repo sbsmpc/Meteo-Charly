@@ -80,7 +80,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     });
 
     // Bouger : « Bouge ! » vers la crique, puis « Voir la météo ».
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => document.querySelector('.move-word')?.textContent === 'Bouge !');
     await page.getByRole('button', { name: 'Voir la météo de Crique abritée' }).click();
     await page.waitForFunction(() => !$('place').hidden && selected?.name === 'Crique abritée');

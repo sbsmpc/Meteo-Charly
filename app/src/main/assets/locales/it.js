@@ -199,6 +199,8 @@ CharlyI18n.add('it', {
   "tastes.bySeason": "Secondo la stagione (ora: {season})",
   "tastes.oneTemp": "Una sola temperatura",
   "fab.open": "Muoversi, Meteo, Dormire, Acqua, Altro",
+  "settings.fabLeft": "Pulsante a sinistra",
+  "settings.fabLeft.note": "Questa opzione mette il pulsante in basso a sinistra",
   "goal.btn": "🎯 Ci vado",
   "goal.btn.on": "🎯 La mia meta ✓",
   "goal.chip": "🎯 Verso {name}",

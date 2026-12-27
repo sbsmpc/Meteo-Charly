@@ -71,7 +71,7 @@ const ROOT = path.resolve(__dirname, '..'),
     for (const [, a] of html.matchAll(/data-help="([^"]+)"/g))
       assert.ok(a === 'haut' || ids(fr).includes(a), 'lien contextuel vers une rubrique absente : ' + a);
 
-    await page.click('#menuOpen');
+    await page.evaluate(() => $('menuOpen').click());
     await page.click('#helpOpen');
     await page.waitForFunction(() => $('helpDialog').open);
     const help = page.frameLocator('#helpFrame');

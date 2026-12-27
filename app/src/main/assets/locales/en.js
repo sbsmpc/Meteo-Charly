@@ -199,6 +199,8 @@ CharlyI18n.add('en', {
   "tastes.bySeason": "By season (right now: {season})",
   "tastes.oneTemp": "One temperature",
   "fab.open": "Move on, Weather, Sleep, Water, More",
+  "settings.fabLeft": "Button on the left",
+  "settings.fabLeft.note": "This option puts the button at the bottom left",
   "goal.btn": "🎯 Heading there",
   "goal.btn.on": "🎯 My destination ✓",
   "goal.chip": "🎯 To {name}",

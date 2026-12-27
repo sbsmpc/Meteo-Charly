@@ -120,7 +120,7 @@ const OSM = {
     await page.evaluate(() => $('airesDialog').close());
 
     // Où dort-on : le parking reste proposé, avec l'avertissement ; l'aire dédiée n'en a pas.
-    await page.click('#nightOpen');
+    await page.evaluate(() => $('nightOpen').click());
     await page.waitForFunction(() => document.querySelectorAll('.night-card').length >= 2, null, { timeout: 20000 });
     const cards = await page.$$eval('.night-card', els =>
       els.map(e => ({

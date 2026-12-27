@@ -21,41 +21,7 @@
       if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     if (!switching) store.set('charly-tab', tab);
-    Charly.dock?.render();
-    blob();
   }
-  /* #233 : la goutte suit l'onglet actif ; en route, elle s'étire comme une gelée (jelly), puis rebondit. */
-  let blobX = null;
-  function blob() {
-    const el = bar.querySelector('.nav-blob'),
-      b = bar.querySelector('[data-tab][aria-current="page"]');
-    if (!el || !b) return;
-    const r = b.getBoundingClientRect(),
-      o = bar.getBoundingClientRect();
-    if (!r.width) return;
-    const x = r.left - o.left + r.width / 2;
-    bar.style.setProperty('--blob-x', x.toFixed(1) + 'px');
-    bar.style.setProperty('--blob-w', Math.min(r.width - 6, 64).toFixed(1) + 'px');
-    bar.dataset.active = tab;
-    const f = $('compareOpen').getBoundingClientRect();
-    if (f.width) bar.style.setProperty('--fab-x', (f.left - o.left + f.width / 2).toFixed(1) + 'px');
-    if (blobX != null && Math.abs(x - blobX) > 4) {
-      el.classList.remove('jelly');
-      void el.offsetWidth;
-      el.classList.add('jelly');
-    }
-    blobX = x;
-  }
-  addEventListener('resize', () => requestAnimationFrame(blob));
-  // Un toucher : le bouton tremble comme une gelée.
-  bar.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    b.classList.remove('wobble');
-    void b.offsetWidth;
-    b.classList.add('wobble');
-  });
-  bar.addEventListener('animationend', e => e.target.classList.remove('wobble', 'jelly'));
   function show(next) {
     switching = true;
     try {
@@ -89,65 +55,6 @@
       show(b.dataset.tab);
     };
   Charly.showTab = show;
-
-  /* #233 : glisser le doigt sur la barre change d'onglet (vers la gauche : l'onglet de droite). Le premier
-     changement fait exactement ce que fait le premier toucher (mêmes écrans d'accueil) : on « touche » l'onglet. */
-  const ORDER = [...bar.querySelectorAll('[data-tab]')];
-  let start = null,
-    swallow = 0;
-  bar.addEventListener(
-    'pointerdown',
-    e => {
-      start = e.isPrimary ? { x: e.clientX, y: e.clientY, t: Date.now() } : null;
-    },
-    { passive: true }
-  );
-  bar.addEventListener('pointercancel', () => (start = null));
-  function swipe(dx) {
-    const i = ORDER.findIndex(b => b.dataset.tab === tab),
-      next = ORDER[Math.max(0, Math.min(ORDER.length - 1, (i < 0 ? 0 : i) + (dx < 0 ? 1 : -1)))];
-    if (!next || next.dataset.tab === tab) return false;
-    next.click();
-    bar.classList.remove('swiped-left', 'swiped-right');
-    void bar.offsetWidth;
-    bar.classList.add(dx < 0 ? 'swiped-left' : 'swiped-right');
-    return true;
-  }
-  bar.addEventListener('pointerup', e => {
-    const s = start;
-    start = null;
-    if (!s) return;
-    const dx = e.clientX - s.x,
-      dy = e.clientY - s.y;
-    if (Math.abs(dx) < 45 || Math.abs(dx) < 1.5 * Math.abs(dy) || Date.now() - s.t > 800) return;
-    if (swipe(dx)) swallow = Date.now(); // le « clic » qui suit le glissé n'ouvre pas l'onglet de départ
-  });
-  window.addEventListener(
-    'click',
-    e => {
-      if (swallow && Date.now() - swallow < 450 && bar.contains(e.target) && e.isTrusted) {
-        swallow = 0;
-        e.stopImmediatePropagation();
-        e.preventDefault();
-      }
-    },
-    true
-  );
-  Charly.swipeTab = swipe;
-
-  /* #233 : le dock contextuel, un îlot au-dessus de la barre. Pour l'instant : la destination (🎯 J'y vais), sur
-     tous les onglets. Des raccourcis Spots / Spot ici ont été essayés : ils doublaient l'étoile de la recherche et
-     l'appui long, pour 54 px de carte en moins. #contextDockActions reste prêt pour de vrais raccourcis d'onglet. */
-  const dock = $('contextDock');
-  function renderDock() {
-    if (!dock) return;
-    const pill = $('goalPill'),
-      on = !!$('contextDockActions')?.children.length || (pill && !pill.hidden);
-    dock.hidden = !on;
-    document.body.classList.toggle('has-dock', on);
-    dock.dataset.tab = tab;
-  }
-  Charly.dock = { render: renderDock };
 
   // 4.6 : la nuit, Bouger devient « Partir » (van phares allumés) ; vérifié chaque minute.
   const nightHours = (d = new Date()) => d.getHours() >= 21 || d.getHours() < 6;

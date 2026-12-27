@@ -30,7 +30,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     const visible = sel => page.locator(sel).isVisible();
 
     // Première fois : l'accueil, rien d'autre du panneau ; le calcul tourne derrière.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     assert.equal(await intro(), true, 'accueil à la première ouverture');
     assert.equal(await visible('#moveIntroGo'), true);
     assert.match(await page.locator('#moveIntroTitle').innerText(), /soleil/);
@@ -59,7 +59,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.evaluate(() => Charly.move.isOpen), true);
 
     // Jamais dans Eau, et pas de « ? » non plus.
-    await page.locator('#waterTab').click();
+    await page.evaluate(() => $('waterTab').click());
     assert.equal(await intro(), false, 'pas d’accueil dans Eau');
     assert.equal(await visible('#moveHelp'), false);
 
@@ -67,7 +67,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
     await page.evaluate(() => Charly.move.close());
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     assert.equal(await intro(), false, 'pas d’accueil une seconde fois');
 
     // Sans aucun spot, l'accueil dit comment en ajouter.

@@ -8068,276 +8068,62 @@ body[data-sheet='compact'] .place .visit-last b::before {
   border-color: #1f6f4a;
 }
 
-/* ---------- #233 : îlots flottants translucides et dock contextuel ---------- */
-:root {
-  --bar-h: 64px; /* = --nav-h sans le dock (3.0 : 64 px) */
-  --dock-h: 54px;
-}
-body.has-dock:not(.typing) {
-  --nav-h: calc(var(--bar-h) + var(--dock-h));
-}
-/* La barre ne peint plus de fond : deux îlots flottent sur la carte (les quatre onglets, puis « Plus »). */
-.bottom-nav.tabs {
-  height: calc(var(--bar-h) + var(--safe-b));
-  padding: 4px 10px calc(8px + var(--safe-b));
-  grid-template-columns: repeat(4, 1fr) 60px;
-  column-gap: 8px;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  touch-action: pan-y; /* le glissé horizontal est pour nous */
-}
-.bottom-nav.tabs::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: 4px;
-  bottom: calc(8px + var(--safe-b));
-  left: 10px;
-  right: 78px; /* 60 px d'îlot « Plus » + 8 px d'écart + 10 px de marge */
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--card) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  box-shadow: 0 8px 24px rgba(22, 62, 101, 0.18);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
-}
-.bottom-nav.tabs .nav-more,
-:root[data-theme='dark'] .bottom-nav.tabs .nav-more {
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--card) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  box-shadow: 0 8px 24px rgba(22, 62, 101, 0.18);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
-}
-.bottom-nav.tabs.swiped-left::before {
-  animation: island-nudge-left 0.28s ease-out;
-}
-.bottom-nav.tabs.swiped-right::before {
-  animation: island-nudge-right 0.28s ease-out;
-}
-@keyframes island-nudge-left {
-  40% {
-    transform: translateX(-6px);
-  }
-}
-@keyframes island-nudge-right {
-  40% {
-    transform: translateX(6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bottom-nav.tabs::before {
-    animation: none !important;
-  }
-}
-@media (min-width: 760px) {
-  .bottom-nav.tabs::before {
-    left: 20%;
-    right: calc(20% + 68px);
-  }
-}
-/* Le dock : un petit îlot centré juste au-dessus, propre à l'onglet. */
-.context-dock {
-  position: fixed;
-  z-index: 7;
-  left: 10px;
-  right: 10px;
-  bottom: calc(var(--bar-h) + var(--safe-b) + 16px);
-  height: calc(var(--dock-h) - 18px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  pointer-events: none;
-}
-.context-dock[hidden] {
+/* ---------- #233 : la goutte Bouger seule, plus de barre (Jelly FAB) ---------- */
+/* La barre d'origine reste dans la page (ses boutons portent les onglets), mais ne s'affiche plus. */
+body.fab-nav .bottom-nav.tabs {
   display: none;
 }
-.context-dock-actions {
-  display: flex;
-  gap: 6px;
-}
-.context-dock-actions:empty {
-  display: none;
-}
-.context-dock :is(.dock-chip, .goal-pill) {
-  pointer-events: auto;
-  margin: 0;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 999px;
-  font: 650 13px/1 inherit;
-  font-family: inherit;
-  white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(22, 62, 101, 0.16);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-}
-.context-dock .dock-chip {
-  background: color-mix(in srgb, var(--card) 76%, transparent);
-  color: var(--ink, #183b3d);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-}
-.context-dock .dock-chip[aria-pressed='true'] {
-  background: var(--teal, #0f766e);
-  border-color: var(--teal, #0f766e);
-  color: #fff;
-}
-.context-dock .goal-pill {
-  background: color-mix(in srgb, #1f6f4a 88%, transparent);
-  max-width: 62vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-body.typing .context-dock {
-  visibility: hidden;
-}
-
-/* ---------- #233 : Liquid Metaball & Jelly Morphing ---------- */
-/* La goutte (metaball) : un calque filtré « goo » sous les boutons. La goutte de l'onglet actif et un disque
-   derrière la pastille Bouger fusionnent quand ils se rapprochent, comme deux gouttes de mercure. */
 .nav-goo-defs {
   position: absolute;
   width: 0;
   height: 0;
   overflow: hidden;
 }
-.bottom-nav.tabs > button {
-  z-index: 1;
+body.fab-nav {
+  --nav-h: 84px; /* la zone de la goutte : les panneaux ouverts (Dormir, Bouger, Eau) se posent au-dessus */
+  --fab-gap: 86px; /* largeur laissée à la goutte à côté de la card */
 }
-.nav-goo {
-  position: absolute;
-  inset: 4px 10px calc(8px + var(--safe-b)) 10px;
-  right: 78px;
-  z-index: 0;
-  pointer-events: none;
-  filter: url(#charlyGoo);
+/* Le panneau du bas devient une card flottante, à côté de la goutte ; agrandie, elle passe au-dessus. */
+body.fab-nav .sheet {
+  left: 10px;
+  right: var(--fab-gap);
+  bottom: calc(14px + var(--safe-b));
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(22, 62, 101, 0.22);
 }
-.nav-blob,
-.nav-goo-fab {
-  position: absolute;
-  top: 50%;
-  display: block;
-  background: var(--teal-soft, #d9f1ee);
+body.fab-nav[data-sheet='detail'] .sheet {
+  right: 10px;
+  bottom: calc(var(--nav-h) + var(--safe-b));
 }
-.nav-blob {
-  left: calc(var(--blob-x, 40px) - 10px);
-  width: var(--blob-w, 60px);
-  height: 44px;
-  margin: -22px 0 0 calc(var(--blob-w, 60px) / -2);
-  border-radius: 22px;
-  transition:
-    left 0.55s cubic-bezier(0.45, 1.6, 0.4, 1),
-    width 0.3s ease;
+body.fab-nav.fab-left .sheet {
+  left: var(--fab-gap);
+  right: 10px;
 }
-.nav-goo-fab {
-  left: calc(var(--fab-x, 50%) - 10px);
-  width: 40px;
-  height: 40px;
-  margin: -34px 0 0 -20px;
-  border-radius: 50%;
+body.fab-nav.fab-left[data-sheet='detail'] .sheet {
+  left: 10px;
 }
-/* Sur Bouger, la goutte se fond dans la pastille ; ailleurs, le disque reste caché sous la pastille. */
-.bottom-nav.tabs[data-active='move'] .nav-blob {
-  height: 40px;
-  margin-top: -26px;
+body.fab-nav:not([data-sheet='detail']) .tools {
+  bottom: calc(var(--sheet-h) + var(--safe-b) + 28px);
 }
-:root[data-theme='dark'] :is(.nav-blob, .nav-goo-fab) {
-  background: #2b3a55;
+/* Dormir, Bouger et Eau : des cards aussi, posées au-dessus de la goutte. */
+body.fab-nav .night-panel {
+  border-radius: 24px;
 }
-.nav-blob.jelly {
-  animation: blob-jelly 0.6s cubic-bezier(0.3, 0.7, 0.4, 1.2);
-}
-@keyframes blob-jelly {
-  0% {
-    transform: scale(1, 1);
-  }
-  25% {
-    transform: scale(1.45, 0.72);
-  }
-  50% {
-    transform: scale(0.86, 1.14);
-  }
-  72% {
-    transform: scale(1.07, 0.95);
-  }
-  100% {
-    transform: scale(1, 1);
-  }
-}
-/* Jelly : chaque toucher fait trembler le bouton ; la pastille Bouger et l'îlot « Plus » se déforment. */
-.bottom-nav.tabs button.wobble svg,
-.bottom-nav.tabs button.wobble .nav-move-bubble {
-  animation: jelly-press 0.5s cubic-bezier(0.3, 0.7, 0.4, 1.4);
-}
-.bottom-nav.tabs .nav-more.wobble {
-  animation: jelly-press 0.5s cubic-bezier(0.3, 0.7, 0.4, 1.4);
-}
-@keyframes jelly-press {
-  0% {
-    transform: scale(1, 1);
-  }
-  30% {
-    transform: scale(1.18, 0.84);
-  }
-  55% {
-    transform: scale(0.9, 1.1);
-  }
-  78% {
-    transform: scale(1.04, 0.97);
-  }
-  100% {
-    transform: scale(1, 1);
-  }
-}
-.bottom-nav.tabs button:active svg {
-  transform: scale(0.9);
-  transition: transform 0.12s;
-}
-.bottom-nav.tabs .nav-more[aria-expanded='true'] {
-  border-radius: 18px 18px 26px 26px;
-  transform: scaleY(1.04);
-  transition:
-    border-radius 0.35s cubic-bezier(0.45, 1.6, 0.4, 1),
-    transform 0.35s cubic-bezier(0.45, 1.6, 0.4, 1);
+body.fab-nav :is(.night-panel, #compareDialog) {
+  left: 10px;
+  right: 10px;
+  width: auto;
+  max-width: none;
+  box-shadow: 0 12px 32px rgba(22, 62, 101, 0.22);
 }
 @media (min-width: 760px) {
-  .nav-goo {
-    left: 20%;
-    right: calc(20% + 68px);
+  body.fab-nav .sheet {
+    right: auto;
+    width: min(430px, 46vw);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-blob,
-  .bottom-nav.tabs .nav-more {
-    transition: none !important;
+  body.fab-nav.fab-left .sheet {
+    left: var(--fab-gap);
   }
-  .nav-blob.jelly,
-  .bottom-nav.tabs button.wobble svg,
-  .bottom-nav.tabs button.wobble .nav-move-bubble,
-  .bottom-nav.tabs .nav-more.wobble {
-    animation: none !important;
-  }
-}
-
-/* ---------- #233 : la goutte FAB de la carte plein écran (Jelly FAB) ---------- */
-body.fab-mode {
-  --nav-h: 0px; /* plus de barre : la bande du bas descend, la goutte se pose à sa droite */
-}
-body.fab-mode .sheet {
-  right: 92px;
-  border-top-right-radius: 26px;
-}
-/* Bulles sorties : les outils de la carte s'effacent le temps du choix. */
-body.fab-open :is(.tools, .context-dock) {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-}
-body.fab-mode :is(.bottom-nav.tabs, .context-dock) {
-  display: none;
 }
 .jfab {
   position: fixed;
@@ -8347,31 +8133,58 @@ body.fab-mode :is(.bottom-nav.tabs, .context-dock) {
   width: 64px;
   height: 64px;
 }
-.jfab[hidden] {
+body.fab-left .jfab {
+  right: auto;
+  left: 16px;
+}
+body:is(.typing, .spot-picking) .jfab {
   display: none;
+}
+.jfab-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  background: rgba(15, 35, 55, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+body.fab-open .jfab-scrim {
+  opacity: 1;
 }
 .jfab-goo {
   position: absolute;
-  inset: -200px -20px -20px -200px;
+  inset: -220px -20px -20px -220px;
   pointer-events: none;
   filter: url(#charlyGoo);
 }
-/* Bulles posées en éventail, du côté gauche jusqu'au-dessus (la zone du pouce droit). */
+body.fab-left .jfab-goo {
+  inset: -220px -220px -20px -20px;
+}
+/* Les bulles, en éventail (vers la gauche et le haut ; en miroir pour les gauchers). */
 .jfab-blob,
 .jfab-item {
   --k: 0;
+  --sx: 1;
   position: absolute;
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  transform: translate(calc(var(--dx) * var(--k)), calc(var(--dy) * var(--k)));
+  transform: translate(calc(var(--dx) * var(--k) * var(--sx)), calc(var(--dy) * var(--k)));
   transition: transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1);
   transition-delay: calc(var(--i) * 45ms);
+}
+body.fab-left :is(.jfab-blob, .jfab-item) {
+  --sx: -1;
 }
 .jfab-blob {
   display: block;
   right: 26px;
   bottom: 26px;
+}
+body.fab-left .jfab-blob {
+  right: auto;
+  left: 26px;
 }
 .jfab-blob-main {
   width: 64px;
@@ -8380,6 +8193,10 @@ body.fab-mode :is(.bottom-nav.tabs, .context-dock) {
   bottom: 20px;
   background: linear-gradient(135deg, #b9467e, #f08a5d);
   transform: none;
+}
+body.fab-left .jfab-blob-main {
+  right: auto;
+  left: 20px;
 }
 .jfab-item {
   right: 6px;
@@ -8393,6 +8210,10 @@ body.fab-mode :is(.bottom-nav.tabs, .context-dock) {
   opacity: 0;
   pointer-events: none;
 }
+body.fab-left .jfab-item {
+  right: auto;
+  left: 6px;
+}
 .jfab-item svg {
   width: 24px;
   height: 24px;
@@ -8404,13 +8225,15 @@ body.fab-mode :is(.bottom-nav.tabs, .context-dock) {
   position: absolute;
   top: 100%;
   margin-top: 2px;
-  font: 750 11px/1 inherit;
+  font: 750 12px/1 inherit;
   font-family: inherit;
-  color: var(--ink, #183b3d);
-  text-shadow:
-    0 0 3px var(--card, #fff),
-    0 0 6px var(--card, #fff);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   white-space: nowrap;
+}
+.jfab-item[aria-current='page'] span {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
 }
 .jfab.open :is(.jfab-blob, .jfab-item):not(.jfab-blob-main) {
   --k: 1;
@@ -8432,6 +8255,8 @@ body.fab-mode :is(.bottom-nav.tabs, .context-dock) {
   display: grid;
   place-items: center;
   box-shadow: 0 10px 26px rgba(185, 70, 126, 0.35);
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 .jfab-main svg {
   width: 46px;
@@ -8444,7 +8269,66 @@ body.night-hours .jfab-main .nav-day {
 body.night-hours .jfab-main .nav-night {
   display: block;
 }
+/* La pastille de l'onglet actif (☀️ 🌙 💧), accrochée à la goutte. */
+.jfab-badge {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  box-shadow: 0 2px 8px rgba(22, 62, 101, 0.25);
+  font-size: 14px;
+  line-height: 1;
+}
+body.fab-left .jfab-badge {
+  left: auto;
+  right: -4px;
+}
+.jfab-badge[hidden] {
+  display: none;
+}
+/* Le maintien : un anneau se remplit autour de la goutte. */
+.jfab::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  pointer-events: none;
+}
+.jfab.holding::after {
+  border-color: rgba(185, 70, 126, 0.25);
+  border-top-color: #b9467e;
+  animation: fab-hold 0.45s linear forwards;
+}
+@keyframes fab-hold {
+  to {
+    transform: rotate(360deg);
+    border-color: #b9467e;
+  }
+}
 .jfab.jelly .jfab-main,
 .jfab.jelly .jfab-blob-main {
   animation: jelly-press 0.55s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+}
+@keyframes jelly-press {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.18, 0.84);
+  }
+  55% {
+    transform: scale(0.9, 1.1);
+  }
+  78% {
+    transform: scale(1.04, 0.97);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
 }

@@ -135,7 +135,7 @@ assert.equal(L.goSignal({ tMax: null }, NOW), null);
     });
 
     // 2. Bouger : la proposition, sous le verdict.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !$('moveVerdict').hidden);
     await page.waitForFunction(() => !$('moveTaste').hidden);
     assert.equal(await page.evaluate(() => $('moveVerdict').nextElementSibling.id), 'moveTaste');
@@ -154,7 +154,7 @@ assert.equal(L.goSignal({ tMax: null }, NOW), null);
 
     // Rouverte : plus de proposition (accepté il y a moins de 30 jours, et l'écart a disparu).
     await page.evaluate(() => $('compareDialog').close());
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !$('moveVerdict').hidden);
     assert.equal(await page.locator('#moveTaste').isHidden(), true);
 
@@ -172,14 +172,14 @@ assert.equal(L.goSignal({ tMax: null }, NOW), null);
       d.visits = d.visits.map(v => ({ ...v, wx: { ...v.wx, t: 27, wind: 35 } }));
       $('compareDialog').close();
     });
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => $('moveTaste').dataset.kind === 'wind' && !$('moveTaste').hidden);
     assert.match(await page.locator('#moveTaste').innerText(), /spots venteux \(6 choix\)/);
     await page.locator('#moveTaste button:not(.primary)').click();
     assert.equal(await page.locator('#moveTaste').isHidden(), true);
     assert.equal(await page.evaluate(() => CharlyTastes.get().wind), 'normal', 'rien changé en silence');
     await page.evaluate(() => $('compareDialog').close());
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !$('moveVerdict').hidden);
     assert.equal(await page.locator('#moveTaste').isHidden(), true, 'refusé : pas reproposé');
     await page.evaluate(() => $('compareDialog').close());

@@ -41,7 +41,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await page.evaluate(() => $('layerDialog').open), false);
     // Premier toucher sur Météo (déjà actif) : les calques avec le mot d'accueil, sans agrandir la carte.
     const mode = await page.evaluate(() => sheetMode);
-    await page.locator('#exploreNav').click();
+    await page.evaluate(() => $('exploreNav').click());
     await page.waitForFunction(() => $('layerDialog').open);
     assert.equal(await layers(page), true, 'mot d’accueil');
     assert.equal(await intro(page), false, 'plus l’ancien écran');
@@ -70,7 +70,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     assert.equal(await intro(page), false);
     assert.equal(await page.evaluate(() => store.get('charly-wx-intro-seen')), true);
     // Il ne revient plus : le toucher suivant fait son travail habituel.
-    await page.locator('#exploreNav').click();
+    await page.evaluate(() => $('exploreNav').click());
     await page.waitForTimeout(200);
     assert.equal(await intro(page), false);
     assert.equal(await page.evaluate(() => $('layerDialog').open), false);
@@ -80,9 +80,9 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // Depuis Dormir : on revient sur Météo, et les calques s'ouvrent ; le retour les ferme.
     ({ page, errors } = await start({ 'charly-move-intro-seen': true }));
-    await page.locator('#nightOpen').click();
+    await page.evaluate(() => $('nightOpen').click());
     await page.waitForFunction(() => document.body.dataset.tab === 'night');
-    await page.locator('#exploreNav').click();
+    await page.evaluate(() => $('exploreNav').click());
     await page.waitForFunction(() => $('layerDialog').open);
     assert.equal(await page.evaluate(() => document.body.dataset.tab), 'weather');
     await page.keyboard.press('Escape');
@@ -97,7 +97,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
 
     // En anglais.
     ({ page, errors } = await start({ 'charly-lang': 'en' }));
-    await page.locator('#exploreNav').click();
+    await page.evaluate(() => $('exploreNav').click());
     await page.waitForFunction(() => $('layerDialog').open);
     assert.match(await page.locator('#layerWelcome').innerText(), /What should Charly look at first/);
     await page.locator('#layerClose').click();

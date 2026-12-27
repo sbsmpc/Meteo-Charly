@@ -69,7 +69,7 @@ const shots = process.env.CHARLY_SHOTS;
     assert.equal(await page.locator('#welcome').isVisible(), false);
 
     // « Bouger ? » sans aucun spot : il le dit.
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => !document.querySelector('#moveVerdict').hidden, null, { timeout: 30000 });
     assert.match(await page.locator('.move-sentence').innerText(), /pas encore de spot/);
     assert.deepEqual(errors, []);

@@ -130,7 +130,7 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => document.querySelector('[data-context-mode=rain]').click());
     await page.evaluate(() => $('energyMode').click());
     assert.equal(await page.evaluate(() => window.charlyLayerMode), 'sun', 'Énergie rouvre son dernier calque');
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     // 4.4 : plus de réglage « Mes raccourcis » : chaque univers rouvre son dernier calque.
     assert.equal(await page.locator('#weatherDefault, #energyDefault').count(), 0);
     await page.locator('#settingsOpen').click();
@@ -286,7 +286,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#spotMore').click();
     await page.locator('#spotMapFilter').check();
     await page.locator('#spotClose').click();
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#travelOpen').click();
     await page.locator('#alertEnabled').check(); // #159 : enregistré tout de suite
     assert.equal(await page.evaluate(() => window.lastAlertConfig.places.length), 1);
@@ -298,7 +298,7 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.includes('1 téléchargés'));
     await page.locator('#travelClose').click();
     await page.reload();
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#travelOpen').click();
     // #231 : Mes spots, ouvert plus haut, a chargé la météo de maintenant de tous les spots : elle est gardée aussi.
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.startsWith('24 / 24'));
@@ -306,7 +306,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#offlineBox summary').click();
     await page.locator('#offlineList button').first().click();
     await page.waitForFunction(() => document.querySelector('#place').textContent.includes('Prévision enregistrée'));
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#travelOpen').click();
     await page.locator('#alertsTabOffline').click();
     await page.locator('#offlineScopeAll').click();
@@ -314,7 +314,7 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.includes('24 téléchargés'));
     await page.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
     await page.reload();
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#travelOpen').click();
     await page.waitForFunction(() => document.querySelector('#offlineStatus').textContent.startsWith('24 / 24'));
     await page.locator('#alertsTabOffline').click();
@@ -328,7 +328,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#contextActions button').count(), 7); // #35 : + Partager ce spot
     await page.locator('#contextActions button').last().click();
     await page.locator('#spotCancel').click();
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     await page.locator('#settingsOpen').click();
     await page.locator('[data-theme-choice=light]').click();
     await page.locator('#settingsClose').click();

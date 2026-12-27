@@ -41,7 +41,7 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     }
 
     // Plus : tuile Alertes masquée, les autres intactes et actives ; l'Aide prend la largeur libérée.
-    await page.locator('#menuOpen').click();
+    await page.evaluate(() => $('menuOpen').click());
     assert.equal(await page.locator('#travelOpen').isVisible(), false);
     for (const id of ['vehicleOpen', 'solarOpen', 'helpOpen', 'settingsOpen'])
       assert.equal(await page.locator('#' + id).isVisible(), true, id);

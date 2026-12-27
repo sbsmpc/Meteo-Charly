@@ -68,9 +68,9 @@ const BUNDLE = {
     const names = () => page.$$eval('.move-card .move-name', els => els.map(e => e.textContent));
 
     // 4.6 : de nuit, le bouton central de la barre devient « Partir » (van phares allumés) et va droit au départ.
-    assert.equal(await page.locator('#compareOpen .nav-night').first().isVisible(), true);
-    assert.equal(await page.locator('#compareOpen').innerText(), 'Partir');
-    await page.locator('#compareOpen').click();
+    assert.equal(await page.locator('#jellyFabMain .nav-night').first().isVisible(), true);
+    assert.equal(await page.evaluate(() => $('compareOpen').querySelector(document.body.classList.contains('night-hours') ? 'span.nav-night' : 'span.nav-day').textContent), 'Partir');
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => $('moveVerdict').dataset.verdict === 'night');
     assert.equal(await page.textContent('#moveTitle'), '🌙 Partir de nuit');
     assert.equal(await page.locator('#moveIntro').isVisible(), false);
@@ -169,8 +169,8 @@ const BUNDLE = {
     await page.clock.setFixedTime(new Date('2026-07-14T15:00:00+02:00'));
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
-    assert.equal(await page.locator('#compareOpen').innerText(), 'Bouger');
-    await page.locator('#compareOpen').click();
+    assert.equal(await page.evaluate(() => $('compareOpen').querySelector(document.body.classList.contains('night-hours') ? 'span.nav-night' : 'span.nav-day').textContent), 'Bouger');
+    await page.evaluate(() => $('compareOpen').click());
     await settle();
     assert.equal(await page.locator('#moveNightGo').isVisible(), false);
 

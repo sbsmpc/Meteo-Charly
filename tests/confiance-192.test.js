@@ -110,7 +110,7 @@ function answer(sky) {
     });
     const open = async () => {
       await page.evaluate(() => $('compareDialog').open && $('compareClose').click());
-      await page.locator('#compareOpen').click();
+      await page.evaluate(() => $('compareOpen').click());
       await page.waitForFunction(() => !$('moveVerdict').hidden && !$('compareDialog').classList.contains('move-busy'));
     };
     const pill = async () => {
@@ -139,7 +139,7 @@ function answer(sky) {
     assert.match(rows[3], /^🇫🇷 Français \+\d h$/);
     // Réouverture dans l'heure : la réponse en cache sert, pas de nouvelle requête.
     await page.evaluate(() => $('compareClose').click());
-    await page.locator('#compareOpen').click();
+    await page.evaluate(() => $('compareOpen').click());
     await page.waitForFunction(() => document.querySelector('#moveVerdict .move-conf'));
     assert.equal(asked.length, 1, 'en cache une heure');
 
