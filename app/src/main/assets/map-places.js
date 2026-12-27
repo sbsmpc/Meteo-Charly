@@ -97,6 +97,17 @@ const MapPlaces = (() => {
     if (attached !== map) {
       attached = map;
       map.on('moveend', update);
+      // #230 : les points d'eau viennent des tuiles ; au lancement (ou au retour dans l'app), elles arrivent après le
+      // premier calcul. On recalcule quand une source vectorielle finit de charger, avec un anti-rebond.
+      map.on('sourcedata', e => {
+        if (!on.water || !e.isSourceLoaded || e.sourceDataType === 'metadata') return;
+        if (map.getStyle()?.sources?.[e.sourceId]?.type !== 'vector') return;
+        clearTimeout(tileTimer);
+        tileTimer = setTimeout(update, 250);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && on.water) setTimeout(update, 600);
+      });
       map.on('click', e => {
         const hit = at(e.point);
         if (!hit) return;
@@ -107,6 +118,7 @@ const MapPlaces = (() => {
     update();
   }
 
+  let tileTimer = 0;
   function update() {
     const s = map?.getSource?.(SRC);
     if (s) s.setData({ type: 'FeatureCollection', features: collect() });
