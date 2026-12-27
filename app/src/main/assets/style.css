@@ -7999,3 +7999,48 @@ body[data-sheet='compact'] .place .visit-last b::before {
   background: #3a2c22;
   color: #f6e2c6;
 }
+
+/* #228 : pastille « Hors ligne », sous la barre de recherche, tant que le réseau manque. */
+.net-badge {
+  display: block;
+  margin: 8px auto 0;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #33373d;
+  color: #fff;
+  font: 600 13px/1.25 inherit;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.net-info .net-head {
+  margin: 10px 0 4px;
+  font-weight: 700;
+}
+.net-info .net-no {
+  opacity: 0.85;
+}
+
+/* #231 : couverture des pastilles météo de Mes spots. */
+.spot-wx-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 4px 2px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.spot-wx-all {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--soft, #e8f1f8);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+}

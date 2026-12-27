@@ -48,7 +48,18 @@ const Visits = (() => {
   /** Pastille de la liste « Mes spots » ; « jamais visité » seulement quand on trie par visites. */
   function badge(d, never) {
     const v = of(d);
-    if (v.length) return h('small', 'visit-seen', '📍 ' + tr('visits.seen', { date: short(v[0].d) }));
+    if (v.length) {
+      // #231 : la météo de ce jour-là, quand elle est connue (« vu le 14 janv. 2024 · ☀️ 16° »).
+      const w = v[0].wx,
+        wx =
+          w && Number.isFinite(+w.t) && w.t !== null && w.t !== ''
+            ? ' · ' +
+              (Number.isFinite(+w.code) && w.code !== null && w.code !== '' ? sky(+w.code, false)[0] + ' ' : '') +
+              Math.round(+w.t) +
+              '°'
+            : '';
+      return h('small', 'visit-seen', '📍 ' + tr('visits.seen', { date: short(v[0].d) }) + wx);
+    }
     return never ? h('small', 'visit-seen never', tr('visits.never')) : null;
   }
 
