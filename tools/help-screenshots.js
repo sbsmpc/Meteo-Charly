@@ -1,4 +1,5 @@
 'use strict';
+const { simulatedForecast } = require('./simulated-forecast');
 // #80 : captures du mode d'emploi (HELP.md), avec de VRAIES données réseau et les spots d'EXEMPLE fictifs des
 // captures du Store : jamais de vrais spots. JPEG de 450 px de large, légers, car embarqués dans l'APK.
 //   node tools/help-screenshots.js          → app/src/main/assets/aide/*.jpg et docs/aide/*.jpg
@@ -12,7 +13,8 @@ const { SAMPLE } = require('./store-screenshots');
 const root = path.resolve(__dirname, '../app/src/main/assets'),
   OUT = [path.join(root, 'aide'), path.resolve(__dirname, '../docs/aide')];
 
-const openMenu = p => p.click('#menuOpen').then(() => p.waitForSelector('#menuDialog[open]'));
+const openMenu = p =>
+  p.evaluate(() => document.getElementById('menuOpen').click()).then(() => p.waitForSelector('#menuDialog[open]'));
 const SHOTS = {
   carte: {},
   fiche: {
@@ -48,19 +50,22 @@ const SHOTS = {
     ready: () => $('spotManager').open && document.querySelectorAll('#spotList .spot-row').length >= 3
   },
   dormir: {
-    steps: p => p.click('#locate').then(() => p.click('#nightOpen')),
+    steps: p => p.click('#locate').then(() => p.evaluate(() => document.getElementById('nightOpen').click())),
     ready: () => document.querySelectorAll('.night-card').length >= 2
   },
   eau: {
     reduce: true,
-    steps: p => p.click('#waterTab'),
+    steps: p => p.evaluate(() => document.getElementById('waterTab').click()),
     ready: () => !document.querySelector('#moveVerdict').hidden && document.querySelectorAll('.water-pin').length >= 2
   },
-  bouger: { steps: p => p.click('#compareOpen'), ready: () => !document.querySelector('#moveVerdict').hidden },
+  bouger: {
+    steps: p => p.evaluate(() => document.getElementById('compareOpen').click()),
+    ready: () => !document.querySelector('#moveVerdict').hidden
+  },
   partir: {
     reduce: true,
     steps: async p => {
-      await p.click('#compareOpen');
+      await p.evaluate(() => document.getElementById('compareOpen').click());
       await p.waitForSelector('.move-force', { timeout: 90000 });
       await p.click('.move-force');
     },
@@ -74,7 +79,9 @@ const SHOTS = {
 };
 
 (async () => {
-  const only = process.argv.slice(2);
+  // --meteo-simulee : si Open-Meteo refuse (429), prévisions vraisemblables (carte et lieux restent réels).
+  const simulated = process.argv.includes('--meteo-simulee'),
+    only = process.argv.slice(2).filter(a => a !== '--meteo-simulee');
   for (const d of OUT) fs.mkdirSync(d, { recursive: true });
   const server = await serve(root),
     browser = await chromium.launch({
@@ -109,6 +116,13 @@ const SHOTS = {
         },
         { spots: SAMPLE, noLocation: !!s.noLocation }
       );
+      if (simulated)
+        await page.route('https://api.open-meteo.com/**', r =>
+          r.fulfill({
+            headers: { 'access-control-allow-origin': '*' },
+            json: simulatedForecast(new URL(r.request().url()))
+          })
+        );
       await page.goto(url);
       await page.waitForFunction(() => window.map && map.loaded() && map.areTilesLoaded(), null, { timeout: 60000 });
       if (s.steps) await s.steps(page);
@@ -121,6 +135,8 @@ const SHOTS = {
       );
       await page.waitForTimeout(3500); // animations et tuiles
       const file = path.join(OUT[0], name + '.jpg');
+      // Le contour de focus d'un clic simulé (deux arcs en haut des panneaux) n'existe pas au doigt : on l'ôte.
+      await page.evaluate(() => document.activeElement?.blur());
       await page.screenshot({ path: file, type: 'jpeg', quality: 72 });
       fs.copyFileSync(file, path.join(OUT[1], name + '.jpg'));
       console.log('✓ aide/' + name + '.jpg · ' + Math.round(fs.statSync(file).size / 1024) + ' Ko');
