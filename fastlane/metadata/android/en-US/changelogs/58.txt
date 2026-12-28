@@ -1,0 +1,6 @@
+• New menu: a single Move on drop, bottom right. One tap opens Weather, Sleep, Water and More; tap again or hold = Move on. "Button on the left" option.
+• 🎯 Heading there: pick your destination, Charly takes it into account.
+• 📴 Offline: a badge says so, the last forecast stays readable.
+• My spots: the weather right now.
+• Weather tastes by season.
+• Water points reliable at launch.

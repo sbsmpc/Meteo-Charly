@@ -1,0 +1,6 @@
+• Nouveau menu : une seule goutte Bouger, en bas à droite. Un toucher ouvre Météo, Dormir, Eau et Plus ; retoucher ou maintenir = Bouger. Option « Bouton à gauche ».
+• 🎯 J'y vais : choisis ta destination, Charly en tient compte.
+• 📴 Hors ligne : une pastille le signale, la dernière météo reste lisible.
+• Mes spots : la météo de maintenant.
+• Goûts météo par saison.
+• Points d'eau fiables au lancement.
