@@ -281,10 +281,13 @@ public class MainActivity extends Activity {
         String p = u.getPath();
         if (p == null || p.equals("/")) p = "/index.html";
         if (p.contains("..")) return notFound();
+        // Audit 5.0 : les photos de l'aide (.jpg) partaient en text/html, et tout fichier en UTF-8, même binaire.
         String mime = p.endsWith(".js") ? "application/javascript" : p.endsWith(".css") ? "text/css"
           : p.endsWith(".png") ? "image/png" : p.endsWith(".svg") ? "image/svg+xml"
-          : p.endsWith(".json") ? "application/json" : "text/html";
-        try { return new WebResourceResponse(mime, "UTF-8", getAssets().open(p.substring(1))); }
+          : p.endsWith(".jpg") || p.endsWith(".jpeg") ? "image/jpeg" : p.endsWith(".webp") ? "image/webp"
+          : p.endsWith(".json") ? "application/json" : p.endsWith(".txt") ? "text/plain" : "text/html";
+        boolean text = mime.startsWith("text/") || mime.endsWith("javascript") || mime.endsWith("json") || mime.endsWith("svg+xml");
+        try { return new WebResourceResponse(mime, text ? "UTF-8" : null, getAssets().open(p.substring(1))); }
         catch (Exception e) { return notFound(); }
       }
 
@@ -301,7 +304,8 @@ public class MainActivity extends Activity {
 
     web.setWebChromeClient(new WebChromeClient() {
       @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
-        if (origin == null || !origin.startsWith(ORIGIN)) { cb.invoke(origin, false, false); return; }
+        // Audit 5.0 : l'origine exacte (« https://meteo-charly.local.autre » commençait aussi par ORIGIN).
+        if (origin == null || !(origin.equals(ORIGIN) || origin.startsWith(ORIGIN + "/"))) { cb.invoke(origin, false, false); return; }
         if (hasLocation()) { cb.invoke(origin, true, false); return; }
         pending = cb; pendingOrigin = origin;
         requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
