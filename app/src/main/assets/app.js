@@ -34,8 +34,9 @@ const store = {
 };
 CharlyI18n.start(); // #81 : langue et textes de la page, avant tout rendu
 // Numéro de version : écrit une fois dans index.html (À propos), repris dans les deux textes traduits.
+// Audit 5.0 : « 5.0 » comme « 4.8.7 » (sinon, depuis la 4.9, À propos restait en français dans toutes les langues).
 {
-  const v = (document.getElementById('aboutVersion')?.textContent.match(/\d+\.\d+\.\d+/) || [''])[0];
+  const v = (document.getElementById('aboutVersion')?.textContent.match(/\d+\.\d+(?:\.\d+)?/) || [''])[0];
   if (v) {
     document.getElementById('menuAbout').textContent = tr('about.menu', { v });
     document.getElementById('aboutVersion').textContent = tr('about.version', { v });
@@ -215,7 +216,15 @@ const isoDay = d => {
   const x = dateFor(d);
   return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
 };
-const fmt = (o, d) => new Intl.DateTimeFormat(CharlyI18n.locale, o).format(d);
+// Audit 5.0 : un Intl.DateTimeFormat par locale et options, plutôt qu'un neuf à chaque date affichée
+// (c'était la fonction de l'app la plus coûteuse au démarrage).
+const fmtCache = new Map();
+const fmt = (o, d) => {
+  const k = CharlyI18n.locale + JSON.stringify(o);
+  let f = fmtCache.get(k);
+  if (!f) fmtCache.set(k, (f = new Intl.DateTimeFormat(CharlyI18n.locale, o)));
+  return f.format(d);
+};
 const key = c => c.lat.toFixed(3) + ',' + c.lon.toFixed(3);
 const norm = s =>
   String(s)

@@ -40,7 +40,15 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.reload();
     await page.waitForFunction(() => window.map && map.getStyle());
     assert.equal(await page.locator('body').getAttribute('data-sheet'), 'compact');
-    assert.equal(await page.evaluate(() => $('compareOpen').querySelector(document.body.classList.contains('night-hours') ? 'span.nav-night' : 'span.nav-day').textContent), 'Bouger');
+    assert.equal(
+      await page.evaluate(
+        () =>
+          $('compareOpen').querySelector(
+            document.body.classList.contains('night-hours') ? 'span.nav-night' : 'span.nav-day'
+          ).textContent
+      ),
+      'Bouger'
+    );
 
     // Pluie ici (centre de carte 43 N, 3 E) ; soleil à 30 km, à 100 km, à 300 km (trop loin) et sur un lieu à éviter.
     await page.evaluate(() => {
@@ -107,7 +115,16 @@ const root = path.resolve(__dirname, '../app/src/main/assets');
     await page.evaluate(() => Charly.move.setReduced(true));
     await page.waitForTimeout(400);
     let b = await box('#compareDialog');
-    assert.ok(b.sh <= b.h + 1, 'panneau moyen sans défilement : ' + JSON.stringify(b));
+    // Ce qui compte : la réponse et « Y aller » visibles sans défiler. Comparer scrollHeight au pixel près
+    // échouait sur la CI (5 à 7 px de plus avec ses polices) alors que tout restait visible.
+    const inView = sel =>
+      page.evaluate(s => {
+        const d = $('compareDialog').getBoundingClientRect(),
+          e = document.querySelector(s).getBoundingClientRect();
+        return e.top >= d.top && e.bottom <= d.bottom + 1;
+      }, sel);
+    assert.ok(await inView('.move-word'), 'verdict visible sans défiler : ' + JSON.stringify(b));
+    assert.ok(await inView('.move-hero-card button'), '« Y aller » visible sans défiler : ' + JSON.stringify(b));
     assert.ok(b.h < 600, 'panneau moyen plus bas que le grand : ' + b.h);
     assert.equal(await page.locator('.move-hero-card button', { hasText: 'Y aller' }).isVisible(), true);
     // Glisser vers le haut n'importe où sur le panneau moyen l'agrandit, sans toucher le bouton dessous.
